@@ -488,6 +488,41 @@ export async function onRequest(context) {
     }
   }
 
-  const response = await context.next();
+  let response = await context.next();
+
+  // Cloudflare Pages Pretty URLs returns 308 /slug for requests to /slug.html.
+  // Because this middleware canonicalizes /slug -> /slug.html (301), serving /slug
+  // via env.ASSETS.fetch prevents an infinite 308 <-> 301 redirect loop while
+  // keeping canonical .html URLs returning HTTP 200 directly.
+  if (
+    url.pathname.endsWith('.html') &&
+    (response.status === 308 || response.status === 301) &&
+    context.env &&
+    context.env.ASSETS
+  ) {
+    const rawLoc = response.headers.get('location');
+    if (rawLoc) {
+      try {
+        const locPath = new URL(rawLoc, url.origin).pathname;
+        const slugPath = url.pathname.slice(0, -5);
+        if (locPath === slugPath && slugPath.length > 1) {
+          const assetUrl = new URL(url.href);
+          assetUrl.pathname = slugPath;
+          const assetReq = new Request(assetUrl.toString(), {
+            method: request.method === 'HEAD' ? 'HEAD' : 'GET',
+            headers: request.headers,
+            redirect: 'manual'
+          });
+          const assetRes = await context.env.ASSETS.fetch(assetReq);
+          if (assetRes && ((assetRes.status >= 200 && assetRes.status < 300) || assetRes.status === 304)) {
+            response = assetRes;
+          }
+        }
+      } catch {
+        // Ignore malformed Location URL
+      }
+    }
+  }
+
   return applyResponseHeaders(response, url.pathname);
 }
