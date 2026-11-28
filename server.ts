@@ -1,4 +1,5 @@
 import express, { Request, Response, NextFunction } from 'express';
+import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { createRequire } from 'module';
@@ -6,6 +7,59 @@ import { createRequire } from 'module';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const require = createRequire(import.meta.url);
+
+const LEGACY_REDIRECT_FILES = new Set([
+  'index.html',
+  'article-arbitrage-volleyball.html',
+  'article-gestes-arbitres-volleyball.html',
+  'article-seance.html',
+  'article-séance.html',
+  'concours-eps-maroc.html'
+]);
+
+const VALID_HTML_SLUGS = new Set(
+  fs.readdirSync(path.join(__dirname, 'public'))
+    .filter((f) => f.endsWith('.html') && !f.startsWith('google') && !LEGACY_REDIRECT_FILES.has(f))
+    .map((f) => f.slice(0, -5))
+);
+
+const LEGACY_REDIRECTS = new Map<string, string>([
+  ['/index', '/'],
+  ['/index.html', '/'],
+  ['/article-bareme-eps-bac-maroc', '/qa-coefficient-eps-bac-maroc.html'],
+  ['/article-bareme-eps-bac-maroc.html', '/qa-coefficient-eps-bac-maroc.html'],
+  ['/concours-eps-maroc', '/article-concours.html'],
+  ['/concours-eps-maroc.html', '/article-concours.html'],
+  ['/article-séance', '/article-structure-seance.html'],
+  ['/article-séance.html', '/article-structure-seance.html'],
+  ['/article-seance', '/article-structure-seance.html'],
+  ['/article-seance.html', '/article-structure-seance.html'],
+  ['/article-structure-seance', '/article-structure-seance.html'],
+  ['/orientations-pédagogiques-eps-2007-2009', '/orientations-pedagogiques-eps-2007-2009.html'],
+  ['/orientations-pédagogiques-eps-2007-2009.html', '/orientations-pedagogiques-eps-2007-2009.html'],
+  ['/orientations-pedagogiques-2007-2009', '/orientations-pedagogiques-eps-2007-2009.html'],
+  ['/orientations-pedagogiques-2007-2009.html', '/orientations-pedagogiques-eps-2007-2009.html'],
+  ['/orientations-pedagogiques-eps-2009', '/orientations-pedagogiques-eps-2007-2009.html'],
+  ['/orientations-pedagogiques-eps-2009.html', '/orientations-pedagogiques-eps-2007-2009.html'],
+  ['/orientations-pedagogiques-septembre-2007-et-2009', '/orientations-pedagogiques-eps-2007-2009.html'],
+  ['/orientations-pedagogiques-septembre-2007-et-2009.html', '/orientations-pedagogiques-eps-2007-2009.html'],
+  ['/bibliothèque-numérique-eps', '/bibliotheque-numerique-eps.html'],
+  ['/bibliothèque-numérique-eps.html', '/bibliotheque-numerique-eps.html'],
+  ['/article-cours', '/bibliotheque-numerique-eps.html'],
+  ['/article-cours.html', '/bibliotheque-numerique-eps.html'],
+  ['/article-arbitrage-volleyball', '/reglement-volleyball-fivb-gestes-arbitrage-eps.html'],
+  ['/article-arbitrage-volleyball.html', '/reglement-volleyball-fivb-gestes-arbitrage-eps.html'],
+  ['/article-gestes-arbitres-volleyball', '/reglement-volleyball-fivb-gestes-arbitrage-eps.html'],
+  ['/article-gestes-arbitres-volleyball.html', '/reglement-volleyball-fivb-gestes-arbitrage-eps.html'],
+  ['/volleyball-eps-reglement-cycles-2bac', '/reglement-volleyball-fivb-gestes-arbitrage-eps.html'],
+  ['/volleyball-eps-reglement-cycles-2bac.html', '/reglement-volleyball-fivb-gestes-arbitrage-eps.html']
+]);
+
+const TOOL_QUERY_PARAMS = new Set(['aps', 'tab', 'niveau', 'level', 'vma', 'type', 'sexe', 'mode']);
+const TRACKING_QUERY_PARAMS = new Set([
+  'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'utm_id',
+  'fbclid', 'gclid', 'srsltid', 'mc_cid', 'mc_eid', '_gl'
+]);
 
 // Rate-limiter léger en mémoire pour protéger les endpoints /api/generer-* (30 req / min / IP)
 const rateLimitMap = new Map<string, { count: number; start: number }>();
@@ -65,54 +119,70 @@ async function startServer() {
   app.use(express.json({ limit: '64kb' }));
   app.use(express.urlencoded({ extended: true, limit: '64kb' }));
 
-  // Redirection automatique des domaines VMA et URLs dupliquées (301)
+  // Redirection automatique des domaines VMA, URLs sans .html, URLs dupliquées et paramètres outils (301)
   app.use((req: Request, res: Response, next: NextFunction) => {
-    const host = req.headers.host || '';
+    const host = (req.headers.host || '').toLowerCase();
     if (host.includes('vmacalculateur.com') || host.includes('mascalculator.com')) {
       res.redirect(301, 'https://profeps.ma/calculateur-vma.html');
       return;
     }
-    if (req.path === '/index.html') {
-      res.redirect(301, '/');
+
+    const rawPath = req.path;
+    if (rawPath.startsWith('/api/')) {
+      next();
       return;
     }
-    let decodedPath = req.path;
+
+    let decodedPath = rawPath;
     try {
-      decodedPath = decodeURIComponent(req.path);
+      decodedPath = decodeURIComponent(rawPath);
     } catch (_e) {}
 
-    if (
-      req.path === '/article-s%C3%A9ance.html' ||
-      decodedPath === '/article-séance.html' ||
-      req.path === '/article-structure-seance'
-    ) {
-      res.redirect(301, '/article-structure-seance.html');
-      return;
+    const normalizedRaw = rawPath.length > 1 && rawPath.endsWith('/') ? rawPath.slice(0, -1) : rawPath;
+    const normalizedDecoded = decodedPath.length > 1 && decodedPath.endsWith('/') ? decodedPath.slice(0, -1) : decodedPath;
+
+    let canonicalPath = LEGACY_REDIRECTS.get(normalizedRaw) || LEGACY_REDIRECTS.get(normalizedDecoded) || normalizedRaw;
+    if (canonicalPath === normalizedRaw && !canonicalPath.includes('.') && canonicalPath.length > 1 && !canonicalPath.slice(1).includes('/')) {
+      const slug = canonicalPath.slice(1);
+      if (VALID_HTML_SLUGS.has(slug)) {
+        canonicalPath = `/${slug}.html`;
+      }
     }
-    if (
-      req.path === '/orientations-p%C3%A9dagogiques-eps-2007-2009.html' ||
-      decodedPath === '/orientations-pédagogiques-eps-2007-2009.html' ||
-      req.path === '/orientations-pedagogiques-2007-2009.html' ||
-      req.path === '/orientations-pedagogiques-eps-2009.html' ||
-      req.path === '/orientations-pedagogiques-septembre-2007-et-2009.html'
-    ) {
-      res.redirect(301, '/orientations-pedagogiques-eps-2007-2009.html');
-      return;
+
+    const qIdx = req.originalUrl.indexOf('?');
+    const origSearch = qIdx >= 0 ? req.originalUrl.slice(qIdx) : '';
+    let nextSearch = origSearch;
+    let hashFragment = '';
+
+    if ((canonicalPath === '/' || canonicalPath.endsWith('.html')) && origSearch) {
+      const sp = new URLSearchParams(origSearch.slice(1));
+      const rem = new URLSearchParams();
+      const hashParts: string[] = [];
+      let modifiedQuery = false;
+
+      for (const [k, v] of sp.entries()) {
+        const lk = k.toLowerCase();
+        if (TOOL_QUERY_PARAMS.has(lk)) {
+          hashParts.push(`${encodeURIComponent(lk)}=${encodeURIComponent(v)}`);
+          modifiedQuery = true;
+        } else if (TRACKING_QUERY_PARAMS.has(lk)) {
+          modifiedQuery = true;
+        } else {
+          rem.append(k, v);
+        }
+      }
+
+      if (modifiedQuery) {
+        const remStr = rem.toString();
+        nextSearch = remStr ? `?${remStr}` : '';
+        if (hashParts.length > 0) {
+          hashFragment = `#${hashParts.join('&')}`;
+        }
+      }
     }
-    if (
-      req.path === '/biblioth%C3%A8que-num%C3%A9rique-eps.html' ||
-      decodedPath === '/bibliothèque-numérique-eps.html' ||
-      req.path === '/article-cours.html'
-    ) {
-      res.redirect(301, '/bibliotheque-numerique-eps.html');
-      return;
-    }
-    if (
-      req.path === '/article-arbitrage-volleyball.html' ||
-      req.path === '/article-gestes-arbitres-volleyball.html' ||
-      req.path === '/volleyball-eps-reglement-cycles-2bac.html'
-    ) {
-      res.redirect(301, '/reglement-volleyball-fivb-gestes-arbitrage-eps.html');
+
+    if (canonicalPath !== rawPath || nextSearch !== origSearch || hashFragment !== '') {
+      res.redirect(301, `${canonicalPath}${nextSearch}${hashFragment}`);
       return;
     }
     next();
@@ -158,7 +228,7 @@ async function startServer() {
     res.status(404).json({ success: false, error: 'Point de terminaison API introuvable' });
   });
 
-  // Servir les fichiers statiques de public/ directement (HTML, CSS, JS, images, PDF avec Link canonical)
+  // Servir les fichiers statiques de public/ directement (HTML, CSS, JS, images, PDF avec X-Robots-Tag noindex)
   app.use(express.static(path.join(__dirname, 'public'), {
     setHeaders: (res, filePath) => {
       if (/\.(png|jpg|jpeg|gif|svg|webp|ico|woff2?)$/i.test(filePath)) {
@@ -167,30 +237,7 @@ async function startServer() {
         res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
       } else if (/\.pdf$/i.test(filePath)) {
         res.setHeader('Cache-Control', 'public, max-age=604800, stale-while-revalidate=86400');
-        const baseName = path.basename(filePath);
-        const opMatch = baseName.match(/^op-(.+)\.pdf$/i);
-        if (opMatch) {
-          const slug = opMatch[1].toLowerCase();
-          res.setHeader('Link', `<https://profeps.ma/orientations-pedagogiques-${slug}.html>; rel="canonical"`);
-        } else if (baseName === 'ARABE_OP_2009_12fa6def.pdf') {
-          res.setHeader('Link', '<https://profeps.ma/orientations-pedagogiques-arabe-college-2009.html>; rel="canonical"');
-        } else if (baseName === 'ARABE_OP_2007_18560008.pdf') {
-          res.setHeader('Link', '<https://profeps.ma/orientations-pedagogiques-arabe-lycee-2007.html>; rel="canonical"');
-        } else if (baseName === '28_7fc4e542.pdf') {
-          res.setHeader('Link', '<https://profeps.ma/orientations-pedagogiques-francais-college-2009.html>; rel="canonical"');
-        } else if (baseName === '43_5d2f40bc.pdf') {
-          res.setHeader('Link', '<https://profeps.ma/orientations-pedagogiques-francais-lycee-2007.html>; rel="canonical"');
-        } else if (baseName === '23_de42bac3.pdf') {
-          res.setHeader('Link', '<https://profeps.ma/orientations-pedagogiques-anglais-college-2009.html>; rel="canonical"');
-        } else if (baseName === '38_1893c607.pdf') {
-          res.setHeader('Link', '<https://profeps.ma/orientations-pedagogiques-anglais-lycee-2007.html>; rel="canonical"');
-        } else if (baseName === '27_9e312689.pdf') {
-          res.setHeader('Link', '<https://profeps.ma/orientations-pedagogiques-espagnol-college-2009.html>; rel="canonical"');
-        } else if (baseName === '39_4b901c89.pdf') {
-          res.setHeader('Link', '<https://profeps.ma/orientations-pedagogiques-espagnol-lycee-2007.html>; rel="canonical"');
-        } else if (filePath.includes('/pdf/legislation/') || filePath.includes('/pdf/sciences-education/')) {
-          res.setHeader('Link', '<https://profeps.ma/bibliotheque-sciences-education-crmef-pdf-maroc.html>; rel="canonical"');
-        }
+        res.setHeader('X-Robots-Tag', 'noindex, follow');
       }
     }
   }));

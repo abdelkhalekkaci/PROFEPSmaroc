@@ -4,23 +4,305 @@ const RATE_LIMIT_WINDOW_MS = 60 * 1000;
 const RATE_LIMIT_MAX = 30;
 const rateLimitMap = new Map();
 
-const LEGACY_HASHED_PDF_CANONICALS = {
-  'ARABE_OP_2009_12fa6def.pdf': 'https://profeps.ma/orientations-pedagogiques-arabe-college-2009.html',
-  'ARABE_OP_2007_18560008.pdf': 'https://profeps.ma/orientations-pedagogiques-arabe-lycee-2007.html',
-  '28_7fc4e542.pdf': 'https://profeps.ma/orientations-pedagogiques-francais-college-2009.html',
-  '43_5d2f40bc.pdf': 'https://profeps.ma/orientations-pedagogiques-francais-lycee-2007.html',
-  '23_de42bac3.pdf': 'https://profeps.ma/orientations-pedagogiques-anglais-college-2009.html',
-  '38_1893c607.pdf': 'https://profeps.ma/orientations-pedagogiques-anglais-lycee-2007.html',
-  '27_9e312689.pdf': 'https://profeps.ma/orientations-pedagogiques-espagnol-college-2009.html',
-  '39_4b901c89.pdf': 'https://profeps.ma/orientations-pedagogiques-espagnol-lycee-2007.html'
-};
+const VALID_HTML_SLUGS = new Set([
+  'a-propos',
+  'absences-conges-enseignant-eps-maroc-droits-procedures',
+  'accident-scolaire-eps-maroc-rapport-procedure',
+  'allure-ajustee-pente-gap-modele-minetti',
+  'alternative-gratuite-generateur-eps-maroc',
+  'aps-badminton-tennis-table-eps-maroc',
+  'aps-basketball-eps-maroc',
+  'aps-course-duree-demi-fond-eps-maroc',
+  'aps-course-haies-eps-maroc',
+  'aps-course-vitesse-relais-eps-maroc',
+  'aps-football-eps-maroc',
+  'aps-gymnastique-sol-eps-maroc',
+  'aps-handball-eps-maroc',
+  'aps-lancer-poids-eps-maroc',
+  'aps-rugby-scolaire-tag-eps-maroc',
+  'aps-saut-hauteur-fosbury-eps-maroc',
+  'aps-saut-longueur-triple-saut-eps-maroc',
+  'aps-volleyball-eps-maroc',
+  'ar-baremes-bac-sport-maroc',
+  'ar-calculateur-zones-cardiaques-karvonen',
+  'ar-concours-crmef-eps-maroc',
+  'ar-daraja-momtaza-kharij-salam-chorout-statut-2024',
+  'ar-fiches-seance-cycles-eps-maroc',
+  'ar-idara-tarbawiya-taftich-assatida-bahitin-statut-2024',
+  'ar-idmaj-otour-jadida-molhaq-momawin-mostachar-statut-2024',
+  'ar-inkhirat-moassassat-mohammed-6-fm6-wataiq-imtiyazat',
+  'ar-istirjaa-dariba-ir-asatida-maroc',
+  'ar-jadwal-taawidat-ziyada-ojour-mada-59-statut-2024',
+  'ar-ma-yamnaoho-nidam-assassi-dorous-khossoussiya-statut-2024',
+  'ar-orientations-pedagogiques-eps-maroc',
+  'ar-otour-hayat-tadris-darajat-ostad-mobarraz-statut-2024',
+  'ar-saat-amal-osbouiya-saat-idafiya-takwin-mostamir-statut-2024',
+  'ar-taqyim-adaa-oqoubat-otla-haraka-intiqaliya-statut-2024',
+  'ar-tarqiya-rotba-daraja-ansaq-ihada-tartib-statut-2024',
+  'ar-tasjil-taadodiya-cnops-mgen-wataiq-taawidat',
+  'ar-tawdif-tarsim-motadarribin-tarqiya-chahadat-master-statut-2024',
+  'ar-tgr-eservices-tafil-cnie-shahadat-ojra-maroc',
+  'article-6-minute-mas-test-protocol',
+  'article-anaerobic-speed-reserve-asr-mas',
+  'article-approche-competences',
+  'article-association-sportive',
+  'article-badminton-eps',
+  'article-baremes-bac-sport-maroc-officiels-libres',
+  'article-basket-3x3-eps',
+  'article-basketball-eps',
+  'article-beach-volley-eps',
+  'article-calcul-allures-vma',
+  'article-competition-scolaire',
+  'article-concours-administration-educative',
+  'article-concours-examen-professionnel-crmef-primaire',
+  'article-concours-inspection-primaire',
+  'article-concours-orientation-planification',
+  'article-concours',
+  'article-convert-beep-test-to-mas',
+  'article-course-duree-eps',
+  'article-creer-ass',
+  'article-criteres',
+  'article-difference-op-2007-2009-eps',
+  'article-echauffement-eps',
+  'article-eleves-timides',
+  'article-eps-confiance-en-soi',
+  'article-eps-coupe-du-monde-2030',
+  'article-eps-inclusive-maroc',
+  'article-eps-ramadan',
+  'article-eps-reussite-scolaire',
+  'article-erreurs-debutants',
+  'article-eval',
+  'article-examen-pro',
+  'article-examen-sortie-crmef-eps',
+  'article-fiche-seance-athletisme-eps',
+  'article-football-eps',
+  'article-gestes-arbitres-basketball',
+  'article-gestion-grands-effectifs-dispenses-eps-maroc',
+  'article-handball-eps',
+  'article-inspection-pedagogique-titularisation-eps-maroc',
+  'article-mas-interval-training-hiit-prescriptions',
+  'article-mas-pace-chart-track-lap-splits',
+  'article-mas-team-sports-conditioning-soccer-rugby',
+  'article-mas-vs-vo2max-running-economy',
+  'article-nouveautes-reglement-basketball-fiba-nba-2026',
+  'article-nouveautes-reglement-volleyball-fivb-2026',
+  'article-nutrition-sport-eps',
+  'article-op',
+  'article-oral-crmef-eps',
+  'article-orientation-prof-eps',
+  'article-predict-race-times-from-mas-vma',
+  'article-prevention-blessures-eps',
+  'article-projet-annuel-ass',
+  'article-projet-etablissement-eps',
+  'article-rugby-eps-maroc',
+  'article-seance-gymnastique',
+  'article-securite',
+  'article-sport-etudes-maroc',
+  'article-sport-scolaire-maroc',
+  'article-structure-seance',
+  'article-tennis-de-table-eps',
+  'article-test-cooper-12-minutes',
+  'article-test-demi-cooper-vma',
+  'article-test-vameval-vma',
+  'article-test-vma-eps',
+  'article-volleyball-eps',
+  'article-what-is-maximal-aerobic-speed-mas',
+  'article-youth-mas-testing-physical-education',
+  'bibliotheque-numerique-eps',
+  'bibliotheque-sciences-education-crmef-pdf-maroc',
+  'blog',
+  'cahier-de-textes-obligations-horaires-professeur-eps-maroc',
+  'calculateur-asr-reserve-vitesse',
+  'calculateur-chaleur-meteo-altitude',
+  'calculateur-charge-rpe-foster-acwr',
+  'calculateur-frequence-cardiaque-karvonen',
+  'calculateur-gap-pente-nutrition',
+  'calculateur-imc-sportif-masse-grasse',
+  'calculateur-indice-endurance',
+  'calculateur-note-eps-maroc',
+  'calculateur-vdot-asr-endurance',
+  'calculateur-vma',
+  'certificat-medical-dispense-eps-maroc-procedure-evaluation',
+  'cgu',
+  'charge-entrainement-rpe-foster-monotonie-acwr',
+  'commissions-paritaires-conseil-discipline-enseignant-maroc-droits',
+  'comparatif-generateur-eps-gratuit-maroc',
+  'concours-crmef-hub',
+  'concours-inspection-orientation-administration-maroc',
+  'conseil-discipline-conseils-etablissement-incident-eps-maroc',
+  'contact',
+  'courir-forte-chaleur-point-de-rosee-altitude',
+  'cycle-badminton-college-eps-maroc',
+  'cycle-badminton-lycee-eps-maroc',
+  'cycle-basketball-college-eps-maroc',
+  'cycle-basketball-lycee-eps-maroc',
+  'cycle-handball-college-eps-maroc',
+  'cycle-handball-lycee-eps-maroc',
+  'cycle-volleyball-college-eps-maroc',
+  'cycle-volleyball-lycee-eps-maroc',
+  'cycles-eps-maroc',
+  'deplacement-sport-scolaire-ass-frmss-ordre-mission-eps',
+  'en-heart-rate-zones-karvonen-calculator',
+  'evaluation-eps',
+  'faq',
+  'formule-karvonen-zones-cardiaques-fc-reserve',
+  'generateur-intermittent-hiit-cod',
+  'generateur',
+  'howto-preparer-bac-eps-maroc',
+  'hub-aps-sports-eps-maroc',
+  'hub-outils-sport-performance',
+  'imc-sportif-masse-grasse-formule-deurenberg',
+  'indice-endurance-peronnet-thibault-vma',
+  'inspection-pedagogique-notation-avancement-professeur-eps-maroc',
+  'intermittent-hiit-changement-direction-cod',
+  'mentions-legales',
+  'methode-vdot-jack-daniels-calcul-allures',
+  'organisation-epreuves-bac-eps-maroc-candidats-libres-officiels',
+  'orientations-pedagogiques-allemand-college-2009',
+  'orientations-pedagogiques-allemand-lycee-2007',
+  'orientations-pedagogiques-anglais-college-2009',
+  'orientations-pedagogiques-anglais-lycee-2007',
+  'orientations-pedagogiques-arabe-college-2009',
+  'orientations-pedagogiques-arabe-lycee-2007',
+  'orientations-pedagogiques-arts-appliques-lycee-2007',
+  'orientations-pedagogiques-economie-gestion-lycee-2007',
+  'orientations-pedagogiques-education-familiale-college-2009',
+  'orientations-pedagogiques-education-islamique-college-2009',
+  'orientations-pedagogiques-education-islamique-lycee-2007',
+  'orientations-pedagogiques-education-musicale-college-2009',
+  'orientations-pedagogiques-education-plastique-college-2009',
+  'orientations-pedagogiques-eps-2007-2009',
+  'orientations-pedagogiques-espagnol-college-2009',
+  'orientations-pedagogiques-espagnol-lycee-2007',
+  'orientations-pedagogiques-francais-college-2009',
+  'orientations-pedagogiques-francais-lycee-2007',
+  'orientations-pedagogiques-histoire-geographie-college-2009',
+  'orientations-pedagogiques-histoire-geographie-lycee-2007',
+  'orientations-pedagogiques-informatique-college-2009',
+  'orientations-pedagogiques-informatique-lycee-2007',
+  'orientations-pedagogiques-italien-college-2009',
+  'orientations-pedagogiques-italien-lycee-2007',
+  'orientations-pedagogiques-mathematiques-college-2009',
+  'orientations-pedagogiques-mathematiques-lycee-2007',
+  'orientations-pedagogiques-philosophie-lycee-2007',
+  'orientations-pedagogiques-physique-chimie-college-2009',
+  'orientations-pedagogiques-physique-chimie-lycee-2007',
+  'orientations-pedagogiques-primaire-2021',
+  'orientations-pedagogiques-sciences-ingenieur-lycee-2007',
+  'orientations-pedagogiques-svt-college-2009',
+  'orientations-pedagogiques-svt-lycee-2007',
+  'orientations-pedagogiques-technologie-industrielle-college-2009',
+  'orientations-pedagogiques-toutes-matieres',
+  'politique-confidentialite',
+  'programme-eps-maroc',
+  'qa-atd-eps',
+  'qa-coefficient-eps-bac-maroc',
+  'qa-difference-op-2007-2009',
+  'qa-duree-seance-eps',
+  'qa-evaluation-eps-bac',
+  'qa-fiche-seance-eps',
+  'qa-situation-apprentissage-eps',
+  'qa-volume-horaire-eps-maroc',
+  'qcm-150-questions-crmef-eps',
+  'qcm-concours-crmef',
+  'qcm-didactique-anglais-maroc',
+  'qcm-didactique-arabe-maroc',
+  'qcm-didactique-economie-gestion-maroc',
+  'qcm-didactique-education-islamique-maroc',
+  'qcm-didactique-eps-maroc',
+  'qcm-didactique-francais-maroc',
+  'qcm-didactique-histoire-geographie-maroc',
+  'qcm-didactique-informatique-maroc',
+  'qcm-didactique-maths-maroc',
+  'qcm-didactique-philosophie-maroc',
+  'qcm-didactique-physique-chimie-maroc',
+  'qcm-didactique-primaire-maroc',
+  'qcm-didactique-svt-maroc',
+  'qcm-sciences-education-crmef',
+  'qcm-specialite-anglais-maroc',
+  'qcm-specialite-arabe-maroc',
+  'qcm-specialite-economie-gestion-maroc',
+  'qcm-specialite-education-islamique-maroc',
+  'qcm-specialite-eps-maroc',
+  'qcm-specialite-francais-maroc',
+  'qcm-specialite-histoire-geographie-maroc',
+  'qcm-specialite-informatique-maroc',
+  'qcm-specialite-maths-maroc',
+  'qcm-specialite-philosophie-maroc',
+  'qcm-specialite-physique-chimie-maroc',
+  'qcm-specialite-primaire-maroc',
+  'qcm-specialite-svt-maroc',
+  'reglement-badminton-bwf-arbitrage-eps',
+  'reglement-basket-3x3-fiba-arbitrage-eps',
+  'reglement-basketball-fiba-gestes-arbitrage-eps',
+  'reglement-beach-volley-fivb-arbitrage-eps',
+  'reglement-course-fond-1500m-3000m-5000m-marathon-eps',
+  'reglement-course-haies-100m-110m-400m-athletisme-eps',
+  'reglement-course-relais-4x100m-4x400m-1200m-athletisme-eps',
+  'reglement-course-steeple-3000m-2000m-athletisme-eps',
+  'reglement-course-vitesse-100m-200m-400m-athletisme-eps',
+  'reglement-football-lois-jeu-ifab-arbitrage-eps',
+  'reglement-futsal-fifa-arbitrage-eps',
+  'reglement-gymnastique-fig-code-pointage-eps',
+  'reglement-handball-ihf-gestes-arbitrage-eps',
+  'reglement-lancer-poids-athletisme-bac-eps',
+  'reglement-lancers-disque-javelot-marteau-athletisme-eps',
+  'reglement-rugby-world-rugby-arbitrage-eps',
+  'reglement-saut-hauteur-perche-athletisme-eps',
+  'reglement-saut-longueur-triple-saut-athletisme-eps',
+  'reglement-tennis-de-table-ittf-arbitrage-eps',
+  'reglement-volleyball-fivb-gestes-arbitrage-eps',
+  'reserve-vitesse-anaerobie-asr-sports-co',
+  'responsabilite-civile-penale-professeur-eps-maroc',
+  'ressources-atd',
+  'securite-eps',
+  'table-de-marque-badminton-eps',
+  'table-de-marque-basketball-eps',
+  'table-de-marque-futsal-football-eps',
+  'table-de-marque-handball-eps',
+  'table-de-marque-rugby-scolaire-eps',
+  'table-de-marque-volleyball-eps',
+  'vma-differencier-course-duree-eps',
+  'widget-vma'
+]);
 
-const SPECIAL_OP_PDF_CANONICALS = {
-  'op-education-islamique-curriculum-2016.pdf': 'https://profeps.ma/orientations-pedagogiques-education-islamique-college-2009.html',
-  'op-education-islamique-primaire-2016.pdf': 'https://profeps.ma/orientations-pedagogiques-primaire-2021.html',
-  'op-sciences-ingenieur-ste-lycee-2007.pdf': 'https://profeps.ma/orientations-pedagogiques-sciences-ingenieur-lycee-2007.html',
-  'op-sciences-ingenieur-stm-lycee-2007.pdf': 'https://profeps.ma/orientations-pedagogiques-sciences-ingenieur-lycee-2007.html'
-};
+const LEGACY_REDIRECTS = new Map([
+  ['/index', '/'],
+  ['/index.html', '/'],
+  ['/article-bareme-eps-bac-maroc', '/qa-coefficient-eps-bac-maroc.html'],
+  ['/article-bareme-eps-bac-maroc.html', '/qa-coefficient-eps-bac-maroc.html'],
+  ['/concours-eps-maroc', '/article-concours.html'],
+  ['/concours-eps-maroc.html', '/article-concours.html'],
+  ['/article-séance', '/article-structure-seance.html'],
+  ['/article-séance.html', '/article-structure-seance.html'],
+  ['/article-seance', '/article-structure-seance.html'],
+  ['/article-seance.html', '/article-structure-seance.html'],
+  ['/article-structure-seance', '/article-structure-seance.html'],
+  ['/orientations-pédagogiques-eps-2007-2009', '/orientations-pedagogiques-eps-2007-2009.html'],
+  ['/orientations-pédagogiques-eps-2007-2009.html', '/orientations-pedagogiques-eps-2007-2009.html'],
+  ['/orientations-pedagogiques-2007-2009', '/orientations-pedagogiques-eps-2007-2009.html'],
+  ['/orientations-pedagogiques-2007-2009.html', '/orientations-pedagogiques-eps-2007-2009.html'],
+  ['/orientations-pedagogiques-eps-2009', '/orientations-pedagogiques-eps-2007-2009.html'],
+  ['/orientations-pedagogiques-eps-2009.html', '/orientations-pedagogiques-eps-2007-2009.html'],
+  ['/orientations-pedagogiques-septembre-2007-et-2009', '/orientations-pedagogiques-eps-2007-2009.html'],
+  ['/orientations-pedagogiques-septembre-2007-et-2009.html', '/orientations-pedagogiques-eps-2007-2009.html'],
+  ['/bibliothèque-numérique-eps', '/bibliotheque-numerique-eps.html'],
+  ['/bibliothèque-numérique-eps.html', '/bibliotheque-numerique-eps.html'],
+  ['/article-cours', '/bibliotheque-numerique-eps.html'],
+  ['/article-cours.html', '/bibliotheque-numerique-eps.html'],
+  ['/article-arbitrage-volleyball', '/reglement-volleyball-fivb-gestes-arbitrage-eps.html'],
+  ['/article-arbitrage-volleyball.html', '/reglement-volleyball-fivb-gestes-arbitrage-eps.html'],
+  ['/article-gestes-arbitres-volleyball', '/reglement-volleyball-fivb-gestes-arbitrage-eps.html'],
+  ['/article-gestes-arbitres-volleyball.html', '/reglement-volleyball-fivb-gestes-arbitrage-eps.html'],
+  ['/volleyball-eps-reglement-cycles-2bac', '/reglement-volleyball-fivb-gestes-arbitrage-eps.html'],
+  ['/volleyball-eps-reglement-cycles-2bac.html', '/reglement-volleyball-fivb-gestes-arbitrage-eps.html']
+]);
+
+const TOOL_QUERY_PARAMS = new Set(['aps', 'tab', 'niveau', 'level', 'vma', 'type', 'sexe', 'mode']);
+const TRACKING_QUERY_PARAMS = new Set([
+  'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'utm_id',
+  'fbclid', 'gclid', 'srsltid', 'mc_cid', 'mc_eid', '_gl'
+]);
 
 function getRedirectTarget(url) {
   const host = url.hostname.toLowerCase();
@@ -34,11 +316,14 @@ function getRedirectTarget(url) {
     return 'https://profeps.ma/calculateur-vma.html';
   }
 
-  if (host === 'www.profeps.ma') {
-    return `https://profeps.ma${url.pathname}${url.search}`;
+  const rawPath = url.pathname;
+  if (rawPath.startsWith('/api/')) {
+    if (host === 'www.profeps.ma') {
+      return `https://profeps.ma${rawPath}${url.search}`;
+    }
+    return null;
   }
 
-  const rawPath = url.pathname;
   let decodedPath = rawPath;
   try {
     decodedPath = decodeURIComponent(rawPath);
@@ -46,51 +331,56 @@ function getRedirectTarget(url) {
     decodedPath = rawPath;
   }
 
-  if (rawPath === '/index.html') {
-    return `${url.origin}/`;
+  const normalizedRaw = rawPath.length > 1 && rawPath.endsWith('/') ? rawPath.slice(0, -1) : rawPath;
+  const normalizedDecoded = decodedPath.length > 1 && decodedPath.endsWith('/') ? decodedPath.slice(0, -1) : decodedPath;
+
+  let canonicalPath = LEGACY_REDIRECTS.get(normalizedRaw) || LEGACY_REDIRECTS.get(normalizedDecoded) || normalizedRaw;
+
+  // Canonicalize Cloudflare Pretty URLs (/<slug> or /<slug>/) -> /<slug>.html
+  if (canonicalPath === normalizedRaw && !canonicalPath.includes('.') && canonicalPath.length > 1 && !canonicalPath.slice(1).includes('/')) {
+    const slug = canonicalPath.slice(1);
+    if (VALID_HTML_SLUGS.has(slug)) {
+      canonicalPath = `/${slug}.html`;
+    }
   }
 
-  if (rawPath === '/article-bareme-eps-bac-maroc.html') {
-    return `${url.origin}/qa-coefficient-eps-bac-maroc.html`;
+  let hashFragment = '';
+  let nextSearch = url.search;
+  const isHtmlOrHome = canonicalPath === '/' || canonicalPath.endsWith('.html');
+
+  if (isHtmlOrHome && url.search) {
+    const remainingParams = new URLSearchParams();
+    const hashParts = [];
+    let modifiedQuery = false;
+
+    for (const [key, value] of url.searchParams.entries()) {
+      const lowerKey = key.toLowerCase();
+      if (TOOL_QUERY_PARAMS.has(lowerKey)) {
+        hashParts.push(`${encodeURIComponent(lowerKey)}=${encodeURIComponent(value)}`);
+        modifiedQuery = true;
+      } else if (TRACKING_QUERY_PARAMS.has(lowerKey)) {
+        modifiedQuery = true;
+      } else {
+        remainingParams.append(key, value);
+      }
+    }
+
+    if (modifiedQuery) {
+      const remStr = remainingParams.toString();
+      nextSearch = remStr ? `?${remStr}` : '';
+      if (hashParts.length > 0) {
+        hashFragment = `#${hashParts.join('&')}`;
+      }
+    }
   }
 
-  if (rawPath === '/concours-eps-maroc.html') {
-    return `${url.origin}/article-concours.html`;
-  }
+  const targetOrigin = host === 'www.profeps.ma' ? 'https://profeps.ma' : url.origin;
+  const hostChanged = host === 'www.profeps.ma';
+  const pathChanged = canonicalPath !== rawPath;
+  const queryChanged = nextSearch !== url.search || hashFragment !== '';
 
-  if (
-    rawPath === '/article-s%C3%A9ance.html' ||
-    decodedPath === '/article-séance.html' ||
-    rawPath === '/article-seance.html' ||
-    rawPath === '/article-structure-seance'
-  ) {
-    return `${url.origin}/article-structure-seance.html`;
-  }
-
-  if (
-    rawPath === '/orientations-p%C3%A9dagogiques-eps-2007-2009.html' ||
-    decodedPath === '/orientations-pédagogiques-eps-2007-2009.html' ||
-    rawPath === '/orientations-pedagogiques-2007-2009.html' ||
-    rawPath === '/orientations-pedagogiques-eps-2009.html' ||
-    rawPath === '/orientations-pedagogiques-septembre-2007-et-2009.html'
-  ) {
-    return `${url.origin}/orientations-pedagogiques-eps-2007-2009.html`;
-  }
-
-  if (
-    rawPath === '/biblioth%C3%A8que-num%C3%A9rique-eps.html' ||
-    decodedPath === '/bibliothèque-numérique-eps.html' ||
-    rawPath === '/article-cours.html'
-  ) {
-    return `${url.origin}/bibliotheque-numerique-eps.html`;
-  }
-
-  if (
-    rawPath === '/article-arbitrage-volleyball.html' ||
-    rawPath === '/article-gestes-arbitres-volleyball.html' ||
-    rawPath === '/volleyball-eps-reglement-cycles-2bac.html'
-  ) {
-    return `${url.origin}/reglement-volleyball-fivb-gestes-arbitrage-eps.html`;
+  if (hostChanged || pathChanged || queryChanged) {
+    return `${targetOrigin}${canonicalPath}${nextSearch}${hashFragment}`;
   }
 
   return null;
@@ -122,33 +412,6 @@ function checkApiRateLimit(request) {
   return entry.count > RATE_LIMIT_MAX;
 }
 
-function resolvePdfCanonical(pathname) {
-  const lowerPath = pathname.toLowerCase();
-  if (lowerPath.startsWith('/pdf/legislation/') || lowerPath.startsWith('/pdf/sciences-education/')) {
-    return 'https://profeps.ma/bibliotheque-sciences-education-crmef-pdf-maroc.html';
-  }
-
-  const parts = pathname.split('/');
-  const baseName = parts[parts.length - 1] || '';
-  const lowerBase = baseName.toLowerCase();
-
-  if (SPECIAL_OP_PDF_CANONICALS[lowerBase]) {
-    return SPECIAL_OP_PDF_CANONICALS[lowerBase];
-  }
-
-  const opMatch = baseName.match(/^op-(.+)\.pdf$/i);
-  if (opMatch) {
-    const slug = opMatch[1].toLowerCase();
-    return `https://profeps.ma/orientations-pedagogiques-${slug}.html`;
-  }
-
-  if (LEGACY_HASHED_PDF_CANONICALS[baseName]) {
-    return LEGACY_HASHED_PDF_CANONICALS[baseName];
-  }
-
-  return null;
-}
-
 function applyResponseHeaders(response, pathname) {
   const headers = new Headers(response.headers);
 
@@ -169,19 +432,14 @@ function applyResponseHeaders(response, pathname) {
       headers.set('Cache-Control', 'public, max-age=604800, stale-while-revalidate=86400');
     } else if (/\.pdf$/i.test(pathname)) {
       headers.set('Cache-Control', 'public, max-age=604800, stale-while-revalidate=86400');
-      const canonical = resolvePdfCanonical(pathname);
-      if (canonical) {
-        headers.set('Link', `<${canonical}>; rel="canonical"`);
-      } else if (pathname.toLowerCase().startsWith('/assets/aistudio/')) {
-        headers.set('X-Robots-Tag', 'noindex, nofollow');
-      }
+      headers.set('X-Robots-Tag', 'noindex, follow');
+      headers.delete('Link');
     } else if (pathname === '/' || /\.(html|css|js)$/i.test(pathname)) {
       headers.set('Cache-Control', 'public, max-age=0, must-revalidate');
     }
   }
 
-  const hasEmptyBodyStatus = response.status === 204 || response.status === 304;
-  return new Response(hasEmptyBodyStatus ? null : response.body, {
+  return new Response(response.body, {
     status: response.status,
     statusText: response.statusText,
     headers
@@ -227,22 +485,6 @@ export async function onRequest(context) {
           }
         }
       );
-    }
-  }
-
-  if (
-    (request.method === 'GET' || request.method === 'HEAD') &&
-    url.pathname !== '/index.html' &&
-    url.pathname.endsWith('.html') &&
-    !url.pathname.startsWith('/api/') &&
-    context.env &&
-    typeof context.env.ASSETS?.fetch === 'function'
-  ) {
-    const assetUrl = new URL(url.toString());
-    assetUrl.pathname = url.pathname.slice(0, -5) || '/';
-    const assetResponse = await context.env.ASSETS.fetch(new Request(assetUrl.toString(), request));
-    if (assetResponse && (assetResponse.status === 200 || assetResponse.status === 304)) {
-      return applyResponseHeaders(assetResponse, url.pathname);
     }
   }
 

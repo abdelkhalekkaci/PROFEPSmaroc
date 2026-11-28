@@ -102,7 +102,7 @@
     :root:not([data-theme="dark"]) {
       --primary: #3347D6;
       --primary-dark: #2434A8;
-      --secondary: #0B7A99;
+      --secondary: #065E77;
       --amber: #D97706;
       --amber-bg: #FEF3C7;
       --emerald: #059669;
@@ -114,7 +114,7 @@
       --stone: #E2E0D8;
       --ink: #141B2D;
       --ink-soft: #475569;
-      --ink-muted: #64748B;
+      --ink-muted: #475569;
       --radius-md: 12px;
       --radius-lg: 18px;
       --shadow-sm: 0 2px 8px rgba(20, 27, 45, 0.05);
@@ -163,7 +163,7 @@
       letter-spacing: -0.02em;
     }
     .note-hero h1 span {
-      background: linear-gradient(135deg, #3347D6 0%, #0B7A99 100%);
+      background: linear-gradient(135deg, #3347D6 0%, #065E77 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -622,7 +622,7 @@
     }
     .crit-choice-btn.checked-neg {
       background: #FFF1F2;
-      border-color: #E11D48;
+      border-color: #BE123C;
       color: #9F1239;
     }
     .crit-box-icon {
@@ -639,13 +639,13 @@
       flex-shrink: 0;
     }
     .crit-choice-btn.checked-pos .crit-box-icon {
-      background: #059669;
+      background: #047857;
       border-color: #059669;
       color: #FFFFFF;
     }
     .crit-choice-btn.checked-neg .crit-box-icon {
-      background: #E11D48;
-      border-color: #E11D48;
+      background: #BE123C;
+      border-color: #BE123C;
       color: #FFFFFF;
     }
     .crit-pts-pill {
@@ -1184,7 +1184,7 @@
       font-size: 0.64rem;
       font-weight: 600;
       line-height: 1.15;
-      color: #64748B;
+      color: #475569;
       cursor: pointer;
       white-space: nowrap;
       overflow: hidden;
@@ -1247,7 +1247,7 @@
       padding: 0;
     }
     .hdr-crit-btn:hover { background: rgba(255,255,255,0.28); }
-    .hdr-crit-btn.del:hover { background: #E11D48; border-color: #FDA4AF; }
+    .hdr-crit-btn.del:hover { background: #BE123C; border-color: #FDA4AF; }
     .hdr-add-crit-btn {
       border: 1px solid rgba(255,255,255,0.45);
       background: rgba(255,255,255,0.16);
@@ -4273,7 +4273,7 @@
         const ptsCols = critsIndiv.map((c, idx) => {
           const pts = indivCritIndivChoices[idx] === 0 ? weights[idx] : negPtsVal;
           sumIndiv += pts;
-          return `<td style="color:${indivCritIndivChoices[idx] === 0 ? '#059669' : '#E11D48'};"><strong>${pts.toFixed(2)}</strong> / ${weights[idx].toFixed(2).replace(/\.00$/, '')} pt</td>`;
+          return `<td style="color:${indivCritIndivChoices[idx] === 0 ? '#047857' : '#BE123C'};"><strong>${pts.toFixed(2)}</strong> / ${weights[idx].toFixed(2).replace(/\.00$/, '')} pt</td>`;
         }).join('');
 
         currentPerfScore = roundQuarter(sumIndiv);
@@ -4491,7 +4491,7 @@
       const ptsCells = crits.map((c, idx) => {
         const pts = indivCritChoices[idx] === 0 ? weights[idx] : negPtsVal;
         sumProc += pts;
-        return `<td style="color:${indivCritChoices[idx] === 0 ? '#059669' : '#E11D48'};"><strong>${pts.toFixed(2)}</strong> / ${weights[idx].toFixed(2).replace(/\.00$/, '')} pt</td>`;
+        return `<td style="color:${indivCritChoices[idx] === 0 ? '#047857' : '#BE123C'};"><strong>${pts.toFixed(2)}</strong> / ${weights[idx].toFixed(2).replace(/\.00$/, '')} pt</td>`;
       }).join('');
 
       rowPts.innerHTML = ptsCells;
@@ -5523,7 +5523,7 @@
 
       if (visibleIndices.length === 0) {
         const colSpanCount = cfg.isSpCo ? (9 + critsIndiv.length + critsProc.length) : (10 + critsProc.length);
-        tbody.innerHTML = `<tr><td colspan="${colSpanCount}" style="padding:22px;color:#64748B;font-weight:600;">Aucun élève dans la grille. Cliquez sur « Ajouter un élève ».</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="${colSpanCount}" style="padding:22px;color:#475569;font-weight:600;">Aucun élève dans la grille. Cliquez sur « Ajouter un élève ».</td></tr>`;
       } else {
         tbody.innerHTML = visibleIndices.map(rIdx => {
           const st = classStudents[rIdx];
@@ -7043,7 +7043,7 @@
       try {
         const savedMode = loadStateFromStorage();
 
-        const params = new URLSearchParams(window.location.search);
+        const params = new URLSearchParams((((window.location.search || "").replace(/^\?/, "") + "&" + (window.location.hash || "").replace(/^#/, "")).replace(/^&+|&+$/g, "")));
         const pNiveau = params.get('niveau');
         const pAps = params.get('aps');
         const pSexe = params.get('sexe');
