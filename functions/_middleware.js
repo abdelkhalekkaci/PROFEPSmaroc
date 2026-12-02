@@ -142,6 +142,7 @@ const VALID_HTML_SLUGS = new Set([
   'cycle-volleyball-lycee-eps-maroc',
   'cycles-eps-maroc',
   'deplacement-sport-scolaire-ass-frmss-ordre-mission-eps',
+  'ebook',
   'en-heart-rate-zones-karvonen-calculator',
   'evaluation-eps',
   'faq',
@@ -449,6 +450,10 @@ function applyResponseHeaders(response, pathname) {
 export async function onRequest(context) {
   const { request } = context;
   const url = new URL(request.url);
+
+  if (url.pathname.startsWith('/_protected/') || url.pathname === '/_protected') {
+    return new Response('Accès interdit.', { status: 403 });
+  }
 
   const redirectTarget = getRedirectTarget(url);
   if (redirectTarget) {

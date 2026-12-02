@@ -100,7 +100,7 @@ export async function runExpressHandler(context, loadHandler) {
       headers.set('Access-Control-Allow-Origin', 'https://profeps.ma');
     }
     headers.set('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-    headers.set('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+    headers.set('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Ebook-Code');
     return new Response(null, { status: 204, headers });
   }
 

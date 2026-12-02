@@ -12,6 +12,8 @@ export default defineConfig(() => {
       },
     },
     build: {
+      copyPublicDir: false,
+      assetsDir: 'assets/ebook',
       rollupOptions: {
         input: {
           ebook: path.resolve(__dirname, 'ebook.html'),
