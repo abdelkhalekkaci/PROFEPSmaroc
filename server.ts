@@ -3,10 +3,104 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { createRequire } from 'module';
+import { buildEbookPdfBuffer, PdfScope } from './src/utils/ebookPdfGenerator';
+import { CourtType } from './src/data/ebook/types';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const require = createRequire(import.meta.url);
+
+const FIREBASE_CONFIG = JSON.parse(
+  fs.readFileSync(path.join(__dirname, 'firebase-applet-config.json'), 'utf-8')
+) as {
+  projectId: string;
+  apiKey: string;
+  firestoreDatabaseId: string;
+};
+
+const ADMIN_EMAIL = 'kaci.abdelkhalek.95@gmail.com';
+const VALID_PDF_SCOPES = new Set<PdfScope>(['sample', 'sheet', 'chapter', 'book']);
+const VALID_COURTS = new Set<CourtType>([
+  'handball',
+  'basketball',
+  'volleyball',
+  'football',
+  'rugby',
+  'badminton',
+  'gymnastique',
+  'vitesse',
+  'relais',
+  'duree',
+  'longueur',
+  'hauteur',
+  'poids',
+  'ppg',
+  'jeux',
+]);
+const VALID_FRONT_PAGES = new Set(['cover', 'method', 'toc']);
+const VALID_CHAPTER_PAGES = new Set(['overview', 'grid']);
+
+async function verifyEbookPdfAccess(req: Request): Promise<boolean> {
+  const authHeader = (req.headers.authorization || '').trim();
+  if (authHeader.startsWith('Bearer ')) {
+    const idToken = authHeader.slice(7).trim();
+    if (idToken.length > 20 && idToken.length < 8192) {
+      try {
+        const lookupRes = await fetch(
+          `https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${encodeURIComponent(FIREBASE_CONFIG.apiKey)}`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ idToken }),
+          }
+        );
+        if (lookupRes.ok) {
+          const lookupData = (await lookupRes.json()) as {
+            users?: Array<{ localId?: string; email?: string; emailVerified?: boolean }>;
+          };
+          const user = lookupData.users?.[0];
+          if (user?.email === ADMIN_EMAIL && user.emailVerified === true) {
+            return true;
+          }
+          if (user?.localId) {
+            const adminDocRes = await fetch(
+              `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(FIREBASE_CONFIG.projectId)}/databases/${encodeURIComponent(FIREBASE_CONFIG.firestoreDatabaseId)}/documents/admins/${encodeURIComponent(user.localId)}`,
+              {
+                method: 'GET',
+                headers: { Authorization: `Bearer ${idToken}` },
+              }
+            );
+            if (adminDocRes.ok) return true;
+          }
+        }
+      } catch {
+        // continue to code check
+      }
+    }
+  }
+
+  const rawCodeHeader = req.headers['x-ebook-code'];
+  const rawCodeQuery = typeof req.query.code === 'string' ? req.query.code : '';
+  const rawCode = (Array.isArray(rawCodeHeader) ? rawCodeHeader[0] : rawCodeHeader) || rawCodeQuery;
+  const code = String(rawCode || '').trim().toUpperCase();
+
+  if (!code || code === 'ADMIN-PREVIEW' || !/^[A-Z0-9\-]{6,32}$/.test(code)) {
+    return false;
+  }
+
+  try {
+    const fsRes = await fetch(
+      `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(FIREBASE_CONFIG.projectId)}/databases/${encodeURIComponent(FIREBASE_CONFIG.firestoreDatabaseId)}/documents/ebook_access_codes/${encodeURIComponent(code)}`
+    );
+    if (!fsRes.ok) return false;
+    const fsData = (await fsRes.json()) as {
+      fields?: { status?: { stringValue?: string } };
+    };
+    return fsData?.fields?.status?.stringValue === 'active';
+  } catch {
+    return false;
+  }
+}
 
 const LEGACY_REDIRECT_FILES = new Set([
   'index.html',
@@ -102,9 +196,37 @@ async function startServer() {
 
   // Middleware - CORS & Security Headers
   app.use((req: Request, res: Response, next: NextFunction) => {
-    res.setHeader('Access-Control-Allow-Origin', '*');
-    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS, PUT, DELETE');
-    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+    if (req.path === '/api/ebook-pdf') {
+      const origin = req.headers.origin;
+      const hostHeader = (req.headers['x-forwarded-host'] || req.headers.host || '')
+        .toString()
+        .split(',')[0]
+        .trim()
+        .toLowerCase();
+      if (origin && hostHeader) {
+        try {
+          const originHost = new URL(origin).host.toLowerCase();
+          if (originHost === hostHeader) {
+            res.setHeader('Access-Control-Allow-Origin', origin);
+            res.setHeader('Vary', 'Origin');
+          } else if (req.method === 'OPTIONS') {
+            res.sendStatus(403);
+            return;
+          }
+        } catch {
+          if (req.method === 'OPTIONS') {
+            res.sendStatus(403);
+            return;
+          }
+        }
+      }
+      res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
+      res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Ebook-Code');
+    } else {
+      res.setHeader('Access-Control-Allow-Origin', '*');
+      res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS, PUT, DELETE');
+      res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+    }
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
     res.setHeader('X-XSS-Protection', '1; mode=block');
@@ -201,6 +323,87 @@ async function startServer() {
     res.status(200).json({ status: 'ok', service: 'ProfEPS.ma', version: '2.0.0' });
   });
 
+  // Génération & téléchargement PDF binaire A4 (extrait gratuit ou accès validé)
+  app.get('/api/ebook-pdf', apiRateLimiter, async (req: Request, res: Response) => {
+    try {
+      const rawScope = (typeof req.query.scope === 'string' ? req.query.scope : 'sample') as PdfScope;
+      if (!VALID_PDF_SCOPES.has(rawScope)) {
+        res.status(400).json({ success: false, error: 'Paramètre scope invalide.' });
+        return;
+      }
+
+      const rawChapter = typeof req.query.chapterId === 'string' ? req.query.chapterId : undefined;
+      if (rawChapter !== undefined && !VALID_COURTS.has(rawChapter as CourtType)) {
+        res.status(400).json({ success: false, error: 'Paramètre chapterId invalide.' });
+        return;
+      }
+
+      const rawFront = typeof req.query.frontPage === 'string' ? req.query.frontPage : undefined;
+      if (rawFront !== undefined && !VALID_FRONT_PAGES.has(rawFront)) {
+        res.status(400).json({ success: false, error: 'Paramètre frontPage invalide.' });
+        return;
+      }
+
+      const rawChapPage = typeof req.query.chapterPage === 'string' ? req.query.chapterPage : undefined;
+      if (rawChapPage !== undefined && !VALID_CHAPTER_PAGES.has(rawChapPage)) {
+        res.status(400).json({ success: false, error: 'Paramètre chapterPage invalide.' });
+        return;
+      }
+
+      let sheetNum: number | undefined;
+      if (typeof req.query.sheetNum === 'string') {
+        const parsed = Number(req.query.sheetNum);
+        if (!Number.isInteger(parsed) || parsed < 1 || parsed > 20) {
+          res.status(400).json({ success: false, error: 'Paramètre sheetNum invalide (1 à 20).' });
+          return;
+        }
+        sheetNum = parsed;
+      }
+
+      if (rawScope !== 'sample') {
+        const authorized = await verifyEbookPdfAccess(req);
+        if (!authorized) {
+          res.status(401).json({
+            success: false,
+            error: 'Authentification administrateur ou code d’accès actif requis pour exporter ce PDF.',
+          });
+          return;
+        }
+      }
+
+      if (rawScope === 'book') {
+        const exportDir = path.resolve(__dirname, 'exports');
+        const staticBookPath = path.resolve(exportDir, 'Le_Grand_Guide_EPS_300_Situations.pdf');
+        if (staticBookPath.startsWith(exportDir + path.sep) && fs.existsSync(staticBookPath)) {
+          const fileBuf = await fs.promises.readFile(staticBookPath);
+          res.setHeader('Content-Type', 'application/pdf');
+          res.setHeader('Content-Disposition', 'attachment; filename="Le_Grand_Guide_EPS_300_Situations.pdf"');
+          res.setHeader('Cache-Control', 'private, no-store');
+          res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+          res.status(200).send(fileBuf);
+          return;
+        }
+      }
+
+      const { buffer, filename } = await buildEbookPdfBuffer({
+        scope: rawScope,
+        chapterId: rawChapter as CourtType | undefined,
+        sheetNum,
+        frontPage: rawFront as 'cover' | 'method' | 'toc' | undefined,
+        chapterPage: rawChapPage as 'overview' | 'grid' | undefined,
+      });
+
+      res.setHeader('Content-Type', 'application/pdf');
+      res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
+      res.setHeader('Cache-Control', rawScope === 'sample' ? 'public, max-age=3600' : 'private, no-store');
+      res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+      res.status(200).send(buffer);
+    } catch (err) {
+      console.error('PDF export error:', err);
+      res.status(500).json({ success: false, error: 'Erreur lors de la génération du fichier PDF.' });
+    }
+  });
+
   // Routes API
   try {
     const genererFiche = require('./api/generer-fiche.js');
@@ -253,22 +456,43 @@ async function startServer() {
   });
 
   // En développement, monter les middlewares Vite en arrière-plan sans bloquer le port 3000
+  let viteServer: Awaited<ReturnType<typeof import('vite')['createServer']>> | null = null;
   if (process.env.NODE_ENV !== 'production') {
     try {
       const { createServer: createViteServer } = await import('vite');
-      const vite = await createViteServer({
-        configFile: false,
+      viteServer = await createViteServer({
+        configFile: path.resolve(__dirname, 'vite.config.ts'),
         server: { middlewareMode: true, hmr: false, watch: null },
-        optimizeDeps: { noDiscovery: true, include: [] },
         appType: 'custom',
       });
-      app.use(vite.middlewares);
+      app.use(viteServer.middlewares);
     } catch (viteErr) {
       console.warn('Vite middleware skipped:', viteErr);
     }
   } else {
     app.use(express.static(path.join(__dirname, 'dist')));
   }
+
+  app.get(['/ebook', '/ebook.html', '/ebook/*'], async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      res.setHeader('Cache-Control', 'no-store');
+      if (process.env.NODE_ENV !== 'production' && viteServer) {
+        const templatePath = path.join(__dirname, 'ebook.html');
+        const template = fs.readFileSync(templatePath, 'utf-8');
+        const html = await viteServer.transformIndexHtml(req.originalUrl, template);
+        res.status(200).set({ 'Content-Type': 'text/html' }).end(html);
+        return;
+      }
+      const distEbookPath = path.join(__dirname, 'dist', 'ebook.html');
+      if (fs.existsSync(distEbookPath)) {
+        res.sendFile(distEbookPath);
+        return;
+      }
+      res.sendFile(path.join(__dirname, 'ebook.html'));
+    } catch (err) {
+      next(err);
+    }
+  });
 
   app.get('*', (_req: Request, res: Response) => {
     res.sendFile(path.join(__dirname, 'public', 'index.html'));

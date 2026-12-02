@@ -154,6 +154,126 @@
         "ipHash",
         "createdAtIso"
       ]
+    },
+    "EbookAccessCode": {
+      "title": "EbookAccessCode",
+      "description": "Access code issued by the ProfEPS admin after Virement or CashPlus confirmation to unlock the ebook reader and PDF export.",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "Normalized uppercase alphanumeric access code",
+          "minLength": 6,
+          "maxLength": 32,
+          "pattern": "^[A-Z0-9\\-]+$"
+        },
+        "label": {
+          "type": "string",
+          "description": "Internal reference label (e.g. CashPlus Casa)",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "buyerName": {
+          "type": "string",
+          "description": "Optional short buyer or school display reference without PII",
+          "maxLength": 80
+        },
+        "status": {
+          "type": "string",
+          "description": "Code activation status",
+          "enum": ["active", "revoked"]
+        },
+        "maxUses": {
+          "type": "integer",
+          "description": "Maximum allowed activations",
+          "minimum": 1,
+          "maximum": 500
+        },
+        "createdByUid": {
+          "type": "string",
+          "description": "Admin UID who issued the access code",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAtIso": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 creation timestamp string",
+          "minLength": 10,
+          "maxLength": 40
+        }
+      },
+      "required": [
+        "code",
+        "label",
+        "buyerName",
+        "status",
+        "maxUses",
+        "createdByUid",
+        "createdAtIso"
+      ]
+    },
+    "EbookOrder": {
+      "title": "EbookOrder",
+      "description": "Pre-order / payment notification submitted by a Moroccan PE teacher or coach before WhatsApp confirmation.",
+      "type": "object",
+      "properties": {
+        "buyerName": {
+          "type": "string",
+          "description": "Full name of the buyer",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "city": {
+          "type": "string",
+          "description": "City in Morocco",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "phone": {
+          "type": "string",
+          "description": "WhatsApp phone number",
+          "minLength": 8,
+          "maxLength": 24,
+          "pattern": "^[0-9+\\-\\s()]{8,24}$"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "description": "Selected Moroccan payment channel",
+          "enum": ["virement", "cashplus"]
+        },
+        "amountMad": {
+          "type": "integer",
+          "description": "Order price in Moroccan Dirhams (99 launch or 149 regular)"
+        },
+        "status": {
+          "type": "string",
+          "description": "Order verification status",
+          "enum": ["pending", "verified", "cancelled"]
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional transfer reference or note",
+          "maxLength": 240
+        },
+        "createdAtIso": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 creation timestamp string",
+          "minLength": 10,
+          "maxLength": 40
+        }
+      },
+      "required": [
+        "buyerName",
+        "city",
+        "phone",
+        "paymentMethod",
+        "amountMad",
+        "status",
+        "notes",
+        "createdAtIso"
+      ]
     }
   },
   "firestore": {
@@ -168,6 +288,18 @@
         "$ref": "#/entities/ArticleComment"
       },
       "description": "Pedagogical comments attached to the 154 blog articles"
+    },
+    "/ebook_access_codes/{codeId}": {
+      "schema": {
+        "$ref": "#/entities/EbookAccessCode"
+      },
+      "description": "Admin-issued access codes unlocking the 300-situation EPS ebook"
+    },
+    "/ebook_orders/{orderId}": {
+      "schema": {
+        "$ref": "#/entities/EbookOrder"
+      },
+      "description": "Private buyer order requests via Virement/CashPlus, readable only by verified admin"
     },
     "/admins/{adminId}": {
       "schema": "Admin",

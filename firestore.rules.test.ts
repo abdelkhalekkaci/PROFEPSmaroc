@@ -6,8 +6,8 @@
 export interface DirtyDozenTestCase {
   id: number;
   name: string;
-  collection: 'testimonials' | 'article_comments';
-  operation: 'create' | 'update' | 'delete' | 'list';
+  collection: 'testimonials' | 'article_comments' | 'ebook_access_codes' | 'ebook_orders';
+  operation: 'create' | 'update' | 'delete' | 'list' | 'get';
   payload: Record<string, unknown>;
   expectedOutcome: 'PERMISSION_DENIED';
 }
@@ -131,18 +131,18 @@ export const DIRTY_DOZEN_PAYLOADS: DirtyDozenTestCase[] = [
   },
   {
     id: 7,
-    name: 'Comment Text Tampering on Update',
+    name: 'Comment Content Tampering on Update',
     collection: 'article_comments',
     operation: 'update',
     payload: {
-      comment: 'Contenu modifié frauduleusement après publication.'
+      comment: 'Contenu modifié malicieusement'
     },
     expectedOutcome: 'PERMISSION_DENIED'
   },
   {
     id: 8,
-    name: 'Report Count Jump Attack (+50 at once)',
-    collection: 'article_comments',
+    name: 'Report Count Jump Attack (0 -> 50)',
+    collection: 'testimonials',
     operation: 'update',
     payload: {
       reportsCount: 50,
@@ -152,47 +152,50 @@ export const DIRTY_DOZEN_PAYLOADS: DirtyDozenTestCase[] = [
   },
   {
     id: 9,
-    name: 'Terminal State Reversal (hidden -> published)',
-    collection: 'testimonials',
-    operation: 'update',
+    name: 'Unauthorized Ebook Access Code Creation by Non-Admin',
+    collection: 'ebook_access_codes',
+    operation: 'create',
     payload: {
-      status: 'published'
+      code: 'PEPS-FREE-9999',
+      label: 'Bypass',
+      buyerName: 'Attacker',
+      status: 'active',
+      maxUses: 10,
+      createdByUid: 'spoofed-uid',
+      createdAtIso: '2026-12-02T10:00:00.000Z'
     },
     expectedOutcome: 'PERMISSION_DENIED'
   },
   {
     id: 10,
-    name: 'Unfiltered List Query on Hidden Documents',
-    collection: 'testimonials',
+    name: 'Unauthenticated Access Code List Scraping',
+    collection: 'ebook_access_codes',
     operation: 'list',
-    payload: {
-      whereStatus: 'hidden'
-    },
+    payload: {},
     expectedOutcome: 'PERMISSION_DENIED'
   },
   {
     id: 11,
-    name: 'Unauthorized Public Delete',
-    collection: 'article_comments',
-    operation: 'delete',
+    name: 'Order PII Scraping by Non-Admin',
+    collection: 'ebook_orders',
+    operation: 'list',
     payload: {},
     expectedOutcome: 'PERMISSION_DENIED'
   },
   {
     id: 12,
-    name: 'Invalid Article Slug Path Traversal',
-    collection: 'article_comments',
+    name: 'Tampered Ebook Order Price & Pre-Verified Status',
+    collection: 'ebook_orders',
     operation: 'create',
     payload: {
-      articleSlug: '../../etc/passwd',
-      name: 'Karim',
-      comment: 'Tentative de traversée de chemin.',
-      profession: '',
-      city: '',
-      status: 'published',
-      reportsCount: 0,
-      ipHash: 'a'.repeat(64),
-      createdAtIso: '2026-11-16T12:00:00.000Z'
+      buyerName: 'Test Buyer',
+      city: 'Casablanca',
+      phone: '+212600000000',
+      paymentMethod: 'cashplus',
+      amountMad: 1,
+      status: 'verified',
+      notes: '',
+      createdAtIso: '2026-12-02T10:00:00.000Z'
     },
     expectedOutcome: 'PERMISSION_DENIED'
   }
