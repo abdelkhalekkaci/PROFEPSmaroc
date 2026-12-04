@@ -862,7 +862,7 @@ function drawCoverPage(doc: PDFKit.PDFDocument, fonts: FontSet) {
 
   // Title Block
   doc.font(fonts.monoBold).fontSize(8.8).fillColor('#8FA0FF').text(
-    `15 DISCIPLINES (INCL. PPG & JEUX LUDIQUES) · +${TOTAL_SITUATIONS_COUNT} FICHES FR + 300 PAGES ARABE FOSSHA`,
+    `15 DISCIPLINES (INCL. PPG & JEUX LUDIQUES) · +${TOTAL_SITUATIONS_COUNT} FICHES FR + 300 PAGES ARABE`,
     MARGIN_X + 16,
     collageY + collageH + 18,
     { width: CONTENT_W - 32, align: 'center' }
@@ -876,14 +876,14 @@ function drawCoverPage(doc: PDFKit.PDFDocument, fonts: FontSet) {
   );
 
   doc.font(fonts.bold).fontSize(10.3).fillColor(COLORS.gold).text(
-    'Sports Collectifs · Athlétisme · Gymnastique · PPG & Jeux Ludiques (FR / Arabe Fossha)',
+    'Sports Collectifs · Athlétisme · Gymnastique · PPG & Jeux Ludiques (FR / Arabe)',
     MARGIN_X + 8,
     collageY + collageH + 110,
     { width: CONTENT_W - 16, align: 'center' }
   );
 
   doc.font(fonts.regular).fontSize(9.5).fillColor('#CBD5E1').text(
-    'Édition bilingue de 650 pages A4 : chaque fiche pédagogique en français (3 grands blocs aérés, minutage et schéma séquentiel Étape 1 → 2 → 3) est immédiatement suivie de sa page explicative complète en arabe fossha, avec cycles 12 séances et 15 grilles 40 élèves prêtes à imprimer.',
+    'Édition bilingue de 650 pages A4 : chaque fiche pédagogique en français (3 grands blocs aérés, minutage et schéma séquentiel Étape 1 → 2 → 3) est immédiatement suivie de sa page explicative complète en arabe, avec cycles 12 séances et 15 grilles 40 élèves prêtes à imprimer.',
     MARGIN_X + 32,
     collageY + collageH + 132,
     { width: CONTENT_W - 64, align: 'center', lineGap: 2.5 }
@@ -945,12 +945,12 @@ async function drawMethodologyPage(doc: PDFKit.PDFDocument, fonts: FontSet) {
   // Architecture block
   const archH = 104;
   doc.roundedRect(MARGIN_X, y, CONTENT_W, archH, 4).fillAndStroke(COLORS.white, COLORS.border);
-  doc.font(fonts.bold).fontSize(8.3).fillColor(COLORS.ink).text('ARCHITECTURE BILINGUE FR / AR D’UNE SITUATION (3 GRANDS BLOCS + SCHÉMA + PAGE ARABE FOSSHA)', MARGIN_X + 10, y + 8);
+  doc.font(fonts.bold).fontSize(8.3).fillColor(COLORS.ink).text('ARCHITECTURE BILINGUE FR / AR D’UNE SITUATION (3 GRANDS BLOCS + SCHÉMA + PAGE ARABE)', MARGIN_X + 10, y + 8);
   const archItems = [
     ['Bloc 1 · Intention, Timing & Dispositif :', 'Objectif, but élève, durée totale, séries, récupérations, rotations et dispositif terrain.'],
     ['Bloc 2 · Consignes, Variables & Moyens :', 'Consignes d’action, leviers simplifier/complexifier et adaptation aux moyens disponibles.'],
     ['Bloc 3 & Grand Schéma (3 Vignettes) :', 'Critères réunis, 3 niveaux, remédiations et bande horizontale Étape 1 → Étape 2 → Étape 3.'],
-    ['Page suivante (Arabe Fossha) :', 'Déroulement détaillé étape par étape, consignes clés, sécurité et rappel visuel 3 étapes en arabe.'],
+    ['Page suivante (Arabe) :', 'Déroulement détaillé étape par étape, consignes clés, sécurité et rappel visuel 3 étapes en arabe.'],
   ];
   archItems.forEach(([head, body], idx) => {
     const col = idx % 2;
@@ -1110,7 +1110,7 @@ async function drawBibliographyPage(doc: PDFKit.PDFDocument, fonts: FontSet) {
 
 function drawTocPage(doc: PDFKit.PDFDocument, fonts: FontSet, enableInternalLinks: boolean) {
   let y = MARGIN_TOP;
-  doc.font(fonts.bold).fontSize(8.5).fillColor(COLORS.cobalt).text('INDEX INTÉGRAL DE L’OUVRAGE (650 PAGES A4 · BILINGUE FRANÇAIS / ARABE FOSSHA)', MARGIN_X, y);
+  doc.font(fonts.bold).fontSize(8.5).fillColor(COLORS.cobalt).text('INDEX INTÉGRAL DE L’OUVRAGE (650 PAGES A4 · BILINGUE FRANÇAIS / ARABE)', MARGIN_X, y);
   y += 12;
   doc.font(fonts.bold).fontSize(14.6).fillColor(COLORS.ink).text(`Sommaire Général (+${TOTAL_SITUATIONS_COUNT} Situations FR + AR)`, MARGIN_X, y, {
     width: CONTENT_W - 135,
@@ -2542,10 +2542,10 @@ export async function buildEbookPdfBuffer(options: PdfExportOptions): Promise<{
     bufferPages: false,
     compress: true,
     info: {
-      Title: 'Le Grand Guide EPS : +300 Situations d’Apprentissages — Édition Bilingue FR / Arabe Fossha',
+      Title: 'Le Grand Guide EPS : +300 Situations d’Apprentissages — Édition Bilingue FR / Arabe',
       Author: 'Abdelkhalek ELBOUDANI — ProfEPS.ma',
       Subject: '15 Disciplines APS (incl. PPG & Jeux Ludiques) × 20 Fiches FR + 20 Pages AR + Grilles 40 Élèves · OP 2007/2009',
-      Keywords: 'EPS, Maroc, Situations apprentissages, PPG, Jeux Ludiques, Arabe Fossha, OP 2007, OP 2009, ProfEPS, Abdelkhalek ELBOUDANI',
+      Keywords: 'EPS, Maroc, Situations apprentissages, PPG, Jeux Ludiques, Arabe, OP 2007, OP 2009, ProfEPS, Abdelkhalek ELBOUDANI',
     },
   });
 
