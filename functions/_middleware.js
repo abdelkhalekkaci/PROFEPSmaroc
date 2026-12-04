@@ -296,7 +296,11 @@ const LEGACY_REDIRECTS = new Map([
   ['/article-gestes-arbitres-volleyball', '/reglement-volleyball-fivb-gestes-arbitrage-eps.html'],
   ['/article-gestes-arbitres-volleyball.html', '/reglement-volleyball-fivb-gestes-arbitrage-eps.html'],
   ['/volleyball-eps-reglement-cycles-2bac', '/reglement-volleyball-fivb-gestes-arbitrage-eps.html'],
-  ['/volleyball-eps-reglement-cycles-2bac.html', '/reglement-volleyball-fivb-gestes-arbitrage-eps.html']
+  ['/volleyball-eps-reglement-cycles-2bac.html', '/reglement-volleyball-fivb-gestes-arbitrage-eps.html'],
+  ['/ar-orientations-pedagogiques-eps-2007-2009', '/ar-orientations-pedagogiques-eps-maroc.html'],
+  ['/ar-orientations-pedagogiques-eps-2007-2009.html', '/ar-orientations-pedagogiques-eps-maroc.html'],
+  ['/carousel-examen-sortie-crmef', '/article-examen-sortie-crmef-eps.html'],
+  ['/carousel-examen-sortie-crmef.html', '/article-examen-sortie-crmef-eps.html']
 ]);
 
 const TOOL_QUERY_PARAMS = new Set(['aps', 'tab', 'niveau', 'level', 'vma', 'type', 'sexe', 'mode']);

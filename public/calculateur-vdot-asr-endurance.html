@@ -2758,7 +2758,7 @@
     // ------------------------------------------------------------------------
     document.addEventListener('DOMContentLoaded', function() {
       try {
-        var params = new URLSearchParams(window.location.search);
+        var params = new URLSearchParams(((((window.location.search || "").replace(/^\?/, "") + "&" + (window.location.hash || "").replace(/^#/, "")).replace(/^&+|&+$/g, ""))));
         var vmaParam = parseFloat(params.get('vma'));
         var dcParam = parseFloat(params.get('dc'));
         if (!isNaN(dcParam) && dcParam >= 400 && dcParam <= 2600) {
