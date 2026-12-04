@@ -10,6 +10,7 @@ declare module 'bidi-js' {
       levels: Uint8Array;
     };
     getMirroredCharactersMap(str: string, levels: unknown): Map<number, string>;
+    getReorderedIndices(str: string, levels: unknown, start?: number, end?: number): number[];
     getReorderedString(str: string, levels: unknown, start?: number, end?: number): string;
     getReorderSegments(str: string, levels: unknown): Array<[number, number]>;
   }

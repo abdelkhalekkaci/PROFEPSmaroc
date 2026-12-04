@@ -2361,7 +2361,7 @@ async function drawArabicSituationSheetPage(
     .strokeColor(COLORS.borderLight)
     .stroke();
   doc.font(fonts.mono).fontSize(6.5).fillColor(COLORS.muted).text(
-    pageInfo ? `Page ${pageInfo.pageNum} / ${pageInfo.totalPages} · ${code} (AR)` : `${code} · الشرح بالعربية`,
+    pageInfo ? `Page ${pageInfo.pageNum} / ${pageInfo.totalPages} · ${code} (AR)` : `${code} (AR) · ProfEPS.ma`,
     MARGIN_X,
     FOOTER_Y,
     { width: CONTENT_W * 0.34, align: 'left', lineBreak: false }
