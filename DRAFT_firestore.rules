@@ -81,6 +81,39 @@ service cloud.firestore {
         (!('modKeyHash' in data) || (data.modKeyHash is string && data.modKeyHash.size() <= 64));
     }
 
+    function isValidEbookAccessCode(data) {
+      return data.keys().hasAll([
+          'code', 'label', 'buyerName', 'status', 'maxUses', 'createdByUid', 'createdAtIso'
+        ]) &&
+        data.keys().hasOnly([
+          'code', 'label', 'buyerName', 'status', 'maxUses', 'createdByUid', 'createdAtIso'
+        ]) &&
+        data.code is string && data.code.size() >= 6 && data.code.size() <= 32 && data.code.matches('^[A-Z0-9\\-]+$') &&
+        data.label is string && data.label.size() >= 2 && data.label.size() <= 80 &&
+        data.buyerName is string && data.buyerName.size() <= 80 &&
+        data.status is string && (data.status == 'active' || data.status == 'revoked') &&
+        data.maxUses is int && data.maxUses >= 1 && data.maxUses <= 500 &&
+        data.createdByUid is string && data.createdByUid.size() >= 1 && data.createdByUid.size() <= 128 &&
+        data.createdAtIso is string && data.createdAtIso.size() >= 10 && data.createdAtIso.size() <= 40;
+    }
+
+    function isValidEbookOrder(data) {
+      return data.keys().hasAll([
+          'buyerName', 'city', 'phone', 'paymentMethod', 'amountMad', 'status', 'notes', 'createdAtIso'
+        ]) &&
+        data.keys().hasOnly([
+          'buyerName', 'city', 'phone', 'paymentMethod', 'amountMad', 'status', 'notes', 'createdAtIso'
+        ]) &&
+        data.buyerName is string && data.buyerName.size() >= 2 && data.buyerName.size() <= 80 &&
+        data.city is string && data.city.size() >= 2 && data.city.size() <= 60 &&
+        data.phone is string && data.phone.size() >= 8 && data.phone.size() <= 24 && data.phone.matches('^[0-9+\\-\\s()]{8,24}$') &&
+        data.paymentMethod is string && (data.paymentMethod == 'virement' || data.paymentMethod == 'cashplus') &&
+        data.amountMad is int && (data.amountMad == 99 || data.amountMad == 149) &&
+        data.status is string && (data.status == 'pending' || data.status == 'verified' || data.status == 'cancelled') &&
+        data.notes is string && data.notes.size() <= 240 &&
+        data.createdAtIso is string && data.createdAtIso.size() >= 10 && data.createdAtIso.size() <= 40;
+    }
+
     // 3. Admins Collection
     match /admins/{adminId} {
       allow get: if isValidId(adminId) && isAdmin();
@@ -110,13 +143,11 @@ service cloud.firestore {
         incoming().ipHash == existing().ipHash &&
         incoming().createdAtIso == existing().createdAtIso && (
           isAdmin() ||
-          // Action 1: Community Report (+1 increment, auto-hide at >= 2 reports)
           (
             incoming().diff(existing()).affectedKeys().hasOnly(['reportsCount', 'status']) &&
             incoming().reportsCount == existing().reportsCount + 1 &&
             incoming().status == (incoming().reportsCount >= 2 ? 'hidden' : 'published')
           ) ||
-          // Action 2: Verified Server Admin Moderation Hide
           (
             incoming().diff(existing()).affectedKeys().hasOnly(['status', 'modKeyHash']) &&
             incoming().status == 'hidden' &&
@@ -148,13 +179,11 @@ service cloud.firestore {
         incoming().ipHash == existing().ipHash &&
         incoming().createdAtIso == existing().createdAtIso && (
           isAdmin() ||
-          // Action 1: Community Report (+1 increment, auto-hide at >= 2 reports)
           (
             incoming().diff(existing()).affectedKeys().hasOnly(['reportsCount', 'status']) &&
             incoming().reportsCount == existing().reportsCount + 1 &&
             incoming().status == (incoming().reportsCount >= 2 ? 'hidden' : 'published')
           ) ||
-          // Action 2: Verified Server Admin Moderation Hide
           (
             incoming().diff(existing()).affectedKeys().hasOnly(['status', 'modKeyHash']) &&
             incoming().status == 'hidden' &&
@@ -163,6 +192,50 @@ service cloud.firestore {
         );
 
       allow delete: if isValidId(commentId) && isAdmin();
+    }
+
+    // 6. Ebook Access Codes Collection (Zero PII, targeted get only, admin-managed)
+    match /ebook_access_codes/{codeId} {
+      allow get: if isValidId(codeId) && (existing().status == 'active' || isAdmin());
+      allow list: if isAdmin();
+
+      allow create: if isValidId(codeId) &&
+        isAdmin() &&
+        isValidEbookAccessCode(incoming()) &&
+        incoming().code == codeId &&
+        incoming().createdByUid == request.auth.uid;
+
+      allow update: if isValidId(codeId) &&
+        isAdmin() &&
+        isValidEbookAccessCode(incoming()) &&
+        incoming().code == existing().code &&
+        incoming().createdByUid == existing().createdByUid &&
+        incoming().createdAtIso == existing().createdAtIso &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'label', 'buyerName', 'maxUses']);
+
+      allow delete: if isValidId(codeId) && isAdmin();
+    }
+
+    // 7. Ebook Orders Collection (PII isolated strictly to admin)
+    match /ebook_orders/{orderId} {
+      allow get, list: if isAdmin();
+
+      allow create: if isValidId(orderId) &&
+        isValidEbookOrder(incoming()) &&
+        incoming().status == 'pending';
+
+      allow update: if isValidId(orderId) &&
+        isAdmin() &&
+        isValidEbookOrder(incoming()) &&
+        incoming().buyerName == existing().buyerName &&
+        incoming().city == existing().city &&
+        incoming().phone == existing().phone &&
+        incoming().paymentMethod == existing().paymentMethod &&
+        incoming().amountMad == existing().amountMad &&
+        incoming().createdAtIso == existing().createdAtIso &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'notes']);
+
+      allow delete: if isValidId(orderId) && isAdmin();
     }
   }
 }

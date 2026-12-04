@@ -803,11 +803,23 @@
 
   // Real-time Dark Mode Contrast Guard & Persistence
   (function() {
+    var profepsCanvasCtx = null;
     function parseRgb(str) {
-      if (!str) return null;
+      if (!str || str === 'transparent' || str === 'none') return null;
       var m = str.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*([\d.]+))?\s*\)/i);
-      if (!m) return null;
-      return { r: +m[1], g: +m[2], b: +m[3], a: m[4] !== undefined ? +m[4] : 1 };
+      if (m) return { r: +m[1], g: +m[2], b: +m[3], a: m[4] !== undefined ? +m[4] : 1 };
+      try {
+        if (!profepsCanvasCtx) {
+          var cv = document.createElement('canvas'); cv.width = 1; cv.height = 1;
+          profepsCanvasCtx = cv.getContext('2d', { willReadFrequently: true });
+        }
+        profepsCanvasCtx.clearRect(0, 0, 1, 1);
+        profepsCanvasCtx.fillStyle = str;
+        profepsCanvasCtx.fillRect(0, 0, 1, 1);
+        var px = profepsCanvasCtx.getImageData(0, 0, 1, 1).data;
+        if (px[3] === 0) return null;
+        return { r: px[0], g: px[1], b: px[2], a: px[3] / 255 };
+      } catch (e) { return null; }
     }
     function relLum(rgb) {
       var sRGB = [rgb.r / 255, rgb.g / 255, rgb.b / 255].map(function(c) {
@@ -850,6 +862,7 @@
         if (!el || !el.tagName) continue;
         var tag = el.tagName;
         if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'SVG' || tag === 'PATH' || tag === 'CIRCLE' || tag === 'LINE' || tag === 'RECT') continue;
+        if (el.closest && el.closest('.bg-amber-400, .bg-yellow-400, .practice-pill.active, [style*="#FFB300" i]')) continue;
         var cs = window.getComputedStyle(el);
         var fg = parseRgb(cs.color);
         if (!fg) continue;
@@ -1860,7 +1873,7 @@
             <li><a href="/orientations-pedagogiques-toutes-matieres.html">Toutes les OP (34 PDF)</a></li>
             <li><a href="/hub-aps-sports-eps-maroc.html">Hub des 13 Sports &amp; APS</a></li>
             <li><a href="/cycles-eps-maroc.html">Projets de Cycles EPS</a></li>
-            <li><a href="/generateur.html">Générateur de Séances (Word/PDF)</a></li>
+            <li><a href="/generateur.html">Générateur Cycles, Fiches &amp; Grilles</a></li>
             <li><a href="/concours-crmef-hub.html">Hub Concours CRMEF</a></li>
             <li><a href="/hub-outils-sport-performance.html">Hub Calculateurs Sport</a></li>
             <li><a href="/bibliotheque-numerique-eps.html">Grande Bibliothèque EPS</a></li>
@@ -1875,7 +1888,7 @@
             <li><a href="/orientations-pedagogiques-eps-2007-2009.html">OP EPS 2009 (Collège) &amp; 2007 (Lycée)</a></li>
             <li><a href="/calculateur-vma.html">Calculateur VMA &amp; Groupes</a></li>
             <li><a href="/calculateur-note-eps-maroc.html">Calculateur Notes EPS (/20)</a></li>
-            <li><a href="/evaluation-eps.html">Évaluation &amp; Barèmes EPS</a></li>
+            <li><a href="/evaluation-eps.html">Cadre Théorique Évaluation EPS</a></li>
             <li><a href="/aps-course-duree-demi-fond-eps-maroc.html">Silo Course en Durée (1000m/600m)</a></li>
             <li><a href="/aps-gymnastique-sol-eps-maroc.html">Silo Gymnastique au Sol (A–E)</a></li>
             <li><a href="/aps-handball-eps-maroc.html">Silo Sports Collectifs EPS</a></li>

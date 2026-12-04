@@ -9,11 +9,13 @@
   <meta property="og:title" content="Test Demi-Cooper (6 min) en EPS : Tableau VMA, Formule &amp; Barème">
   <meta property="og:description" content="Protocole officiel du test Demi-Cooper 6 minutes en EPS : calcul direct VMA = Distance / 100, tableau de conversion par tours de piste, barèmes Collège/Lycée et calculateur gratuit.">
   <meta property="og:url" content="https://profeps.ma/article-test-demi-cooper-vma.html">
-  <meta property="og:image" content="https://profeps.ma/images/prof_eps.png">
+  <meta property="og:image" content="https://profeps.ma/images/og-profeps-banner.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Test Demi-Cooper (6 min) en EPS : Tableau VMA, Formule &amp; Barème">
   <meta name="twitter:description" content="Protocole officiel du test Demi-Cooper 6 minutes en EPS : calcul direct VMA = Distance / 100, tableau de conversion par tours de piste, barèmes Collège/Lycée et calculateur gratuit.">
-  <meta name="twitter:image" content="https://profeps.ma/images/prof_eps.png">
+  <meta name="twitter:image" content="https://profeps.ma/images/og-profeps-banner.png">
     
     <!-- Google Consent Mode v2 -->
     <!-- Google tag (gtag.js) & Consent Mode v2 ProfEPS.ma -->
@@ -72,7 +74,7 @@
     <meta property="og:locale" content="fr_MA">
 
     <!-- JSON-LD Article -->
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Test Demi-Cooper : calculer sa VMA en 6 minutes — Guide Pédagogique et Protocole de Terrain","description":"Protocole complet du test Demi-Cooper (6 min) : calcul de la VMA, formule, tableau distance/vitesse, mise en place en EPS et outil de calcul automatique.","author":{"@type":"Person","name":"Abdelkhalek ELBOUDANI","jobTitle":"Professeur d'Éducation Physique et Sportive (EPS)","url":"https://profeps.ma/a-propos.html","worksFor":{"@type":"EducationalOrganization","name":"ProfEPS Maroc","url":"https://profeps.ma/"}},"publisher":{"@id":"https://profeps.ma/#organization"},"datePublished":"2026-09-29","dateModified":"2026-09-29","image":"https://profeps.ma/images/prof_eps.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://profeps.ma/article-test-demi-cooper-vma.html"},"speakable":{"@type":"SpeakableSpecification","cssSelector":[".article-title",".answer-box"]}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Test Demi-Cooper : calculer sa VMA en 6 minutes — Guide Pédagogique et Protocole de Terrain", "description": "Protocole complet du test Demi-Cooper (6 min) : calcul de la VMA, formule, tableau distance/vitesse, mise en place en EPS et outil de calcul automatique.", "author": {"@type": "Person", "name": "Abdelkhalek ELBOUDANI", "jobTitle": "Professeur d'Éducation Physique et Sportive (EPS)", "url": "https://profeps.ma/a-propos.html", "worksFor": {"@type": "EducationalOrganization", "@id": "https://profeps.ma/#organization", "name": "ProfEPS Maroc", "url": "https://profeps.ma/"}, "@id": "https://profeps.ma/a-propos.html#author"}, "publisher": {"@type": "EducationalOrganization", "@id": "https://profeps.ma/#organization", "name": "ProfEPS Maroc", "url": "https://profeps.ma/", "logo": {"@type": "ImageObject", "url": "https://profeps.ma/images/prof_eps.png"}}, "datePublished": "2026-09-29", "dateModified": "2026-09-29", "image": "https://profeps.ma/images/prof_eps.png", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://profeps.ma/article-test-demi-cooper-vma.html"}, "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".article-title", ".answer-box"]}}</script>
 
     <!-- JSON-LD FAQPage (Google Rich Snippets) -->
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Le test Demi-Cooper est-il fiable ?","acceptedAnswer":{"@type":"Answer","text":"Oui, le test Demi-Cooper est l'un des tests de terrain les plus fiables et les plus validés scientifiquement pour estimer la VMA, avec une marge d'erreur inférieure à 5% par rapport à un test en laboratoire."}},{"@type":"Question","name":"Peut-on faire le test Demi-Cooper sur une piste non standard ?","acceptedAnswer":{"@type":"Answer","text":"Absolument. Il suffit de mesurer précisément le périmètre de la piste (ex: 200m, 250m ou 300m) et de placer des plots tous les 25 ou 50 mètres pour compter facilement les tours et mètres additionnels."}},{"@type":"Question","name":"Faut-il être entraîné pour passer le test Demi-Cooper ?","acceptedAnswer":{"@type":"Answer","text":"Non, le test est accessible à tous les niveaux (collégiens, lycéens, coureurs débutants). Cependant, un échauffement progressif de 15 minutes est obligatoire pour préparer le système cardio-respiratoire et musculaire."}},{"@type":"Question","name":"Quelle est la différence entre le test Cooper et le Demi-Cooper ?","acceptedAnswer":{"@type":"Answer","text":"Le test Cooper dure 12 minutes et sollicite davantage l'endurance aérobie, nécessitant une formule complexe pour estimer la VO2max. Le Demi-Cooper ne dure que 6 minutes, ce qui correspond exactement au temps de maintien à 100% de la VMA, avec un calcul ultra-simple : Distance / 100."}}]}</script>
@@ -634,11 +636,23 @@
 
   // Real-time Dark Mode Contrast Guard & Persistence
   (function() {
+    var profepsCanvasCtx = null;
     function parseRgb(str) {
-      if (!str) return null;
+      if (!str || str === 'transparent' || str === 'none') return null;
       var m = str.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*([\d.]+))?\s*\)/i);
-      if (!m) return null;
-      return { r: +m[1], g: +m[2], b: +m[3], a: m[4] !== undefined ? +m[4] : 1 };
+      if (m) return { r: +m[1], g: +m[2], b: +m[3], a: m[4] !== undefined ? +m[4] : 1 };
+      try {
+        if (!profepsCanvasCtx) {
+          var cv = document.createElement('canvas'); cv.width = 1; cv.height = 1;
+          profepsCanvasCtx = cv.getContext('2d', { willReadFrequently: true });
+        }
+        profepsCanvasCtx.clearRect(0, 0, 1, 1);
+        profepsCanvasCtx.fillStyle = str;
+        profepsCanvasCtx.fillRect(0, 0, 1, 1);
+        var px = profepsCanvasCtx.getImageData(0, 0, 1, 1).data;
+        if (px[3] === 0) return null;
+        return { r: px[0], g: px[1], b: px[2], a: px[3] / 255 };
+      } catch (e) { return null; }
     }
     function relLum(rgb) {
       var sRGB = [rgb.r / 255, rgb.g / 255, rgb.b / 255].map(function(c) {
@@ -681,6 +695,7 @@
         if (!el || !el.tagName) continue;
         var tag = el.tagName;
         if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'SVG' || tag === 'PATH' || tag === 'CIRCLE' || tag === 'LINE' || tag === 'RECT') continue;
+        if (el.closest && el.closest('.bg-amber-400, .bg-yellow-400, .practice-pill.active, [style*="#FFB300" i]')) continue;
         var cs = window.getComputedStyle(el);
         var fg = parseRgb(cs.color);
         if (!fg) continue;
@@ -781,14 +796,15 @@
     </header>
 
     <!-- ═══ CONTENU DE L'ARTICLE ═══ -->
-    <article class="article-content">
+    <main id="main-content">
+<article class="article-content">
 
         <!-- RÉSUMÉ EN BREF (GEO / AEO) -->
         <div class="answer-box">
             <p>Le <strong>test Demi-Cooper</strong> est un test de terrain continu d'une durée de <strong>6 minutes</strong> permettant d'estimer avec précision la Vitesse Maximale Aérobie (VMA) d'un coureur ou d'un élève en EPS.</p>
             <p>La formule de calcul est directe : <strong>VMA (km/h) = Distance parcourue en mètres / 100</strong>. Par exemple, un élève qui parcourt 1 350 mètres en 6 minutes possède une VMA de <strong>13,5 km/h</strong>.</p>
             <div style="display:flex; flex-wrap:wrap; gap:0.75rem; margin-top:1rem;">
-                <a href="/calculateur-vma.html?test=cooper-6" style="display:inline-flex; align-items:center; gap:0.5rem; background:#065E77; color:#ffffff !important; font-weight:700; font-size:0.88rem; padding:0.55rem 1rem; border-radius:8px; text-decoration:none;">⚡ Calculateur VMA Demi-Cooper 6 minutes &amp; Allures par Tour</a>
+                <a href="/calculateur-vma.html" style="display:inline-flex; align-items:center; gap:0.5rem; background:#065E77; color:#ffffff !important; font-weight:700; font-size:0.88rem; padding:0.55rem 1rem; border-radius:8px; text-decoration:none;">⚡ Calculer la VMA Demi-Cooper &amp; Allures par Tour</a>
                 <a href="/generateur.html" style="display:inline-flex; align-items:center; gap:0.5rem; background:#3347D6; color:#ffffff !important; font-weight:700; font-size:0.88rem; padding:0.55rem 1rem; border-radius:8px; text-decoration:none;">📋 Générer une Fiche de Séance Demi-Cooper</a>
             </div>
         </div>
@@ -917,8 +933,8 @@
         <div class="calculator-cta-box">
             <h3>⚡ Calculez automatiquement votre VMA et vos allures</h3>
             <p>Ne perdez plus de temps avec les calculs manuels ! Entrez directement votre distance ou vos paliers de test dans notre outil interactif gratuit pour obtenir vos temps de passage par tour de piste (150m, 200m, 250m, 400m).</p>
-            <a href="calculateur-vma.html?test=cooper-6" class="btn-calculator-action">
-                <span>🧮 Calculateur VMA Demi-Cooper 6 minutes &amp; Allures</span>
+            <a href="calculateur-vma.html" class="btn-calculator-action">
+                <span>🧮 Calculer ma VMA gratuitement</span>
             </a>
         </div>
 
@@ -956,11 +972,11 @@
                 <p>S'asseoir ou s'allonger net au coup de sifflet provoque un désamorçage de la pompe veineuse musculaire (vertiges, nausées). Exigez 2 minutes de marche dégressive.</p>
             </div>
             <div class="tip-card" style="border-left: 4px solid #d97706;">
-                <h4 style="color: #d97706;">⚠️ Piste mal mesurée</h4>
+                <h4 style="color: #B45309;">⚠️ Piste mal mesurée</h4>
                 <p>Une piste sous-évaluée de seulement 10 mètres fausse la VMA de plus de 0,5 à 1 km/h. Mesurez le couloir 1 à la corde avec un odomètre ou un décamètre.</p>
             </div>
             <div class="tip-card" style="border-left: 4px solid #d97706;">
-                <h4 style="color: #d97706;">⚠️ Conditions météo défavorables</h4>
+                <h4 style="color: #B45309;">⚠️ Conditions météo défavorables</h4>
                 <p>Évitez de faire passer le test sous une forte chaleur ou un vent violent, qui dégradent artificiellement la performance de plus de 10%.</p>
             </div>
         </div>
@@ -1001,15 +1017,37 @@
             <h4>🚀 Passez à la pratique !</h4>
             <p>Une fois votre VMA connue grâce au test Demi-Cooper, vous pouvez concevoir vos fiches de séances et programmer vos allures de fractionné :</p>
             <p style="margin-top: 0.5rem;">
-                <a href="calculateur-vma.html?test=cooper-6" style="color: var(--secondary); font-weight: 700; text-decoration: underline;">→ Calcul VMA Tableau &amp; Allures Demi-Cooper en Ligne</a>
+                <a href="calculateur-vma.html" style="color: var(--secondary); font-weight: 700; text-decoration: underline;">→ Accéder au Calculateur VMA & Allures de Course</a>
                 <br>
                 <a href="generateur.html" style="color: var(--primary); font-weight: 700; text-decoration: underline;">→ Générer une fiche pédagogique de Demi-Fond conforme aux OP</a>
-                <br>
-                <a href="calculateur-vdot-asr-endurance.html#niveaux-scolaires" style="color: #065E77; font-weight: 700; text-decoration: underline;">→ Calculer votre VO2 max (6 minutes), VDOT et consulter les barèmes Collège/Lycée (1AC à 2BAC)</a>
             </p>
         </div>
 
+        <!-- PROFEPS_EBOOK_PROMO_START -->
+        <section id="peps-ebook-promo-vma" aria-label="Le Grand Guide EPS : +300 Situations d'Apprentissages" style="margin:2.25rem 0 0.5rem;padding:1.5rem;border-radius:16px;background:linear-gradient(135deg,#0E1633 0%,#1B2A5E 100%);color:#FFFFFF;border:2px solid #FFB300;box-shadow:0 12px 28px -10px rgba(14,22,51,0.35);">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.25rem;">
+                <div style="flex:1 1 380px;">
+                    <div style="font-size:0.75rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#FFB300;margin-bottom:0.35rem;">
+                        MANUEL TERRAIN PROFEPS.MA · 650 PAGES BILINGUES FR / ARABE FOSSHA
+                    </div>
+                    <h3 style="margin:0 0 0.45rem;font-size:1.25rem;font-weight:900;color:#FFFFFF;line-height:1.25;">
+                        Le Grand Guide EPS : +300 Situations d’Apprentissages
+                    </h3>
+                    <p style="margin:0;font-size:0.9rem;color:#E2E8F0;line-height:1.55;">
+                        Retrouvez <strong>20 situations complètes en Course en Durée (VMA)</strong>, plus 14 autres disciplines dont la <strong>PPG (Tabata, HIIT, circuits)</strong> et les <strong>Jeux Ludiques</strong> : chaque fiche FR chronométrée et schématisée (Étape 1 → 2 → 3) est suivie de sa page explicative en arabe fossha, avec cycles 12 séances et grilles 40 élèves.
+                    </p>
+                </div>
+                <div style="display:flex;flex-direction:column;align-items:flex-start;gap:0.5rem;flex-shrink:0;">
+                    <a href="/ebook.html#programme" style="display:inline-block;padding:0.8rem 1.35rem;border-radius:10px;background:#FFB300;color:#0E1633;font-weight:900;font-size:0.9rem;text-decoration:none;white-space:nowrap;">
+                        Découvrir le Guide (dès 99 DH) →
+                    </a>
+                    <span style="font-size:0.76rem;color:#CBD5E1;font-weight:600;">Licence Individuelle 99 DH · Établissement 149 DH</span>
+                </div>
+            </div>
+        </section>
+        <!-- PROFEPS_EBOOK_PROMO_END -->
     </article>
+</main>
 
     <!-- FOOTER CANONIQUE -->
     
@@ -1063,7 +1101,7 @@
           <p style="margin:0;font-size:0.88rem;color:#334155;line-height:1.6;">L'évaluation diagnostique s'appuie sur le <strong>Test Navette 20m (Luc Léger / VAMEVAL)</strong> ou le <strong>Test Demi-Cooper (6 minutes sur piste de 150m, 200m ou 250m balisée tous les 25m)</strong>. La VMA obtenue ($	ext{VMA en km/h} = 	ext{Distance en mètres} / 100$ sur 6 min) permet de répartir la classe en <strong>groupes de niveau homogènes de VMA</strong> et d'individualiser le projet d'allure (90 % à 110 % de la VMA).</p>
         </div>
         <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:1.15rem;">
-          <h3 style="margin:0 0 0.45rem 0;font-size:1.02rem;font-weight:800;color:#059669;">2. Pondération Certificative (/20) en Athlétisme au Maroc</h3>
+          <h3 style="margin:0 0 0.45rem 0;font-size:1.02rem;font-weight:800;color: #047857;">2. Pondération Certificative (/20) en Athlétisme au Maroc</h3>
           <p style="margin:0;font-size:0.88rem;color:#334155;line-height:1.6;">Au <strong>Collège (OP 2009)</strong> : <strong>/12 pts</strong> (Performance + Régularité d'allure / Écart au projet) + <strong>/4 pts</strong> Connaissances + <strong>/4 pts</strong> Comportement.<br>Au <strong>Lycée (OP 2007)</strong> : <strong>/14 pts</strong> (<strong>/7 pts Produit</strong> barème performance + <strong>/7 pts Processus</strong> régularité inter-tours et respect du contrat de VMA) + <strong>/3 pts</strong> Connaissances + <strong>/3 pts</strong> Comportement.</p>
         </div>
       </div>
@@ -1076,7 +1114,7 @@
           <a href="/orientations-pedagogiques-eps-2007-2009.html" style="padding:0.6rem 1.05rem;border-radius:10px;background:#1e3a8a;color:#ffffff;font-size:0.84rem;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;gap:0.4rem;">📘 OP EPS 2009 (Collège) &amp; 2007 (Lycée) →</a>
           <a href="/concours-crmef-hub.html" style="padding:0.6rem 1.05rem;border-radius:10px;background:#d97706;color:#ffffff;font-size:0.84rem;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;gap:0.4rem;">🎓 Hub Concours CRMEF &amp; 29 Simulateurs QCM →</a>
           <a href="/calculateur-note-eps-maroc.html" style="padding:0.6rem 1.05rem;border-radius:10px;background:#334155;color:#ffffff;font-size:0.84rem;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;gap:0.4rem;">📊 Calculateur Note EPS (/20) →</a>
-          <a href="/calculateur-vma.html?test=cooper-6" style="padding:0.6rem 1.05rem;border-radius:10px;background:#475569;color:#ffffff;font-size:0.84rem;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;gap:0.4rem;">🏃 Calculateur VMA Demi-Cooper &amp; Groupes →</a>
+          <a href="/calculateur-vma.html" style="padding:0.6rem 1.05rem;border-radius:10px;background:#475569;color:#ffffff;font-size:0.84rem;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;gap:0.4rem;">🏃 Calculateur VMA &amp; Groupes →</a>
           <a href="/article-association-sportive.html" style="padding:0.6rem 1.05rem;border-radius:10px;background:#0284c7;color:#ffffff;font-size:0.84rem;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;gap:0.4rem;">🏫 Dossier ASS Maroc (65/20/5/10) →</a>
         </div>
       </div>
@@ -1164,7 +1202,7 @@
             <li><a href="/orientations-pedagogiques-toutes-matieres.html">Toutes les OP (34 PDF)</a></li>
             <li><a href="/hub-aps-sports-eps-maroc.html">Hub des 13 Sports &amp; APS</a></li>
             <li><a href="/cycles-eps-maroc.html">Projets de Cycles EPS</a></li>
-            <li><a href="/generateur.html">Générateur de Séances (Word/PDF)</a></li>
+            <li><a href="/generateur.html">Générateur Cycles, Fiches &amp; Grilles</a></li>
             <li><a href="/concours-crmef-hub.html">Hub Concours CRMEF</a></li>
             <li><a href="/hub-outils-sport-performance.html">Hub Calculateurs Sport</a></li>
             <li><a href="/bibliotheque-numerique-eps.html">Grande Bibliothèque EPS</a></li>
@@ -1179,7 +1217,7 @@
             <li><a href="/orientations-pedagogiques-eps-2007-2009.html">OP EPS 2009 (Collège) &amp; 2007 (Lycée)</a></li>
             <li><a href="/calculateur-vma.html">Calculateur VMA &amp; Groupes</a></li>
             <li><a href="/calculateur-note-eps-maroc.html">Calculateur Notes EPS (/20)</a></li>
-            <li><a href="/evaluation-eps.html">Évaluation &amp; Barèmes EPS</a></li>
+            <li><a href="/evaluation-eps.html">Cadre Théorique Évaluation EPS</a></li>
             <li><a href="/aps-course-duree-demi-fond-eps-maroc.html">Silo Course en Durée (1000m/600m)</a></li>
             <li><a href="/aps-gymnastique-sol-eps-maroc.html">Silo Gymnastique au Sol (A–E)</a></li>
             <li><a href="/aps-handball-eps-maroc.html">Silo Sports Collectifs EPS</a></li>

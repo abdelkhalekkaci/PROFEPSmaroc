@@ -210,7 +210,7 @@ export const AdminCodesModal: React.FC<AdminCodesModalProps> = ({
   };
 
   const copyWhatsAppDelivery = async (item: AccessCodeRecord) => {
-    const txt = `Bonjour ${item.buyerName || 'collègue'},\nVotre paiement est validé ! Voici votre code d'accès pour "Le Grand Guide EPS : 300 Situations d'Apprentissage" :\n\nCode : ${item.code}\nLien : https://profeps.ma/ebook\n\nEntrez simplement ce code dans la rubrique "Accès membre" pour ouvrir les 300 fiches et exporter le PDF.`;
+    const txt = `Bonjour ${item.buyerName || 'collègue'},\nVotre paiement est validé ! Voici votre code d'accès pour "Le Grand Guide EPS : +300 Situations d'Apprentissages" :\n\nCode : ${item.code}\nLien : https://profeps.ma/ebook\n\nEntrez simplement ce code dans la rubrique "Accès membre" pour ouvrir les +300 fiches et exporter le PDF (350 pages).`;
     try {
       await navigator.clipboard.writeText(txt);
       setCopiedCode(item.code);
@@ -324,7 +324,7 @@ export const AdminCodesModal: React.FC<AdminCodesModalProps> = ({
                 >
                   {downloadingPdf
                     ? 'Téléchargement...'
-                    : 'Télécharger le PDF Complet (333 p.)'}
+                    : 'Télécharger le PDF Complet (350 p.)'}
                 </button>
                 <button
                   type="button"

@@ -4,8 +4,11 @@ import { buildEbookPdfBuffer } from '../src/utils/ebookPdfGenerator';
 
 async function main() {
   const start = Date.now();
-  console.log('Generating complete 333-page PDF for Le Grand Guide EPS...');
+  console.log('Generating complete 650-page bilingual PDF for Le Grand Guide EPS (+300 Situations FR/AR)...');
   const { buffer, pageCount, filename } = await buildEbookPdfBuffer({ scope: 'book' });
+  if (pageCount !== 650) {
+    throw new Error(`Expected exactly 650 pages, got ${pageCount}`);
+  }
   const elapsed = ((Date.now() - start) / 1000).toFixed(2);
 
   const exportDir = path.resolve(process.cwd(), 'exports');
@@ -13,14 +16,16 @@ async function main() {
   const exportPath = path.join(exportDir, filename);
   fs.writeFileSync(exportPath, buffer);
 
-  const artifactDir = path.resolve(
-    process.cwd(),
-    '.aistudio/artifacts/brain/5dc8e690-4349-4312-be8d-5a5688d4513b'
-  );
+  const artifactDirs = [
+    path.resolve(process.cwd(), '.aistudio/artifacts/brain/4e9d3c0c-fb98-42e9-92e3-26e5846ee572'),
+    path.resolve(process.cwd(), '.aistudio/artifacts/brain/b68e5f66-6401-4dfb-95ec-b2c290f208d2'),
+  ];
   let artifactPath = '';
-  if (fs.existsSync(artifactDir)) {
-    artifactPath = path.join(artifactDir, filename);
-    fs.writeFileSync(artifactPath, buffer);
+  for (const dir of artifactDirs) {
+    if (fs.existsSync(dir)) {
+      artifactPath = path.join(dir, filename);
+      fs.writeFileSync(artifactPath, buffer);
+    }
   }
 
   console.log(

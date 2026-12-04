@@ -97,13 +97,13 @@
         .article-content strong { color: var(--text-primary); }
         .btn-favorite { background: rgba(255,255,255,0.15); backdrop-filter: blur(8px); border: 2px solid rgba(255,255,255,0.3); cursor: pointer; padding: 0.5rem; border-radius: 50%; transition: all 0.3s ease; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
         .btn-favorite .heart-icon { color: rgba(255,255,255,0.8); transition: all 0.3s ease; }
-        .btn-favorite:hover .heart-icon { color: #ef4444; transform: scale(1.15); }
-        .btn-favorite.favorited .heart-icon { color: #ef4444; fill: #ef4444; }
+        .btn-favorite:hover .heart-icon { color: #B91C1C; transform: scale(1.15); }
+        .btn-favorite.favorited .heart-icon { color: #B91C1C; fill: #ef4444; }
         .btn-favorite:disabled { opacity: 0.5; cursor: wait; }
         .info-box { background: linear-gradient(135deg, rgba(193,39,45,0.1), rgba(0,98,51,0.1)); border-left: 4px solid var(--primary); padding: 1.5rem; border-radius: var(--radius-lg); margin: 2rem 0; }
         .info-box h4 { color: var(--primary); margin-bottom: 0.5rem; }
         .warning-box { background: #fef3c7; border-left: 4px solid #f59e0b; padding: 1.5rem; border-radius: var(--radius-lg); margin: 1.5rem 0; }
-        .warning-box h4 { color: #d97706; margin-bottom: 0.5rem; }
+        .warning-box h4 { color: #B45309; margin-bottom: 0.5rem; }
         .success-box { background: #d1fae5; border-left: 4px solid var(--secondary); padding: 1.5rem; border-radius: var(--radius-lg); margin: 1.5rem 0; }
         .success-box h4 { color: var(--secondary); margin-bottom: 0.5rem; }
         .impact-card { background: var(--bg-primary); border-radius: var(--radius-lg); padding: 1.5rem; margin: 1rem 0; border: 1px solid var(--border); box-shadow: var(--shadow-sm); display: flex; gap: 1rem; align-items: flex-start; }
@@ -119,7 +119,7 @@
         .zone-card.green { border-left-color: #10b981; }
         .zone-card.green h5 { color: #065E77; }
         .zone-card.orange { border-left-color: #f59e0b; }
-        .zone-card.orange h5 { color: #d97706; }
+        .zone-card.orange h5 { color: #B45309; }
         .zone-card h5 { margin-bottom: 0.5rem; font-size: 1.05rem; }
         .zone-card p { margin: 0; font-size: 0.95rem; }
         .zone-indicator { display: inline-block; padding: 0.2rem 0.6rem; border-radius: var(--radius-full); font-size: 0.75rem; font-weight: 600; color: white; margin-bottom: 0.5rem; }
@@ -636,11 +636,23 @@
 
   // Real-time Dark Mode Contrast Guard & Persistence
   (function() {
+    var profepsCanvasCtx = null;
     function parseRgb(str) {
-      if (!str) return null;
+      if (!str || str === 'transparent' || str === 'none') return null;
       var m = str.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*([\d.]+))?\s*\)/i);
-      if (!m) return null;
-      return { r: +m[1], g: +m[2], b: +m[3], a: m[4] !== undefined ? +m[4] : 1 };
+      if (m) return { r: +m[1], g: +m[2], b: +m[3], a: m[4] !== undefined ? +m[4] : 1 };
+      try {
+        if (!profepsCanvasCtx) {
+          var cv = document.createElement('canvas'); cv.width = 1; cv.height = 1;
+          profepsCanvasCtx = cv.getContext('2d', { willReadFrequently: true });
+        }
+        profepsCanvasCtx.clearRect(0, 0, 1, 1);
+        profepsCanvasCtx.fillStyle = str;
+        profepsCanvasCtx.fillRect(0, 0, 1, 1);
+        var px = profepsCanvasCtx.getImageData(0, 0, 1, 1).data;
+        if (px[3] === 0) return null;
+        return { r: px[0], g: px[1], b: px[2], a: px[3] / 255 };
+      } catch (e) { return null; }
     }
     function relLum(rgb) {
       var sRGB = [rgb.r / 255, rgb.g / 255, rgb.b / 255].map(function(c) {
@@ -683,6 +695,7 @@
         if (!el || !el.tagName) continue;
         var tag = el.tagName;
         if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'SVG' || tag === 'PATH' || tag === 'CIRCLE' || tag === 'LINE' || tag === 'RECT') continue;
+        if (el.closest && el.closest('.bg-amber-400, .bg-yellow-400, .practice-pill.active, [style*="#FFB300" i]')) continue;
         var cs = window.getComputedStyle(el);
         var fg = parseRgb(cs.color);
         if (!fg) continue;

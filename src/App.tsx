@@ -6,14 +6,10 @@ import { StorefrontView } from './components/ebook/StorefrontView';
 import {
   EbookReaderWorkspace,
   PrintJobType,
+  ReaderSection,
   renderPrintRootPages,
 } from './components/ebook/EbookReaderWorkspace';
 import { AdminCodesModal } from './components/ebook/AdminCodesModal';
-
-type ReaderSection =
-  | { kind: 'front'; page: 'cover' | 'method' | 'toc' }
-  | { kind: 'chapterIntro'; chapterId: CourtType; page: 'overview' | 'grid' }
-  | { kind: 'situation'; chapterId: CourtType; situationNumber: number };
 
 const STORAGE_CODE_KEY = 'profeps_ebook_code';
 const STORAGE_THEME_KEY = 'profeps_theme';
@@ -44,6 +40,7 @@ export default function App() {
 
   const [printJob, setPrintJob] = useState<PrintJobType>(null);
   const [printChapterId, setPrintChapterId] = useState<CourtType>('handball');
+  const [printLang, setPrintLang] = useState<'fr' | 'ar' | 'both'>('both');
 
   // Sync dark mode class on <html>
   useEffect(() => {
@@ -142,9 +139,12 @@ export default function App() {
 
   const handleTriggerPrint = (
     job: Exclude<PrintJobType, null>,
-    chapterId: CourtType
+    chapterId: CourtType,
+    _situationNumber?: number,
+    lang: 'fr' | 'ar' | 'both' = 'both'
   ) => {
     setPrintChapterId(chapterId);
+    setPrintLang(lang);
     setPrintJob(job);
   };
 
@@ -180,7 +180,7 @@ export default function App() {
       )}
 
       {/* Print-only A4 root rendered dynamically only during active PDF export */}
-      {renderPrintRootPages(printJob, printChapterId, currentSelection)}
+      {renderPrintRootPages(printJob, printChapterId, currentSelection, printLang)}
 
       <AdminCodesModal
         isOpen={adminModalOpen}

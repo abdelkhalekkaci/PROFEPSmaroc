@@ -106,37 +106,37 @@ export const GYMNASTIQUE_SITUATIONS: SituationSheet[] = [
     chapterId: 'gymnastique',
     number: 3,
     theme: 'Roulades & Rotations',
-    title: 'Roulade avant sautée (ou avec envol) par-dessus obstacle bas',
-    objective: 'Prendre une impulsion vers le haut et l’avant avant de poser les mains loin et d’amortir la roulade.',
-    goal: 'Franchir un obstacle en mousse bas puis enrouler doucement sans choc sur les poignets ni le dos.',
+    title: 'Roulade avant sautée progressive par-dessus boudin mousse',
+    objective: 'Enchaîner un petit envol pieds joints et une roulade avant amortie après validation des prérequis et sous parade active.',
+    goal: 'Franchir un boudin mousse bas (20–25 cm) puis amortir sur tapis épais sans jamais toucher l’obstacle ni poser la tête.',
     executionAndConditions:
-      'Bande de 3 tapis avec un petit cylindre en mousse (ou cordelette élastique à 25 cm du sol) posé à 50 cm de la zone de pose des mains et 1 tapis de réception souple, 6 élèves en file avec 1 pareur. L’élève prend 3 pas d’élan, pousse sur deux pieds joints, pose les mains loin devant après l’obstacle et amortit en fléchissant les bras pour enrouler.',
+      'Bande de réception composée d’un tapis épais (≥ 10 cm) sanglé devant un boudin mousse souple de 20–25 cm, précédée d’une zone d’appel balisée (6 élèves max par atelier, 1 pareur actif permanent). Prérequis obligatoires : roulade avant groupée fluide et silencieuse au sol validée. Le passage à 35–40 cm n’est autorisé qu’après 3 réceptions amorties consécutives bras fléchis et dos rond.',
     instructions: [
-      'Décoller à deux pieds joints (pieds parallèles), projeter les hanches haut au-dessus de l’élastique.',
-      'Amortir l’arrivée avec les bras légèrement fléchis, rentrer aussitôt la tête et rouler groupé.'
+      'Décoller à deux pieds joints, regarder entre ses mains et les poser loin devant le boudin en fléchissant déjà les coudes.',
+      'Menton collé au sternum dès la pose des mains pour rouler sur la nuque/épaules et se relever groupé.'
     ],
     variables: {
-      simplify: 'Franchir une ligne au sol sans hauteur avec départ statique.',
-      complexify: 'Élever progressivement la cordelette en mousse à 40–50 cm sans jamais utiliser de barre rigide.'
+      simplify: 'Franchir une ligne plate au sol ou un tapis roulé de 10 cm avec arrêt en position groupée.',
+      complexify: 'Uniquement après validation des 3 essais parfaits à 25 cm et sous double parade : relever l’obstacle mousse à 35–40 cm.'
     },
     realizationCriteria: [
-      'Envol net jambes jointes avant la pose des mains.',
-      'Amorti progressif poignets → coudes → épaules → haut du dos.'
+      'Prérequis acquis : enroulement vertébral sans appui du sommet du crâne et gainage du tronc.',
+      'Parade active : pareur latéral à genoux près de la zone de pose des mains, accompagnant l’épaule et le bassin.'
     ],
     successCriteria: [
-      'Zéro chute à plat ventre ni choc brutal des talons ou du dos.',
-      'Relèvement enchaîné en équilibre.'
+      '3 passages consécutifs silencieux, sans choc brutal des poignets ni dos plat à 25 cm avant toute progression.',
+      'Relèvement dynamique en équilibre dans l’axe du tapis.'
     ],
     differentiation: {
-      beginner: 'Ligne au sol (simple plongeon rasant sur tapis épais).',
-      intermediate: 'Envol par-dessus mousse de 25–30 cm avec amorti fluide.',
-      advanced: 'Saut de lapin suivi de roulade avant élevée jambes tendues.'
+      beginner: 'Ligne au sol ou mousse de 10–15 cm avec tapis de réception épais et pareur.',
+      intermediate: 'Envol par-dessus boudin mousse de 25 cm avec amorti bras fléchis validé.',
+      advanced: 'Obstacle mousse 35–40 cm (après feu vert du professeur) et enchaînement saut droit.'
     },
     commonErrors: [
-      { error: 'Sauter à cloche-pied (un pied après l’autre).', remediation: 'Poser un petit tremplin ou cerceau obligeant l’appel simultané.' },
-      { error: 'Bras verrouillés trop raides provoquant une réception sèche.', remediation: 'Travailler la chute faciale amortie sur tapis mousse épais avant de rouler.' }
+      { error: 'Sauter à cloche-pied ou poser les mains trop près de l’obstacle.', remediation: 'Revenir au saut de lapin sans obstacle et tracer des empreintes d’appui mains à 40 cm.' },
+      { error: 'Bras verrouillés provoquant un écrasement sur le dos.', remediation: 'Travailler la chute faciale amortie sur tapis mousse épais avant de réessayer l’obstacle.' }
     ],
-    evaluationAndSafety: 'Utiliser uniquement élastique ou boudin mousse mou (jamais de haie rigide) ; tapis épais obligatoire.',
+    evaluationAndSafety: 'Prérequis + pareur latéral + tapis épais ≥ 10 cm + boudin mousse mou obligatoires (zéro haie rigide) ; ne pas monter tant que l’amorti n’est pas maîtrisé.',
     diagram: {
       court: 'gymnastique',
       caption: 'Élan 3 pas + impulsion deux pieds par-dessus boudin mousse + roulade amortie',
@@ -775,7 +775,7 @@ export const GYMNASTIQUE_SITUATIONS: SituationSheet[] = [
       'Communication préalable (« Prêt ? » / « C’est bon ! »).'
     ],
     successCriteria: [
-      '100 % des placements et prises validés sur les 3 ateliers.',
+      'Placements de sécurité et saisies validés sur les 3 ateliers (au moins 5 essais sur 6).',
       'Aucun incident ni chute non contrôlée.'
     ],
     differentiation: {
@@ -982,8 +982,10 @@ export const GYMNASTIQUE_SITUATIONS: SituationSheet[] = [
       'Liaisons fluides sans arrêts parasites et réceptions propres.'
     ],
     successCriteria: [
-      'Contrat d’éléments validé dans le temps imparti.',
-      'Zéro sortie de praticable.'
+      '4 éléments imposés (rotation, ATR/roue, saut, équilibre) maîtrisés sans chute.',
+      'Fluidité continue des liaisons sans arrêt ni hésitation parasite.',
+      'Réceptions stabilisées pieds joints pendant 2 secondes après chaque saut.',
+      'Respect strict des limites et des consignes de sécurité sur le praticable.'
     ],
     differentiation: {
       beginner: 'Contrat adapté avec éléments sécurisés.',
@@ -1006,6 +1008,50 @@ export const GYMNASTIQUE_SITUATIONS: SituationSheet[] = [
       arrows: [
         { x1: 124, y1: 158, x2: 274, y2: 44, type: 'run' },
         { x1: 274, y1: 44, x2: 145, y2: 44, type: 'run' }
+      ],
+      steps: [
+        {
+          stepNumber: 1,
+          title: '1. Salut & Lancement diagonal',
+          summary: 'Gymnaste au coin départ face au jury : salut réglementaire puis prise d’élan.',
+          actors: [
+            { x: 118, y: 162, role: 'attacker', label: 'Gym' },
+            { x: 200, y: 186, role: 'coach', label: 'Jury' },
+            { x: 200, y: 100, role: 'cone', label: 'Axe 1' },
+            { x: 280, y: 38, role: 'target', label: 'Fin' }
+          ],
+          arrows: [
+            { x1: 126, y1: 154, x2: 194, y2: 106, type: 'run' }
+          ]
+        },
+        {
+          stepNumber: 2,
+          title: '2. Enchaînement des éléments clés',
+          summary: 'Passage fluide au centre (rotation + ATR/roue + saut) devant l’observation du jury.',
+          actors: [
+            { x: 206, y: 98, role: 'attacker', label: 'Gym' },
+            { x: 200, y: 186, role: 'coach', label: 'Jury' },
+            { x: 276, y: 42, role: 'cone', label: 'Virage' },
+            { x: 145, y: 44, role: 'target', label: 'Fin' }
+          ],
+          arrows: [
+            { x1: 214, y1: 92, x2: 272, y2: 46, type: 'run' },
+            { x1: 268, y1: 44, x2: 205, y2: 44, type: 'run' }
+          ]
+        },
+        {
+          stepNumber: 3,
+          title: '3. Réception stabilisée & Salut final',
+          summary: 'Arrivée en équilibre pieds joints tenu 2 s, liaison de sortie et salut au jury.',
+          actors: [
+            { x: 148, y: 46, role: 'attacker', label: 'Gym' },
+            { x: 200, y: 186, role: 'coach', label: 'Jury' },
+            { x: 145, y: 44, role: 'target', label: 'Stop 2s' }
+          ],
+          arrows: [
+            { x1: 256, y1: 44, x2: 156, y2: 44, type: 'run' }
+          ]
+        }
       ]
     }
   }
@@ -1047,7 +1093,7 @@ export const VITESSE_SITUATIONS: SituationSheet[] = [
       { error: 'Se redresser tout droit dès le premier pas.', remediation: 'Tendre une cordelette basse ou incliner un ruban à 1,50 m à 3 m du départ pour rester bas.' },
       { error: 'Reculer d’un petit pas pour prendre de l’élan.', remediation: 'Charger déjà 70 % du poids sur le pied avant au « Prêt ! ».' }
     ],
-    evaluationAndSafety: 'Retour obligatoire à la marche par l’extérieur des couloirs ; récupération 90 secondes entre sprints.',
+    evaluationAndSafety: 'Retour obligatoire à la marche par l’extérieur des couloirs ; récupération complète de 2 min à 2 min 30 entre sprints.',
     diagram: {
       court: 'vitesse',
       caption: 'Départs réactifs en 6 couloirs sur 20m avec repères aux 10m',
@@ -1252,8 +1298,8 @@ export const VITESSE_SITUATIONS: SituationSheet[] = [
       'Maintien de l’accélération après le choix de direction.'
     ],
     successCriteria: [
-      '100 % des bons couloirs choisis en moins de 0,4 s de réaction.',
-      'Sprints menés à 100 % jusqu’aux 20 m.'
+      'Au moins 4 bons couloirs sur 5 choisis sans hésitation (< 0,5 s).',
+      'Accélération maximale soutenue jusqu’aux 20 m.'
     ],
     differentiation: {
       beginner: 'Annonce simple directe.',
@@ -1644,7 +1690,7 @@ export const VITESSE_SITUATIONS: SituationSheet[] = [
       { error: 'S’arrêter net à la sortie de l’échelle.', remediation: 'Fixer la ligne des 20 m dès l’avant-dernière latte.' },
       { error: 'Piétiner sans action des bras.', remediation: 'Crier « Bras rapides ! » pendant le passage sur échelle.' }
     ],
-    evaluationAndSafety: 'Vérifier que les lattes/échelles restent plates au sol ; repos 90 s entre répétitions.',
+    evaluationAndSafety: 'Vérifier que les lattes/échelles restent plates au sol ; récupération complète de 2 minutes entre répétitions.',
     diagram: {
       court: 'vitesse',
       caption: 'Échelle de fréquence rapide (8m) débouchant sur sprint lancé 20m',
@@ -2081,7 +2127,7 @@ export const VITESSE_SITUATIONS: SituationSheet[] = [
       { error: 'Négliger l’échauffement spécifique avant l’épreuve.', remediation: 'Conduire 12 min d’échauffement progressif + 2 accélérations avant le 1er essai.' },
       { error: 'S’arrêter trop brusquement après la ligne.', remediation: 'Décélérer sur 15 m puis marcher 2 minutes.' }
     ],
-    evaluationAndSafety: 'Grille 1 ligne (Départ / Accélération / Course / Finish) renseignée puis saisie dans le calculateur de note ProfEPS.',
+    evaluationAndSafety: 'Grille 1 ligne (Départ / Accélération / Course / Finish) renseignée puis saisie dans le calculateur ProfEPS.ma.',
     diagram: {
       court: 'vitesse',
       caption: 'Épreuve sommative 60m/80m en séries homogènes avec jury élève',

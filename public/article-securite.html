@@ -116,7 +116,7 @@
         .info-box h4 { color: var(--primary); margin-bottom: 0.5rem; }
         
         .warning-box { background: #fef3c7; border-left: 4px solid #f59e0b; padding: 1.5rem; border-radius: var(--radius-lg); margin: 1.5rem 0; }
-        .warning-box h4 { color: #d97706; margin-bottom: 0.5rem; }
+        .warning-box h4 { color: #B45309; margin-bottom: 0.5rem; }
         
         .danger-box { background: var(--sky); border-left: 4px solid #3347D6; padding: 1.5rem; border-radius: var(--radius-lg); margin: 1.5rem 0; }
         .danger-box h4 { color: #3347D6; margin-bottom: 0.5rem; }
@@ -131,7 +131,7 @@
         .step-card.danger h4 { color: #3347D6; }
         
         .step-card.warning { border-left-color: #f59e0b; }
-        .step-card.warning h4 { color: #d97706; }
+        .step-card.warning h4 { color: #B45309; }
         
         .step-card.info { border-left-color: #3b82f6; }
         .step-card.info h4 { color: #3b82f6; }
@@ -192,11 +192,11 @@
             transition: all 0.3s ease;
         }
         .btn-favorite:hover .heart-icon {
-            color: #ef4444;
+            color: #B91C1C;
             transform: scale(1.15);
         }
         .btn-favorite.favorited .heart-icon {
-            color: #ef4444;
+            color: #B91C1C;
             fill: #ef4444;
         }
         .btn-favorite:disabled {
@@ -708,11 +708,23 @@
 
   // Real-time Dark Mode Contrast Guard & Persistence
   (function() {
+    var profepsCanvasCtx = null;
     function parseRgb(str) {
-      if (!str) return null;
+      if (!str || str === 'transparent' || str === 'none') return null;
       var m = str.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*([\d.]+))?\s*\)/i);
-      if (!m) return null;
-      return { r: +m[1], g: +m[2], b: +m[3], a: m[4] !== undefined ? +m[4] : 1 };
+      if (m) return { r: +m[1], g: +m[2], b: +m[3], a: m[4] !== undefined ? +m[4] : 1 };
+      try {
+        if (!profepsCanvasCtx) {
+          var cv = document.createElement('canvas'); cv.width = 1; cv.height = 1;
+          profepsCanvasCtx = cv.getContext('2d', { willReadFrequently: true });
+        }
+        profepsCanvasCtx.clearRect(0, 0, 1, 1);
+        profepsCanvasCtx.fillStyle = str;
+        profepsCanvasCtx.fillRect(0, 0, 1, 1);
+        var px = profepsCanvasCtx.getImageData(0, 0, 1, 1).data;
+        if (px[3] === 0) return null;
+        return { r: px[0], g: px[1], b: px[2], a: px[3] / 255 };
+      } catch (e) { return null; }
     }
     function relLum(rgb) {
       var sRGB = [rgb.r / 255, rgb.g / 255, rgb.b / 255].map(function(c) {
@@ -755,6 +767,7 @@
         if (!el || !el.tagName) continue;
         var tag = el.tagName;
         if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'SVG' || tag === 'PATH' || tag === 'CIRCLE' || tag === 'LINE' || tag === 'RECT') continue;
+        if (el.closest && el.closest('.bg-amber-400, .bg-yellow-400, .practice-pill.active, [style*="#FFB300" i]')) continue;
         var cs = window.getComputedStyle(el);
         var fg = parseRgb(cs.color);
         if (!fg) continue;

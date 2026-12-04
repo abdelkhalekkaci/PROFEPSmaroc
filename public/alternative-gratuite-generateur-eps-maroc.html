@@ -406,11 +406,25 @@
 
   // Real-time Dark Mode Contrast Guard & Persistence
   (function() {
+    var profepsCanvasCtx = null;
+    var profepsColCache = {};
     function parseRgb(str) {
-      if (!str) return null;
+      if (profepsColCache[str] !== undefined) return profepsColCache[str];
+      if (!str || str === 'transparent' || str === 'none') return null;
       var m = str.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*([\d.]+))?\s*\)/i);
-      if (!m) return null;
-      return { r: +m[1], g: +m[2], b: +m[3], a: m[4] !== undefined ? +m[4] : 1 };
+      if (m) return { r: +m[1], g: +m[2], b: +m[3], a: m[4] !== undefined ? +m[4] : 1 };
+      try {
+        if (!profepsCanvasCtx) {
+          var cv = document.createElement('canvas'); cv.width = 1; cv.height = 1;
+          profepsCanvasCtx = cv.getContext('2d', { willReadFrequently: true });
+        }
+        profepsCanvasCtx.clearRect(0, 0, 1, 1);
+        profepsCanvasCtx.fillStyle = str;
+        profepsCanvasCtx.fillRect(0, 0, 1, 1);
+        var px = profepsCanvasCtx.getImageData(0, 0, 1, 1).data;
+        if (px[3] === 0) { profepsColCache[str] = null; return null; }
+        return (profepsColCache[str] = { r: px[0], g: px[1], b: px[2], a: px[3] / 255 });
+      } catch (e) { return null; }
     }
     function relLum(rgb) {
       var sRGB = [rgb.r / 255, rgb.g / 255, rgb.b / 255].map(function(c) {
@@ -453,6 +467,7 @@
         if (!el || !el.tagName) continue;
         var tag = el.tagName;
         if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'SVG' || tag === 'PATH' || tag === 'CIRCLE' || tag === 'LINE' || tag === 'RECT') continue;
+        if (el.closest && el.closest('.bg-amber-400, .bg-yellow-400, .practice-pill.active, [style*="#FFB300" i]')) continue;
         var cs = window.getComputedStyle(el);
         var fg = parseRgb(cs.color);
         if (!fg) continue;

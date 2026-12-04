@@ -9,11 +9,13 @@
   <meta property="og:title" content="Les Meilleurs Tests VMA en EPS : Comparatif Complet">
   <meta property="og:description" content="Comparatif des tests VMA en milieu scolaire (Demi-Cooper, Léger, VAMEVAL) : protocoles, avantages et choix selon le niveau.">
   <meta property="og:url" content="https://profeps.ma/article-test-vma-eps.html">
-  <meta property="og:image" content="https://profeps.ma/images/prof_eps.png">
+  <meta property="og:image" content="https://profeps.ma/images/og-profeps-banner.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Les Meilleurs Tests VMA en EPS : Comparatif Complet">
   <meta name="twitter:description" content="Comparatif des tests VMA en milieu scolaire (Demi-Cooper, Léger, VAMEVAL) : protocoles, avantages et choix selon le niveau.">
-  <meta name="twitter:image" content="https://profeps.ma/images/prof_eps.png">
+  <meta name="twitter:image" content="https://profeps.ma/images/og-profeps-banner.png">
     
     <!-- Google Consent Mode v2 -->
     <!-- Google tag (gtag.js) & Consent Mode v2 ProfEPS.ma -->
@@ -72,7 +74,7 @@
     <meta property="og:locale" content="fr_MA">
 
     <!-- JSON-LD Article -->
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Test VMA en EPS : protocole, calcul et évaluation des élèves au collège et au lycée","description":"Guide pratique pour les enseignants d'EPS : organisation d'une séance de test VMA en classe, choix du protocole (Demi-Cooper vs VAMEVAL), gestion par binômes, sécurité et exploitation didactique.","author":{"@type":"Person","name":"Abdelkhalek ELBOUDANI","jobTitle":"Professeur d'Éducation Physique et Sportive (EPS)","url":"https://profeps.ma/a-propos.html","worksFor":{"@type":"EducationalOrganization","name":"ProfEPS Maroc","url":"https://profeps.ma/"}},"publisher":{"@id":"https://profeps.ma/#organization"},"datePublished":"2026-09-29","dateModified":"2026-09-29","image":"https://profeps.ma/images/prof_eps.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://profeps.ma/article-test-vma-eps.html"},"speakable":{"@type":"SpeakableSpecification","cssSelector":[".article-title",".answer-box"]}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Test VMA en EPS : protocole, calcul et évaluation des élèves au collège et au lycée", "description": "Guide pratique pour les enseignants d'EPS : organisation d'une séance de test VMA en classe, choix du protocole (Demi-Cooper vs VAMEVAL), gestion par binômes, sécurité et exploitation didactique.", "author": {"@type": "Person", "name": "Abdelkhalek ELBOUDANI", "jobTitle": "Professeur d'Éducation Physique et Sportive (EPS)", "url": "https://profeps.ma/a-propos.html", "worksFor": {"@type": "EducationalOrganization", "@id": "https://profeps.ma/#organization", "name": "ProfEPS Maroc", "url": "https://profeps.ma/"}, "@id": "https://profeps.ma/a-propos.html#author"}, "publisher": {"@type": "EducationalOrganization", "@id": "https://profeps.ma/#organization", "name": "ProfEPS Maroc", "url": "https://profeps.ma/", "logo": {"@type": "ImageObject", "url": "https://profeps.ma/images/prof_eps.png"}}, "datePublished": "2026-09-29", "dateModified": "2026-09-29", "image": "https://profeps.ma/images/prof_eps.png", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://profeps.ma/article-test-vma-eps.html"}, "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".article-title", ".answer-box"]}}</script>
 
     <!-- JSON-LD FAQPage (Google Rich Snippets) -->
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Quel est le meilleur test VMA pour une classe de 35 à 40 élèves en EPS ?","acceptedAnswer":{"@type":"Answer","text":"Le test Demi-Cooper (6 minutes) en binômes coureur/observateur est le plus simple et le plus rapide à mettre en place avec de grands effectifs. Si vous disposez d'une piste et d'une bonne enceinte audio, le VAMEVAL est le plus précis car il impose le rythme sonore."}},{"@type":"Question","name":"Doit-on noter la performance brute de VMA en EPS ?","acceptedAnswer":{"@type":"Answer","text":"Non. Selon les Orientations Pédagogiques (OP), la VMA est un outil diagnostique initial pour individualiser le contrat d'apprentissage. L'évaluation sommative porte sur la régularité d'allure, le respect du contrat (% VMA fixé) et les rôles sociaux d'observation/chronométrage."}},{"@type":"Question","name":"Comment gérer les élèves inaptes ou dispensés pendant le test VMA ?","acceptedAnswer":{"@type":"Answer","text":"Les élèves dispensés physiquement participent pleinement aux rôles sociaux indispensables : chronométreurs généraux au sifflet, juges de plots pour compter les tours, et secrétaires de table pour consigner les distances."}},{"@type":"Question","name":"À quel moment du cycle doit-on faire passer le test VMA ?","acceptedAnswer":{"@type":"Answer","text":"Le test doit obligatoirement être programmé lors de la séance 1 ou 2 du cycle pour l'évaluation diagnostique, puis réitéré lors de l'avant-dernière séance (séance 9 ou 10) pour mesurer les progrès accomplis par l'élève."}}]}</script>
@@ -634,11 +636,23 @@
 
   // Real-time Dark Mode Contrast Guard & Persistence
   (function() {
+    var profepsCanvasCtx = null;
     function parseRgb(str) {
-      if (!str) return null;
+      if (!str || str === 'transparent' || str === 'none') return null;
       var m = str.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*([\d.]+))?\s*\)/i);
-      if (!m) return null;
-      return { r: +m[1], g: +m[2], b: +m[3], a: m[4] !== undefined ? +m[4] : 1 };
+      if (m) return { r: +m[1], g: +m[2], b: +m[3], a: m[4] !== undefined ? +m[4] : 1 };
+      try {
+        if (!profepsCanvasCtx) {
+          var cv = document.createElement('canvas'); cv.width = 1; cv.height = 1;
+          profepsCanvasCtx = cv.getContext('2d', { willReadFrequently: true });
+        }
+        profepsCanvasCtx.clearRect(0, 0, 1, 1);
+        profepsCanvasCtx.fillStyle = str;
+        profepsCanvasCtx.fillRect(0, 0, 1, 1);
+        var px = profepsCanvasCtx.getImageData(0, 0, 1, 1).data;
+        if (px[3] === 0) return null;
+        return { r: px[0], g: px[1], b: px[2], a: px[3] / 255 };
+      } catch (e) { return null; }
     }
     function relLum(rgb) {
       var sRGB = [rgb.r / 255, rgb.g / 255, rgb.b / 255].map(function(c) {
@@ -681,6 +695,7 @@
         if (!el || !el.tagName) continue;
         var tag = el.tagName;
         if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'SVG' || tag === 'PATH' || tag === 'CIRCLE' || tag === 'LINE' || tag === 'RECT') continue;
+        if (el.closest && el.closest('.bg-amber-400, .bg-yellow-400, .practice-pill.active, [style*="#FFB300" i]')) continue;
         var cs = window.getComputedStyle(el);
         var fg = parseRgb(cs.color);
         if (!fg) continue;
@@ -781,14 +796,15 @@
     </header>
 
     <!-- ═══ CONTENU DE L'ARTICLE ═══ -->
-    <article class="article-content">
+    <main id="main-content">
+<article class="article-content">
 
         <!-- RÉSUMÉ EN BREF (GEO / AEO) -->
         <div class="answer-box">
             <p>Le <strong>test de VMA en EPS</strong> est l'évaluation diagnostique indispensable au début d'un cycle de course de durée ou de demi-fond pour fixer le contrat d'apprentissage individualisé de chaque élève.</p>
             <p>Il permet de constituer des groupes de niveau homogènes, d'attribuer des temps de passage au tour de piste personnalisés et d'évaluer la régularité d'allure conformément aux <strong>Orientations Pédagogiques</strong> du Ministère de l'Éducation Nationale.</p>
             <div style="display:flex; flex-wrap:wrap; gap:0.75rem; margin-top:1rem;">
-                <a href="/calculateur-vma.html?test=cooper-6" style="display:inline-flex; align-items:center; gap:0.5rem; background:#065E77; color:#ffffff !important; font-weight:700; font-size:0.88rem; padding:0.55rem 1rem; border-radius:8px; text-decoration:none;">⚡ Ouvrir le Calculateur VMA &amp; Allures EPS</a>
+                <a href="/calculateur-vma.html" style="display:inline-flex; align-items:center; gap:0.5rem; background:#065E77; color:#ffffff !important; font-weight:700; font-size:0.88rem; padding:0.55rem 1rem; border-radius:8px; text-decoration:none;">⚡ Ouvrir le Calculateur VMA &amp; Allures EPS</a>
                 <a href="/generateur.html" style="display:inline-flex; align-items:center; gap:0.5rem; background:#3347D6; color:#ffffff !important; font-weight:700; font-size:0.88rem; padding:0.55rem 1rem; border-radius:8px; text-decoration:none;">📋 Générer une Grille &amp; Fiche Course en Durée</a>
             </div>
         </div>
@@ -898,8 +914,8 @@
         <div class="calculator-cta-box">
             <h3>⚡ Calculez et convertissez la VMA de vos élèves en 1 clic</h3>
             <p>Utilisez notre outil interactif gratuit spécialement conçu pour les enseignants d'EPS : entrez les distances ou paliers relevés pour générer immédiatement les allures d'entraînement et les temps de passage par tour de piste.</p>
-            <a href="calculateur-vma.html?test=cooper-6" class="btn-calculator-action">
-                <span>🧮 Calculateur VMA en Ligne (Demi-Cooper, VAMEVAL &amp; Luc Léger)</span>
+            <a href="calculateur-vma.html" class="btn-calculator-action">
+                <span>🧮 Utiliser le Calculateur VMA Gratuit</span>
             </a>
         </div>
 
@@ -1022,7 +1038,7 @@
             <h4>🔗 Vos ressources et fiches pédagogiques sur Prof EPS</h4>
             <p>Accédez à tous nos contenus pour préparer vos cycles de course :</p>
             <p style="margin-top: 0.5rem;">
-                <a href="calculateur-vma.html?test=luc-leger" style="color: var(--primary); font-weight: 700; text-decoration: underline;">→ Calculateur Test Navette Luc Léger (Paliers 1 à 21) &amp; VMA EPS</a>
+                <a href="calculateur-vma.html" style="color: var(--primary); font-weight: 700; text-decoration: underline;">→ Calculateur VMA interactif pour enseignants</a>
                 <br>
                 <a href="article-calcul-allures-vma.html" style="color: var(--secondary); font-weight: 700; text-decoration: underline;">→ Calculer ses allures d'entraînement à partir de sa VMA</a>
                 <br>
@@ -1034,7 +1050,31 @@
             </p>
         </div>
 
+        <!-- PROFEPS_EBOOK_PROMO_START -->
+        <section id="peps-ebook-promo-vma" aria-label="Le Grand Guide EPS : +300 Situations d'Apprentissages" style="margin:2.25rem 0 0.5rem;padding:1.5rem;border-radius:16px;background:linear-gradient(135deg,#0E1633 0%,#1B2A5E 100%);color:#FFFFFF;border:2px solid #FFB300;box-shadow:0 12px 28px -10px rgba(14,22,51,0.35);">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.25rem;">
+                <div style="flex:1 1 380px;">
+                    <div style="font-size:0.75rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#FFB300;margin-bottom:0.35rem;">
+                        MANUEL TERRAIN PROFEPS.MA · 650 PAGES BILINGUES FR / ARABE FOSSHA
+                    </div>
+                    <h3 style="margin:0 0 0.45rem;font-size:1.25rem;font-weight:900;color:#FFFFFF;line-height:1.25;">
+                        Le Grand Guide EPS : +300 Situations d’Apprentissages
+                    </h3>
+                    <p style="margin:0;font-size:0.9rem;color:#E2E8F0;line-height:1.55;">
+                        Retrouvez <strong>20 situations complètes en Course en Durée (VMA)</strong>, plus 14 autres disciplines dont la <strong>PPG (Tabata, HIIT, circuits)</strong> et les <strong>Jeux Ludiques</strong> : chaque fiche FR chronométrée et schématisée (Étape 1 → 2 → 3) est suivie de sa page explicative en arabe fossha, avec cycles 12 séances et grilles 40 élèves.
+                    </p>
+                </div>
+                <div style="display:flex;flex-direction:column;align-items:flex-start;gap:0.5rem;flex-shrink:0;">
+                    <a href="/ebook.html#programme" style="display:inline-block;padding:0.8rem 1.35rem;border-radius:10px;background:#FFB300;color:#0E1633;font-weight:900;font-size:0.9rem;text-decoration:none;white-space:nowrap;">
+                        Découvrir le Guide (dès 99 DH) →
+                    </a>
+                    <span style="font-size:0.76rem;color:#CBD5E1;font-weight:600;">Licence Individuelle 99 DH · Établissement 149 DH</span>
+                </div>
+            </div>
+        </section>
+        <!-- PROFEPS_EBOOK_PROMO_END -->
     </article>
+</main>
 
     <!-- FOOTER CANONIQUE -->
     
@@ -1046,7 +1086,7 @@
         <span style="font-size:0.72rem;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:#3347D6;">🏃 Hub Disciplinaire 360° — Conforme OP 2007/2009</span>
         <h2 style="font-size:1.15rem;font-weight:900;color:#0f172a;margin:0.15rem 0 0 0;">Dossier Complet Course de Durée & Demi-Fond en EPS : Règlement 2026, Cycles Collège/Lycée &amp; Fiches PDF/Word</h2>
       </div>
-      <a href="evaluation-eps.html" style="padding:0.45rem 0.9rem;background:#ffffff;border:1px solid #cbd5e1;border-radius:10px;font-size:0.76rem;font-weight:800;color:#0f172a;text-decoration:none;">📊 Barèmes &amp; Grilles /20 →</a>
+      <a href="calculateur-note-eps-maroc.html" style="padding:0.45rem 0.9rem;background:#ffffff;border:1px solid #cbd5e1;border-radius:10px;font-size:0.76rem;font-weight:800;color:#0f172a;text-decoration:none;">📊 Calculateur Notes &amp; Grilles /20 →</a>
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:0.75rem;">
       <a href="reglement-course-fond-1500m-3000m-5000m-marathon-eps.html" style="display:flex;flex-direction:column;justify-content:space-between;padding:0.85rem 1rem;background:#ffffff;border:1.5px solid #e2e8f0;border-radius:14px;text-decoration:none;transition:all 0.2s;">
@@ -1069,7 +1109,7 @@
         <span style="display:inline-block;font-size:0.7rem;font-weight:800;color:#92400e;background:#fffbeb;border:1px solid #fde68a;padding:0.15rem 0.55rem;border-radius:6px;width:fit-content;margin-bottom:0.4rem;">📘 Guide Didactique & Séances <span style="font-size:0.68rem;background:#0f172a;color:#fff;padding:0.1rem 0.45rem;border-radius:99px;margin-left:0.35rem;">Page actuelle</span></span>
         <span style="font-size:0.84rem;font-weight:800;color:#0f172a;line-height:1.35;">Comparatif des Tests VMA en EPS (Navette Luc Léger, VAMEVAL, Demi-Cooper) →</span>
       </a>
-      <a href="calculateur-vma.html?test=cooper-6" style="display:flex;flex-direction:column;justify-content:space-between;padding:0.85rem 1rem;background:#ffffff;border:1.5px solid #e2e8f0;border-radius:14px;text-decoration:none;transition:all 0.2s;">
+      <a href="calculateur-vma.html" style="display:flex;flex-direction:column;justify-content:space-between;padding:0.85rem 1rem;background:#ffffff;border:1.5px solid #e2e8f0;border-radius:14px;text-decoration:none;transition:all 0.2s;">
         <span style="display:inline-block;font-size:0.7rem;font-weight:800;color:#5b21b6;background:#f5f3ff;border:1px solid #ddd6fe;padding:0.15rem 0.55rem;border-radius:6px;width:fit-content;margin-bottom:0.4rem;">⚡ Calculateur Physiologique</span>
         <span style="font-size:0.84rem;font-weight:800;color:#0f172a;line-height:1.35;">Planificateur de Séances VMA par Groupes de Niveau en EPS →</span>
       </a>
@@ -1129,7 +1169,7 @@
           <p style="margin:0;font-size:0.88rem;color:#334155;line-height:1.6;">L'évaluation diagnostique s'appuie sur le <strong>Test Navette 20m (Luc Léger / VAMEVAL)</strong> ou le <strong>Test Demi-Cooper (6 minutes sur piste de 150m, 200m ou 250m balisée tous les 25m)</strong>. La VMA obtenue ($	ext{VMA en km/h} = 	ext{Distance en mètres} / 100$ sur 6 min) permet de répartir la classe en <strong>groupes de niveau homogènes de VMA</strong> et d'individualiser le projet d'allure (90 % à 110 % de la VMA).</p>
         </div>
         <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:1.15rem;">
-          <h3 style="margin:0 0 0.45rem 0;font-size:1.02rem;font-weight:800;color:#059669;">2. Pondération Certificative (/20) en Athlétisme au Maroc</h3>
+          <h3 style="margin:0 0 0.45rem 0;font-size:1.02rem;font-weight:800;color: #047857;">2. Pondération Certificative (/20) en Athlétisme au Maroc</h3>
           <p style="margin:0;font-size:0.88rem;color:#334155;line-height:1.6;">Au <strong>Collège (OP 2009)</strong> : <strong>/12 pts</strong> (Performance + Régularité d'allure / Écart au projet) + <strong>/4 pts</strong> Connaissances + <strong>/4 pts</strong> Comportement.<br>Au <strong>Lycée (OP 2007)</strong> : <strong>/14 pts</strong> (<strong>/7 pts Produit</strong> barème performance + <strong>/7 pts Processus</strong> régularité inter-tours et respect du contrat de VMA) + <strong>/3 pts</strong> Connaissances + <strong>/3 pts</strong> Comportement.</p>
         </div>
       </div>
@@ -1142,7 +1182,7 @@
           <a href="/orientations-pedagogiques-eps-2007-2009.html" style="padding:0.6rem 1.05rem;border-radius:10px;background:#1e3a8a;color:#ffffff;font-size:0.84rem;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;gap:0.4rem;">📘 OP EPS 2009 (Collège) &amp; 2007 (Lycée) →</a>
           <a href="/concours-crmef-hub.html" style="padding:0.6rem 1.05rem;border-radius:10px;background:#d97706;color:#ffffff;font-size:0.84rem;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;gap:0.4rem;">🎓 Hub Concours CRMEF &amp; 29 Simulateurs QCM →</a>
           <a href="/calculateur-note-eps-maroc.html" style="padding:0.6rem 1.05rem;border-radius:10px;background:#334155;color:#ffffff;font-size:0.84rem;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;gap:0.4rem;">📊 Calculateur Note EPS (/20) →</a>
-          <a href="/calculateur-vma.html?test=cooper-6" style="padding:0.6rem 1.05rem;border-radius:10px;background:#475569;color:#ffffff;font-size:0.84rem;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;gap:0.4rem;">🏃 Calculateur VMA &amp; Groupes →</a>
+          <a href="/calculateur-vma.html" style="padding:0.6rem 1.05rem;border-radius:10px;background:#475569;color:#ffffff;font-size:0.84rem;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;gap:0.4rem;">🏃 Calculateur VMA &amp; Groupes →</a>
           <a href="/article-association-sportive.html" style="padding:0.6rem 1.05rem;border-radius:10px;background:#0284c7;color:#ffffff;font-size:0.84rem;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;gap:0.4rem;">🏫 Dossier ASS Maroc (65/20/5/10) →</a>
         </div>
       </div>
@@ -1230,7 +1270,7 @@
             <li><a href="/orientations-pedagogiques-toutes-matieres.html">Toutes les OP (34 PDF)</a></li>
             <li><a href="/hub-aps-sports-eps-maroc.html">Hub des 13 Sports &amp; APS</a></li>
             <li><a href="/cycles-eps-maroc.html">Projets de Cycles EPS</a></li>
-            <li><a href="/generateur.html">Générateur de Séances (Word/PDF)</a></li>
+            <li><a href="/generateur.html">Générateur Cycles, Fiches &amp; Grilles</a></li>
             <li><a href="/concours-crmef-hub.html">Hub Concours CRMEF</a></li>
             <li><a href="/hub-outils-sport-performance.html">Hub Calculateurs Sport</a></li>
             <li><a href="/bibliotheque-numerique-eps.html">Grande Bibliothèque EPS</a></li>
@@ -1245,7 +1285,7 @@
             <li><a href="/orientations-pedagogiques-eps-2007-2009.html">OP EPS 2009 (Collège) &amp; 2007 (Lycée)</a></li>
             <li><a href="/calculateur-vma.html">Calculateur VMA &amp; Groupes</a></li>
             <li><a href="/calculateur-note-eps-maroc.html">Calculateur Notes EPS (/20)</a></li>
-            <li><a href="/evaluation-eps.html">Évaluation &amp; Barèmes EPS</a></li>
+            <li><a href="/evaluation-eps.html">Cadre Théorique Évaluation EPS</a></li>
             <li><a href="/aps-course-duree-demi-fond-eps-maroc.html">Silo Course en Durée (1000m/600m)</a></li>
             <li><a href="/aps-gymnastique-sol-eps-maroc.html">Silo Gymnastique au Sol (A–E)</a></li>
             <li><a href="/aps-handball-eps-maroc.html">Silo Sports Collectifs EPS</a></li>

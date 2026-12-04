@@ -108,9 +108,9 @@
         .info-box-green { background: linear-gradient(135deg, rgba(0,98,51,0.05), rgba(0,98,51,0.08)); border-left: 4px solid var(--secondary); padding: 1.5rem; border-radius: 0 var(--radius) var(--radius) 0; margin: 1.5rem 0; }
         .info-box-green h4 { margin-top: 0; color: var(--secondary); }
         .info-box-orange { background: linear-gradient(135deg, rgba(217,119,6,0.06), rgba(251,191,36,0.08)); border-left: 4px solid #d97706; padding: 1.5rem; border-radius: 0 var(--radius) var(--radius) 0; margin: 1.5rem 0; }
-        .info-box-orange h4 { margin-top: 0; color: #d97706; }
+        .info-box-orange h4 { margin-top: 0; color: #B45309; }
         .info-box-blue { background: linear-gradient(135deg, rgba(37,99,235,0.05), rgba(96,165,250,0.08)); border-left: 4px solid #2563eb; padding: 1.5rem; border-radius: 0 var(--radius) var(--radius) 0; margin: 1.5rem 0; }
-        .info-box-blue h4 { margin-top: 0; color: #2563eb; }
+        .info-box-blue h4 { margin-top: 0; color: #1D4ED8; }
         .steps-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin: 1.5rem 0; }
         .step-card { background: white; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.25rem 1.5rem; display: flex; gap: 1rem; align-items: flex-start; box-shadow: var(--shadow-md); }
         .step-number { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; font-weight: 600; font-size: 1rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
@@ -147,8 +147,8 @@
         /* ETABLISSEMENT CARDS */
         .etab-card { background: white; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.5rem; margin: 1rem 0; box-shadow: var(--shadow-md); border-top: 4px solid var(--primary); }
         .etab-card.green { border-top-color: var(--secondary); }
-        .etab-card.orange { border-top-color: #d97706; }
-        .etab-card.blue { border-top-color: #2563eb; }
+        .etab-card.orange { border-top-color: #B45309; }
+        .etab-card.blue { border-top-color: #1D4ED8; }
         .etab-card .etab-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
         .etab-card .etab-icon { width: 48px; height: 48px; border-radius: var(--radius-lg); background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; font-size: 1.3rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
         .etab-card.green .etab-icon { background: linear-gradient(135deg, var(--secondary), #00a651); }
@@ -172,8 +172,8 @@
         .bac-table .tag { display: inline-block; font-size: 0.7rem; font-weight: 600; padding: 0.15rem 0.5rem; border-radius: 4px; margin: 1px; }
         .tag-green { background: rgba(0,98,51,0.1); color: var(--secondary); }
         .tag-red { background: rgba(193,39,45,0.1); color: var(--primary); }
-        .tag-blue { background: rgba(37,99,235,0.1); color: #2563eb; }
-        .tag-orange { background: rgba(217,119,6,0.1); color: #d97706; }
+        .tag-blue { background: rgba(37,99,235,0.1); color: #1D4ED8; }
+        .tag-orange { background: rgba(217,119,6,0.1); color: #B45309; }
         @media (max-width: 640px) { .bac-table { font-size: 0.8rem; } .bac-table th, .bac-table td { padding: 0.5rem; } }
 
         /* FAQ */
@@ -719,11 +719,23 @@
 
   // Real-time Dark Mode Contrast Guard & Persistence
   (function() {
+    var profepsCanvasCtx = null;
     function parseRgb(str) {
-      if (!str) return null;
+      if (!str || str === 'transparent' || str === 'none') return null;
       var m = str.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*([\d.]+))?\s*\)/i);
-      if (!m) return null;
-      return { r: +m[1], g: +m[2], b: +m[3], a: m[4] !== undefined ? +m[4] : 1 };
+      if (m) return { r: +m[1], g: +m[2], b: +m[3], a: m[4] !== undefined ? +m[4] : 1 };
+      try {
+        if (!profepsCanvasCtx) {
+          var cv = document.createElement('canvas'); cv.width = 1; cv.height = 1;
+          profepsCanvasCtx = cv.getContext('2d', { willReadFrequently: true });
+        }
+        profepsCanvasCtx.clearRect(0, 0, 1, 1);
+        profepsCanvasCtx.fillStyle = str;
+        profepsCanvasCtx.fillRect(0, 0, 1, 1);
+        var px = profepsCanvasCtx.getImageData(0, 0, 1, 1).data;
+        if (px[3] === 0) return null;
+        return { r: px[0], g: px[1], b: px[2], a: px[3] / 255 };
+      } catch (e) { return null; }
     }
     function relLum(rgb) {
       var sRGB = [rgb.r / 255, rgb.g / 255, rgb.b / 255].map(function(c) {
@@ -766,6 +778,7 @@
         if (!el || !el.tagName) continue;
         var tag = el.tagName;
         if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'SVG' || tag === 'PATH' || tag === 'CIRCLE' || tag === 'LINE' || tag === 'RECT') continue;
+        if (el.closest && el.closest('.bg-amber-400, .bg-yellow-400, .practice-pill.active, [style*="#FFB300" i]')) continue;
         var cs = window.getComputedStyle(el);
         var fg = parseRgb(cs.color);
         if (!fg) continue;
@@ -1045,11 +1058,11 @@
                 <p>L'option la plus recommandee pour poursuivre vers les ENS, ESEF, Instituts du Sport (I2S, ISS), medecine du sport, ou IRFC. Elle ouvre le plus de portes dans le domaine sportif et scientifique.</p>
             </div>
             <div class="tip-card" style="border-left: 4px solid #d97706;">
-                <h4 style="color: #d97706;">&#128200; Option 2 : Economie et Gestion</h4>
+                <h4 style="color: #B45309;">&#128200; Option 2 : Economie et Gestion</h4>
                 <p>Ideale pour ceux qui visent le management du sport, la gestion de clubs, le marketing sportif, ou les filieres commerce et economie.</p>
             </div>
             <div class="tip-card" style="border-left: 4px solid #2563eb;">
-                <h4 style="color: #2563eb;">&#128218; Option 3 : Sciences Humaines</h4>
+                <h4 style="color: #1D4ED8;">&#128218; Option 3 : Sciences Humaines</h4>
                 <p>Adaptee pour ceux qui s'orientent vers le journalisme sportif, la psychologie du sport, l'animation socioculturelle ou le droit du sport.</p>
             </div>
         </div>

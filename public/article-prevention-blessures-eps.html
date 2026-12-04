@@ -98,7 +98,7 @@
         .info-box { background: linear-gradient(135deg, rgba(193,39,45,0.1), rgba(0,98,51,0.1)); border-left: 4px solid var(--primary); padding: 1.5rem; border-radius: var(--radius-lg); margin: 2rem 0; }
         .info-box h4 { color: var(--primary); margin-bottom: 0.5rem; }
         .warning-box { background: #fef3c7; border-left: 4px solid #f59e0b; padding: 1.5rem; border-radius: var(--radius-lg); margin: 1.5rem 0; }
-        .warning-box h4 { color: #d97706; margin-bottom: 0.5rem; }
+        .warning-box h4 { color: #B45309; margin-bottom: 0.5rem; }
         .danger-box { background: var(--sky); border-left: 4px solid #3347D6; padding: 1.5rem; border-radius: var(--radius-lg); margin: 1.5rem 0; }
         .danger-box h4 { color: #3347D6; margin-bottom: 0.5rem; }
         .success-box { background: #d1fae5; border-left: 4px solid var(--secondary); padding: 1.5rem; border-radius: var(--radius-lg); margin: 1.5rem 0; }
@@ -116,7 +116,7 @@
         .zone-card.green { border-left-color: #10b981; }
         .zone-card.green h5 { color: #065E77; }
         .zone-card.orange { border-left-color: #f59e0b; }
-        .zone-card.orange h5 { color: #d97706; }
+        .zone-card.orange h5 { color: #B45309; }
         .zone-card.red { border-left-color: #3347D6; }
         .zone-card.red h5 { color: #3347D6; }
         .zone-card h5 { margin-bottom: 0.5rem; font-size: 1.05rem; }
@@ -209,7 +209,7 @@
         .ad-unit ins { display: block; }
         .ad-label { font-size: 0.6875rem; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.375rem; }
         .protocol-card { background: var(--bg-primary); border-radius: var(--radius-lg); padding: 1.5rem; margin: 1.5rem 0; border-left: 4px solid #2563eb; box-shadow: var(--shadow-sm); }
-        .protocol-card h4 { color: #2563eb; margin-bottom: 0.75rem; font-size: 1.1rem; }
+        .protocol-card h4 { color: #1D4ED8; margin-bottom: 0.75rem; font-size: 1.1rem; }
     </style>
     <!-- Google AdSense -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8253776880916865" crossorigin="anonymous"></script>
@@ -638,11 +638,23 @@
 
   // Real-time Dark Mode Contrast Guard & Persistence
   (function() {
+    var profepsCanvasCtx = null;
     function parseRgb(str) {
-      if (!str) return null;
+      if (!str || str === 'transparent' || str === 'none') return null;
       var m = str.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*([\d.]+))?\s*\)/i);
-      if (!m) return null;
-      return { r: +m[1], g: +m[2], b: +m[3], a: m[4] !== undefined ? +m[4] : 1 };
+      if (m) return { r: +m[1], g: +m[2], b: +m[3], a: m[4] !== undefined ? +m[4] : 1 };
+      try {
+        if (!profepsCanvasCtx) {
+          var cv = document.createElement('canvas'); cv.width = 1; cv.height = 1;
+          profepsCanvasCtx = cv.getContext('2d', { willReadFrequently: true });
+        }
+        profepsCanvasCtx.clearRect(0, 0, 1, 1);
+        profepsCanvasCtx.fillStyle = str;
+        profepsCanvasCtx.fillRect(0, 0, 1, 1);
+        var px = profepsCanvasCtx.getImageData(0, 0, 1, 1).data;
+        if (px[3] === 0) return null;
+        return { r: px[0], g: px[1], b: px[2], a: px[3] / 255 };
+      } catch (e) { return null; }
     }
     function relLum(rgb) {
       var sRGB = [rgb.r / 255, rgb.g / 255, rgb.b / 255].map(function(c) {
@@ -685,6 +697,7 @@
         if (!el || !el.tagName) continue;
         var tag = el.tagName;
         if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'SVG' || tag === 'PATH' || tag === 'CIRCLE' || tag === 'LINE' || tag === 'RECT') continue;
+        if (el.closest && el.closest('.bg-amber-400, .bg-yellow-400, .practice-pill.active, [style*="#FFB300" i]')) continue;
         var cs = window.getComputedStyle(el);
         var fg = parseRgb(cs.color);
         if (!fg) continue;

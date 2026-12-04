@@ -2,11 +2,12 @@ import { auth } from '../firebase';
 import { CourtType } from '../data/ebook/types';
 
 export interface DownloadPdfParams {
-  scope: 'sample' | 'sheet' | 'chapter' | 'book';
+  scope: 'sheet' | 'chapter' | 'book';
   chapterId?: CourtType;
   sheetNum?: number;
-  frontPage?: 'cover' | 'method' | 'toc';
-  chapterPage?: 'overview' | 'grid';
+  lang?: 'fr' | 'ar' | 'both';
+  frontPage?: 'cover' | 'method' | 'biblio' | 'toc' | 'index';
+  chapterPage?: 'overview' | 'grid' | 'classgrid';
   accessCode?: string | null;
 }
 
@@ -15,27 +16,26 @@ export async function downloadEbookPdf(params: DownloadPdfParams): Promise<void>
   sp.set('scope', params.scope);
   if (params.chapterId) sp.set('chapterId', params.chapterId);
   if (typeof params.sheetNum === 'number') sp.set('sheetNum', String(params.sheetNum));
+  if (params.lang) sp.set('lang', params.lang);
   if (params.frontPage) sp.set('frontPage', params.frontPage);
   if (params.chapterPage) sp.set('chapterPage', params.chapterPage);
 
   const headers: Record<string, string> = {};
 
-  if (params.scope !== 'sample') {
-    if (auth.currentUser) {
-      try {
-        const token = await auth.currentUser.getIdToken();
-        if (token) {
-          headers['Authorization'] = `Bearer ${token}`;
-        }
-      } catch {
-        // Fallback to access code if token refresh fails
+  if (auth.currentUser) {
+    try {
+      const token = await auth.currentUser.getIdToken();
+      if (token) {
+        headers['Authorization'] = `Bearer ${token}`;
       }
+    } catch {
+      // Fallback to access code if token refresh fails
     }
+  }
 
-    const code = params.accessCode?.trim().toUpperCase();
-    if (code && code !== 'ADMIN-PREVIEW' && /^[A-Z0-9\-]{6,32}$/.test(code)) {
-      headers['X-Ebook-Code'] = code;
-    }
+  const code = params.accessCode?.trim().toUpperCase();
+  if (code && code !== 'ADMIN-PREVIEW' && /^[A-Z0-9\-]{6,32}$/.test(code)) {
+    headers['X-Ebook-Code'] = code;
   }
 
   const res = await fetch(`/api/ebook-pdf?${sp.toString()}`, {

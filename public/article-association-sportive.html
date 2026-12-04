@@ -117,7 +117,7 @@
         .info-box h4 { color: var(--primary); margin-bottom: 0.5rem; margin-top: 0; }
 
         .warning-box { background: #fef3c7; border-left: 4px solid #f59e0b; padding: 1.5rem; border-radius: var(--radius-lg); margin: 1.5rem 0; }
-        .warning-box h4 { color: #d97706; margin-bottom: 0.5rem; margin-top: 0; }
+        .warning-box h4 { color: #B45309; margin-bottom: 0.5rem; margin-top: 0; }
 
         .danger-box { background: var(--sky); border-left: 4px solid #3347D6; padding: 1.5rem; border-radius: var(--radius-lg); margin: 1.5rem 0; }
         .danger-box h4 { color: #3347D6; margin-bottom: 0.5rem; margin-top: 0; }
@@ -190,11 +190,11 @@
             transition: all 0.3s ease;
         }
         .btn-favorite:hover .heart-icon {
-            color: #ef4444;
+            color: #B91C1C;
             transform: scale(1.15);
         }
         .btn-favorite.favorited .heart-icon {
-            color: #ef4444;
+            color: #B91C1C;
             fill: #ef4444;
         }
         .btn-favorite:disabled {
@@ -706,11 +706,23 @@
 
   // Real-time Dark Mode Contrast Guard & Persistence
   (function() {
+    var profepsCanvasCtx = null;
     function parseRgb(str) {
-      if (!str) return null;
+      if (!str || str === 'transparent' || str === 'none') return null;
       var m = str.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*([\d.]+))?\s*\)/i);
-      if (!m) return null;
-      return { r: +m[1], g: +m[2], b: +m[3], a: m[4] !== undefined ? +m[4] : 1 };
+      if (m) return { r: +m[1], g: +m[2], b: +m[3], a: m[4] !== undefined ? +m[4] : 1 };
+      try {
+        if (!profepsCanvasCtx) {
+          var cv = document.createElement('canvas'); cv.width = 1; cv.height = 1;
+          profepsCanvasCtx = cv.getContext('2d', { willReadFrequently: true });
+        }
+        profepsCanvasCtx.clearRect(0, 0, 1, 1);
+        profepsCanvasCtx.fillStyle = str;
+        profepsCanvasCtx.fillRect(0, 0, 1, 1);
+        var px = profepsCanvasCtx.getImageData(0, 0, 1, 1).data;
+        if (px[3] === 0) return null;
+        return { r: px[0], g: px[1], b: px[2], a: px[3] / 255 };
+      } catch (e) { return null; }
     }
     function relLum(rgb) {
       var sRGB = [rgb.r / 255, rgb.g / 255, rgb.b / 255].map(function(c) {
@@ -753,6 +765,7 @@
         if (!el || !el.tagName) continue;
         var tag = el.tagName;
         if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'SVG' || tag === 'PATH' || tag === 'CIRCLE' || tag === 'LINE' || tag === 'RECT') continue;
+        if (el.closest && el.closest('.bg-amber-400, .bg-yellow-400, .practice-pill.active, [style*="#FFB300" i]')) continue;
         var cs = window.getComputedStyle(el);
         var fg = parseRgb(cs.color);
         if (!fg) continue;
@@ -1058,12 +1071,12 @@
         <div style="font-size:0.84rem;color:#475569;">Reste sur le compte bancaire/CCP de l'ASS locale (matériel, déplacements, tournois inter-classes).</div>
       </div>
       <div class="peps-ed-subbox">
-        <div style="font-size:0.75rem;font-weight:800;color:#059669;text-transform:uppercase;">Part Section Provinciale</div>
+        <div style="font-size:0.75rem;font-weight:800;color: #047857;text-transform:uppercase;">Part Section Provinciale</div>
         <div style="font-size:2rem;font-weight:900;color:#0f172a;margin:0.2rem 0;">20 %</div>
         <div style="font-size:0.84rem;color:#475569;">Versée à la Direction Provinciale (section provinciale FRMSS) pour les compétitions provinciales.</div>
       </div>
       <div class="peps-ed-subbox">
-        <div style="font-size:0.75rem;font-weight:800;color:#d97706;text-transform:uppercase;">Part Section Régionale</div>
+        <div style="font-size:0.75rem;font-weight:800;color: #B45309;text-transform:uppercase;">Part Section Régionale</div>
         <div style="font-size:2rem;font-weight:900;color:#0f172a;margin:0.2rem 0;">5 %</div>
         <div style="font-size:0.84rem;color:#475569;">Versée à l'Académie Régionale (AREF — section régionale FRMSS) pour les championnats régionaux.</div>
       </div>
@@ -1106,7 +1119,7 @@
           </tr>
           <tr>
             <td><strong>2. Secrétaire Général (الكاتب العام)</strong></td>
-            <td><strong>Obligatoirement un Professeur d'EPS de l'établissement</strong><br><span style="font-size:0.82rem;color:#059669;font-weight:700;">(Élu parmi les enseignants d'EPS — souvent le Coordonnateur d'EPS)</span></td>
+            <td><strong>Obligatoirement un Professeur d'EPS de l'établissement</strong><br><span style="font-size:0.82rem;color: #047857;font-weight:700;">(Élu parmi les enseignants d'EPS — souvent le Coordonnateur d'EPS)</span></td>
             <td>Élabore le projet sportif annuel de l'ASS, rédige les procès-verbaux (PV) des réunions et le rapport moral, gère les licences sportives FRMSS, coordonne les tournois inter-classes et les déplacements des équipes d'établissement.</td>
           </tr>
           <tr>
@@ -1157,12 +1170,12 @@
           </tr>
           <tr>
             <td><strong>2. Section Provinciale de la FRMSS (Direction Provinciale / Délégation)</strong></td>
-            <td><strong style="color:#059669;font-size:1.05rem;">20 %</strong></td>
+            <td><strong style="color: #047857;font-size:1.05rem;">20 %</strong></td>
             <td>Viré au compte de la <strong>Section Provinciale du Sport Scolaire</strong> auprès de la Direction Provinciale du MENPS. Finance l'organisation du Championnat Provincial de Cross-Country, des tournois provinciaux de Sports Collectifs et d'Athlétisme, l'arbitrage provincial et les médailles/coupes provinciales.</td>
           </tr>
           <tr>
             <td><strong>3. Section Régionale de la FRMSS (Académie Régionale — AREF)</strong></td>
-            <td><strong style="color:#d97706;font-size:1.05rem;">5 %</strong></td>
+            <td><strong style="color: #B45309;font-size:1.05rem;">5 %</strong></td>
             <td>Viré au compte de la <strong>Section Régionale de la FRMSS auprès de l'AREF</strong>. Finance l'organisation des championnats régionaux inter-directions provinciales, l'hébergement/accueil des délégations provinciales qualifiées et la logistique régionale.</td>
           </tr>
           <tr>
@@ -1203,12 +1216,12 @@
           <div id="assVal65" style="font-size:1.35rem;font-weight:900;color:#1e3a8a;margin-top:0.2rem;">8 287,50 DH</div>
         </div>
         <div style="background:#ffffff;border:1px solid #cbd5e1;border-radius:10px;padding:0.85rem;">
-          <div style="font-size:0.74rem;font-weight:800;color:#059669;text-transform:uppercase;">Part Province DP (20%)</div>
-          <div id="assVal20" style="font-size:1.35rem;font-weight:900;color:#059669;margin-top:0.2rem;">2 550,00 DH</div>
+          <div style="font-size:0.74rem;font-weight:800;color: #047857;text-transform:uppercase;">Part Province DP (20%)</div>
+          <div id="assVal20" style="font-size:1.35rem;font-weight:900;color: #047857;margin-top:0.2rem;">2 550,00 DH</div>
         </div>
         <div style="background:#ffffff;border:1px solid #cbd5e1;border-radius:10px;padding:0.85rem;">
-          <div style="font-size:0.74rem;font-weight:800;color:#d97706;text-transform:uppercase;">Région (5%) + FRMSS (10%)</div>
-          <div style="font-size:0.95rem;font-weight:800;color:#0f172a;margin-top:0.25rem;">AREF : <span id="assVal05" style="color:#d97706;">637,50 DH</span><br>FRMSS : <span id="assVal10" style="color:#dc2626;">1 275,00 DH</span></div>
+          <div style="font-size:0.74rem;font-weight:800;color: #B45309;text-transform:uppercase;">Région (5%) + FRMSS (10%)</div>
+          <div style="font-size:0.95rem;font-weight:800;color:#0f172a;margin-top:0.25rem;">AREF : <span id="assVal05" style="color: #B45309;">637,50 DH</span><br>FRMSS : <span id="assVal10" style="color:#dc2626;">1 275,00 DH</span></div>
         </div>
       </div>
       <div class="peps-btn-row">

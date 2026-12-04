@@ -9,11 +9,13 @@
   <meta property="og:title" content="Test de Cooper 12 Minutes en EPS : Barème & Protocole">
   <meta property="og:description" content="Test de Cooper 12 minutes en EPS : protocole, barèmes officiels garçons/filles, estimation de la VO2max et calcul VMA. Conforme aux Orientations.">
   <meta property="og:url" content="https://profeps.ma/article-test-cooper-12-minutes.html">
-  <meta property="og:image" content="https://profeps.ma/images/prof_eps.png">
+  <meta property="og:image" content="https://profeps.ma/images/og-profeps-banner.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Test de Cooper 12 Minutes en EPS : Barème & Protocole">
   <meta name="twitter:description" content="Test de Cooper 12 minutes en EPS : protocole, barèmes officiels garçons/filles, estimation de la VO2max et calcul VMA. Conforme aux Orientations.">
-  <meta name="twitter:image" content="https://profeps.ma/images/prof_eps.png">
+  <meta name="twitter:image" content="https://profeps.ma/images/og-profeps-banner.png">
     
     <!-- Google Consent Mode v2 -->
     <!-- Google tag (gtag.js) & Consent Mode v2 ProfEPS.ma -->
@@ -71,7 +73,7 @@
     <meta property="og:locale" content="fr_MA">
 
     <!-- JSON-LD Article -->
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Test de Cooper 12 minutes : calculer sa VMA et son VO₂max — Protocole, Formules et Barèmes","description":"Guide complet du test de Cooper de 12 minutes : formules physiologiques pour calculer la VMA et le VO2max, barèmes de forme collège/lycée et conseils de mise en place en EPS.","author":{"@type":"Person","name":"Abdelkhalek ELBOUDANI","jobTitle":"Professeur d'Éducation Physique et Sportive (EPS)","url":"https://profeps.ma/a-propos.html","worksFor":{"@type":"EducationalOrganization","name":"ProfEPS Maroc","url":"https://profeps.ma/"}},"publisher":{"@id":"https://profeps.ma/#organization"},"datePublished":"2026-09-29","dateModified":"2026-09-29","image":"https://profeps.ma/images/prof_eps.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://profeps.ma/article-test-cooper-12-minutes.html"},"speakable":{"@type":"SpeakableSpecification","cssSelector":[".article-title",".answer-box"]}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Test de Cooper 12 minutes : calculer sa VMA et son VO₂max — Protocole, Formules et Barèmes", "description": "Guide complet du test de Cooper de 12 minutes : formules physiologiques pour calculer la VMA et le VO2max, barèmes de forme collège/lycée et conseils de mise en place en EPS.", "author": {"@type": "Person", "name": "Abdelkhalek ELBOUDANI", "jobTitle": "Professeur d'Éducation Physique et Sportive (EPS)", "url": "https://profeps.ma/a-propos.html", "worksFor": {"@type": "EducationalOrganization", "@id": "https://profeps.ma/#organization", "name": "ProfEPS Maroc", "url": "https://profeps.ma/"}, "@id": "https://profeps.ma/a-propos.html#author"}, "publisher": {"@type": "EducationalOrganization", "@id": "https://profeps.ma/#organization", "name": "ProfEPS Maroc", "url": "https://profeps.ma/", "logo": {"@type": "ImageObject", "url": "https://profeps.ma/images/prof_eps.png"}}, "datePublished": "2026-09-29", "dateModified": "2026-09-29", "image": "https://profeps.ma/images/prof_eps.png", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://profeps.ma/article-test-cooper-12-minutes.html"}, "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".article-title", ".answer-box"]}}</script>
 
     <!-- JSON-LD FAQPage (Google Rich Snippets) -->
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Quelle est la formule officielle de Cooper pour estimer le VO2max ?","acceptedAnswer":{"@type":"Answer","text":"La formule originale de Kenneth Cooper est : VO2max (en ml/kg/min) = (Distance en mètres - 504.9) / 44.73. On peut ensuite déduire la VMA (en km/h) en divisant le VO2max obtenu par 3.5."}},{"@type":"Question","name":"Peut-on marcher pendant le test de Cooper ?","acceptedAnswer":{"@type":"Answer","text":"Oui, le protocole autorise la marche si le coureur est essoufflé ou fatigué. Cependant, marcher réduit considérablement la distance finale parcourue et sous-estime la VMA réelle."}},{"@type":"Question","name":"Quelle est la distance moyenne parcourue lors d'un test de Cooper ?","acceptedAnswer":{"@type":"Answer","text":"Chez des adolescents scolarisés (15-18 ans), une distance moyenne se situe entre 2 200 et 2 500 mètres pour les garçons, et entre 1 800 et 2 100 mètres pour les filles. Un sportif entraîné dépasse généralement 2 800 mètres."}},{"@type":"Question","name":"Faut-il préférer le test Cooper ou le Demi-Cooper en EPS ?","acceptedAnswer":{"@type":"Answer","text":"En milieu scolaire, le Demi-Cooper (6 minutes) est généralement préféré car il fatigue moins les élèves et la formule de calcul est directe (Distance / 100). En revanche, le test Cooper (12 minutes) est plus complet pour mesurer la capacité aérobie et l'endurance fondamentale sur la durée."}}]}</script>
@@ -607,11 +609,23 @@
 
   // Real-time Dark Mode Contrast Guard & Persistence
   (function() {
+    var profepsCanvasCtx = null;
     function parseRgb(str) {
-      if (!str) return null;
+      if (!str || str === 'transparent' || str === 'none') return null;
       var m = str.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*([\d.]+))?\s*\)/i);
-      if (!m) return null;
-      return { r: +m[1], g: +m[2], b: +m[3], a: m[4] !== undefined ? +m[4] : 1 };
+      if (m) return { r: +m[1], g: +m[2], b: +m[3], a: m[4] !== undefined ? +m[4] : 1 };
+      try {
+        if (!profepsCanvasCtx) {
+          var cv = document.createElement('canvas'); cv.width = 1; cv.height = 1;
+          profepsCanvasCtx = cv.getContext('2d', { willReadFrequently: true });
+        }
+        profepsCanvasCtx.clearRect(0, 0, 1, 1);
+        profepsCanvasCtx.fillStyle = str;
+        profepsCanvasCtx.fillRect(0, 0, 1, 1);
+        var px = profepsCanvasCtx.getImageData(0, 0, 1, 1).data;
+        if (px[3] === 0) return null;
+        return { r: px[0], g: px[1], b: px[2], a: px[3] / 255 };
+      } catch (e) { return null; }
     }
     function relLum(rgb) {
       var sRGB = [rgb.r / 255, rgb.g / 255, rgb.b / 255].map(function(c) {
@@ -654,6 +668,7 @@
         if (!el || !el.tagName) continue;
         var tag = el.tagName;
         if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'SVG' || tag === 'PATH' || tag === 'CIRCLE' || tag === 'LINE' || tag === 'RECT') continue;
+        if (el.closest && el.closest('.bg-amber-400, .bg-yellow-400, .practice-pill.active, [style*="#FFB300" i]')) continue;
         var cs = window.getComputedStyle(el);
         var fg = parseRgb(cs.color);
         if (!fg) continue;
@@ -754,7 +769,8 @@
     </header>
 
     <!-- ═══ CONTENU DE L'ARTICLE ═══ -->
-    <article class="article-content">
+    <main id="main-content">
+<article class="article-content">
 
         <!-- RÉSUMÉ EN BREF (GEO / AEO) -->
         <div class="answer-box">
@@ -881,8 +897,8 @@
         <div class="calculator-cta-box">
             <h3>⚡ Calculez votre VMA et vos tours de piste en 1 clic</h3>
             <p>Notre calculateur automatique prend en charge le test de Cooper (12 min) ainsi que le Demi-Cooper (6 min), Luc Léger et VAMEVAL. Il vous donne instantanément vos temps de passage par tour de piste pour vos séances.</p>
-            <a href="calculateur-vma.html?test=cooper-12" class="btn-calculator-action">
-                <span>🧮 Calculateur VMA Test Cooper 12 Minutes en Ligne</span>
+            <a href="calculateur-vma.html" class="btn-calculator-action">
+                <span>🧮 Accéder au Calculateur VMA Gratuit</span>
             </a>
         </div>
 
@@ -979,7 +995,7 @@
             <h4>🔗 Ressources recommandées pour vos cycles de course</h4>
             <p>Perfectionnez vos séances et outils d'entraînement sur Prof EPS :</p>
             <p style="margin-top: 0.5rem;">
-                <a href="calculateur-vma.html?test=cooper-12" style="color: var(--primary); font-weight: 700; text-decoration: underline;">→ Calcul VMA 12 Minutes &amp; Allures de Course Gratuit</a>
+                <a href="calculateur-vma.html" style="color: var(--primary); font-weight: 700; text-decoration: underline;">→ Calculateur VMA & Allures de Course Gratuit</a>
                 <br>
                 <a href="article-test-demi-cooper-vma.html" style="color: var(--secondary); font-weight: 700; text-decoration: underline;">→ Test Demi-Cooper (6 minutes) : Guide Pratique</a>
                 <br>
@@ -988,6 +1004,7 @@
         </div>
 
     </article>
+</main>
 
     <!-- FOOTER CANONIQUE -->
     
@@ -1108,7 +1125,7 @@
             <li><a href="/orientations-pedagogiques-toutes-matieres.html">Toutes les OP (34 PDF)</a></li>
             <li><a href="/hub-aps-sports-eps-maroc.html">Hub des 13 Sports &amp; APS</a></li>
             <li><a href="/cycles-eps-maroc.html">Projets de Cycles EPS</a></li>
-            <li><a href="/generateur.html">Générateur de Séances (Word/PDF)</a></li>
+            <li><a href="/generateur.html">Générateur Cycles, Fiches &amp; Grilles</a></li>
             <li><a href="/concours-crmef-hub.html">Hub Concours CRMEF</a></li>
             <li><a href="/hub-outils-sport-performance.html">Hub Calculateurs Sport</a></li>
             <li><a href="/bibliotheque-numerique-eps.html">Grande Bibliothèque EPS</a></li>
@@ -1123,7 +1140,7 @@
             <li><a href="/orientations-pedagogiques-eps-2007-2009.html">OP EPS 2009 (Collège) &amp; 2007 (Lycée)</a></li>
             <li><a href="/calculateur-vma.html">Calculateur VMA &amp; Groupes</a></li>
             <li><a href="/calculateur-note-eps-maroc.html">Calculateur Notes EPS (/20)</a></li>
-            <li><a href="/evaluation-eps.html">Évaluation &amp; Barèmes EPS</a></li>
+            <li><a href="/evaluation-eps.html">Cadre Théorique Évaluation EPS</a></li>
             <li><a href="/aps-course-duree-demi-fond-eps-maroc.html">Silo Course en Durée (1000m/600m)</a></li>
             <li><a href="/aps-gymnastique-sol-eps-maroc.html">Silo Gymnastique au Sol (A–E)</a></li>
             <li><a href="/aps-handball-eps-maroc.html">Silo Sports Collectifs EPS</a></li>

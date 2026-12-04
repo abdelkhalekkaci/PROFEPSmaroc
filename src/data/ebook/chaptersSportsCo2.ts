@@ -1631,7 +1631,7 @@ export const RUGBY_SITUATIONS: SituationSheet[] = [
     ],
     variables: {
       simplify: 'À genoux puis chute latérale lente sur tapis épais.',
-      complexify: 'Après un toucher ceinturé modéré sur herbe/tapis, libération dynamique en 1 s.'
+      complexify: 'Après un double toucher deux mains à la taille ou un arrachage de tag sur herbe/tapis, libération dynamique en 1 s.'
     },
     realizationCriteria: [
       'Protection du ballon des deux mains contre le buste pendant le contact au sol.',
@@ -1671,38 +1671,38 @@ export const RUGBY_SITUATIONS: SituationSheet[] = [
     id: 'rg-11',
     chapterId: 'rugby',
     number: 11,
-    theme: 'Plaquage/Tag & Continuité',
-    title: 'Arrêt défensif sécurisé : ceinturage bas ou double tag',
-    objective: 'Stopper l’avancée du porteur avec maîtrise des appuis et de la tête placée sur le côté.',
-    goal: 'Arrêter l’attaquant en toute sécurité sans jamais intervenir au-dessus des hanches.',
+    theme: 'Tag sans contact & Continuité',
+    title: 'Arrêt défensif sécurisé en Rugby Tag : arrachage du ruban sans contact',
+    objective: 'Stopper l’avancée du porteur par l’arrachage net du ruban tag sans choc ni prise corporelle.',
+    goal: 'Arrêter l’attaquant en toute sécurité en ciblant exclusivement les rubans à la taille.',
     executionAndConditions:
-      'Trois couloirs de 10 × 6 m équipés de ceintures tag (ou jeu au toucher bassin à 2 mains sur sol dur), 4 joueurs par couloir et 1 ballon. Le défenseur avance en face du porteur marchant puis trottant, fléchit les genoux et réalise soit l’arrachage net des deux rubans tag, soit un ceinturage bas sans projection (sur gazon).',
+      'Trois couloirs de 10 × 6 m équipés de ceintures tag (ou jeu au toucher bassin à 2 mains sur tout sol), 4 joueurs par couloir et 1 ballon. Le défenseur avance face au porteur marchant puis trottant, fléchit les genoux et réalise l’arrachage net du ruban tag à la ceinture sans jamais saisir le corps ni pousser.',
     instructions: [
-      'Fléchir les jambes pour descendre à hauteur du bassin du porteur (« épaule aux hanches, tête sur le côté »).',
-      'Sur sol dur, arracher fermement le ruban tag et crier « Tag ! » en levant la main.'
+      'Fléchir les jambes pour descendre les appuis à hauteur de la ceinture du porteur et cadrer devant lui.',
+      'Arracher fermement un ruban tag, crier « Tag ! » en levant la main et le restituer après la passe.'
     ],
     variables: {
       simplify: 'Porteur progresse à vitesse de marche/trot léger sur trajectoire prévisible.',
-      complexify: 'Porteur libre de changer de direction à vitesse modérée dans le couloir.'
+      complexify: 'Porteur libre de feinter et changer de direction à vitesse modérée dans le couloir.'
     },
     realizationCriteria: [
-      'Dos plat, regard devant soi, jamais la tête devant les genoux du porteur.',
-      'Engagement contrôlé sans geste dangereux autour du cou.'
+      'Appuis bas, buste équilibré, intervention ciblant uniquement la ceinture tag latérale.',
+      'Arrêt sans choc corporel, sans tirer le maillot ni accrocher les bras.'
     ],
     successCriteria: [
-      '100 % des interventions sous la ligne de taille.',
-      'Zéro choc brutal ni faute haute.'
+      'Au moins 4 arrêts sur 5 obtenus par arrachage net du ruban tag (ou toucher 2 mains à la taille).',
+      'Zéro plaquage, zéro ceinturage et zéro chute dangereuse.'
     ],
     differentiation: {
-      beginner: 'Double toucher 2 mains à la taille.',
-      intermediate: 'Arrachage de tag en déplacement réel.',
-      advanced: 'Sur herbe uniquement : ceinturage aux hanches avec contrôle de descente au sol.'
+      beginner: 'Double toucher 2 mains à la taille à allure modérée.',
+      intermediate: 'Arrachage net du ruban tag sur duel 1c1 dans le couloir.',
+      advanced: 'Arrachage de ruban sur porteur lancé suivi d’un replacement immédiat à 3 m.'
     },
     commonErrors: [
-      { error: 'Sauter bras tendus vers les épaules ou le cou.', remediation: 'Fixer la ceinture tag comme unique cible visuelle.' },
-      { error: 'Se pencher dos rond jambes tendues.', remediation: 'Descendre les fesses avant d’avancer les mains.' }
+      { error: 'Sauter bras tendus vers les épaules ou saisir le maillot.', remediation: 'Fixer la ceinture tag comme unique cible visuelle et rester à distance de bras.' },
+      { error: 'Se pencher dos rond jambes tendues.', remediation: 'Descendre le centre de gravité avant d’avancer la main vers le ruban.' }
     ],
-    evaluationAndSafety: 'Règle absolue : sur bitume/goudron, rugby tag uniquement ; zéro plaquage au sol.',
+    evaluationAndSafety: 'Règle absolue EPS scolaire : Rugby Tag sans plaquage ni ceinturage sur toute surface.',
     diagram: {
       court: 'rugby',
       caption: 'Intervention défensive basse sécurisée (bassin/rubans tag) en 1c1',
@@ -1724,7 +1724,7 @@ export const RUGBY_SITUATIONS: SituationSheet[] = [
     id: 'rg-12',
     chapterId: 'rugby',
     number: 12,
-    theme: 'Plaquage/Tag & Continuité',
+    theme: 'Tag sans contact & Continuité',
     title: 'Défense en rideau aligné (« monter ensemble »)',
     objective: 'Défendre collectivement sur une même ligne sans laisser de porte ouverte entre deux partenaires.',
     goal: 'Empêcher une équipe de 4 attaquants de franchir la ligne médiane en avançant ensemble.',
@@ -1781,7 +1781,7 @@ export const RUGBY_SITUATIONS: SituationSheet[] = [
     id: 'rg-13',
     chapterId: 'rugby',
     number: 13,
-    theme: 'Plaquage/Tag & Continuité',
+    theme: 'Tag sans contact & Continuité',
     title: 'Continuité après tag : jeu debout à 1 passe immédiate',
     objective: 'Maintenir la vitesse offensive après arrêt en enchaînant passe rapide et remise en jeu.',
     goal: 'Réduire à zéro les temps morts après chaque tag défensif.',
@@ -1835,7 +1835,7 @@ export const RUGBY_SITUATIONS: SituationSheet[] = [
     id: 'rg-14',
     chapterId: 'rugby',
     number: 14,
-    theme: 'Plaquage/Tag & Continuité',
+    theme: 'Tag sans contact & Continuité',
     title: 'Transition éclair : contre-attaque sur ballon récupéré',
     objective: 'Exploiter immédiatement une faute adverse ou une interception pour attaquer l’en-but opposé.',
     goal: 'Marquer dans les 6 secondes suivant la récupération avant que la défense ne se réorganise.',
@@ -1889,7 +1889,7 @@ export const RUGBY_SITUATIONS: SituationSheet[] = [
     id: 'rg-15',
     chapterId: 'rugby',
     number: 15,
-    theme: 'Plaquage/Tag & Continuité',
+    theme: 'Tag sans contact & Continuité',
     title: 'Défense inversée : harcèlement sur 3 passes',
     objective: 'Développer l’agressivité positive de la montée défensive et l’entraide entre défenseurs.',
     goal: 'Empêcher l’attaque d’atteindre la ligne des 5 m en 3 tentatives de tag.',
@@ -2129,7 +2129,7 @@ export const RUGBY_SITUATIONS: SituationSheet[] = [
       'Liaison directe entre le réceptionneur de touche et l’ouverture.'
     ],
     successCriteria: [
-      '100 % des remises en jeu conservées par l’équipe lanceuse.',
+      'Au moins 4 remises en jeu sur 5 conservées par l’équipe lanceuse.',
       'Gain de terrain systématique dès la première passe.'
     ],
     differentiation: {
@@ -2198,7 +2198,7 @@ export const RUGBY_SITUATIONS: SituationSheet[] = [
       { error: 'Contestation des tags ou hors-jeux.', remediation: 'Seul l’arbitre central siffle ; respect immédiat de sa décision.' },
       { error: 'Fatigue entraînant des passes négligées.', remediation: 'Rotations fluides toutes les 4 minutes.' }
     ],
-    evaluationAndSafety: 'Évaluation sur grille 1 ligne (Passe / Plaquage-Tag / Soutien / Continuité) ; sécurité maximale sans choc.',
+    evaluationAndSafety: 'Évaluation sur grille 1 ligne (Passe / Tag sans contact / Soutien / Continuité) ; sécurité maximale sans choc.',
     diagram: {
       court: 'rugby',
       caption: 'Situation de référence 7c7 Rugby Tag : déploiement et défense alignée',
@@ -2232,9 +2232,9 @@ export const BADMINTON_SITUATIONS: SituationSheet[] = [
     objective: 'Maîtriser le service court rasant au-dessus du filet en prise revers pour neutraliser l’adversaire.',
     goal: 'Placer 8 services sur 10 dans le tapis cible juste derrière la ligne de service court.',
     executionAndConditions:
-      'Quatre terrains réglementaires (13,4 × 6,1 m), 2 joueurs et 5 volants par terrain ; 1 tapis ou cerceau posé en coin avant-intérieur du carré de service opposé. Le serveur en position pied droit devant (droitier) effectue 10 services de revers en visant la zone cible puis inverse avec le partenaire.',
+      'Quatre terrains réglementaires (13,40 × 5,18 m utiles en simple, ou 6,10 m en largeur totale de double), 2 joueurs et 5 volants par terrain ; 1 tapis ou cerceau posé en coin avant-intérieur du carré de service opposé. Le serveur en position pied droit devant (droitier) effectue 10 services de revers en visant la zone cible puis inverse avec le partenaire.',
     instructions: [
-      'Tenir la raquette en prise revers (pouce sur le plat du manche), volant présenté par la jupe sous la taille.',
+      'Tenir la raquette en prise revers (pouce sur le plat du manche), volant présenté par la jupe avec frappe entièrement sous la hauteur réglementaire BWF de 1,15 m depuis le sol (repère côtes flottantes en initiation).',
       'Pousser doucement avec le pouce et l’avant-bras pour que le volant frôle la bande du filet.'
     ],
     variables: {
@@ -2242,21 +2242,21 @@ export const BADMINTON_SITUATIONS: SituationSheet[] = [
       complexify: 'Placer un partenaire en réception qui attaque tout service dépassant 30 cm au-dessus du filet.'
     },
     realizationCriteria: [
-      'Point d’impact strictement sous le niveau de la taille, tête de raquette orientée vers le bas.',
+      'Point d’impact strictement sous la hauteur réglementaire (≤ 1,15 m depuis le sol), tête de raquette orientée vers le bas.',
       'Trajectoire rasante atteignant son sommet avant ou au-dessus du filet.'
     ],
     successCriteria: [
-      '8 services réglementaires sur 10 dans le carré diagonal.',
+      '8 services réglementaires sur 10 dans le carré diagonal (couloirs latéraux de double exclus en simple).',
       'Au moins 5 sur 10 dans la zone cible courte.'
     ],
     differentiation: {
-      beginner: 'Service coup droit simple en poussée douce.',
-      intermediate: 'Service court de revers sur cible fixe.',
-      advanced: 'Alternance secrète entre service court rasant et flick-serve (service long rapide).'
+      beginner: 'Service coup droit simple en poussée douce sous la taille.',
+      intermediate: 'Service court de revers sur cible fixe sous 1,15 m.',
+      advanced: 'Alternance secrète entre service court rasant et flick-serve (service long rapide en simple 5,18 m).'
     },
     commonErrors: [
       { error: 'Volant qui monte trop haut en cloche (facile à attaquer).', remediation: 'Tendre une ficelle à 30 cm au-dessus du filet et exiger de passer en dessous.' },
-      { error: 'Frappe au-dessus du nombril (faute).', remediation: 'Tenir le volant bas devant le bassin avant le lâcher.' }
+      { error: 'Frappe au-dessus de la limite réglementaire (1,15 m / côtes).', remediation: 'Tenir le volant bas devant le bassin avant le lâcher avec contrôle visuel du partenaire.' }
     ],
     evaluationAndSafety: 'Attention au geste ample avec raquette près du visage du receveur ; un seul serveur actif par demi-terrain.',
     diagram: {
@@ -2330,7 +2330,7 @@ export const BADMINTON_SITUATIONS: SituationSheet[] = [
     chapterId: 'badminton',
     number: 3,
     theme: 'Service & Retour',
-    title: 'Retour agressif de service court (Rush au filet)',
+    title: 'Retour agressif de service court (Attaque rapide au filet)',
     objective: 'Prendre le volant très haut et tôt dès la ligne de service court pour prendre l’initiative de l’échange.',
     goal: 'Attaquer au filet ou pousser vite au fond sur 4 services courts sur 5.',
     executionAndConditions:
@@ -2353,7 +2353,7 @@ export const BADMINTON_SITUATIONS: SituationSheet[] = [
     ],
     differentiation: {
       beginner: 'Retour en contre-amorti simple au filet.',
-      intermediate: 'Choix tactique : push rapide vers les coins fond ou rush au filet.',
+      intermediate: 'Choix tactique : poussée tendue vers les coins fond ou attaque rapide au filet.',
       advanced: 'Lancement complet de l’échange jusqu’à la fin du point.'
     },
     commonErrors: [
@@ -2437,7 +2437,7 @@ export const BADMINTON_SITUATIONS: SituationSheet[] = [
     objective: 'Gérer la coordination à deux partenaires lors du service et de l’entrée dans l’échange.',
     goal: 'Enchaîner service court du joueur avant et prise d’attaque du partenaire arrière.',
     executionAndConditions:
-      'Terrains complets de double (toute largeur 6,1 m utilisée), 4 joueurs par terrain (2 vs 2) et 2 volants. Chaque paire joue des manches de 11 points en double : le serveur sert court puis couvre le filet tandis que son partenaire arrière attaque tout renvoi haut adversaire.',
+      'Terrains complets de double (13,40 × 6,10 m toute largeur utilisée), 4 joueurs par terrain (2 vs 2) et 2 volants. Chaque paire joue des manches de 11 points en double : le serveur sert court puis couvre le filet tandis que son partenaire arrière attaque tout renvoi haut adverse.',
     instructions: [
       'En double, privilégier le service court de revers pour garder l’attaque.',
       'Le partenaire du serveur se place juste derrière lui au centre prêt à attaquer.'

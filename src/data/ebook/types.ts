@@ -51,12 +51,53 @@ export interface DiagramZone {
   tone?: 'blue' | 'amber' | 'rose' | 'emerald';
 }
 
-export interface DiagramSpec {
-  court: CourtType;
-  caption: string;
+export interface DiagramStep {
+  stepNumber: 1 | 2 | 3;
+  title: string;
+  summary: string;
   actors: DiagramActor[];
   arrows: DiagramArrow[];
   zones?: DiagramZone[];
+}
+
+export interface DiagramSpec {
+  court: CourtType;
+  caption: string;
+  dimensionsLabel?: string;
+  actors: DiagramActor[];
+  arrows: DiagramArrow[];
+  zones?: DiagramZone[];
+  steps?: [DiagramStep, DiagramStep, DiagramStep];
+}
+
+export interface SituationTiming {
+  totalDuration: string;
+  workPerPass: string;
+  repsOrSeries: string;
+  recovery: string;
+  rotations: string;
+  explanationTime: string;
+  observationFocus: string;
+}
+
+export interface SituationQuickMarkers {
+  duration: string;
+  equipment: string;
+  level: string;
+  safetyCue: string;
+}
+
+export interface ArabicSituationExplanation {
+  titleAr: string;
+  themeAr: string;
+  objectiveAr: string;
+  goalAr: string;
+  setupAr: string;
+  stepsNarrativeAr: [string, string, string];
+  instructionsAr: string[];
+  adaptationAr: string;
+  safetyAr: string;
+  stepLabelsAr: [string, string, string];
 }
 
 export interface SituationSheet {
@@ -85,13 +126,45 @@ export interface SituationSheet {
     remediation: string;
   }[];
   evaluationAndSafety: string;
+  timing?: SituationTiming;
+  quickMarkers?: SituationQuickMarkers;
+  equipmentAdaptation?: string;
+  progression?: {
+    prevCode?: string;
+    nextCode?: string;
+    cycleSession?: string;
+  };
+  arabic?: ArabicSituationExplanation;
   diagram: DiagramSpec;
+}
+
+export interface ResolvedSituationSheet extends SituationSheet {
+  timing: SituationTiming;
+  quickMarkers: SituationQuickMarkers;
+  equipmentAdaptation: string;
+  progression: {
+    prevCode?: string;
+    nextCode?: string;
+    cycleSession?: string;
+  };
+  arabic?: ArabicSituationExplanation;
+  diagram: DiagramSpec & {
+    dimensionsLabel: string;
+    steps: [DiagramStep, DiagramStep, DiagramStep];
+  };
 }
 
 export interface EvaluationCriterionObs {
   name: string;
   positive: string;
   negative: string;
+}
+
+export interface CycleSessionPlanItem {
+  session: number;
+  focus: string;
+  sheets?: string[];
+  phase?: 'Diagnostic' | 'Apprentissage' | 'Régulation' | 'Évaluation';
 }
 
 export interface EbookChapterMeta {
@@ -103,15 +176,17 @@ export interface EbookChapterMeta {
   themes: [string, string, string, string];
   qrUrl: string;
   qrLabel: string;
+  shortUrl?: string;
   overview: {
     rules: string[];
     dimensions: string;
     warmups: string[];
-    cyclePlan: { session: number; focus: string }[];
+    cyclePlan: CycleSessionPlanItem[];
   };
   evaluationGrid: {
     perfLabel: string;
     procLabel: string;
+    criteriaSummary?: string;
     criteria: [EvaluationCriterionObs, EvaluationCriterionObs, EvaluationCriterionObs, EvaluationCriterionObs];
   };
   securityAndInclusion: {
@@ -123,5 +198,5 @@ export interface EbookChapterMeta {
 }
 
 export interface EbookChapter extends EbookChapterMeta {
-  situations: SituationSheet[];
+  situations: ResolvedSituationSheet[];
 }

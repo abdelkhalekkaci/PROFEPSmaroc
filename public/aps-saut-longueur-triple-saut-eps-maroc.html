@@ -68,27 +68,7 @@
     <script src="profeps-cmp.js" defer></script>
     <link rel="stylesheet" href="/css/profeps-unifier.min.css?v=20261101">
 
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebPage",
-      "name": "Silo Saut en Longueur & Triple Saut en EPS au Maroc : Studio 24 Cycles & 240 Fiches (1AC à 2Bac), Calculateur d'Élan & Ratio 35-30-35%, ATD, Barèmes & Règlement World Athletics",
-      "description": "Portail didactique et pédagogique complet du Saut en Longueur et du Triple Saut en EPS au Maroc conforme aux OP 2009 (Collège) et OP 2007 (Lycée) et aux Règles Techniques 29-30 World Athletics : studio interactif 1AC à 2Bac × 4 niveaux avec aperçu A4 et téléchargement Word/PDF, calculateur d'élan et de triple bond intégré, ATD complet et barèmes officiels.",
-      "url": "https://profeps.ma/aps-saut-longueur-triple-saut-eps-maroc.html",
-      "inLanguage": "fr-MA",
-      "author": {
-        "@type": "Person",
-        "name": "Abdelkhalek ELBOUDANI",
-        "jobTitle": "Professeur d'Éducation Physique et Sportive (EPS)",
-        "url": "https://profeps.ma/a-propos.html"
-      },
-      "publisher": {
-        "@type": "EducationalOrganization",
-        "name": "ProfEPS Maroc",
-        "url": "https://profeps.ma/"
-      }
-    }
-    </script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Silo Saut en Longueur & Triple Saut en EPS au Maroc : Studio 24 Cycles & 240 Fiches (1AC à 2Bac), Calculateur d'Élan & Ratio 35-30-35%, ATD, Barèmes & Règlement World Athletics", "description": "Portail didactique et pédagogique complet du Saut en Longueur et du Triple Saut en EPS au Maroc conforme aux OP 2009 (Collège) et OP 2007 (Lycée) et aux Règles Techniques 29-30 World Athletics : studio interactif 1AC à 2Bac × 4 niveaux avec aperçu A4 et téléchargement Word/PDF, calculateur d'élan et de triple bond intégré, ATD complet et barèmes officiels.", "url": "https://profeps.ma/aps-saut-longueur-triple-saut-eps-maroc.html", "inLanguage": "fr-MA", "author": {"@type": "Person", "name": "Abdelkhalek ELBOUDANI", "jobTitle": "Professeur d'Éducation Physique et Sportive (EPS)", "url": "https://profeps.ma/a-propos.html", "@id": "https://profeps.ma/a-propos.html#author"}, "publisher": {"@type": "EducationalOrganization", "@id": "https://profeps.ma/#organization", "name": "ProfEPS Maroc", "url": "https://profeps.ma/", "logo": {"@type": "ImageObject", "url": "https://profeps.ma/images/prof_eps.png"}}}</script>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -1468,11 +1448,23 @@
 
   // Real-time Dark Mode Contrast Guard & Persistence
   (function() {
+    var profepsCanvasCtx = null;
     function parseRgb(str) {
-      if (!str) return null;
+      if (!str || str === 'transparent' || str === 'none') return null;
       var m = str.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*([\d.]+))?\s*\)/i);
-      if (!m) return null;
-      return { r: +m[1], g: +m[2], b: +m[3], a: m[4] !== undefined ? +m[4] : 1 };
+      if (m) return { r: +m[1], g: +m[2], b: +m[3], a: m[4] !== undefined ? +m[4] : 1 };
+      try {
+        if (!profepsCanvasCtx) {
+          var cv = document.createElement('canvas'); cv.width = 1; cv.height = 1;
+          profepsCanvasCtx = cv.getContext('2d', { willReadFrequently: true });
+        }
+        profepsCanvasCtx.clearRect(0, 0, 1, 1);
+        profepsCanvasCtx.fillStyle = str;
+        profepsCanvasCtx.fillRect(0, 0, 1, 1);
+        var px = profepsCanvasCtx.getImageData(0, 0, 1, 1).data;
+        if (px[3] === 0) return null;
+        return { r: px[0], g: px[1], b: px[2], a: px[3] / 255 };
+      } catch (e) { return null; }
     }
     function relLum(rgb) {
       var sRGB = [rgb.r / 255, rgb.g / 255, rgb.b / 255].map(function(c) {
@@ -1515,6 +1507,7 @@
         if (!el || !el.tagName) continue;
         var tag = el.tagName;
         if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'SVG' || tag === 'PATH' || tag === 'CIRCLE' || tag === 'LINE' || tag === 'RECT') continue;
+        if (el.closest && el.closest('.bg-amber-400, .bg-yellow-400, .practice-pill.active, [style*="#FFB300" i]')) continue;
         var cs = window.getComputedStyle(el);
         var fg = parseRgb(cs.color);
         if (!fg) continue;
@@ -1685,16 +1678,6 @@
     </header>
 
     <main class="silo-main">
-        <div id="profeps-cycle-tool-funnel" style="background:linear-gradient(135deg,#eef2ff 0%,#f0fdf4 100%);border:2px solid #3347D6;border-radius:16px;padding:1.15rem 1.4rem;margin:0 0 1.4rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;">
-          <div style="flex:1 1 360px;">
-            <strong style="display:block;font-size:1.02rem;color:#0f172a;margin-bottom:0.2rem;">⚡ Projet de Cycle Saut en Longueur Collège (1AC, 2AC, 3AC) — Étalonnage &amp; Fiches PDF</strong>
-            <span style="font-size:0.86rem;color:#334155;">Situations d'apprentissage de l'impulsion, étalonnage d'élan et grilles d'observation /20 exportables en Word/PDF.</span>
-          </div>
-          <div style="display:flex;flex-wrap:wrap;gap:0.55rem;">
-            <a href="/generateur.html#aps=Saut%20en%20longueur&tab=projet" style="padding:0.6rem 1.05rem;background:#3347D6;color:#ffffff;font-weight:800;font-size:0.84rem;border-radius:10px;text-decoration:none;">⚡ Générateur Cycles &amp; Fiches PDF →</a>
-            <a href="/calculateur-note-eps-maroc.html#aps=Saut%20en%20longueur" style="padding:0.6rem 1.05rem;background:#065E77;color:#ffffff;font-weight:800;font-size:0.84rem;border-radius:10px;text-decoration:none;">📊 Calculateur Note /20 &amp; Grille →</a>
-          </div>
-        </div>
         <!-- ================================================================== -->
         <!-- VOLET 1 : STUDIO INTERACTIF CYCLES & FICHES LONGUEUR & TRIPLE SAUT -->
         <!-- ================================================================== -->
@@ -2055,7 +2038,7 @@
 
                 <div class="a4-viewer-outer" style="max-height:none;">
                     <div id="gridPreviewContainer" class="a4-sheet">
-<div class="a4-header-banner"><div class="a4-header-top"><span>Royaume du Maroc · MENPS · EPS</span><span>Fiche Officielle de Concours (3 Essais) — Saut en Longueur &amp; Triple Saut</span></div><div class="a4-doc-title">FEUILLE DE CONCOURS SAUT EN LONGUEUR / TRIPLE SAUT (3 ESSAIS) &amp; PRÉCISION D'ÉTALONNAGE</div><div style="font-size:0.8rem;font-weight:700;color:#334155;">Classe : .................... · Épreuve : ☐ Saut en Longueur ☐ Triple Saut (Planche : .... m) · Date : ....../....../202..</div></div><table class="a4-table"><thead><tr><th style="width:4%;">N°</th><th style="width:19%;">Nom &amp; Prénom du Sauteur</th><th style="width:5%;">Sexe</th><th style="width:13%;">Marque d'Élan Étalonnée</th><th style="width:9%;">Essai 1 (m)</th><th style="width:9%;">Essai 2 (m)</th><th style="width:9%;">Essai 3 (m)</th><th style="width:10%;">Meilleur Saut Retenu</th><th style="width:12%;">Zone d'Impulsion</th><th style="width:9%;">Ramené &amp; Sortie Avant ?</th><th style="width:7%;">Note /20</th></tr></thead><tbody><tr><td style="text-align:center;font-weight:700;">1</td><td></td><td style="text-align:center;">G / F</td><td style="text-align:center;">...... m (.... foulées)</td><td></td><td></td><td></td><td style="background:#f8fafc;font-weight:800;"></td><td style="text-align:center;">☐ Sur la planche ☐ Avant la planche</td><td style="text-align:center;">☐ Oui ☐ Non</td><td></td></tr><tr><td style="text-align:center;font-weight:700;">2</td><td></td><td style="text-align:center;">G / F</td><td style="text-align:center;">...... m (.... foulées)</td><td></td><td></td><td></td><td style="background:#f8fafc;font-weight:800;"></td><td style="text-align:center;">☐ Sur la planche ☐ Avant la planche</td><td style="text-align:center;">☐ Oui ☐ Non</td><td></td></tr><tr><td style="text-align:center;font-weight:700;">3</td><td></td><td style="text-align:center;">G / F</td><td style="text-align:center;">...... m (.... foulées)</td><td></td><td></td><td></td><td style="background:#f8fafc;font-weight:800;"></td><td style="text-align:center;">☐ Sur la planche ☐ Avant la planche</td><td style="text-align:center;">☐ Oui ☐ Non</td><td></td></tr><tr><td style="text-align:center;font-weight:700;">4</td><td></td><td style="text-align:center;">G / F</td><td style="text-align:center;">...... m (.... foulées)</td><td></td><td></td><td></td><td style="background:#f8fafc;font-weight:800;"></td><td style="text-align:center;">☐ Sur la planche ☐ Avant la planche</td><td style="text-align:center;">☐ Oui ☐ Non</td><td></td></tr><tr><td style="text-align:center;font-weight:700;">5</td><td></td><td style="text-align:center;">G / F</td><td style="text-align:center;">...... m (.... foulées)</td><td></td><td></td><td></td><td style="background:#f8fafc;font-weight:800;"></td><td style="text-align:center;">☐ Sur la planche ☐ Avant la planche</td><td style="text-align:center;">☐ Oui ☐ Non</td><td></td></tr><tr><td style="text-align:center;font-weight:700;">6</td><td></td><td style="text-align:center;">G / F</td><td style="text-align:center;">...... m (.... foulées)</td><td></td><td></td><td></td><td style="background:#f8fafc;font-weight:800;"></td><td style="text-align:center;">☐ Sur la planche ☐ Avant la planche</td><td style="text-align:center;">☐ Oui ☐ Non</td><td></td></tr><tr><td style="text-align:center;font-weight:700;">7</td><td></td><td style="text-align:center;">G / F</td><td style="text-align:center;">...... m (.... foulées)</td><td></td><td></td><td></td><td style="background:#f8fafc;font-weight:800;"></td><td style="text-align:center;">☐ Sur la planche ☐ Avant la planche</td><td style="text-align:center;">☐ Oui ☐ Non</td><td></td></tr><tr><td style="text-align:center;font-weight:700;">8</td><td></td><td style="text-align:center;">G / F</td><td style="text-align:center;">...... m (.... foulées)</td><td></td><td></td><td></td><td style="background:#f8fafc;font-weight:800;"></td><td style="text-align:center;">☐ Sur la planche ☐ Avant la planche</td><td style="text-align:center;">☐ Oui ☐ Non</td><td></td></tr><tr><td style="text-align:center;font-weight:700;">9</td><td></td><td style="text-align:center;">G / F</td><td style="text-align:center;">...... m (.... foulées)</td><td></td><td></td><td></td><td style="background:#f8fafc;font-weight:800;"></td><td style="text-align:center;">☐ Sur la planche ☐ Avant la planche</td><td style="text-align:center;">☐ Oui ☐ Non</td><td></td></tr><tr><td style="text-align:center;font-weight:700;">10</td><td></td><td style="text-align:center;">G / F</td><td style="text-align:center;">...... m (.... foulées)</td><td></td><td></td><td></td><td style="background:#f8fafc;font-weight:800;"></td><td style="text-align:center;">☐ Sur la planche ☐ Avant la planche</td><td style="text-align:center;">☐ Oui ☐ Non</td><td></td></tr><tr><td style="text-align:center;font-weight:700;">11</td><td></td><td style="text-align:center;">G / F</td><td style="text-align:center;">...... m (.... foulées)</td><td></td><td></td><td></td><td style="background:#f8fafc;font-weight:800;"></td><td style="text-align:center;">☐ Sur la planche ☐ Avant la planche</td><td style="text-align:center;">☐ Oui ☐ Non</td><td></td></tr><tr><td style="text-align:center;font-weight:700;">12</td><td></td><td style="text-align:center;">G / F</td><td style="text-align:center;">...... m (.... foulées)</td><td></td><td></td><td></td><td style="background:#f8fafc;font-weight:800;"></td><td style="text-align:center;">☐ Sur la planche ☐ Avant la planche</td><td style="text-align:center;">☐ Oui ☐ Non</td><td></td></tr></tbody></table><div class="a4-oti-box" style="margin-top:0.5rem;"><strong>Rappel réglementaire (RT 29 &amp; 30) :</strong> Le <strong>Zéro (0 cm)</strong> du décamètre est placé dans la fosse sur l'empreinte la plus proche de la planche (main, fesses ou talons) et la lecture se fait perpendiculairement sur la ligne d'appel au cm inférieur · Inscrire <strong>« X »</strong> si Essai Mordu (Drapeau Rouge).</div>
+<div class="a4-header-banner"><div class="a4-header-top"><span>Royaume du Maroc · MENPS · EPS</span><span>Fiche Officielle de Concours (3 Essais) — Saut en Longueur &amp; Triple Saut</span></div><div class="a4-doc-title">FEUILLE DE CONCOURS SAUT EN LONGUEUR / TRIPLE SAUT (3 ESSAIS) &amp; PRÉCISION D'ÉTALONNAGE</div><div style="font-size:0.8rem;font-weight:700;color:#334155;">Classe : .................... · Épreuve : ☐ Saut en Longueur ☐ Triple Saut (Planche : .... m) · Date : ....../....../202..</div></div><table class="a4-table"><thead><tr><th style="width:4%;">N°</th><th style="width:19%;">Nom &amp; Prénom du Sauteur</th><th style="width:5%;">Sexe</th><th style="width:13%;">Marque d'Élan Étalonnée</th><th style="width:9%;">Essai 1 (m)</th><th style="width:9%;">Essai 2 (m)</th><th style="width:9%;">Essai 3 (m)</th><th style="width:10%;">Meilleur Saut Retenu</th><th style="width:10%;">Perte Planche</th><th style="width:10%;">Ramené &amp; Sortie Avant ?</th><th style="width:7%;">Note /20</th></tr></thead><tbody><tr><td style="text-align:center;font-weight:700;">1</td><td></td><td style="text-align:center;">G / F</td><td style="text-align:center;">...... m (.... foulées)</td><td></td><td></td><td></td><td style="background:#f8fafc;font-weight:800;"></td><td style="text-align:center;">☐ &lt;10cm ☐ &gt;20cm</td><td style="text-align:center;">☐ Oui ☐ Non</td><td></td></tr><tr><td style="text-align:center;font-weight:700;">2</td><td></td><td style="text-align:center;">G / F</td><td style="text-align:center;">...... m (.... foulées)</td><td></td><td></td><td></td><td style="background:#f8fafc;font-weight:800;"></td><td style="text-align:center;">☐ &lt;10cm ☐ &gt;20cm</td><td style="text-align:center;">☐ Oui ☐ Non</td><td></td></tr><tr><td style="text-align:center;font-weight:700;">3</td><td></td><td style="text-align:center;">G / F</td><td style="text-align:center;">...... m (.... foulées)</td><td></td><td></td><td></td><td style="background:#f8fafc;font-weight:800;"></td><td style="text-align:center;">☐ &lt;10cm ☐ &gt;20cm</td><td style="text-align:center;">☐ Oui ☐ Non</td><td></td></tr><tr><td style="text-align:center;font-weight:700;">4</td><td></td><td style="text-align:center;">G / F</td><td style="text-align:center;">...... m (.... foulées)</td><td></td><td></td><td></td><td style="background:#f8fafc;font-weight:800;"></td><td style="text-align:center;">☐ &lt;10cm ☐ &gt;20cm</td><td style="text-align:center;">☐ Oui ☐ Non</td><td></td></tr><tr><td style="text-align:center;font-weight:700;">5</td><td></td><td style="text-align:center;">G / F</td><td style="text-align:center;">...... m (.... foulées)</td><td></td><td></td><td></td><td style="background:#f8fafc;font-weight:800;"></td><td style="text-align:center;">☐ &lt;10cm ☐ &gt;20cm</td><td style="text-align:center;">☐ Oui ☐ Non</td><td></td></tr><tr><td style="text-align:center;font-weight:700;">6</td><td></td><td style="text-align:center;">G / F</td><td style="text-align:center;">...... m (.... foulées)</td><td></td><td></td><td></td><td style="background:#f8fafc;font-weight:800;"></td><td style="text-align:center;">☐ &lt;10cm ☐ &gt;20cm</td><td style="text-align:center;">☐ Oui ☐ Non</td><td></td></tr><tr><td style="text-align:center;font-weight:700;">7</td><td></td><td style="text-align:center;">G / F</td><td style="text-align:center;">...... m (.... foulées)</td><td></td><td></td><td></td><td style="background:#f8fafc;font-weight:800;"></td><td style="text-align:center;">☐ &lt;10cm ☐ &gt;20cm</td><td style="text-align:center;">☐ Oui ☐ Non</td><td></td></tr><tr><td style="text-align:center;font-weight:700;">8</td><td></td><td style="text-align:center;">G / F</td><td style="text-align:center;">...... m (.... foulées)</td><td></td><td></td><td></td><td style="background:#f8fafc;font-weight:800;"></td><td style="text-align:center;">☐ &lt;10cm ☐ &gt;20cm</td><td style="text-align:center;">☐ Oui ☐ Non</td><td></td></tr><tr><td style="text-align:center;font-weight:700;">9</td><td></td><td style="text-align:center;">G / F</td><td style="text-align:center;">...... m (.... foulées)</td><td></td><td></td><td></td><td style="background:#f8fafc;font-weight:800;"></td><td style="text-align:center;">☐ &lt;10cm ☐ &gt;20cm</td><td style="text-align:center;">☐ Oui ☐ Non</td><td></td></tr><tr><td style="text-align:center;font-weight:700;">10</td><td></td><td style="text-align:center;">G / F</td><td style="text-align:center;">...... m (.... foulées)</td><td></td><td></td><td></td><td style="background:#f8fafc;font-weight:800;"></td><td style="text-align:center;">☐ &lt;10cm ☐ &gt;20cm</td><td style="text-align:center;">☐ Oui ☐ Non</td><td></td></tr><tr><td style="text-align:center;font-weight:700;">11</td><td></td><td style="text-align:center;">G / F</td><td style="text-align:center;">...... m (.... foulées)</td><td></td><td></td><td></td><td style="background:#f8fafc;font-weight:800;"></td><td style="text-align:center;">☐ &lt;10cm ☐ &gt;20cm</td><td style="text-align:center;">☐ Oui ☐ Non</td><td></td></tr><tr><td style="text-align:center;font-weight:700;">12</td><td></td><td style="text-align:center;">G / F</td><td style="text-align:center;">...... m (.... foulées)</td><td></td><td></td><td></td><td style="background:#f8fafc;font-weight:800;"></td><td style="text-align:center;">☐ &lt;10cm ☐ &gt;20cm</td><td style="text-align:center;">☐ Oui ☐ Non</td><td></td></tr></tbody></table><div class="a4-oti-box" style="margin-top:0.5rem;"><strong>Rappel réglementaire (RT 29 &amp; 30) :</strong> Le <strong>Zéro (0 cm)</strong> du décamètre est placé dans la fosse sur l'empreinte la plus proche de la planche (main, fesses ou talons) et la lecture se fait perpendiculairement sur la ligne d'appel au cm inférieur · Inscrire <strong>« X »</strong> si Essai Mordu (Drapeau Rouge).</div>
 </div>
                 </div>
             </div>
@@ -2446,7 +2429,7 @@
 
         // Read URL parameter ?level= if provided
         try {
-            var params = new URLSearchParams(((((window.location.search || "").replace(/^\?/, "") + "&" + (window.location.hash || "").replace(/^#/, "")).replace(/^&+|&+$/g, ""))));
+            var params = new URLSearchParams(((window.location.search || "").replace(/^\?/, "") + "&" + (window.location.hash || "").replace(/^#/, "")).replace(/^&+|&+$/g, ""));
             var lvlParam = (params.get("level") || "").toUpperCase();
             if (SCHOOL_LEVELS[lvlParam]) {
                 currentState.level = lvlParam;
@@ -2864,7 +2847,7 @@
                         '<td style="text-align:center;">...... m (.... foulées)</td>' +
                         '<td></td><td></td><td></td>' +
                         '<td style="background:#f8fafc;font-weight:800;"></td>' +
-                        '<td style="text-align:center;">☐ Sur la planche ☐ Avant la planche</td>' +
+                        '<td style="text-align:center;">☐ &lt;10cm ☐ &gt;20cm</td>' +
                         '<td style="text-align:center;">☐ Oui ☐ Non</td>' +
                         '<td></td>' +
                         '</tr>';
@@ -2886,7 +2869,7 @@
                                 '<th style="width:9%;">Essai 2 (m)</th>' +
                                 '<th style="width:9%;">Essai 3 (m)</th>' +
                                 '<th style="width:10%;">Meilleur Saut Retenu</th>' +
-                                '<th style="width:12%;">Zone d\'Impulsion</th>' +
+                                '<th style="width:10%;">Perte Planche</th>' +
                                 '<th style="width:10%;">Ramené &amp; Sortie Avant ?</th>' +
                                 '<th style="width:7%;">Note /20</th>' +
                             '</tr>' +
@@ -3202,7 +3185,7 @@
             <li><a href="/orientations-pedagogiques-toutes-matieres.html">Toutes les OP (34 PDF)</a></li>
             <li><a href="/hub-aps-sports-eps-maroc.html">Hub des 13 Sports &amp; APS</a></li>
             <li><a href="/cycles-eps-maroc.html">Projets de Cycles EPS</a></li>
-            <li><a href="/generateur.html">Générateur de Séances (Word/PDF)</a></li>
+            <li><a href="/generateur.html">Générateur Cycles, Fiches &amp; Grilles</a></li>
             <li><a href="/concours-crmef-hub.html">Hub Concours CRMEF</a></li>
             <li><a href="/hub-outils-sport-performance.html">Hub Calculateurs Sport</a></li>
             <li><a href="/bibliotheque-numerique-eps.html">Grande Bibliothèque EPS</a></li>
@@ -3217,7 +3200,7 @@
             <li><a href="/orientations-pedagogiques-eps-2007-2009.html">OP EPS 2009 (Collège) &amp; 2007 (Lycée)</a></li>
             <li><a href="/calculateur-vma.html">Calculateur VMA &amp; Groupes</a></li>
             <li><a href="/calculateur-note-eps-maroc.html">Calculateur Notes EPS (/20)</a></li>
-            <li><a href="/evaluation-eps.html">Évaluation &amp; Barèmes EPS</a></li>
+            <li><a href="/evaluation-eps.html">Cadre Théorique Évaluation EPS</a></li>
             <li><a href="/aps-course-duree-demi-fond-eps-maroc.html">Silo Course en Durée (1000m/600m)</a></li>
             <li><a href="/aps-gymnastique-sol-eps-maroc.html">Silo Gymnastique au Sol (A–E)</a></li>
             <li><a href="/aps-handball-eps-maroc.html">Silo Sports Collectifs EPS</a></li>

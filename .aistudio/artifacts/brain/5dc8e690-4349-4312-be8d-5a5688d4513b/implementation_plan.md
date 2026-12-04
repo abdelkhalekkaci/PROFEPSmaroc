@@ -1,92 +1,171 @@
-# Refonte Éditoriale Marocaine, Illustrations SVG d'Arbitrage, Quotas ASS (65/20/5/10) & Redirections Anti-Redondance
+# Le Grand Guide EPS : 300 Situations d'Apprentissage
 
-Ce plan intègre vos précisions exactes sur la réglementation de l'Association Sportive Scolaire (ASS) au Maroc (**65 % ASS Établissement · 20 % Province · 5 % Région AREF · 10 % Fédération FRMSS**, et **Secrétaire Général + Trésorier obligatoirement professeurs d'EPS**), ainsi que les redirections anti-redondance, les schémas SVG d'arbitrage exportables en PDF, la correction des inversions OP 2007/2009 et le maillage interne complet.
+Plateforme complète de commercialisation, de lecture interactive et d'export PDF A4 imprimable pour le manuel pédagogique **« Le Grand Guide EPS : 300 Situations d'Apprentissage »** sur ProfEPS.ma — couvrant 15 chapitres (300 situations détaillées et schématisées en vue de dessus) destinés aux professeurs d'EPS et coachs sportifs, avec déverrouillage par code d'accès via Virement/CashPlus et WhatsApp.
 
 ---
 
-## User Review & Critical Decisions
+## Décisions Validées & Cadre du Projet
 
 > [!IMPORTANT]
-> **Décisions confirmées et règles officielles marocaines intégrées :**
+> Toutes les décisions structurantes ci-dessous intègrent vos réponses initiales ainsi que l'ensemble de vos précisions sur le titre, les grilles à ligne unique et l'architecture exacte des fiches A4.
 
-1. **Réalité Juridique, Financière & Statutaire de l'ASS au Maroc (`article-association-sportive.html` & `article-projet-annuel-ass.html`)** :
-   - **Cadre légal** : Dahir n° 1-58-376 du 15 novembre 1958 réglementant le droit d'association (modifié et complété par la loi 75-00), Loi 30-09 relative à l'Éducation Physique et aux Sports, Statut-type des ASS et circulaires conjointes MENPS / FRMSS.
-   - **Répartition annuelle officielle des fonds de l'ASS (100 % des quotes-parts nettes d'ASS)** :
-     - **65 % pour l'Association Sportive Scolaire de l'établissement (ASS locale)** : équipement sportif et pédagogique, déplacements des équipes de l'établissement, tournois inter-classes et animation sportive interne.
-     - **20 % pour la Section Provinciale FRMSS (Direction Provinciale / Délégation)** : organisation des compétitions scolaires provinciales (Cross-country, Sports Collectifs, Athlétisme).
-     - **5 % pour la Section Régionale FRMSS (Académie Régionale — AREF)** : organisation des championnats scolaires régionaux et inter-provinciaux.
-     - **10 % pour la Fédération Royale Marocaine du Sport Scolaire (FRMSS Nationale)** : organisation des championnats nationaux scolaires et activités fédérales.
-   - **Composition officielle du Bureau Exécutif de l'ASS** :
-     - **Président de droit** : Le Chef d'établissement (Directeur du Collège ou Proviseur du Lycée).
-     - **Secrétaire Général & Trésorier Général** : **Doivent obligatoirement être des professeurs d'EPS de l'établissement** (élus parmi les enseignants d'EPS lors de l'assemblée générale ; dans les établissements comptant un seul professeur d'EPS ou un effectif réduit, le même professeur d'EPS assure ces responsabilités clés), avec **double signature** (Président Chef d'établissement + Trésorier Professeur d'EPS) pour la gestion du compte bancaire/CCP de l'ASS.
-     - **Membres / Assesseurs** : Tous les professeurs d'EPS de l'établissement (membres de droit), **les représentants élus des élèves** des différents niveaux scolaires, et le représentant de l'Association des Parents et Tuteurs d'Élèves (APTE).
-
-2. **Zéro Redondance — Redirections SEO & Consolidation de Contenu** :
-   - `concours-eps-maroc.html` (doublon sans valeur ajoutée) $\rightarrow$ **Redirigé** vers **`article-concours.html`** (guide maître de préparation au concours EPS CRMEF, lié à `concours-crmef-hub.html`).
-   - `article-gestes-arbitres-volleyball.html` (1 169 impressions) & `article-arbitrage-volleyball.html` (95 impressions) $\rightarrow$ **Redirigés** vers **`reglement-volleyball-fivb-gestes-arbitrage-eps.html`**, enrichi avec les **Signaux Officiels FIVB illustrés en SVG + PDF imprimable**.
-   - `article-séance.html` & `article-seance.html` (85 impressions) $\rightarrow$ **Redirigés** vers **`article-structure-seance.html`**, enrichi avec la méthodologie complète et le modèle A4 téléchargeable.
-
-3. **Illustrations SVG des Gestes d'Arbitrage + Export PDF Illustré (`article-gestes-arbitres-basketball.html` & `reglement-volleyball-fivb-gestes-arbitrage-eps.html`)** :
-   - Création de **schémas vectoriels SVG clairs, contrastés et légendés** illustrant chaque geste d'arbitre (FIBA Basketball & FIVB Volleyball) + bouton **« 🖨️ Télécharger / Imprimer la Planche PDF A4 avec Schémas SVG »**.
-
-4. **Correction Globale des Inversions OP 2007 (Lycée) / OP 2009 (Collège)** :
-   - Rectification intégrale sur les 12 fichiers concernés afin que **OP Novembre 2007 = Lycée Qualifiant** et **OP Août 2009 = Collège** partout sur le site.
+- **Titre & Positionnement** : *Le Grand Guide EPS : 300 Situations d'Apprentissage* — conçu pour les enseignants d'EPS (collège et lycée, sans mention de niveau scolaire sur les fiches : classement par sport et par thème technique) et les coachs sportifs. Mention éditoriale : *« Fondé sur les OP 2007/2009 »*, sans logo ministériel.
+- **Tarif & Modèle Commercial** : Prix unique de **149 DH** avec offre de lancement à **99 DH** sur ProfEPS.ma. Licence d'utilisation étendue à l'établissement/équipe, sans échantillon newsletter gratuit, sans mises à jour gratuites et sans politique de remboursement.
+- **Paiement & Livraison (Maroc)** : Commande par **Virement bancaire / CashPlus + WhatsApp** avec génération d'un **code d'accès** délivré par l'administrateur pour déverrouiller la liseuse et exporter l'ebook en PDF A4.
+- **Couverture Complète (15 Chapitres · 300 Situations)** :
+  1. **Sports Collectifs (5)** : Handball, Basketball, Volleyball, Football, Rugby scolaire / Tag (20 situations chacun = 100).
+  2. **Raquettes & Gymnastique (2)** : Badminton, Gymnastique au sol (20 situations chacun = 40).
+  3. **Athlétisme (6 chapitres distincts)** : Course de vitesse, Course de relais, Course de durée, Saut en longueur, Saut en hauteur, Lancer de poids (20 situations chacun = 120).
+  4. **Sections Transversales (2)** : Préparation Physique Générale — PPG (circuits & parcours), Jeux ludiques & cohésion (20 situations chacun = 40).
+- **Grille d'Observation & d'Évaluation (Format 1 Ligne + Lien Calculateur)** :
+  - Chaque chapitre APS affiche une **grille d'observation à une seule ligne modèle** calquée sur le calculateur de note EPS de ProfEPS.ma (colonnes *Performance / Capacité Individuelle*, *4 Critères binaires du Processus / Capacité Collective* `✓ / ✗`, *Conceptuel*, *Comportemental* et *Total /20*), **sans aucune note figée (`1`, `2`, `1,5`, `6`, `7`)** afin d'être conforme à tous les niveaux scolaires.
+  - Un **lien direct (et QR code dans le PDF)** renvoie vers la page **`/calculateur-note-eps-maroc.html`** pour consulter les barèmes détaillés ou imprimer la grille complète de classe (35 élèves).
+- **Contenus Additionnels par APS** : Page d'ouverture par discipline (règles scolaires, dimensions officielles, échauffements spécifiques, cycle type de 12 séances, grille à 1 ligne + lien calculateur) + 1 page dédiée **Sécurité & Inclusion**.
 
 ---
 
-## 1. Overview & Core Concept
+## 1. Vue d'Ensemble & Concept Produit
 
-- **What It Does** : Consolide, corrige et enrichit les ~35 pages les plus populaires de ProfEPS.ma en supprimant toute redondance par des redirections propres, en injectant les données juridiques et budgétaires marocaines exactes (**ASS : 65 % Établissement / 20 % Province / 5 % Région AREF / 10 % FRMSS ; Trésorier et Secrétaire Général obligatoirement professeurs d'EPS** ; OP 2007/2009 ; Statut Unifié 2024), en illustrant les gestes d'arbitrage par des SVG nets exportables en PDF, et en harmonisant l'alignement UI et le maillage interne.
-- **Target Audience / Persona** : Professeurs d'EPS au Maroc (Secrétaires Généraux et Trésoriers d'ASS), candidats aux concours CRMEF et à l'Examen Professionnel (Échelle 11), inspecteurs pédagogiques et élèves-arbitres.
-- **Key Value** : Exactitude réglementaire marocaine à 100 %, simulateur automatique de répartition budgétaire ASS (`65% / 20% / 5% / 10%`), planches d'arbitrage illustrées en SVG téléchargeables en PDF, et maillage interne complet.
+### Ce que fait la plateforme
+L'application propose un espace complet sur ProfEPS.ma composé de trois volets unifiés :
+1. **Vitrine Commerciale & Commande Maroc** : Présentation éditoriale du guide *« Le Grand Guide EPS : 300 Situations d'Apprentissage »*, aperçu interactif d'une fiche A4 type, de la légende tactique commune et de la grille modèle à 1 ligne, tarification claire (99 DH lancement / 149 DH standard), tunnel de commande Virement / CashPlus pré-rempli vers WhatsApp, et module de saisie du code d'accès.
+2. **Liseuse Interactive & Studio PDF A4 Portrait** (déverrouillée par code d'accès) : Navigation instantanée par discipline et par thème technique, recherche par objectif, aperçu fidèle page par page au format **A4 portrait (1 situation = 1 page)**, légende commune, sommaire cliquable, index par thème, QR codes vers les outils gratuits de ProfEPS.ma et export **PDF vectoriel haute netteté**.
+3. **Espace Administrateur (Propriétaire)** : Interface protégée par Google Sign-In (restreinte à votre compte administrateur) permettant de créer, suivre et révoquer les codes d'accès délivrés après confirmation de paiement WhatsApp / CashPlus.
 
----
-
-## 2. User Experience & Visual Design
-
-- **Alignement strict des sections et du texte (UI Design)** :
-  - **Grille et Conteneurs unifiés** : Conteneurs centrés et parfaitement alignés (`max-width: 1140px`), cartes de même hauteur (`align-items: stretch` en CSS Grid), espacements verticaux constants et bordures fines (`1px solid #CBD5E1`).
-  - **Alignement typographique** : Titres `text-wrap: balance` alignés à gauche, paragraphes au rythme vertical régulier (`line-height: 1.7`), et tableaux responsives à chiffres tabulaires (`font-variant-numeric: tabular-nums`) sans débordement.
-  - **Planches SVG d'Arbitrage** : Grille visuelle de cartes illustrées où chaque carte affiche en haut un **diagramme SVG clair (silhouettes vectorielles des bras/mains, ballon, doigts et flèches de mouvement)**, au centre le numéro et l'intitulé officiel du signal (FIBA / FIVB), et en bas l'explication réglementaire et la sanction.
-- **Impression / Export PDF Illustré & Word** :
-  - Feuille de style `@media print` et générateur d'impression dédiés incluant directement les **illustrations SVG vectorielles** dans le PDF A4 téléchargeable.
+### Public Cible & Valeur Ajoutée
+- **Enseignants d'EPS & Stagiaires** : Fiches immédiatement imprimables et plastifiables pour le terrain, avec conditions de réalisation intégrées dans le déroulement, différenciation (Débutant / Intermédiaire / Avancé), erreurs fréquentes, remédiations et sécurité.
+- **Coachs Sportifs** : Classification par thème technique (passe, tir, démarquage, défense, conduite, impulsion, circuits PPG) exploitable en club comme en milieu scolaire.
 
 ---
 
-## 3. Key Product Decisions & Trade-Offs
+## 2. Expérience Utilisateur & Design Visuel
 
-- **Decision 1 : Simulateur Interactif de Répartition du Budget ASS (65 % / 20 % / 5 % / 10 %) + Générateur de PV & Projet Annuel**
-  - *Chosen Approach* : Intégrer dans `article-association-sportive.html` et `article-projet-annuel-ass.html` un **Calculateur Officiel des Quotes-Parts ASS** (saisie du nombre d'élèves inscrits et du montant de cotisation $\rightarrow$ calcul instantané de la part **65 % ASS Établissement**, **20 % Section Provinciale**, **5 % Section Régionale AREF** et **10 % FRMSS Nationale**) avec export direct du tableau financier et du PV du Bureau Exécutif (Président Chef d'établissement + Secrétaire Général Prof EPS + Trésorier Prof EPS) en Word/PDF.
-  - *Why* : C'est l'outil concret que chaque professeur d'EPS (Trésorier / Secrétaire Général de l'ASS) cherche chaque début d'année scolaire au Maroc, et c'est une question récurrente à l'Examen Professionnel et au concours CRMEF.
-- **Decision 2 : Diagrammes SVG intégrés directement dans le DOM (Inline SVG)**
-  - *Chosen Approach* : Dessiner chaque geste d'arbitre en SVG vectoriel inline pour le Basket-Ball (FIBA) et le Volley-Ball (FIVB).
-  - *Why* : Rendu ultra-net sur tous les écrans, chargement instantané et impression PDF vectorielle parfaite.
-- **Decision 3 : Maillage Interne Contextuel Systématique**
-  - *Chosen Approach* : Relier chaque article à ses outils correspondants (**Hub CRMEF `/concours-crmef-hub.html`**, **6 Tables de Marque `/table-de-marque-*.html`**, **Générateur `/generateur.html`**, **OP `/orientations-pedagogiques-eps-2007-2009.html`**, **13 Silos APS `/aps-*.html`** et **Calculateurs `/calculateur-note-eps-maroc.html` & `/calculateur-vma.html`**).
+### Parcours Utilisateur Clés
+1. **Découverte depuis ProfEPS.ma** : Un lien et une carte éditoriale dédiée sur l'accueil mènent vers la page du guide.
+2. **Consultation & Preuve Visuelle** : L'utilisateur découvre la couverture, le sommaire complet des 15 chapitres (300 situations), une fiche démonstrative A4 interactive avec son schéma tactique placé en bas de page, un aperçu de la grille à 1 ligne avec lien vers le calculateur de note, et la FAQ.
+3. **Commande (Virement / CashPlus + WhatsApp)** : L'acheteur saisit son nom et clique pour ouvrir WhatsApp avec un récapitulatif formaté et les coordonnées de règlement.
+4. **Déverrouillage & Export PDF** : L'acheteur saisit son **code d'accès** reçu sur WhatsApp pour débloquer l'ouvrage, parcourir les 300 fiches et imprimer/exporter un chapitre ciblé ou le manuel complet en PDF A4 portrait.
 
----
+### Identité Visuelle (Charte « Modern Atlas »)
+- **Direction Esthétique** : Éditoriale sportive, claire et rigoureuse, fidèle à l'identité visuelle existante de ProfEPS.ma — sans badges pilules superflus, sans bordures latérales épaisses, avec séparation par espaces blancs et filets fins.
+- **Palette & Contraste (60-30-10)** :
+  - *60 % Surface dominante* : Papier crème chaud (`#FBFAF7`) en mode clair / Bleu nuit profond (`#0B1226`) en mode sombre.
+  - *30 % Surfaces structurelles* : Blanc pur (`#FFFFFF`) ou bleu ardoise (`#131E3A`) avec bordures pierre (`#E4E2DA` / `#24304F`).
+  - *10 % Accents ciblés* : Bleu Majorelle (`#3347D6`) pour les titres d'action et tracés tactiques, Ambre (`#FFB300`) exclusivement pour les appels à l'action principaux et repères de légende.
+- **Typographie & Hiérarchie** : `Bricolage Grotesque` pour les titres éditoriaux, `Hanken Grotesk` pour le corps de fiche et les consignes, et `IBM Plex Mono` (`tabular-nums`) pour les codes d'accès, tarifs et métriques de réussite.
+- **Barre de Navigation (Contrat 3 Zones)** : Logo ProfEPS.ma · 4 liens concis sur une ligne (Programme, Aperçu A4, Tarifs & Paiement, Accès Membre) · Bouton d'action unique (« Débloquer l'ebook »).
 
-## 4. Technical Architecture & Data Strategy *(Technical Reference)*
-
-- **Architecture & Component Diagram** :
+### Gabarit Exact d'Une Fiche Situation (1 Page A4 Portrait)
+Conformément à vos consignes, la fiche supprime les champs *Durée*, *Effectif*, le bloc isolé *Matériel & Aménagement* et la ligne *Licencié à…* ; le déroulement intègre directement les conditions de réalisation, les consignes sont placées à côté des variables, et le schéma occupe toute la largeur en bas de fiche :
 
 ```
-┌──────────────────────────────────────────────────────────────────────────────┐
-│           CONSOLIDATION, REFONTE MAROCAINE & ILLUSTRATIONS SVG (GSC)         │
-└──────────────────────────────────────┬───────────────────────────────────────┘
-                                       │
-       ┌───────────────────────────────┼───────────────────────────────┐
-       ▼                               ▼                               ▼
-┌─────────────────────────────┐ ┌─────────────────────────────┐ ┌─────────────────────────────┐
-│ 1. REDIRECTIONS ANTI-DOUBLON│ │ 2. CONTENU MAROCAIN CERTIFIÉ│ │ 3. PLANCHES SVG & EXPORT PDF│
-│ • article-gestes-arbitres-  │ │ • Correction globale OP     │ │ • Gestes Basket FIBA :      │
-│   volleyball.html ──┐       │ │   2007 (Lycée) / OP 2009    │ │   Signaux SVG vectoriels    │
-│ • article-arbitrage-│       │ │   (Collège) sur 12 fichiers │ │   + Export PDF A4 illustré  │
-│   volleyball.html ──┼─►     │ │ • ASS Maroc : Dahir 1958,   │ │ • Gestes Volley FIVB :      │
-│   reglement-volleyball-fivb │ │   Loi 30-09, Quotas exacts  │ │   Signaux SVG vectoriels    │
-│ • article-séance.html ──►   │ │   65% ASS / 20% Province /  │ │   dans reglement-volleyball │
-│   article-structure-seance  │ │   5% Région / 10% FRMSS +   │ │   + Export PDF A4 illustré  │
-│ • concours-eps-maroc.html ─►│ │   Trésorier & SG = Profs EPS│ │ • Alignement UI Grid/Texte  │
-│   article-concours.html     │ │ • Examen Pro & CRMEF 2024   │ │   & Maillage interne dédié  │
-└─────────────────────────────┘ └─────────────────────────────┘ └─────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────┐
+│ [SPORT · THÈME TECHNIQUE]       FICHE N° 01/20         [QR code ProfEPS]│
+│ TITRE DE LA SITUATION                                                   │
+│ Objectif & Compétence visée : ...  ·  But : ...                         │
+├─────────────────────────────────────────────────────────────────────────┤
+│ DÉROULEMENT & CONDITIONS DE RÉALISATION                                 │
+│ • Espace, matériel, aménagement du terrain et composition des groupes   │
+│ • Dynamique d'action, rotations et déroulement étape par étape          │
+├───────────────────────────────────┬─────────────────────────────────────┤
+│ CONSIGNES DONNÉES À L'ÉLÈVE       │ VARIABLES D'ADAPTATION              │
+│ • 3 à 4 consignes courtes d'action│ • Simplifier (-) / Complexifier (+) │
+├───────────────────────────────────┼─────────────────────────────────────┤
+│ CRITÈRES DE RÉALISATION           │ CRITÈRES DE RÉUSSITE                │
+│ • Indicateurs gestuels/tactiques  │ • Seuils chiffrés observables       │
+├───────────────────────────────────┼─────────────────────────────────────┤
+│ DIFFÉRENCIATION (3 Niveaux)       │ ERREURS FRÉQUENTES & REMÉDIATIONS   │
+│ • Débutant / Intermédiaire / Av.  │ • Erreur observée → Correction      │
+├───────────────────────────────────┴─────────────────────────────────────┤
+│ ÉVALUATION & SÉCURITÉ (Observables d'évaluation + consignes de sécurité)│
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                         │
+│                   SCHÉMA TACTIQUE SVG (VUE DE DESSUS)                   │
+│       Attaquants (●) · Défenseurs (▲) · Plots (△) · Déplacement (──▶)   │
+│       Trajectoire ballon (- -▶) · Dribble (~~~▶) · Zones d'action       │
+│                                                                         │
+├─────────────────────────────────────────────────────────────────────────┤
+│ Fondé sur les OP 2007/2009 · ProfEPS.ma · Page XX                       │
+└─────────────────────────────────────────────────────────────────────────┘
 ```
+
+### Gabarit de Grille d'Observation & d'Évaluation (1 Ligne Modèle par APS)
+```
+┌─────────────────────────────────────────────────────────────────────────────────────┐
+│ GRILLE D'OBSERVATION & D'ÉVALUATION — [NOM DE L'APS] (Conforme tous niveaux)        │
+├────┬──────────────────┬─────────┬──────────────────────────────┬──────┬──────┬──────┤
+│ N° │ Nom & Prénom     │ Perf /  │ Processus / Collectif (___pt)│Conc. │Comp. │Total │
+│    │                  │ Indiv.  │ Crit.1│Crit.2│Crit.3│Crit.4  │(__pt)│(__pt)│ /20  │
+│    │                  │ (___pt) │ ✓ │ ✗ │ ✓ │ ✗│ ✓ │ ✗│ ✓ │ ✗  │      │      │      │
+├────┼──────────────────┼─────────┼───┼───┼──┼──┼──┼──┼──┼────┼──────┼──────┼──────┤
+│ 01 │ Élève exemple    │         │ ☐ │ ☐ │☐ │☐ │☐ │☐ │☐ │ ☐  │      │      │      │
+└────┴──────────────────┴─────────┴───┴───┴──┴──┴──┴──┴──┴────┴──────┴──────┴──────┘
+→ Pour consulter les barèmes ou imprimer la grille complète (35 élèves) :
+  profeps.ma/calculateur-note-eps-maroc.html [+ QR Code direct]
+```
+
+---
+
+## 3. Décisions Produit Clés & Compromis
+
+1. **Grille Modèle à 1 Ligne + Renvoi Calculateur de Note**
+   - *Choix retenu* : Chaque chapitre APS affiche uniquement 1 ligne d'exemple présentant les 4 critères binaires exacts du calculateur (`✓ / ✗`) sans aucune note figée (`1`, `2`, `1,5`, `6`, `7`), accompagnée d'un lien cliquable et d'un QR code vers `/calculateur-note-eps-maroc.html`.
+   - *Pourquoi* : Évite d'encombrer l'ebook de tableaux de 35 lignes vides et garantit une compatibilité totale avec tous les niveaux (1AC à 2Bac) tout en générant du trafic qualifié vers l'outil d'impression de classe du site.
+
+2. **Schéma Pleine Largeur en Bas de Fiche & Déroulement Unifié**
+   - *Choix retenu* : Regrouper espace, matériel, aménagement et composition des groupes directement dans le bloc *Déroulement*, juxtaposer *Consignes* et *Variables*, et réserver toute la largeur inférieure au schéma tactique SVG en vue de dessus.
+   - *Pourquoi* : Offre au schéma une lisibilité maximale à l'impression A4 et évite la répétition d'en-têtes de durée/effectif rigides, laissant au professeur la liberté d'adapter le temps à sa séance.
+
+3. **Export PDF Vectoriel Natif (Print-to-PDF A4 CSS) vs Rendu Canvas JS**
+   - *Choix retenu* : Mise en page CSS `@page { size: A4 portrait; }` avec sauts de page stricts (`break-after: page`), sommaire cliquable et QR codes SVG vectoriels.
+   - *Pourquoi* : Un ouvrage de plus de 330 pages avec 300 schémas sature la mémoire d'un export `html2canvas` côté navigateur ; le rendu vectoriel natif produit un PDF léger, net et cliquable.
+
+4. **Déverrouillage par Code d'Accès (Firestore) sans Compte Obligatoire pour l'Acheteur**
+   - *Choix retenu* : L'acheteur paie par Virement ou CashPlus via WhatsApp, reçoit son code d'accès personnel et le saisit pour débloquer l'ouvrage. L'administrateur gère les codes via Google Sign-In dans un panneau dédié.
+   - *Pourquoi* : Supprime toute friction d'inscription pour les enseignants au Maroc tout en protégeant l'accès au contenu.
+
+---
+
+## 4. Architecture Technique & Stratégie de Données *(Référence Technique)*
+
+### Diagramme d'Architecture
+```
+┌───────────────────────────────────────────────────────────────────────────┐
+│                         PROFEPS.MA (Port 3000)                            │
+│                                                                           │
+│  ┌──────────────────────────┐        ┌─────────────────────────────────┐  │
+│  │  Pages Statiques SEO     │  CTA   │ Application React Ebook (/ebook)│  │
+│  │  Accueil & Header Unifié │───────▶│  • Vitrine & Commande WhatsApp  │  │
+│  └──────────────────────────┘        │  • Déverrouillage Code d'Accès  │  │
+│                                      │  • Liseuse 15 Chapitres (300)   │  │
+│                                      │  • Grille 1 Ligne + Lien Notes  │  │
+│                                      │  • Moteur SVG Tactique (Bas)    │  │
+│                                      │  • Exporteur PDF A4 Portrait    │  │
+│                                      │  • Console Admin (Google Auth)  │  │
+│                                      └───────────────┬─────────────────┘  │
+└──────────────────────────────────────────────────────┼────────────────────┘
+                                                       │
+                    ┌──────────────────────────────────┴──────────────────┐
+                    ▼                                                     ▼
+┌─────────────────────────────────────────┐   ┌───────────────────────────────┐
+│   Données Pédagogiques Modulaires       │   │   Firebase Firestore & Auth   │
+│   • Légende & Métadonnées OP 2007/2009  │   │   • admins/{uid} (Lecture seule)│
+│   • 15 Modules Chapitres (20 fiches/APS)│   │   • ebook_access_codes/{code} │
+│   • Conditions de réalisation intégrées │   │   • ebook_orders/{orderId}    │
+│   • Pages Sécurité, Cycles & Grille 1L  │   │   • Collections existantes    │
+│   • Générateur SVG Terrains & QR Codes  │   │     préservées (témoignages…) │
+└─────────────────────────────────────────┘   └───────────────────────────────┘
+```
+
+### Modèle de Données & Sécurité Firestore
+- **Collections existantes préservées** : `testimonials`, `article_comments`, `admins` restent intactes dans le schéma et les règles de sécurité.
+- **Nouvelles collections dédiées à l'ebook** :
+  - `ebook_access_codes` : Document identifié par le code normalisé (alphanumérique strict, sans aucune donnée personnelle). Lecture unitaire (`get`) autorisée uniquement pour vérifier un code actif exact ; listage, création, modification et suppression strictement réservés à l'administrateur authentifié (`email_verified == true`).
+  - `ebook_orders` : Enregistrement optionnel des demandes de commande (nom, ville, canal CashPlus/Virement, référence, statut, horodatage serveur) — création validée par schéma strict, lecture/listage/mise à jour strictement réservés à l'administrateur afin d'isoler totalement les données personnelles des acheteurs.
+- **Validation & Protection** : Les clés d'API publiques Firebase restent scopées côté client, toutes les saisies (code, nom, téléphone) sont validées côté client et par les règles Firestore (longueurs bornées, expressions régulières strictes, listes de champs fermées), et les liens WhatsApp/QR utilisent des schémas d'URL contrôlés.
+
+### Flux Interactifs & États
+- **Filtrage & Recherche** : Filtres combinés par chapitre APS, thème technique et mot-clé, avec compteur de fiches en chiffres tabulaires et état vide explicite.
+- **Tunnel de Déverrouillage** : Validation instantanée du format du code d'accès, gestion claire des états de chargement, code expiré/révoqué ou erreur réseau Firestore.
+- **Mode Impression / Export PDF** : Génération à la demande de la couverture (*Le Grand Guide EPS : 300 Situations d'Apprentissage*), de la licence, de la légende commune, du sommaire cliquable, des pages d'ouverture/sécurité, des grilles 1 ligne avec lien calculateur et des 300 fiches A4 portrait avec schéma en bas de page.
+- **Console Administrateur** : Connexion Google sécurisée via `signInWithPopup`, générateur de codes aléatoires robustes, copie rapide du message de livraison WhatsApp et bascule actif/révoqué en un clic.

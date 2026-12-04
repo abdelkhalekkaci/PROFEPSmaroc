@@ -1,3 +1,5 @@
+import 'dotenv/config';
+import crypto from 'crypto';
 import express, { Request, Response, NextFunction } from 'express';
 import fs from 'fs';
 import path from 'path';
@@ -19,7 +21,8 @@ const FIREBASE_CONFIG = JSON.parse(
 };
 
 const ADMIN_EMAIL = 'kaci.abdelkhalek.95@gmail.com';
-const VALID_PDF_SCOPES = new Set<PdfScope>(['sample', 'sheet', 'chapter', 'book']);
+const VALID_PDF_SCOPES = new Set<PdfScope>(['sheet', 'chapter', 'book']);
+const VALID_PDF_LANGS = new Set(['fr', 'ar', 'both']);
 const VALID_COURTS = new Set<CourtType>([
   'handball',
   'basketball',
@@ -37,10 +40,36 @@ const VALID_COURTS = new Set<CourtType>([
   'ppg',
   'jeux',
 ]);
-const VALID_FRONT_PAGES = new Set(['cover', 'method', 'toc']);
-const VALID_CHAPTER_PAGES = new Set(['overview', 'grid']);
+const VALID_FRONT_PAGES = new Set(['cover', 'method', 'biblio', 'toc', 'index']);
+const VALID_CHAPTER_PAGES = new Set(['overview', 'grid', 'classgrid']);
 
 async function verifyEbookPdfAccess(req: Request): Promise<boolean> {
+  const configuredOwnerToken = (process.env.EBOOK_OWNER_DOWNLOAD_TOKEN || '').trim();
+  const providedOwnerToken = (
+    typeof req.query.token === 'string'
+      ? req.query.token
+      : Array.isArray(req.headers['x-ebook-owner-token'])
+      ? req.headers['x-ebook-owner-token'][0]
+      : req.headers['x-ebook-owner-token'] || ''
+  )
+    .toString()
+    .trim();
+
+  if (configuredOwnerToken.length >= 32 && providedOwnerToken.length === configuredOwnerToken.length) {
+    try {
+      if (
+        crypto.timingSafeEqual(
+          Buffer.from(configuredOwnerToken, 'utf8'),
+          Buffer.from(providedOwnerToken, 'utf8')
+        )
+      ) {
+        return true;
+      }
+    } catch {
+      // continue to standard auth checks
+    }
+  }
+
   const authHeader = (req.headers.authorization || '').trim();
   if (authHeader.startsWith('Bearer ')) {
     const idToken = authHeader.slice(7).trim();
@@ -146,11 +175,7 @@ const LEGACY_REDIRECTS = new Map<string, string>([
   ['/article-gestes-arbitres-volleyball', '/reglement-volleyball-fivb-gestes-arbitrage-eps.html'],
   ['/article-gestes-arbitres-volleyball.html', '/reglement-volleyball-fivb-gestes-arbitrage-eps.html'],
   ['/volleyball-eps-reglement-cycles-2bac', '/reglement-volleyball-fivb-gestes-arbitrage-eps.html'],
-  ['/volleyball-eps-reglement-cycles-2bac.html', '/reglement-volleyball-fivb-gestes-arbitrage-eps.html'],
-  ['/ar-orientations-pedagogiques-eps-2007-2009', '/ar-orientations-pedagogiques-eps-maroc.html'],
-  ['/ar-orientations-pedagogiques-eps-2007-2009.html', '/ar-orientations-pedagogiques-eps-maroc.html'],
-  ['/carousel-examen-sortie-crmef', '/article-examen-sortie-crmef-eps.html'],
-  ['/carousel-examen-sortie-crmef.html', '/article-examen-sortie-crmef-eps.html']
+  ['/volleyball-eps-reglement-cycles-2bac.html', '/reglement-volleyball-fivb-gestes-arbitrage-eps.html']
 ]);
 
 const TOOL_QUERY_PARAMS = new Set(['aps', 'tab', 'niveau', 'level', 'vma', 'type', 'sexe', 'mode']);
@@ -330,7 +355,7 @@ async function startServer() {
   // Génération & téléchargement PDF binaire A4 (extrait gratuit ou accès validé)
   app.get('/api/ebook-pdf', apiRateLimiter, async (req: Request, res: Response) => {
     try {
-      const rawScope = (typeof req.query.scope === 'string' ? req.query.scope : 'sample') as PdfScope;
+      const rawScope = (typeof req.query.scope === 'string' ? req.query.scope : 'book') as PdfScope;
       if (!VALID_PDF_SCOPES.has(rawScope)) {
         res.status(400).json({ success: false, error: 'Paramètre scope invalide.' });
         return;
@@ -354,6 +379,12 @@ async function startServer() {
         return;
       }
 
+      const rawLang = typeof req.query.lang === 'string' ? req.query.lang : undefined;
+      if (rawLang !== undefined && !VALID_PDF_LANGS.has(rawLang)) {
+        res.status(400).json({ success: false, error: 'Paramètre lang invalide.' });
+        return;
+      }
+
       let sheetNum: number | undefined;
       if (typeof req.query.sheetNum === 'string') {
         const parsed = Number(req.query.sheetNum);
@@ -364,15 +395,13 @@ async function startServer() {
         sheetNum = parsed;
       }
 
-      if (rawScope !== 'sample') {
-        const authorized = await verifyEbookPdfAccess(req);
-        if (!authorized) {
-          res.status(401).json({
-            success: false,
-            error: 'Authentification administrateur ou code d’accès actif requis pour exporter ce PDF.',
-          });
-          return;
-        }
+      const authorized = await verifyEbookPdfAccess(req);
+      if (!authorized) {
+        res.status(401).json({
+          success: false,
+          error: 'Authentification administrateur ou code d’accès actif requis pour exporter ce PDF.',
+        });
+        return;
       }
 
       if (rawScope === 'book') {
@@ -393,13 +422,14 @@ async function startServer() {
         scope: rawScope,
         chapterId: rawChapter as CourtType | undefined,
         sheetNum,
-        frontPage: rawFront as 'cover' | 'method' | 'toc' | undefined,
-        chapterPage: rawChapPage as 'overview' | 'grid' | undefined,
+        lang: rawLang as 'fr' | 'ar' | 'both' | undefined,
+        frontPage: rawFront as 'cover' | 'method' | 'biblio' | 'toc' | 'index' | undefined,
+        chapterPage: rawChapPage as 'overview' | 'grid' | 'classgrid' | undefined,
       });
 
       res.setHeader('Content-Type', 'application/pdf');
       res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
-      res.setHeader('Cache-Control', rawScope === 'sample' ? 'public, max-age=3600' : 'private, no-store');
+      res.setHeader('Cache-Control', 'private, no-store');
       res.setHeader('X-Robots-Tag', 'noindex, nofollow');
       res.status(200).send(buffer);
     } catch (err) {
@@ -433,6 +463,11 @@ async function startServer() {
 
   app.all('/api/*', (_req: Request, res: Response) => {
     res.status(404).json({ success: false, error: 'Point de terminaison API introuvable' });
+  });
+
+  // Bloquer l'accès direct public aux fichiers protégés (uniquement servis via /api/ebook-pdf)
+  app.use('/_protected', (_req: Request, res: Response) => {
+    res.status(403).json({ success: false, error: 'Accès interdit.' });
   });
 
   // Servir les fichiers statiques de public/ directement (HTML, CSS, JS, images, PDF avec X-Robots-Tag noindex)

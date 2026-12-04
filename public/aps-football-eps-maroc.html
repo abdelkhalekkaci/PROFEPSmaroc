@@ -329,7 +329,7 @@
 }
 .profeps-aps-mini-link:hover {
   background: #f1f5f9 !important;
-  border-color: #94a3b8 !important;
+  border-color: #475569 !important;
   transform: translateY(-1px) !important;
 }
 .profeps-aps-mini-link.active {
@@ -862,11 +862,25 @@
 
   // Real-time Dark Mode Contrast Guard & Persistence
   (function() {
+    var profepsCanvasCtx = null;
+    var profepsColCache = {};
     function parseRgb(str) {
-      if (!str) return null;
+      if (profepsColCache[str] !== undefined) return profepsColCache[str];
+      if (!str || str === 'transparent' || str === 'none') return null;
       var m = str.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*([\d.]+))?\s*\)/i);
-      if (!m) return null;
-      return { r: +m[1], g: +m[2], b: +m[3], a: m[4] !== undefined ? +m[4] : 1 };
+      if (m) return { r: +m[1], g: +m[2], b: +m[3], a: m[4] !== undefined ? +m[4] : 1 };
+      try {
+        if (!profepsCanvasCtx) {
+          var cv = document.createElement('canvas'); cv.width = 1; cv.height = 1;
+          profepsCanvasCtx = cv.getContext('2d', { willReadFrequently: true });
+        }
+        profepsCanvasCtx.clearRect(0, 0, 1, 1);
+        profepsCanvasCtx.fillStyle = str;
+        profepsCanvasCtx.fillRect(0, 0, 1, 1);
+        var px = profepsCanvasCtx.getImageData(0, 0, 1, 1).data;
+        if (px[3] === 0) { profepsColCache[str] = null; return null; }
+        return (profepsColCache[str] = { r: px[0], g: px[1], b: px[2], a: px[3] / 255 });
+      } catch (e) { return null; }
     }
     function relLum(rgb) {
       var sRGB = [rgb.r / 255, rgb.g / 255, rgb.b / 255].map(function(c) {
@@ -909,6 +923,7 @@
         if (!el || !el.tagName) continue;
         var tag = el.tagName;
         if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'SVG' || tag === 'PATH' || tag === 'CIRCLE' || tag === 'LINE' || tag === 'RECT') continue;
+        if (el.closest && el.closest('.bg-amber-400, .bg-yellow-400, .practice-pill.active, [style*="#FFB300" i]')) continue;
         var cs = window.getComputedStyle(el);
         var fg = parseRgb(cs.color);
         if (!fg) continue;
@@ -1193,7 +1208,7 @@
                 <div class="peps-ref-clock-box">
                     <div style="display:flex;align-items:center;gap:0.85rem;flex-wrap:wrap;">
                         <div>
-                            <div style="font-size:0.7rem;font-weight:800;color:#94A3B8;text-transform:uppercase;">Chrono (<span id="fbHalfLabel">1re Mi-Temps</span>)</div>
+                            <div style="font-size:0.7rem;font-weight:800;color:#475569;text-transform:uppercase;">Chrono (<span id="fbHalfLabel">1re Mi-Temps</span>)</div>
                             <div class="peps-ref-clock-digits" id="fbGameClock">20:00</div>
                         </div>
                         <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
@@ -2677,7 +2692,7 @@
       /* Initialisation au chargement + lecture paramètre URL ?level= */
       window.addEventListener('DOMContentLoaded', function() {
         try {
-          var params = new URLSearchParams(((((window.location.search || "").replace(/^\?/, "") + "&" + (window.location.hash || "").replace(/^#/, "")).replace(/^&+|&+$/g, ""))));
+          var params = new URLSearchParams(((window.location.search || "").replace(/^\?/, "") + "&" + (window.location.hash || "").replace(/^#/, "")).replace(/^&+|&+$/g, ""));
           var lvl = (params.get('level') || '').toUpperCase();
           if (lvl && FB_SCHOOL_LEVELS[lvl]) {
             currentSchool = lvl;
@@ -2685,11 +2700,11 @@
               b.classList.toggle('active', b.getAttribute('data-school') === lvl);
             });
           }
-          if (window.location.hash === '#volet-calculateur') switchFootballVolet('calculateur');
-          else if (window.location.hash === '#volet-atd') switchFootballVolet('atd');
-          else if (window.location.hash === '#volet-grilles') switchFootballVolet('grilles');
-          else if (window.location.hash === '#volet-terrain') switchFootballVolet('terrain');
-          else if (window.location.hash === '#volet-articles') switchFootballVolet('articles');
+          if (((window.location.hash || '').split('&')[0]) === '#volet-calculateur') switchFootballVolet('calculateur');
+          else if (((window.location.hash || '').split('&')[0]) === '#volet-atd') switchFootballVolet('atd');
+          else if (((window.location.hash || '').split('&')[0]) === '#volet-grilles') switchFootballVolet('grilles');
+          else if (((window.location.hash || '').split('&')[0]) === '#volet-terrain') switchFootballVolet('terrain');
+          else if (((window.location.hash || '').split('&')[0]) === '#volet-articles') switchFootballVolet('articles');
         } catch(e) {}
         renderStudioPreview();
         selectFootballGrille('diag', document.querySelector('.practice-tab[data-grille="diag"]'));
@@ -2911,10 +2926,10 @@
 <div id="profeps-cmp-modal" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(15,23,42,0.85);backdrop-filter:blur(4px);z-index:1000000;align-items:center;justify-content:center;padding:16px;font-family:system-ui,-apple-system,sans-serif;">
   <div style="background:#0f172a;border:1px solid #334155;border-radius:12px;max-width:540px;width:100%;padding:22px;color:#f8fafc;box-shadow:0 20px 40px rgba(0,0,0,0.6);">
     <h3 style="margin-top:0;font-size:17px;color:#38bdf8;">⚙️ Préférences de Confidentialité & Cookies</h3>
-    <p style="font-size:12.5px;color:#94a3b8;line-height:1.5;">Gérez vos préférences. Les cookies techniques sont obligatoires pour les calculs.</p>
+    <p style="font-size:12.5px;color:#475569;line-height:1.5;">Gérez vos préférences. Les cookies techniques sont obligatoires pour les calculs.</p>
     <div style="margin:12px 0;padding:10px;background:#1e293b;border-radius:8px;border:1px solid #334155;display:flex;justify-content:space-between;align-items:center;">
       <span style="font-weight:600;font-size:13px;">Cookies techniques essentiels</span>
-      <span style="font-size:11px;color:#10b981;font-weight:bold;">Toujours actif</span>
+      <span style="font-size:11px;color:#047857;font-weight:bold;">Toujours actif</span>
     </div>
     <div style="margin:12px 0;padding:10px;background:#1e293b;border-radius:8px;border:1px solid #334155;display:flex;justify-content:space-between;align-items:center;">
       <label for="cmp-opt-analytics" style="font-weight:600;font-size:13px;cursor:pointer;">Mesure d'audience anonyme (Analytics)</label>

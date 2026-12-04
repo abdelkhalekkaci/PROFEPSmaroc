@@ -108,7 +108,7 @@
         .info-box-green { background: linear-gradient(135deg, rgba(0,98,51,0.05), rgba(0,98,51,0.08)); border-left: 4px solid var(--secondary); padding: 1.5rem; border-radius: 0 var(--radius) var(--radius) 0; margin: 1.5rem 0; }
         .info-box-green h4 { margin-top: 0; color: var(--secondary); }
         .info-box-orange { background: linear-gradient(135deg, rgba(217,119,6,0.06), rgba(251,191,36,0.08)); border-left: 4px solid #d97706; padding: 1.5rem; border-radius: 0 var(--radius) var(--radius) 0; margin: 1.5rem 0; }
-        .info-box-orange h4 { margin-top: 0; color: #d97706; }
+        .info-box-orange h4 { margin-top: 0; color: #B45309; }
         .steps-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin: 1.5rem 0; }
         .step-card { background: white; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.25rem 1.5rem; display: flex; gap: 1rem; align-items: flex-start; box-shadow: var(--shadow-md); }
         .step-number { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; font-weight: 600; font-size: 1rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
@@ -125,8 +125,8 @@
         /* VOIE CARDS */
         .voie-card { background: white; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.5rem; margin: 1.5rem 0; box-shadow: var(--shadow-md); border-top: 4px solid var(--primary); }
         .voie-card.green { border-top-color: var(--secondary); }
-        .voie-card.orange { border-top-color: #d97706; }
-        .voie-card.blue { border-top-color: #2563eb; }
+        .voie-card.orange { border-top-color: #B45309; }
+        .voie-card.blue { border-top-color: #1D4ED8; }
         .voie-card.purple { border-top-color: #7c3aed; }
         .voie-card .voie-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
         .voie-card .voie-badge { width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; font-weight: 900; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
@@ -148,9 +148,9 @@
         .bac-table tr:hover { background: rgba(193,39,45,0.03); }
         .bac-table .tag { display: inline-block; font-size: 0.7rem; font-weight: 600; padding: 0.15rem 0.5rem; border-radius: 4px; margin: 1px; }
         .tag-green { background: rgba(0,98,51,0.1); color: var(--secondary); }
-        .tag-orange { background: rgba(217,119,6,0.1); color: #d97706; }
+        .tag-orange { background: rgba(217,119,6,0.1); color: #B45309; }
         .tag-red { background: rgba(193,39,45,0.1); color: var(--primary); }
-        .tag-blue { background: rgba(37,99,235,0.1); color: #2563eb; }
+        .tag-blue { background: rgba(37,99,235,0.1); color: #1D4ED8; }
         @media (max-width: 640px) { .bac-table { font-size: 0.8rem; } .bac-table th, .bac-table td { padding: 0.5rem; } }
 
         /* ROADMAP */
@@ -186,8 +186,8 @@
         /* NAVBAR */
         .btn-favorite { background: rgba(255,255,255,0.15); backdrop-filter: blur(8px); border: 2px solid rgba(255,255,255,0.3); cursor: pointer; padding: 0.5rem; border-radius: 50%; transition: all 0.3s ease; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
         .btn-favorite .heart-icon { color: rgba(255,255,255,0.8); transition: all 0.3s ease; }
-        .btn-favorite:hover .heart-icon { color: #ef4444; transform: scale(1.15); }
-        .btn-favorite.favorited .heart-icon { color: #ef4444; fill: #ef4444; }
+        .btn-favorite:hover .heart-icon { color: #B91C1C; transform: scale(1.15); }
+        .btn-favorite.favorited .heart-icon { color: #B91C1C; fill: #ef4444; }
         .btn-favorite:disabled { opacity: 0.5; cursor: wait; }
         .navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 1rem 2rem; background: rgba(255,255,255,0.96); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid rgba(226,232,240,0.7); transition: all 0.3s ease; }
         .navbar.scrolled { padding: 0.5rem 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.08); background: rgba(255,255,255,0.99); }
@@ -717,11 +717,23 @@
 
   // Real-time Dark Mode Contrast Guard & Persistence
   (function() {
+    var profepsCanvasCtx = null;
     function parseRgb(str) {
-      if (!str) return null;
+      if (!str || str === 'transparent' || str === 'none') return null;
       var m = str.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*([\d.]+))?\s*\)/i);
-      if (!m) return null;
-      return { r: +m[1], g: +m[2], b: +m[3], a: m[4] !== undefined ? +m[4] : 1 };
+      if (m) return { r: +m[1], g: +m[2], b: +m[3], a: m[4] !== undefined ? +m[4] : 1 };
+      try {
+        if (!profepsCanvasCtx) {
+          var cv = document.createElement('canvas'); cv.width = 1; cv.height = 1;
+          profepsCanvasCtx = cv.getContext('2d', { willReadFrequently: true });
+        }
+        profepsCanvasCtx.clearRect(0, 0, 1, 1);
+        profepsCanvasCtx.fillStyle = str;
+        profepsCanvasCtx.fillRect(0, 0, 1, 1);
+        var px = profepsCanvasCtx.getImageData(0, 0, 1, 1).data;
+        if (px[3] === 0) return null;
+        return { r: px[0], g: px[1], b: px[2], a: px[3] / 255 };
+      } catch (e) { return null; }
     }
     function relLum(rgb) {
       var sRGB = [rgb.r / 255, rgb.g / 255, rgb.b / 255].map(function(c) {
@@ -764,6 +776,7 @@
         if (!el || !el.tagName) continue;
         var tag = el.tagName;
         if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'SVG' || tag === 'PATH' || tag === 'CIRCLE' || tag === 'LINE' || tag === 'RECT') continue;
+        if (el.closest && el.closest('.bg-amber-400, .bg-yellow-400, .practice-pill.active, [style*="#FFB300" i]')) continue;
         var cs = window.getComputedStyle(el);
         var fg = parseRgb(cs.color);
         if (!fg) continue;
@@ -1368,12 +1381,12 @@
                 <p style="margin-top: 0.5rem;"><strong>Duree totale : ~4 ans apres le bac</strong></p>
             </div>
             <div class="tip-card" style="border-left: 4px solid #d97706;">
-                <h4 style="color: #d97706;">&#128992; VOIE 3 — Toute Licence + CRMEF (Passerelle)</h4>
+                <h4 style="color: #B45309;">&#128992; VOIE 3 — Toute Licence + CRMEF (Passerelle)</h4>
                 <p>Bac &#8594; Licence quelconque (3 ans) &#8594; Concours recrutement EPS &#8594; CRMEF (~6-8 mois, 2 semestres) &#8594; <strong>Prof EPS</strong></p>
                 <p style="margin-top: 0.5rem;"><strong>Duree totale : ~4 ans apres le bac</strong></p>
             </div>
             <div class="tip-card" style="border-left: 4px solid #2563eb;">
-                <h4 style="color: #2563eb;">&#128309; VOIE 4 — IRFC Sale (Cadre sportif)</h4>
+                <h4 style="color: #1D4ED8;">&#128309; VOIE 4 — IRFC Sale (Cadre sportif)</h4>
                 <p>Bac + Licence federale &#8594; IRFC (3 ans) &#8594; Cadre sportif / Entraineur / Animateur</p>
                 <p style="margin-top: 0.5rem;"><strong>Ne mene PAS directement a l'enseignement public EPS</strong></p>
             </div>
@@ -1535,7 +1548,7 @@
           <p style="margin:0;font-size:0.88rem;color:#334155;line-height:1.6;"><strong>Décret n° 2.24.140 (Statut Unifié des Fonctionnaires du MENPS)</strong>, <strong>Loi-Cadre n° 51.17</strong> (équité, qualité, promotion de l'individu et de la société), et <strong>Feuille de Route 2022–2026</strong>. Pour l'Examen d'Aptitude Professionnelle (accès au 1er Grade / Échelle 11), la condition d'ancienneté est de <strong>6 ans au 2e Grade (Échelle 10)</strong> avec une épreuve écrite de didactique appliquée et d'analyse de situations professionnelles.</p>
         </div>
         <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:1.15rem;">
-          <h3 style="margin:0 0 0.45rem 0;font-size:1.02rem;font-weight:800;color:#059669;">2. Chronologie Officielle des OP EPS (Zéro Confusion)</h3>
+          <h3 style="margin:0 0 0.45rem 0;font-size:1.02rem;font-weight:800;color: #047857;">2. Chronologie Officielle des OP EPS (Zéro Confusion)</h3>
           <p style="margin:0;font-size:0.88rem;color:#334155;line-height:1.6;"><strong>OP Novembre 2007 = Cycle Secondaire Qualifiant (Lycée : TC, 1Bac, 2Bac)</strong>.<br><strong>OP Août 2009 = Cycle Secondaire Collégial (Collège : 1AC, 2AC, 3AC)</strong>.<br><strong>Curriculum 2021 = Enseignement Primaire</strong>.<br>En ASS : répartition annuelle des cotisations à <strong>65 % Établissement · 20 % Province · 5 % Région AREF · 10 % FRMSS</strong> (Secrétaire Général et Trésorier obligatoirement professeurs d'EPS).</p>
         </div>
       </div>

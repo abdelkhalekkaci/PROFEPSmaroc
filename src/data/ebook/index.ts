@@ -1,10 +1,11 @@
 import { CHAPTERS_META } from './chaptersMeta';
+import { resolveSituationSheet } from './enrichHelpers';
 import { HANDBALL_SITUATIONS, BASKETBALL_SITUATIONS, VOLLEYBALL_SITUATIONS } from './chaptersSportsCo1';
 import { FOOTBALL_SITUATIONS, RUGBY_SITUATIONS, BADMINTON_SITUATIONS } from './chaptersSportsCo2';
 import { GYMNASTIQUE_SITUATIONS, VITESSE_SITUATIONS, RELAIS_SITUATIONS } from './chaptersGymVitesseRelais';
 import { DUREE_SITUATIONS, LONGUEUR_SITUATIONS, HAUTEUR_SITUATIONS } from './chaptersAthleDureeConcours';
 import { POIDS_SITUATIONS, PPG_SITUATIONS, JEUX_SITUATIONS } from './chaptersPoidsPpgJeux';
-import { CourtType, EbookChapter, SituationSheet } from './types';
+import { CourtType, EbookChapter, ResolvedSituationSheet, SituationSheet } from './types';
 
 const SITUATIONS_MAP: Record<CourtType, SituationSheet[]> = {
   handball: HANDBALL_SITUATIONS,
@@ -26,7 +27,7 @@ const SITUATIONS_MAP: Record<CourtType, SituationSheet[]> = {
 
 export const EBOOK_CHAPTERS: EbookChapter[] = CHAPTERS_META.map((meta) => ({
   ...meta,
-  situations: SITUATIONS_MAP[meta.id] || [],
+  situations: (SITUATIONS_MAP[meta.id] || []).map((sit) => resolveSituationSheet(sit, meta)),
 }));
 
 export const TOTAL_SITUATIONS_COUNT = EBOOK_CHAPTERS.reduce(
@@ -38,17 +39,19 @@ export function getChapterById(id: CourtType): EbookChapter | undefined {
   return EBOOK_CHAPTERS.find((c) => c.id === id);
 }
 
-export function getAllSituations(): SituationSheet[] {
+export function getAllSituations(): ResolvedSituationSheet[] {
   return EBOOK_CHAPTERS.flatMap((c) => c.situations);
 }
 
-export function searchSituations(query: string): { chapter: EbookChapter; situation: SituationSheet }[] {
+export function searchSituations(
+  query: string
+): { chapter: EbookChapter; situation: ResolvedSituationSheet }[] {
   const q = query.trim().toLowerCase();
   if (!q) return [];
-  const results: { chapter: EbookChapter; situation: SituationSheet }[] = [];
+  const results: { chapter: EbookChapter; situation: ResolvedSituationSheet }[] = [];
   for (const chapter of EBOOK_CHAPTERS) {
     for (const situation of chapter.situations) {
-      const haystack = `${chapter.name} ${situation.theme} ${situation.title} ${situation.objective} ${situation.goal} ${situation.executionAndConditions}`.toLowerCase();
+      const haystack = `${chapter.shortCode}-${String(situation.number).padStart(2, '0')} ${chapter.name} ${situation.theme} ${situation.title} ${situation.objective} ${situation.goal} ${situation.executionAndConditions}`.toLowerCase();
       if (haystack.includes(q)) {
         results.push({ chapter, situation });
       }

@@ -263,8 +263,8 @@ export const POIDS_SITUATIONS: SituationSheet[] = [
       'Poser les deux pieds presque en même temps (« ta-ta ! ») à l’arrivée devant.'
     ],
     variables: {
-      simplify: 'Réaliser le pas chassé à vide mains aux hanches avant de tenir un engin au cou.',
-      complexify: 'Enchaîner directement le pas chassé avec le lancer d’une balle lestée de 2 kg.'
+      simplify: 'Réaliser le pas chassé à vide mains aux hanches puis avec balle lestée légère (1–2 kg).',
+      complexify: 'Enchaîner directement le pas chassé avec le lancer d’un engin adapté à l’âge et à la catégorie (2–3 kg collège, 3–5 kg lycée).'
     },
     realizationCriteria: [
       'Trajectoire rasante et horizontale sans rebond vertical parasite.',
@@ -275,15 +275,15 @@ export const POIDS_SITUATIONS: SituationSheet[] = [
       'Maintien permanent de la main au cou durant tout le déplacement.'
     ],
     differentiation: {
-      beginner: 'Pas chassé à vide puis avec balle mousse 1 kg sur ligne tracée.',
-      intermediate: 'Pas chassé latéral avec poids 3 kg et lancer complet.',
-      advanced: 'Sursaut rasant dos au secteur avec vitesse horizontale maximale.'
+      beginner: 'Pas chassé à vide puis avec balle mousse ou médecine-ball 1–2 kg sur ligne tracée.',
+      intermediate: 'Pas chassé latéral avec poids adapté à la catégorie (2–3 kg collège / 3–4 kg lycée) et lancer complet.',
+      advanced: 'Sursaut rasant dos au secteur avec poids réglementaire de catégorie (3–5 kg) et vitesse horizontale.'
     },
     commonErrors: [
       { error: 'Sauter très haut en « cloche » pendant l’élan et s’écraser à l’arrivée.', remediation: 'Passer sous un fil élastique tendu à hauteur de tête + 5 cm pour éviter de monter.' },
       { error: 'Se redresser face au secteur avant la fin du pas chassé.', remediation: 'Garder le bras libre tendu en arrière tout au long du déplacement.' }
     ],
-    evaluationAndSafety: 'Sol sec non poussiéreux ; effectuer l’atelier sans poids lourd au début pour la coordination.',
+    evaluationAndSafety: 'Sol sec non poussiéreux ; adapter systématiquement la charge à la catégorie et au gabarit de chaque élève.',
     diagram: {
       court: 'poids',
       caption: 'Élan latéral en pas chassé rasant dans le cercle (position arrière → double appui avant)',
@@ -1007,18 +1007,18 @@ export const PPG_SITUATIONS: SituationSheet[] = [
     chapterId: 'ppg',
     number: 1,
     theme: 'Circuits HIIT & Cardio',
-    title: 'Circuit Tabata 20"/10" à 6 ateliers polyvalents',
-    objective: 'Développer la capacité cardio-respiratoire et l’endurance musculaire globale sur un format court et rythmé.',
+    title: 'Circuit intermittent 20"/10" à 6 ateliers (inspiré du format Tabata)',
+    objective: 'Développer l’endurance cardio-respiratoire et musculaire sur un circuit scolaire 20"/10" inspiré du format intermittent Tabata (sans charge maximale).',
     goal: 'Compléter 2 tours complets de 6 ateliers en maintenant une exécution technique propre du début à la fin.',
     executionAndConditions:
-      'Espace de 20 × 15 m organisé en cercle à 6 postes espacés de 3 m (1. Jumping jacks, 2. Montées de genoux, 3. Squats contrôlés, 4. Mountain climbers, 5. Pas chassés navette 4 m, 6. Planche sur avant-bras), tapis individuels et chrono sonore. Groupes de 4 à 5 élèves par poste exécutant 20 s d’effort / 10 s de transition vers le poste suivant (2 tours = 6 min).',
+      'Espace de 20 × 15 m organisé en cercle à 6 postes espacés de 3 m (1. Jumping jacks, 2. Montées de genoux, 3. Squats contrôlés, 4. Mountain climbers, 5. Pas chassés navette 4 m, 6. Planche sur avant-bras), tapis individuels et chrono sonore. À la différence du protocole Tabata strict (8 × 20"/10" à intensité supramaximale sur un exercice), ce circuit scolaire adapte le rythme 20" effort / 10" rotation sur 6 ateliers polyvalents (2 tours = 6 min).',
     instructions: [
       'Privilégier la qualité de posture avant la vitesse : dos plat, genoux dans l’axe des pointes de pieds.',
       'Respirer régulièrement pendant les 20 secondes sans jamais bloquer le souffle.'
     ],
     variables: {
       simplify: 'Passer en ratio 20"/20" (plus de récupération) ou retirer les sauts (step jacks sans impact).',
-      complexify: 'Réaliser 3 tours complets ou passer en ratio 30"/15" avec burpees sans pompe au poste 1.'
+      complexify: 'Réaliser 3 tours complets ou enchaîner un bloc intermittent continu 8 × 20"/10" sur deux postes cardio.'
     },
     realizationCriteria: [
       'Alignement tête-tronc-bassin préservé sur les exercices au sol.',
@@ -1031,7 +1031,7 @@ export const PPG_SITUATIONS: SituationSheet[] = [
     differentiation: {
       beginner: 'Option sans impact sur les ateliers cardio et pompes/planche sur genoux.',
       intermediate: 'Exécution standard dynamique sur 2 tours de 6 ateliers.',
-      advanced: 'Rythme maximal maintenu sur 3 tours avec option explosive (squat sauté).'
+      advanced: 'Rythme soutenu sur 3 tours avec option explosive (squat sauté).'
     },
     commonErrors: [
       { error: 'Creuser le bas du dos en fin de mountain climbers ou planche.', remediation: 'Basculer vers l’option sur genoux ou ralentir la cadence en serrant les abdos.' },
@@ -1040,7 +1040,7 @@ export const PPG_SITUATIONS: SituationSheet[] = [
     evaluationAndSafety: 'Prévoir 2 minutes d’hydratation et retour au calme respiratoire après le circuit ; vérifier l’espacement des tapis.',
     diagram: {
       court: 'ppg',
-      caption: 'Circuit Tabata circulaire à 6 postes avec rotation toutes les 30 s (20" effort / 10" change)',
+      caption: 'Circuit intermittent circulaire à 6 postes (20" effort / 10" rotation, 2 tours)',
       actors: [
         { x: 100, y: 44, role: 'mat', label: '1.JJ' },
         { x: 200, y: 44, role: 'mat', label: '2.GEN' },
@@ -1069,7 +1069,7 @@ export const PPG_SITUATIONS: SituationSheet[] = [
     objective: 'Maintenir une haute qualité technique en intermittent grâce à la correction directe d’un partenaire.',
     goal: 'Cumuler un score élevé de répétitions propres sur 4 blocs tout en corrigeant efficacement son partenaire.',
     executionAndConditions:
-      'Plateau de 20 × 15 m divisé en 8 stations individuelles à 2 tapis côte à côte (fentes alternées, pompes adaptées, corde à sauter / sauts lattes, relevés de bassin, navettes 5 m, gainage commando, burpees doux, shadow boxing). Binômes sur chaque poste : A travaille 30 s pendant que B observe la posture et compte uniquement les répétitions propres, puis inversion immédiate.',
+      'Plateau de 20 × 15 m divisé en 8 stations individuelles à 2 tapis côte à côte (fentes alternées, pompes adaptées, corde à sauter / sauts lattes, relevés de bassin, navettes 5 m, gainage commando, burpees doux, simulacre de coups sans contact). Binômes sur chaque poste : A travaille 30 s pendant que B observe la posture et compte uniquement les répétitions propres, puis inversion immédiate.',
     instructions: [
       'En tant que coach, ne comptez une répétition que si l’amplitude complète et la posture sont respectées.',
       'En tant qu’exécutant, écoutez la consigne brève de votre binôme sans vous arrêter.'
@@ -1084,7 +1084,7 @@ export const PPG_SITUATIONS: SituationSheet[] = [
     ],
     successCriteria: [
       'Score du 2e tour à ± 10 % du score du 1er tour.',
-      'Respect des critères posturaux sur 100 % des répétitions comptabilisées.'
+      'Validation posturale sur au moins 9 répétitions sur 10 comptabilisées.'
     ],
     differentiation: {
       beginner: 'Pompes inclinées sur banc, fentes peu profondes, pas chassés sans saut.',
@@ -1484,19 +1484,115 @@ export const PPG_SITUATIONS: SituationSheet[] = [
     evaluationAndSafety: 'Permuter les rôles à chaque passage ; cerceaux plats antidérapants.',
     diagram: {
       court: 'ppg',
-      caption: 'Coordination dissociée : enchaînement d’appuis en cerceaux + échanges de passes latérales',
+      caption: '4 couloirs parallèles × 8 cerceaux décalés avec passes latérales en course',
+      zones: [
+        { x: 86, y: 18, w: 266, h: 36, label: 'Couloir 1 · 8 cerceaux', tone: 'blue' },
+        { x: 86, y: 60, w: 266, h: 36, label: 'Couloir 2 · 8 cerceaux', tone: 'emerald' },
+        { x: 86, y: 104, w: 266, h: 36, label: 'Couloir 3 · 8 cerceaux', tone: 'amber' },
+        { x: 86, y: 148, w: 266, h: 36, label: 'Couloir 4 · 8 cerceaux', tone: 'rose' }
+      ],
       actors: [
-        { x: 65, y: 124, role: 'attacker', label: 'C1' },
-        { x: 115, y: 124, role: 'cone', label: '1' },
-        { x: 165, y: 124, role: 'cone', label: '2' },
-        { x: 215, y: 124, role: 'cone', label: '3' },
-        { x: 265, y: 124, role: 'cone', label: '4' },
-        { x: 165, y: 60, role: 'passer', label: 'P1' }
+        { x: 54, y: 36, role: 'attacker', label: 'C1' },
+        { x: 185, y: 18, role: 'passer', label: 'P1' },
+        { x: 54, y: 78, role: 'attacker', label: 'C2' },
+        { x: 185, y: 60, role: 'passer', label: 'P2' },
+        { x: 54, y: 122, role: 'attacker', label: 'C3' },
+        { x: 185, y: 104, role: 'passer', label: 'P3' },
+        { x: 54, y: 166, role: 'attacker', label: 'C4' },
+        { x: 185, y: 184, role: 'passer', label: 'P4' }
       ],
       arrows: [
-        { x1: 75, y1: 124, x2: 260, y2: 124, type: 'run' },
-        { x1: 165, y1: 68, x2: 165, y2: 116, type: 'pass' },
-        { x1: 215, y1: 116, x2: 175, y2: 68, type: 'pass' }
+        { x1: 64, y1: 36, x2: 344, y2: 36, type: 'run' },
+        { x1: 64, y1: 78, x2: 344, y2: 78, type: 'run' },
+        { x1: 64, y1: 122, x2: 344, y2: 122, type: 'run' },
+        { x1: 64, y1: 166, x2: 344, y2: 166, type: 'run' },
+        { x1: 185, y1: 24, x2: 205, y2: 36, type: 'pass' },
+        { x1: 185, y1: 66, x2: 205, y2: 78, type: 'pass' },
+        { x1: 185, y1: 110, x2: 205, y2: 122, type: 'pass' },
+        { x1: 185, y1: 178, x2: 205, y2: 166, type: 'pass' }
+      ],
+      steps: [
+        {
+          stepNumber: 1,
+          title: '1. Placement sur 4 couloirs',
+          summary: '4 couloirs parallèles de 8 cerceaux balisés ; coureurs au départ face aux passeurs P1–P4.',
+          zones: [
+            { x: 86, y: 18, w: 266, h: 36, label: 'Couloir 1', tone: 'blue' },
+            { x: 86, y: 60, w: 266, h: 36, label: 'Couloir 2', tone: 'emerald' },
+            { x: 86, y: 104, w: 266, h: 36, label: 'Couloir 3', tone: 'amber' },
+            { x: 86, y: 148, w: 266, h: 36, label: 'Couloir 4', tone: 'rose' }
+          ],
+          actors: [
+            { x: 54, y: 36, role: 'attacker', label: 'C1' },
+            { x: 145, y: 18, role: 'passer', label: 'P1' },
+            { x: 54, y: 78, role: 'attacker', label: 'C2' },
+            { x: 145, y: 60, role: 'passer', label: 'P2' },
+            { x: 54, y: 122, role: 'attacker', label: 'C3' },
+            { x: 145, y: 104, role: 'passer', label: 'P3' },
+            { x: 54, y: 166, role: 'attacker', label: 'C4' },
+            { x: 145, y: 184, role: 'passer', label: 'P4' }
+          ],
+          arrows: [
+            { x1: 64, y1: 36, x2: 120, y2: 36, type: 'run' },
+            { x1: 64, y1: 78, x2: 120, y2: 78, type: 'run' },
+            { x1: 64, y1: 122, x2: 120, y2: 122, type: 'run' },
+            { x1: 64, y1: 166, x2: 120, y2: 166, type: 'run' }
+          ]
+        },
+        {
+          stepNumber: 2,
+          title: '2. Appuis cerceaux + 6 passes',
+          summary: 'Les 4 coureurs enchaînent les 8 cerceaux sans s’arrêter en échangeant avec P1–P4.',
+          zones: [
+            { x: 86, y: 18, w: 266, h: 36, label: 'Couloir 1', tone: 'blue' },
+            { x: 86, y: 60, w: 266, h: 36, label: 'Couloir 2', tone: 'emerald' },
+            { x: 86, y: 104, w: 266, h: 36, label: 'Couloir 3', tone: 'amber' },
+            { x: 86, y: 148, w: 266, h: 36, label: 'Couloir 4', tone: 'rose' }
+          ],
+          actors: [
+            { x: 196, y: 36, role: 'attacker', label: 'C1' },
+            { x: 200, y: 18, role: 'passer', label: 'P1' },
+            { x: 196, y: 78, role: 'attacker', label: 'C2' },
+            { x: 200, y: 60, role: 'passer', label: 'P2' },
+            { x: 196, y: 122, role: 'attacker', label: 'C3' },
+            { x: 200, y: 104, role: 'passer', label: 'P3' },
+            { x: 196, y: 166, role: 'attacker', label: 'C4' },
+            { x: 200, y: 184, role: 'passer', label: 'P4' }
+          ],
+          arrows: [
+            { x1: 198, y1: 24, x2: 198, y2: 34, type: 'pass' },
+            { x1: 198, y1: 66, x2: 198, y2: 76, type: 'pass' },
+            { x1: 198, y1: 110, x2: 198, y2: 120, type: 'pass' },
+            { x1: 198, y1: 178, x2: 198, y2: 168, type: 'pass' }
+          ]
+        },
+        {
+          stepNumber: 3,
+          title: '3. Fin de couloir & permutation',
+          summary: 'Arrivée des 4 coureurs en fin de ligne après 6 passes réussies puis permutation.',
+          zones: [
+            { x: 86, y: 18, w: 266, h: 36, label: 'Couloir 1', tone: 'blue' },
+            { x: 86, y: 60, w: 266, h: 36, label: 'Couloir 2', tone: 'emerald' },
+            { x: 86, y: 104, w: 266, h: 36, label: 'Couloir 3', tone: 'amber' },
+            { x: 86, y: 148, w: 266, h: 36, label: 'Couloir 4', tone: 'rose' }
+          ],
+          actors: [
+            { x: 334, y: 36, role: 'attacker', label: 'C1' },
+            { x: 295, y: 18, role: 'passer', label: 'P1' },
+            { x: 334, y: 78, role: 'attacker', label: 'C2' },
+            { x: 295, y: 60, role: 'passer', label: 'P2' },
+            { x: 334, y: 122, role: 'attacker', label: 'C3' },
+            { x: 295, y: 104, role: 'passer', label: 'P3' },
+            { x: 334, y: 166, role: 'attacker', label: 'C4' },
+            { x: 295, y: 184, role: 'passer', label: 'P4' }
+          ],
+          arrows: [
+            { x1: 230, y1: 36, x2: 326, y2: 36, type: 'run' },
+            { x1: 230, y1: 78, x2: 326, y2: 78, type: 'run' },
+            { x1: 230, y1: 122, x2: 326, y2: 122, type: 'run' },
+            { x1: 230, y1: 166, x2: 326, y2: 166, type: 'run' }
+          ]
+        }
       ]
     }
   },
@@ -2488,9 +2584,9 @@ export const JEUX_SITUATIONS: SituationSheet[] = [
     chapterId: 'jeux',
     number: 8,
     theme: 'Jeux d’adresse & cibles',
-    title: 'La balle brûlante sur cible mobile géante (Kin-ball scolaire)',
+    title: 'Jeu d’opposition sur cible mobile géante (adaptation inspirée du Kin-Ball)',
     objective: 'Déplacer une grosse cible centrale uniquement par des lancers précis de balles légères.',
-    goal: 'Faire franchir au gros ballon central (ballon de gym / médecine-ball léger) la ligne de fond adverse en 3 minutes.',
+    goal: 'Faire franchir au gros ballon central (fitball ou ballon géant léger) la ligne de fond adverse en 3 minutes.',
     executionAndConditions:
       'Terrain de 20 × 12 m avec 1 gros ballon (fitball ou ballon de plage lesté) placé exactement sur la ligne médiane, deux équipes placées derrière deux lignes de tir à 4 m du centre, et 10 à 15 petites balles souples/tennis par équipe. Au signal, les joueurs lancent leurs balles pour pousser la cible géante vers le camp adverse ; 2 ramasseurs par camp ramènent les balles tombées derrière la ligne.',
     instructions: [
@@ -2967,6 +3063,15 @@ export const JEUX_SITUATIONS: SituationSheet[] = [
       { error: 'Mettre les mains par réflexe si le ballon bouge.', remediation: 'Croiser les bras sur la poitrine durant tout le trajet.' }
     ],
     evaluationAndSafety: 'Sol sec non glissant ; privilégier le rythme calme et la coopération sur la vitesse pure.',
+    timing: {
+      totalDuration: '8 à 10 min',
+      workPerPass: 'Aller-retour calme de 45 s',
+      repsOrSeries: '3 passages coopératifs par duo',
+      recovery: '30 s d’ajustement entre duos',
+      rotations: 'Rotation douce dans le couloir sans élimination',
+      explanationTime: '1 min 30 (communication verbale calme)',
+      observationFocus: 'Synchronisation des pas et pression constante sans les mains',
+    },
     diagram: {
       court: 'jeux',
       caption: 'Relais de coopération en duos dos-à-dos (sans les mains) sur 4 couloirs parallèles',
@@ -3021,6 +3126,15 @@ export const JEUX_SITUATIONS: SituationSheet[] = [
       { error: 'Lancer précipitamment sans avoir vu le regard du receveur.', remediation: 'Exiger un contact visuel clair (« eye-contact ») avant de lâcher la balle.' }
     ],
     evaluationAndSafety: 'Activité idéale en transition ou fin de séance ; zéro contact défensif.',
+    timing: {
+      totalDuration: '7 à 9 min',
+      workPerPass: 'Séquences calmes de 2 min',
+      repsOrSeries: '3 séquences coopératives silencieuses',
+      recovery: '30 s de retour respiratoire calme',
+      rotations: 'Changement de rôle ou d’espace en silence',
+      explanationTime: '1 min (consigne de silence absolu)',
+      observationFocus: 'Contact visuel avant la passe et calme sonore',
+    },
     diagram: {
       court: 'jeux',
       caption: 'Passe à 10 silencieuse 6c6 favorisant l’attention visuelle et l’apaisement collectif',
@@ -3075,6 +3189,15 @@ export const JEUX_SITUATIONS: SituationSheet[] = [
       { error: 'Ne pas corriger la force après un premier tir trop court.', remediation: 'Observer le point de chute exact de la 1re balle pour ajuster de moitié sur la 2e.' }
     ],
     evaluationAndSafety: 'Attendre que tout le groupe ait lancé ses balles avant d’aller mesurer et ramasser.',
+    timing: {
+      totalDuration: '8 à 10 min',
+      workPerPass: 'Salves posées de 60 à 90 s',
+      repsOrSeries: '4 salves de 3 lancers par joueur',
+      recovery: '30 s de mesure collective et ramassage calme',
+      rotations: 'Changement de couloir ou de distance après 2 salves',
+      explanationTime: '1 min 30 (dosage et attente groupée)',
+      observationFocus: 'Souplesse du balancier et relâchement respiratoire avant le lancer',
+    },
     diagram: {
       court: 'jeux',
       caption: 'Ateliers calmes de pétanque-balles par groupes de 4 pour doser finement la précision',
@@ -3128,6 +3251,15 @@ export const JEUX_SITUATIONS: SituationSheet[] = [
       { error: 'Rire ou discuter à voix haute en cassant le calme collectif.', remediation: 'Guider le décompte vocal doucement depuis le centre du cercle.' }
     ],
     evaluationAndSafety: 'Tapis propres et espacés ; transition idéale avant le bilan verbal de fin de séance.',
+    timing: {
+      totalDuration: '6 à 8 min',
+      workPerPass: '5 postures × 3 cycles respiratoires',
+      repsOrSeries: '1 cycle complet guidé sans chrono',
+      recovery: 'Respiration abdominale lente en continu (4 s / 6 s)',
+      rotations: 'Guidage alterné entre les deux partenaires du binôme',
+      explanationTime: '1 min (installation sur tapis dans le calme)',
+      observationFocus: 'Relâchement progressif et longueur d’expiration',
+    },
     diagram: {
       court: 'jeux',
       caption: 'Grand cercle de tapis en binômes pour le retour au calme, mobilité douce et respiration',
@@ -3172,7 +3304,7 @@ export const JEUX_SITUATIONS: SituationSheet[] = [
     differentiation: {
       beginner: 'Rotations encadrées avec rappel des règles avant chaque manche.',
       intermediate: 'Tournoi complet en 3 ateliers avec auto-arbitrage assisté.',
-      advanced: 'Gestion 100 % autonome des manches, scores et bilans de fair-play.'
+      advanced: 'Gestion entièrement autonome des manches, scores et bilans de fair-play.'
     },
     commonErrors: [
       { error: 'Contester une décision d’un camarade arbitre.', remediation: 'Toute contestation donne automatiquement +1 point de fair-play à l’adversaire ; discuter uniquement via le capitaine.' },

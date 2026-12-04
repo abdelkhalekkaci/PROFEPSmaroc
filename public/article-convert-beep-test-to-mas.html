@@ -9,11 +9,13 @@
   <meta property="og:title" content="Convert Beep Test (20m Shuttle Run) to MAS (km/h) &amp; VO2max — Full Chart">
   <meta property="og:description" content="Instant conversion chart from 20m Beep Test (Luc Léger / Yo-Yo) stages and shuttles to Maximal Aerobic Speed (MAS in km/h) and estimated VO2max, including COD correction.">
   <meta property="og:url" content="https://profeps.ma/article-convert-beep-test-to-mas.html">
-  <meta property="og:image" content="https://profeps.ma/images/prof_eps.png">
+  <meta property="og:image" content="https://profeps.ma/images/og-profeps-banner.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Convert Beep Test (20m Shuttle Run) to MAS (km/h) &amp; VO2max — Full Chart">
   <meta name="twitter:description" content="Instant conversion chart from 20m Beep Test (Luc Léger / Yo-Yo) stages and shuttles to Maximal Aerobic Speed (MAS in km/h) and estimated VO2max, including COD correction.">
-  <meta name="twitter:image" content="https://profeps.ma/images/prof_eps.png">
+  <meta name="twitter:image" content="https://profeps.ma/images/og-profeps-banner.png">
     
     <!-- Google Consent Mode v2 -->
     <!-- Google tag (gtag.js) & Consent Mode v2 ProfEPS.ma -->
@@ -55,7 +57,7 @@
       gtag('config', 'G-TH0Z1SGNXH');
     </script>
 
-    <title>Convert Beep Test (20m Shuttle Run) to MAS (km/h) &amp; VO2max — Full Chart</title>
+    <title>Convert Beep Test (20m Shuttle Run) to MAS (km/h) &amp; VO2max —</title>
     <link rel="icon" type="image/png" href="/images/prof_eps.png">
 
     <!-- Preloads & Connections -->
@@ -72,7 +74,7 @@
     <meta property="og:locale" content="en_US">
 
     <!-- JSON-LD Article -->
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Convert Beep Test Scores to MAS & VO₂max: Conversion Chart & Guide","description":"Scientific guide explaining how to accurately convert 20-meter multi-stage fitness test (beep test) levels and stages into Maximal Aerobic Speed (MAS) and VO2max.","author":{"@type":"Organization","name":"Prof EPS & MAS Calculator"},"publisher":{"@id":"https://profeps.ma/#organization"},"datePublished":"2026-02-15","dateModified":"2026-02-15","image":"https://profeps.ma/images/prof_eps.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://profeps.ma/article-convert-beep-test-to-mas.html"},"speakable":{"@type":"SpeakableSpecification","cssSelector":[".article-title",".answer-box"]}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to Convert Beep Test Scores to MAS & VO₂max: Conversion Chart & Guide", "description": "Scientific guide explaining how to accurately convert 20-meter multi-stage fitness test (beep test) levels and stages into Maximal Aerobic Speed (MAS) and VO2max.", "author": {"@type": "EducationalOrganization", "@id": "https://profeps.ma/#organization", "name": "ProfEPS Maroc", "url": "https://profeps.ma/", "areaServed": {"@type": "Country", "name": "Morocco"}}, "publisher": {"@type": "EducationalOrganization", "@id": "https://profeps.ma/#organization", "name": "ProfEPS Maroc", "url": "https://profeps.ma/", "logo": {"@type": "ImageObject", "url": "https://profeps.ma/images/prof_eps.png"}}, "datePublished": "2026-02-15", "dateModified": "2026-02-15", "image": "https://profeps.ma/images/prof_eps.png", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://profeps.ma/article-convert-beep-test-to-mas.html"}, "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".article-title", ".answer-box"]}}</script>
 
     <!-- JSON-LD HowTo -->
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to Convert Beep Test Stage to Track MAS","description":"Step-by-step conversion method to calculate continuous running MAS from 20m shuttle run scores.","totalTime":"PT5M","step":[{"@type":"HowToStep","name":"Identify the Final Completed Stage","text":"Record the runner's last fully completed level and shuttle (e.g. Level 11, Shuttle 4).","position":1},{"@type":"HowToStep","name":"Determine the Shuttle Terminal Speed","text":"Look up the terminal speed for that stage (e.g. Level 11 = 13.5 km/h).","position":2},{"@type":"HowToStep","name":"Apply the Deceleration/Turning Correction Factor","text":"Because 180-degree turns add mechanical braking costs, continuous track MAS is approximately 1.0 to 1.5 km/h higher than shuttle test speed (MAS track ≈ Shuttle Speed × 1.08 to 1.10).","position":3},{"@type":"HowToStep","name":"Calculate VO2max and Target Interval Splits","text":"Multiply MAS by 3.5 to obtain estimated VO2max, or enter your level directly into our online MAS converter.","position":4}]}</script>
@@ -632,11 +634,23 @@
 
   // Real-time Dark Mode Contrast Guard & Persistence
   (function() {
+    var profepsCanvasCtx = null;
     function parseRgb(str) {
-      if (!str) return null;
+      if (!str || str === 'transparent' || str === 'none') return null;
       var m = str.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*([\d.]+))?\s*\)/i);
-      if (!m) return null;
-      return { r: +m[1], g: +m[2], b: +m[3], a: m[4] !== undefined ? +m[4] : 1 };
+      if (m) return { r: +m[1], g: +m[2], b: +m[3], a: m[4] !== undefined ? +m[4] : 1 };
+      try {
+        if (!profepsCanvasCtx) {
+          var cv = document.createElement('canvas'); cv.width = 1; cv.height = 1;
+          profepsCanvasCtx = cv.getContext('2d', { willReadFrequently: true });
+        }
+        profepsCanvasCtx.clearRect(0, 0, 1, 1);
+        profepsCanvasCtx.fillStyle = str;
+        profepsCanvasCtx.fillRect(0, 0, 1, 1);
+        var px = profepsCanvasCtx.getImageData(0, 0, 1, 1).data;
+        if (px[3] === 0) return null;
+        return { r: px[0], g: px[1], b: px[2], a: px[3] / 255 };
+      } catch (e) { return null; }
     }
     function relLum(rgb) {
       var sRGB = [rgb.r / 255, rgb.g / 255, rgb.b / 255].map(function(c) {
@@ -679,6 +693,7 @@
         if (!el || !el.tagName) continue;
         var tag = el.tagName;
         if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'SVG' || tag === 'PATH' || tag === 'CIRCLE' || tag === 'LINE' || tag === 'RECT') continue;
+        if (el.closest && el.closest('.bg-amber-400, .bg-yellow-400, .practice-pill.active, [style*="#FFB300" i]')) continue;
         var cs = window.getComputedStyle(el);
         var fg = parseRgb(cs.color);
         if (!fg) continue;
@@ -780,12 +795,13 @@
     </header>
 
     <!-- ═══ ARTICLE BODY ═══ -->
-    <article class="article-content">
+    <main id="main-content">
+<article class="article-content">
 
         <!-- AEO / GEO QUICK SUMMARY BOX -->
         <div class="answer-box">
             <p>To convert a <strong>20m Beep Test (Multi-Stage Fitness Test / Bleep Test)</strong> score to continuous track <strong>Maximal Aerobic Speed (MAS)</strong>, you must account for the <strong>energy cost of 180-degree turns</strong>.</p>
-            <p>Because decelerating, pivoting, and re-accelerating every 20 meters requires continuous eccentric braking, an athlete's straight-line track MAS is approximately <strong>1.0 to 1.5 km/h faster</strong> than their final completed Beep Test shuttle speed ($\text{MAS}_{\text{track}} \approx \text{Speed}_{\text{shuttle}} \times 1.08 \text{ to } 1.10$). You can convert your exact level and shuttle automatically with our <a href="calculateur-vma.html?test=luc-leger&amp;lang=en" style="color: var(--primary); font-weight: 700; text-decoration: underline;">online Beep Test &amp; MAS Calculator</a>.</p>
+            <p>Because decelerating, pivoting, and re-accelerating every 20 meters requires continuous eccentric braking, an athlete's straight-line track MAS is approximately <strong>1.0 to 1.5 km/h faster</strong> than their final completed Beep Test shuttle speed ($\text{MAS}_{\text{track}} \approx \text{Speed}_{\text{shuttle}} \times 1.08 \text{ to } 1.10$). You can convert your exact level and shuttle automatically with our <a href="calculateur-vma.html" style="color: var(--primary); font-weight: 700; text-decoration: underline;">online Beep Test & MAS Calculator</a>.</p>
         </div>
 
         <p>The 20-meter Multi-Stage Fitness Test (commonly known as the <em>Beep Test</em>, <em>Bleep Test</em>, <em>PACER test</em>, or <em>Luc Léger shuttle test</em>) is the most widely administered cardiovascular fitness evaluation across global sports leagues, police academies, military branches, and secondary school physical education classes. However, coaches frequently make a major conditioning mistake: they take the final shuttle speed and try to prescribe straight-line interval workouts using that exact number — leading to <strong>underestimated training paces</strong>.</p>
@@ -840,7 +856,7 @@
         <div class="calculator-cta-box">
             <h3>⏱️ Convert Your Beep Test Level in 2 Seconds</h3>
             <p>Select your exact Beep Test level and shuttle in our interactive converter to receive your terminal speed, estimated track MAS, VO₂max, and individual 15s/15s HIIT running distances.</p>
-            <a href="calculateur-vma.html?test=luc-leger&amp;lang=en" class="btn-calculator-action">
+            <a href="calculateur-vma.html" class="btn-calculator-action">
                 <span>🧮 Open Free Beep Test / MAS Calculator</span>
             </a>
         </div>
@@ -942,11 +958,11 @@
                 <p>Dusty gymnasium floors cause loss of traction on turns, forcing runners to brake 3 meters early. Sweep the gym floor with a damp mop before testing.</p>
             </div>
             <div class="tip-card" style="border-left: 4px solid #d97706;">
-                <h4 style="color: #d97706;">⚠️ Audio Calibration Drift</h4>
+                <h4 style="color: #B45309;">⚠️ Audio Calibration Drift</h4>
                 <p>Low-battery Bluetooth speakers or distorted MP3 audio tracks can lag by 2 to 4 seconds over a 15-minute test. Use a calibrated audio file tested against a digital stopwatch.</p>
             </div>
             <div class="tip-card" style="border-left: 4px solid #d97706;">
-                <h4 style="color: #d97706;">⚠️ Premature Turn Pivoting</h4>
+                <h4 style="color: #B45309;">⚠️ Premature Turn Pivoting</h4>
                 <p>Runners must place at least one foot on or over the 20m line before the beep sounds. Turning 1 meter early cuts 10% off the running distance.</p>
             </div>
         </div>
@@ -978,7 +994,7 @@
         <div class="faq-item">
             <div class="faq-question" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">Can I calculate 400m track lap times from my Beep Test score?</div>
             <div class="faq-answer">
-                <p>Yes. Convert your Beep Test level to estimated track MAS using the table above (e.g. Level 11 = 14.7 km/h). Then divide 1,440 by your MAS to find your 400m lap split in seconds ($1440 / 14.7 = \mathbf{98\text{ seconds}}$ per 400m). Or let our <a href="calculateur-vma.html?test=luc-leger&amp;lang=en" style="color: var(--primary); font-weight: 700;">free online Beep Test MAS calculator</a> do it instantly.</p>
+                <p>Yes. Convert your Beep Test level to estimated track MAS using the table above (e.g. Level 11 = 14.7 km/h). Then divide 1,440 by your MAS to find your 400m lap split in seconds ($1440 / 14.7 = \mathbf{98\text{ seconds}}$ per 400m). Or let our <a href="calculateur-vma.html" style="color: var(--primary); font-weight: 700;">free online calculator</a> do it instantly.</p>
             </div>
         </div>
 
@@ -992,7 +1008,7 @@
                     <span class="related-card-badge badge-tool">⚡ Interactive Tool</span>
                     <h4>Online MAS & Pace Calculator</h4>
                     <p>Select the Beep Test tab to convert your exact level and shuttle into track MAS, VO₂max, 400m splits, and HIIT interval distances.</p>
-                    <a href="calculateur-vma.html?test=luc-leger&amp;lang=en" class="related-card-link">Launch Beep Test Calculator →</a>
+                    <a href="calculateur-vma.html" class="related-card-link">Launch Calculator →</a>
                 </div>
 
                 <!-- Card 2: 6-Minute Running Test Protocol -->
@@ -1023,6 +1039,7 @@
         </section>
 
     </article>
+</main>
 
     <!-- ═══ FOOTER ═══ -->
     
@@ -1143,7 +1160,7 @@
             <li><a href="/orientations-pedagogiques-toutes-matieres.html">Toutes les OP (34 PDF)</a></li>
             <li><a href="/hub-aps-sports-eps-maroc.html">Hub des 13 Sports &amp; APS</a></li>
             <li><a href="/cycles-eps-maroc.html">Projets de Cycles EPS</a></li>
-            <li><a href="/generateur.html">Générateur de Séances (Word/PDF)</a></li>
+            <li><a href="/generateur.html">Générateur Cycles, Fiches &amp; Grilles</a></li>
             <li><a href="/concours-crmef-hub.html">Hub Concours CRMEF</a></li>
             <li><a href="/hub-outils-sport-performance.html">Hub Calculateurs Sport</a></li>
             <li><a href="/bibliotheque-numerique-eps.html">Grande Bibliothèque EPS</a></li>
@@ -1158,7 +1175,7 @@
             <li><a href="/orientations-pedagogiques-eps-2007-2009.html">OP EPS 2009 (Collège) &amp; 2007 (Lycée)</a></li>
             <li><a href="/calculateur-vma.html">Calculateur VMA &amp; Groupes</a></li>
             <li><a href="/calculateur-note-eps-maroc.html">Calculateur Notes EPS (/20)</a></li>
-            <li><a href="/evaluation-eps.html">Évaluation &amp; Barèmes EPS</a></li>
+            <li><a href="/evaluation-eps.html">Cadre Théorique Évaluation EPS</a></li>
             <li><a href="/aps-course-duree-demi-fond-eps-maroc.html">Silo Course en Durée (1000m/600m)</a></li>
             <li><a href="/aps-gymnastique-sol-eps-maroc.html">Silo Gymnastique au Sol (A–E)</a></li>
             <li><a href="/aps-handball-eps-maroc.html">Silo Sports Collectifs EPS</a></li>
