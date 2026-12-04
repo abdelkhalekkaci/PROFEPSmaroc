@@ -83,19 +83,19 @@ export const EbookCoverPage: React.FC = () => {
 
           <div className="space-y-2 text-center max-w-2xl mx-auto">
             <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#8FA0FF] font-bold">
-              15 Disciplines (incl. PPG &amp; Jeux Ludiques) · +{TOTAL_SITUATIONS_COUNT} Fiches FR + 300 Pages Arabe Fossha
+              15 Disciplines (incl. PPG &amp; Jeux Ludiques) · +{TOTAL_SITUATIONS_COUNT} Fiches FR + 300 Pages Arabe
             </div>
             <h1 className="font-display text-3xl sm:text-[34px] font-extrabold tracking-tight text-white leading-[1.08]">
               Le Grand Guide EPS :<br />
               +{TOTAL_SITUATIONS_COUNT} Situations d’Apprentissages
             </h1>
             <div className="text-base font-display font-bold text-[#FFB300]">
-              Sports Collectifs · Athlétisme · Gymnastique · PPG &amp; Jeux Ludiques (FR / Arabe Fossha)
+              Sports Collectifs · Athlétisme · Gymnastique · PPG &amp; Jeux Ludiques (FR / Arabe)
             </div>
             <p className="text-xs sm:text-[13px] text-[#CBD5E1] leading-relaxed">
               Édition bilingue de 650 pages A4 : chaque fiche pédagogique en français (3 grands blocs
               aérés, minutage et schéma séquentiel Étape 1 → 2 → 3) est immédiatement suivie de sa
-              page explicative complète en arabe fossha, avec cycles 12 séances et 15 grilles 40 élèves.
+              page explicative complète en arabe, avec cycles 12 séances et 15 grilles 40 élèves.
             </p>
           </div>
         </div>
@@ -175,7 +175,7 @@ export const EbookMethodologyAndLegendPage: React.FC = () => {
         {/* 3-Bloc + 3-Step Architecture + Arabic Page */}
         <section className="rounded border border-[#CBD5E1] bg-white p-2.5">
           <div className="text-[9.5px] font-bold uppercase tracking-wider text-[#0E1633] mb-1">
-            Architecture Bilingue FR / AR d’une Situation (3 Blocs + Schéma + Page Arabe Fossha)
+            Architecture Bilingue FR / AR d’une Situation (3 Blocs + Schéma + Page Arabe)
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[9.2px] leading-snug text-[#1E293B]">
             <p>
@@ -191,7 +191,7 @@ export const EbookMethodologyAndLegendPage: React.FC = () => {
               remédiations et bande horizontale Étape 1 → Étape 2 → Étape 3.
             </p>
             <p>
-              <strong>Page suivante (Arabe Fossha) :</strong> Déroulement détaillé étape par étape,
+              <strong>Page suivante (Arabe) :</strong> Déroulement détaillé étape par étape,
               consignes clés, sécurité et rappel visuel 3 étapes en arabe.
             </p>
           </div>
@@ -414,7 +414,7 @@ export const EbookTableOfContentsPage: React.FC<TableOfContentsProps> = ({
         <header className="flex items-end justify-between border-b-2 border-[#0E1633] pb-1.5">
           <div>
             <div className="text-[10px] font-bold uppercase tracking-widest text-[#3347D6]">
-              Index Intégral de l’Ouvrage (650 Pages A4 · Bilingue FR / Arabe Fossha)
+              Index Intégral de l’Ouvrage (650 Pages A4 · Bilingue FR / Arabe)
             </div>
             <h2 className="font-display text-2xl font-extrabold text-[#0E1633] mt-0.5">
               Sommaire Général (+{TOTAL_SITUATIONS_COUNT} Situations FR + AR)
