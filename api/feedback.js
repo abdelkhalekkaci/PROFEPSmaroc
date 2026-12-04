@@ -230,7 +230,15 @@ module.exports = async function feedbackHandler(req, res) {
     if (req.method === 'GET') {
       const type = String(req.query.type || 'testimonials');
       if (type === 'testimonials') {
-        const items = await firestoreListPublished('testimonials', null, null, 60);
+        const rawSource = String(req.query.source || '').trim();
+        const allowedSources = new Set(['homepage', 'download_popup', 'ebook']);
+        const sourceFilter = allowedSources.has(rawSource) ? rawSource : null;
+        const items = await firestoreListPublished(
+          'testimonials',
+          sourceFilter ? 'source' : null,
+          sourceFilter,
+          60
+        );
         return res.status(200).json({ success: true, items });
       }
       if (type === 'comments') {
@@ -284,7 +292,13 @@ module.exports = async function feedbackHandler(req, res) {
         const comment = sanitizePlainText(body.comment, 800);
         const profession = sanitizePlainText(body.profession || '', 80);
         const city = sanitizePlainText(body.city || '', 80);
-        const source = body.source === 'download_popup' ? 'download_popup' : 'homepage';
+        const rawSource = String(body.source || '').trim();
+        const source =
+          rawSource === 'download_popup'
+            ? 'download_popup'
+            : rawSource === 'ebook'
+            ? 'ebook'
+            : 'homepage';
 
         if (name.length < 2) {
           return res.status(400).json({
@@ -292,10 +306,10 @@ module.exports = async function feedbackHandler(req, res) {
             error: 'Le nom est obligatoire (minimum 2 caractères).'
           });
         }
-        if (comment.length < 5) {
+        if (comment.length < 10) {
           return res.status(400).json({
             success: false,
-            error: 'Veuillez écrire un avis d\'au moins 5 caractères.'
+            error: 'Veuillez écrire un avis d\'au moins 10 caractères.'
           });
         }
 
