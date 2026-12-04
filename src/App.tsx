@@ -1,6 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import { doc, getDoc } from 'firebase/firestore';
-import { db } from './firebase';
 import { CourtType } from './data/ebook/types';
 import { StorefrontView } from './components/ebook/StorefrontView';
 import {
@@ -11,7 +9,6 @@ import {
 } from './components/ebook/EbookReaderWorkspace';
 import { AdminCodesModal } from './components/ebook/AdminCodesModal';
 
-const STORAGE_CODE_KEY = 'profeps_ebook_code';
 const STORAGE_THEME_KEY = 'profeps_theme';
 
 export default function App() {
@@ -29,9 +26,12 @@ export default function App() {
     }
   });
 
-  const [unlockedCode, setUnlockedCode] = useState<string | null>(null);
-  const [checkingSavedCode, setCheckingSavedCode] = useState<boolean>(true);
-  const [adminModalOpen, setAdminModalOpen] = useState<boolean>(false);
+  // Author/admin internal reader preview mode (only opened if ?admin=1 or #admin)
+  const [adminPreviewActive, setAdminPreviewActive] = useState<boolean>(false);
+  const [adminModalOpen, setAdminModalOpen] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    return window.location.search.includes('admin=1') || window.location.hash === '#admin';
+  });
 
   const [currentSelection, setCurrentSelection] = useState<ReaderSection>({
     kind: 'front',
@@ -42,7 +42,6 @@ export default function App() {
   const [printChapterId, setPrintChapterId] = useState<CourtType>('handball');
   const [printLang, setPrintLang] = useState<'fr' | 'ar' | 'both'>('both');
 
-  // Sync dark mode class on <html>
   useEffect(() => {
     const theme = isDark ? 'dark' : 'light';
     document.documentElement.setAttribute('data-theme', theme);
@@ -55,41 +54,6 @@ export default function App() {
     }
   }, [isDark]);
 
-  // Verify saved access code silently on startup
-  useEffect(() => {
-    let cancelled = false;
-    async function verifySaved() {
-      try {
-        const saved = localStorage.getItem(STORAGE_CODE_KEY);
-        if (!saved) {
-          if (!cancelled) setCheckingSavedCode(false);
-          return;
-        }
-        const normalized = saved.trim().toUpperCase();
-        if (!/^[A-Z0-9\-]{6,32}$/.test(normalized)) {
-          localStorage.removeItem(STORAGE_CODE_KEY);
-          if (!cancelled) setCheckingSavedCode(false);
-          return;
-        }
-        const snap = await getDoc(doc(db, 'ebook_access_codes', normalized));
-        if (!cancelled && snap.exists() && snap.data().status === 'active') {
-          setUnlockedCode(normalized);
-        } else {
-          localStorage.removeItem(STORAGE_CODE_KEY);
-        }
-      } catch {
-        // Keep storefront visible if code revoked or offline
-      } finally {
-        if (!cancelled) setCheckingSavedCode(false);
-      }
-    }
-    verifySaved();
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  // Trigger print once printJob pages are mounted
   useEffect(() => {
     if (!printJob) return;
     let cleaned = false;
@@ -116,27 +80,6 @@ export default function App() {
     };
   }, [printJob]);
 
-  const handleUnlockSuccess = (code: string) => {
-    const normalized = code.trim().toUpperCase();
-    try {
-      localStorage.setItem(STORAGE_CODE_KEY, normalized);
-    } catch {
-      // ignore
-    }
-    setUnlockedCode(normalized);
-    setCurrentSelection({ kind: 'chapterIntro', chapterId: 'handball', page: 'overview' });
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const handleLockOut = () => {
-    try {
-      localStorage.removeItem(STORAGE_CODE_KEY);
-    } catch {
-      // ignore
-    }
-    setUnlockedCode(null);
-  };
-
   const handleTriggerPrint = (
     job: Exclude<PrintJobType, null>,
     chapterId: CourtType,
@@ -150,21 +93,12 @@ export default function App() {
 
   return (
     <>
-      {checkingSavedCode ? (
-        <div className="min-h-screen bg-[#FBFAF7] dark:bg-[#0B1226] text-[#0E1633] dark:text-[#E8ECFA] flex items-center justify-center p-6 no-print">
-          <div className="text-center space-y-2">
-            <div className="font-display text-lg font-extrabold">Le Grand Guide EPS</div>
-            <p className="text-xs font-mono text-[#475569] dark:text-[#9AA6C4]">
-              Chargement de l’espace...
-            </p>
-          </div>
-        </div>
-      ) : unlockedCode ? (
+      {adminPreviewActive ? (
         <EbookReaderWorkspace
-          unlockedCode={unlockedCode}
+          unlockedCode="ADMIN-PREVIEW"
           isDark={isDark}
           onToggleTheme={() => setIsDark((d) => !d)}
-          onLockOut={handleLockOut}
+          onLockOut={() => setAdminPreviewActive(false)}
           onOpenAdmin={() => setAdminModalOpen(true)}
           onTriggerPrint={handleTriggerPrint}
           currentSelection={currentSelection}
@@ -174,19 +108,16 @@ export default function App() {
         <StorefrontView
           isDark={isDark}
           onToggleTheme={() => setIsDark((d) => !d)}
-          onUnlockSuccess={handleUnlockSuccess}
-          onOpenAdmin={() => setAdminModalOpen(true)}
         />
       )}
 
-      {/* Print-only A4 root rendered dynamically only during active PDF export */}
       {renderPrintRootPages(printJob, printChapterId, currentSelection, printLang)}
 
       <AdminCodesModal
         isOpen={adminModalOpen}
         onClose={() => setAdminModalOpen(false)}
         onEnterAdminReader={() => {
-          setUnlockedCode('ADMIN-PREVIEW');
+          setAdminPreviewActive(true);
           setCurrentSelection({ kind: 'front', page: 'cover' });
         }}
       />
