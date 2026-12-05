@@ -10,8 +10,7 @@ const distHtml = path.join(root, 'dist', 'ebook.html');
 const distAssets = path.join(root, 'dist', 'assets', 'ebook');
 const publicHtml = path.join(root, 'public', 'ebook.html');
 const publicAssets = path.join(root, 'public', 'assets', 'ebook');
-const exportPdf = path.join(root, 'exports', 'Le_Grand_Guide_EPS_300_Situations.pdf');
-const protectedPdf = path.join(root, 'public', '_protected', 'Le_Grand_Guide_EPS_300_Situations.pdf');
+const legacyProtectedDir = path.join(root, 'public', '_protected');
 
 if (!fs.existsSync(distHtml)) {
   throw new Error(`Missing built ebook HTML at ${distHtml}`);
@@ -30,9 +29,8 @@ if (fs.existsSync(distAssets)) {
   }
 }
 
-if (fs.existsSync(exportPdf)) {
-  fs.mkdirSync(path.dirname(protectedPdf), { recursive: true });
-  fs.copyFileSync(exportPdf, protectedPdf);
+if (fs.existsSync(legacyProtectedDir)) {
+  fs.rmSync(legacyProtectedDir, { recursive: true, force: true });
 }
 
-console.log('Synced dist/ebook.html, assets/ebook, and _protected master PDF into public/.');
+console.log('Synced dist/ebook.html and assets/ebook into public/ (no PDF copied).');
