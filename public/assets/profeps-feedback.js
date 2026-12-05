@@ -431,6 +431,119 @@
     loadHomepageTestimonials();
   }
 
+  var homeTestimonialsItems = [];
+  var homeCarouselIndex = 0;
+  var homeResizeBound = false;
+
+  function getHomeVisibleCount() {
+    if (typeof window === 'undefined') return 3;
+    if (window.innerWidth < 768) return 1;
+    if (window.innerWidth < 1024) return 2;
+    return 3;
+  }
+
+  function renderHomepageTestimonialsCarousel() {
+    var listEl = document.getElementById('pepsHomeTestimonialsList');
+    if (!listEl) return;
+
+    if (!homeTestimonialsItems || homeTestimonialsItems.length === 0) {
+      listEl.style.display = 'none';
+      listEl.innerHTML = '';
+      return;
+    }
+
+    var total = homeTestimonialsItems.length;
+    if (homeCarouselIndex < 0 || homeCarouselIndex >= total) {
+      homeCarouselIndex = ((homeCarouselIndex % total) + total) % total;
+    }
+
+    var visibleCount = Math.min(getHomeVisibleCount(), total);
+    var controlsHtml = '';
+    if (total > 1) {
+      var dotsHtml = '';
+      for (var d = 0; d < total; d++) {
+        dotsHtml +=
+          '<button type="button" class="peps-fb-dot' + (d === homeCarouselIndex ? ' active' : '') + '" ' +
+          'data-carousel-idx="' + d + '" aria-label="Afficher l\'avis ' + (d + 1) + ' sur ' + total + '"></button>';
+      }
+      controlsHtml =
+        '<div class="peps-fb-carousel-bar">' +
+          '<div class="peps-fb-carousel-dots">' + dotsHtml + '</div>' +
+          '<div class="peps-fb-carousel-nav">' +
+            '<button type="button" class="peps-fb-nav-btn" data-carousel-dir="prev" aria-label="Avis précédent">← Précédent</button>' +
+            '<span class="peps-fb-carousel-counter">' + (homeCarouselIndex + 1) + ' / ' + total + '</span>' +
+            '<button type="button" class="peps-fb-nav-btn" data-carousel-dir="next" aria-label="Avis suivant">Suivant →</button>' +
+          '</div>' +
+        '</div>';
+    }
+
+    var cardsHtml = '';
+    for (var offset = 0; offset < visibleCount; offset++) {
+      var item = homeTestimonialsItems[(homeCarouselIndex + offset) % total];
+      var metaParts = [];
+      if (item.profession) metaParts.push(escapeHtml(item.profession));
+      if (item.city) metaParts.push(escapeHtml(item.city));
+      var dateStr = formatDateHuman(item.createdAtIso, false);
+      if (dateStr) metaParts.push(dateStr);
+
+      cardsHtml +=
+        '<article class="peps-fb-card" data-fb-id="' + escapeHtml(item.id) + '">' +
+          '<div class="peps-fb-card-top">' +
+            '<div>' +
+              '<strong class="peps-fb-author">' + escapeHtml(item.name) + '</strong>' +
+              (metaParts.length > 0
+                ? '<div class="peps-fb-meta">' + metaParts.join(' <span aria-hidden="true">·</span> ') + '</div>'
+                : '') +
+            '</div>' +
+            renderStarsSvg(Number(item.rating) || 5) +
+          '</div>' +
+          '<p class="peps-fb-body">' + escapeHtml(item.comment) + '</p>' +
+          '<div class="peps-fb-card-foot">' +
+            '<button type="button" class="peps-report-btn" data-report-type="testimonial" data-report-id="' + escapeHtml(item.id) + '">Signaler</button>' +
+          '</div>' +
+        '</article>';
+    }
+
+    listEl.style.display = 'block';
+    listEl.className = 'peps-fb-carousel-wrap';
+    listEl.setAttribute('aria-roledescription', 'carousel');
+    listEl.setAttribute('aria-label', 'Carrousel des témoignages vérifiés');
+    listEl.innerHTML =
+      controlsHtml +
+      '<div class="peps-fb-carousel-grid peps-fb-carousel-grid--cols-' + visibleCount + '">' +
+        cardsHtml +
+      '</div>';
+
+    var prevBtn = listEl.querySelector('[data-carousel-dir="prev"]');
+    var nextBtn = listEl.querySelector('[data-carousel-dir="next"]');
+    if (prevBtn) {
+      prevBtn.addEventListener('click', function () {
+        homeCarouselIndex = (homeCarouselIndex - 1 + total) % total;
+        renderHomepageTestimonialsCarousel();
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener('click', function () {
+        homeCarouselIndex = (homeCarouselIndex + 1) % total;
+        renderHomepageTestimonialsCarousel();
+      });
+    }
+    var dotBtns = listEl.querySelectorAll('.peps-fb-dot');
+    for (var b = 0; b < dotBtns.length; b++) {
+      (function (btn) {
+        btn.addEventListener('click', function () {
+          var idx = Number(btn.getAttribute('data-carousel-idx'));
+          if (!isNaN(idx)) {
+            homeCarouselIndex = idx;
+            renderHomepageTestimonialsCarousel();
+          }
+        });
+      })(dotBtns[b]);
+    }
+
+    wireReportAndDeleteButtons(listEl, loadHomepageTestimonials);
+  }
+
   function loadHomepageTestimonials() {
     var listEl = document.getElementById('pepsHomeTestimonialsList');
     var avgWrap = document.getElementById('pepsHomeAvgWrap');
@@ -439,11 +552,27 @@
     var cancelBtn = document.getElementById('pepsHomeCancelBtn');
     if (!listEl) return;
 
+    if (!homeResizeBound && typeof window !== 'undefined') {
+      homeResizeBound = true;
+      var lastCols = getHomeVisibleCount();
+      window.addEventListener('resize', function () {
+        var nextCols = getHomeVisibleCount();
+        if (nextCols !== lastCols) {
+          lastCols = nextCols;
+          if (homeTestimonialsItems.length > 0) {
+            renderHomepageTestimonialsCarousel();
+          }
+        }
+      });
+    }
+
     fetch('/api/feedback?type=testimonials')
       .then(function (r) { return r.json(); })
       .then(function (data) {
         var items = (data && Array.isArray(data.items)) ? data.items : [];
+        homeTestimonialsItems = items;
         if (items.length === 0) {
+          homeCarouselIndex = 0;
           if (avgWrap) {
             avgWrap.style.display = 'none';
             avgWrap.innerHTML = '';
@@ -474,42 +603,18 @@
           }
         }
 
-        var html = '';
-        for (var j = 0; j < items.length; j++) {
-          var item = items[j];
-          var metaParts = [];
-          if (item.profession) metaParts.push(escapeHtml(item.profession));
-          if (item.city) metaParts.push(escapeHtml(item.city));
-          var dateStr = formatDateHuman(item.createdAtIso, false);
-          if (dateStr) metaParts.push(dateStr);
-
-          html +=
-            '<article class="peps-fb-card" data-fb-id="' + escapeHtml(item.id) + '">' +
-              '<div class="peps-fb-card-top">' +
-                '<div>' +
-                  '<strong class="peps-fb-author">' + escapeHtml(item.name) + '</strong>' +
-                  (metaParts.length > 0
-                    ? '<div class="peps-fb-meta">' + metaParts.join(' <span aria-hidden="true">·</span> ') + '</div>'
-                    : '') +
-                '</div>' +
-                renderStarsSvg(Number(item.rating) || 5) +
-              '</div>' +
-              '<p class="peps-fb-body">' + escapeHtml(item.comment) + '</p>' +
-              '<div class="peps-fb-card-foot">' +
-                '<button type="button" class="peps-report-btn" data-report-type="testimonial" data-report-id="' + escapeHtml(item.id) + '">Signaler</button>' +
-              '</div>' +
-            '</article>';
+        if (homeCarouselIndex >= items.length) {
+          homeCarouselIndex = 0;
         }
-        listEl.style.display = 'grid';
-        listEl.innerHTML = html;
+        renderHomepageTestimonialsCarousel();
         if (toggleBtn) {
           toggleBtn.style.display = 'inline-flex';
           toggleBtn.textContent = (formWrap && formWrap.style.display === 'block') ? 'Fermer le formulaire' : 'Rédiger un avis';
         }
         if (cancelBtn) cancelBtn.style.display = 'inline-flex';
-        wireReportAndDeleteButtons(listEl, loadHomepageTestimonials);
       })
       .catch(function () {
+        homeTestimonialsItems = [];
         listEl.style.display = 'none';
         listEl.innerHTML = '';
         if (formWrap) formWrap.style.display = 'block';
