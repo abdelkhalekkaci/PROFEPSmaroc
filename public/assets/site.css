@@ -3685,43 +3685,71 @@ html[data-theme="dark"] .peps-admin-del-btn {
 .bg-fuchsia-950 { background-color: #4a044e !important; }
 .bg-fuchsia-500 { background-color: #A21CAF !important; color: #FFFFFF !important; }
 
-/* 8.2 Unified 1140px Section & Container Alignment Across All Templates */
-body > main:not(.main-content),
-body > section:not(.article-hero):not(.peps-hero-gradient):not(.hero-carousel),
-body > aside,
-body > .peps-related-mesh,
-body > .atlas-community-section,
-body > .peps-article-comments-wrap {
-  width: min(calc(100% - 2.5rem), 1140px) !important;
-  max-width: 1140px !important;
+/* 8.2 Full-Width Sections & Centered Inner Containers Across All Templates */
+body > main:not([class]),
+body > main#main-content,
+body > main:has(> header.atlas-hero),
+body > main > header.atlas-hero,
+body > main > section.atlas-section,
+body > main > section.atlas-section-sky,
+body > main > section.peps-feedback-section,
+body > section.article-hero,
+body > section.peps-hero-gradient,
+body > section.hero-carousel,
+body > section.from-slate-900,
+body > section.from-rose-950,
+body > section.from-fuchsia-900,
+body > section.from-fuchsia-950,
+body > section[class*="bg-gradient-to-"]:not([class*="rounded-"]) {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  box-sizing: border-box !important;
+}
+
+body > main:not([class]),
+body > main#main-content,
+body > main:has(> header.atlas-hero) {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+.atlas-container {
+  max-width: 1280px !important;
   margin-left: auto !important;
   margin-right: auto !important;
   box-sizing: border-box !important;
 }
 
-/* Transparent main wrappers align flush with card borders below them */
-body > main.max-w-4xl,
-body > main.max-w-5xl,
-body > main.max-w-7xl,
-body > main.flex-grow,
-body > main.flex-1,
-body > main.note-main,
-body > main.sb-main,
-body > main.silo-main,
-body > main.hub-container,
-body > main.page-shell,
-body > main.questions-list {
-  padding-left: 0 !important;
-  padding-right: 0 !important;
+/* Preserve full 1280px (max-w-7xl) width on Tailwind hub/curriculum main wrappers */
+body > main.max-w-7xl {
+  max-width: 80rem !important;
 }
 
-/* Wrapper sections holding an inner card align flush too */
-body > section[style*="padding: 0 1.25rem"],
-body > section[style*="padding:0 1.25rem"],
-body > section[style*="padding:0 18px"],
-body > section[style*="padding: 0 18px"] {
-  padding-left: 0 !important;
-  padding-right: 0 !important;
+/* Boxed bottom cards & mesh widgets stay cleanly centered with mobile-safe side gutters */
+body > aside:not(.peps-ebook-strip),
+body > .peps-related-mesh,
+body > .atlas-community-section,
+body > .peps-article-comments-wrap,
+body > section.peps-deep-enrichment,
+body > section#peps-statut2024-aps-mesh,
+body > section#peps-op-complete-mesh,
+body > section#profeps-crmef-urgency-banner,
+body > section#peps-apsa-pillar-mesh,
+body > section#peps-rules-qa-mesh,
+body > section#peps-embed-backlink-box,
+body > section#profeps-atd-complete-matrices,
+body > section#profeps-human-field-experience,
+body > section[style*="max-width:1140px"],
+body > section[style*="max-width: 1140px"],
+body > section[style*="max-width:1120px"],
+body > section[style*="max-width: 1120px"] {
+  width: min(calc(100% - 2.5rem), 1140px) !important;
+  max-width: 1140px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  box-sizing: border-box !important;
 }
 
 body > main > section.peps-seo-guide-card,
@@ -3730,14 +3758,11 @@ body > main > section#fiche-pedagogique-officielle {
   width: 100% !important;
 }
 
-/* Keep full-bleed heroes & index containers intact */
-body > main > header.atlas-hero {
-  width: 100% !important;
-  max-width: 100% !important;
-}
-
 .article-container,
 .guide-container,
+.hero,
+.content,
+.qa-hero,
 .qa-content,
 .peps-editorial-shell,
 .article-shell,

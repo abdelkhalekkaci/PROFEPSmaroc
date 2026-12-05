@@ -169,7 +169,8 @@ export const StorefrontView: React.FC<StorefrontViewProps> = ({
       <UnifiedProfepsNavbar isDark={isDark} onToggleTheme={onToggleTheme} />
 
       {/* 1. HERO SECTION */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-14 lg:pt-14 lg:pb-16">
+      <section className="pt-10 pb-14 lg:pt-14 lg:pb-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-7 space-y-5">
             <div className="text-xs font-mono uppercase tracking-[0.16em] text-[#3347D6] dark:text-[#8FA0FF] font-bold">
@@ -279,6 +280,7 @@ export const StorefrontView: React.FC<StorefrontViewProps> = ({
               </div>
             </div>
           </div>
+        </div>
         </div>
       </section>
 
@@ -447,7 +449,8 @@ export const StorefrontView: React.FC<StorefrontViewProps> = ({
       </section>
 
       {/* 3. CYCLE 12 SEANCES BRIDGE + 15 CHAPTERS */}
-      <section id="programme" className="border-t border-[#E4E2DA] dark:border-[#24304F] py-14 max-w-7xl mx-auto px-4 sm:px-6">
+      <section id="programme" className="border-t border-[#E4E2DA] dark:border-[#24304F] py-14">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-10">
           <div className="lg:col-span-7">
             <div className="text-xs font-mono uppercase tracking-widest text-[#3347D6] dark:text-[#8FA0FF] font-bold">
@@ -570,6 +573,7 @@ export const StorefrontView: React.FC<StorefrontViewProps> = ({
             </div>
           ))}
         </div>
+        </div>
       </section>
 
       {/* 4. BEFORE vs AFTER COMPARISON + PE TEACHER TESTIMONIALS */}
@@ -616,7 +620,8 @@ export const StorefrontView: React.FC<StorefrontViewProps> = ({
       <EbookTestimonialsSection />
 
       {/* 5. DIRECT WHATSAPP ORDERING BLOCK (99 DH UNIQUE PRICE - NO ACCESS CODE / NO CASHPLUS FORM) */}
-      <section id="commander" className="border-t border-[#E4E2DA] dark:border-[#24304F] py-14 max-w-5xl mx-auto px-4 sm:px-6">
+      <section id="commander" className="border-t border-[#E4E2DA] dark:border-[#24304F] py-14">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6">
         <div className="rounded-2xl border-2 border-[#15803D] bg-white dark:bg-[#131E3A] p-6 sm:p-10 shadow-xl">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-[#E4E2DA] dark:border-[#24304F] pb-6">
             <div>
@@ -697,6 +702,7 @@ export const StorefrontView: React.FC<StorefrontViewProps> = ({
               profepsma@gmail.com · Envoi PDF via WhatsApp
             </div>
           </div>
+        </div>
         </div>
       </section>
 
