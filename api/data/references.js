@@ -324,9 +324,9 @@ const GRILLE_CRITS_DUAL = {
 };
 
 const GRILLE_GYM_CONTRATS = {
-    '1AC': { contrat: '3A + 2B + 0C', totalElements: 5, diffMax: 6, procMax: 8, procTotal: 14, compMax: 3, procWeights: [1.5, 2.25, 2.25, 2] },
-    '2AC': { contrat: '3A + 2B + 1C', totalElements: 6, diffMax: 6, procMax: 7, procTotal: 13, compMax: 4, procWeights: [1.5, 1.75, 1.75, 2] },
-    '3AC': { contrat: '2A + 4B + 1C', totalElements: 7, diffMax: 6, procMax: 6, procTotal: 12, compMax: 5, procWeights: [1.5, 1.25, 1.25, 2] },
+    '1AC': { contrat: '3A + 2B + 0C', totalElements: 5, diffMax: 6, procMax: 8, procTotal: 14, compMax: 3, procWeights: [1.5, 4.5, 2] },
+    '2AC': { contrat: '3A + 2B + 1C', totalElements: 6, diffMax: 6, procMax: 7, procTotal: 13, compMax: 4, procWeights: [1.5, 3.5, 2] },
+    '3AC': { contrat: '2A + 4B + 1C', totalElements: 7, diffMax: 6, procMax: 6, procTotal: 12, compMax: 5, procWeights: [1.5, 2.5, 2] },
     'TC':  { contrat: '2A + 3B + 2C', totalElements: 7, diffMax: 7, procMax: 5, procTotal: 12, compMax: 5, procWeights: [1.6, 0.4, 1.5, 1.5] },
     '1AB': { contrat: '2B + 3C + 2D', totalElements: 7, diffMax: 7, procMax: 6, procTotal: 13, compMax: 4, procWeights: [1.6, 0.4, 2, 2] },
     '2AB': { contrat: '2C + 3D + 2E', totalElements: 7, diffMax: 7, procMax: 7, procTotal: 14, compMax: 3, procWeights: [1.6, 0.4, 2.5, 2.5] }
@@ -369,26 +369,26 @@ function getGrilleSpec(aps, niveau) {
 
     let perfMax = 7, procMax = 7, procTotal = 14, concepMax = 3, compMax = 3;
     if (isAthle) {
-        if (['1AC', '2AC', '3AC', 'TC'].includes(nivKey)) {
+        if (nivKey === '1AC') {
+            perfMax = 6; procMax = 8; procTotal = 14; compMax = 3;
+        } else if (nivKey === '2AC') {
+            perfMax = 6; procMax = 7; procTotal = 13; compMax = 4;
+        } else if (['3AC', 'TC'].includes(nivKey)) {
             perfMax = 6; procMax = 6; procTotal = 12; compMax = 5;
         } else if (nivKey === '1AB') {
-            perfMax = 6; procMax = 7; procTotal = 13; compMax = 4;
+            perfMax = 7; procMax = 6; procTotal = 13; compMax = 4;
         } else {
             perfMax = 7; procMax = 7; procTotal = 14; compMax = 3;
         }
-    } else if (isRenvoi) {
-        if (['1AC', '2AC', '3AC', 'TC'].includes(nivKey)) {
-            perfMax = 6; procMax = 7; procTotal = 13; compMax = 4;
-        } else {
-            perfMax = 7; procMax = 7; procTotal = 14; compMax = 3;
-        }
-    } else if (isSpCo) {
-        if (['1AC', '2AC', '3AC', 'TC'].includes(nivKey)) {
-            perfMax = 6; procMax = 7; procTotal = 13; compMax = 4;
-        } else if (nivKey === '1AB') {
-            perfMax = 7; procMax = 7; procTotal = 14; compMax = 3;
-        } else {
+    } else if (isDual) {
+        if (nivKey === '1AC') {
             perfMax = 6; procMax = 8; procTotal = 14; compMax = 3;
+        } else if (['2AC', '1AB'].includes(nivKey)) {
+            perfMax = 6; procMax = 7; procTotal = 13; compMax = 4;
+        } else if (['3AC', 'TC'].includes(nivKey)) {
+            perfMax = 6; procMax = 6; procTotal = 12; compMax = 5;
+        } else {
+            perfMax = 7; procMax = 7; procTotal = 14; compMax = 3;
         }
     } else {
         const gc = GRILLE_GYM_CONTRATS[nivKey] || GRILLE_GYM_CONTRATS['2AB'];
@@ -408,8 +408,7 @@ function getGrilleSpec(aps, niveau) {
         if (['1AC', '2AC', '3AC'].includes(nivKey)) {
             crits1B = [
                 { nom: 'Exigences (3 fam.)', sous: ['3 fam.', '< 3 fam.'] },
-                { nom: 'Agenc. & rythme', sous: ['Fluide', 'Haché'] },
-                { nom: 'Amplit. & aisance', sous: ['Ample', 'Crispé'] },
+                { nom: "Qualité d'enchaînement", sous: ['Fluide & ample', 'Haché / crispé'] },
                 { nom: 'Exécution', sous: ['Maîtrisée', 'Fautes'] }
             ];
         } else {
