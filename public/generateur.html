@@ -1766,7 +1766,7 @@
                         <!-- GRILLE Fields -->
                         <div id="grilleFields" class="conditional">
                             <div class="form-group">
-                                <label class="form-label" for="typeGrille"><span>📋</span> Type de grille (35 élèves — A4 Portrait)</label>
+                                <label class="form-label" for="typeGrille"><span>📋</span> Type de grille (50 élèves — A4 Paysage)</label>
                                 <select class="form-select" id="typeGrille">
                                     <option value="observation">👁️ Grille d'observation (diagnostique)</option>
                                     <option value="evaluation">📊 Grille d'évaluation sommative (/20)</option>
@@ -2119,8 +2119,8 @@
                 btnText.textContent = 'Générer la Fiche de Séance';
                 if (formatBadge) formatBadge.textContent = 'Format A4 Paysage Officiel';
             } else if (currentType === 'grille') {
-                btnText.textContent = 'Générer la Grille (35 élèves)';
-                if (formatBadge) formatBadge.textContent = 'Format A4 Portrait (35 élèves)';
+                btnText.textContent = 'Générer la Grille (50 élèves)';
+                if (formatBadge) formatBadge.textContent = 'Format A4 Paysage (50 élèves)';
             }
         }
 
@@ -2327,7 +2327,7 @@
                 if (!currentPdfBlobUrl) {
                     showLoading('📄 Ouverture dans le Lecteur PDF...', 'Assemblage A4 Paysage du Projet de Cycle et des Fiches', true);
                     updateProgress(35);
-                    const pdfBlob = await buildPDFBlob(htmlToRender, currentType === 'grille');
+                    const pdfBlob = await buildPDFBlob(htmlToRender, false);
                     updateProgress(100);
                     currentPdfBlobUrl = URL.createObjectURL(pdfBlob);
                 }
@@ -2472,8 +2472,10 @@
                     if (completSubEl) completSubEl.textContent = `Page 1 (Cycle) + les ${nb} Fiches de séance réunies en 1 fichier`;
                     break;
                 case 'grille':
-                    titleEl.textContent = "Grille d'Évaluation (35 élèves)";
-                    if (subEl) subEl.textContent = 'Format A4 Portrait prêt pour le terrain';
+                    titleEl.textContent = (document.getElementById('typeGrille')?.value || 'observation') === 'observation'
+                        ? "Grille d'Observation (50 élèves)"
+                        : "Grille d'Évaluation (50 élèves)";
+                    if (subEl) subEl.textContent = 'Format A4 Paysage prêt pour le terrain (1 page)';
                     break;
                 default:
                     titleEl.textContent = 'Document';
@@ -2621,7 +2623,7 @@
             btn.disabled = true;
 
             try {
-                await generatePDF(currentHtml, currentFilename.replace('.doc', '.pdf'), currentType === 'grille');
+                await generatePDF(currentHtml, currentFilename.replace('.doc', '.pdf'), false);
             } catch (error) {
                 showError('Erreur PDF: ' + error.message);
             } finally {

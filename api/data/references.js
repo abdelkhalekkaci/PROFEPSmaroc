@@ -194,23 +194,289 @@ const getGroupeAPS = (aps) => {
 };
 
 const CRITERES_OBS = {
-    'Handball': { criteres: [{ nom: 'Passe', sous: ['Précise', 'Imprécise'] }, { nom: 'Réception', sous: ['Assurée', 'Manquée'] }, { nom: 'Tir', sous: ['Cadré', 'Hors'] }, { nom: 'Démarquage', sous: ['Efficace', 'Passif'] }] },
-    'Football': { criteres: [{ nom: 'Conduite', sous: ['Maîtrisée', 'Perdue'] }, { nom: 'Passe', sous: ['Précise', 'Imprécise'] }, { nom: 'Contrôle', sous: ['Orienté', 'Subi'] }, { nom: 'Placement', sous: ['Pertinent', 'Inadapté'] }] },
-    'Basketball': { criteres: [{ nom: 'Dribble', sous: ['Tête haute', 'Yeux balle'] }, { nom: 'Passe', sous: ['Précise', 'Interceptée'] }, { nom: 'Tir', sous: ['Réussi', 'Raté'] }, { nom: 'Démarquage', sous: ['Actif', 'Statique'] }] },
-    'Volleyball': { criteres: [{ nom: 'Manchette', sous: ['Bras tendus', 'Pliés'] }, { nom: 'Touche', sous: ['Haute', 'Basse'] }, { nom: 'Service', sous: ['Réussi', 'Faute'] }, { nom: 'Placement', sous: ['Anticipé', 'Retard'] }] },
-    'Course de vitesse': { criteres: [{ nom: 'Départ', sous: ['Réactif', 'Lent'] }, { nom: 'Accélération', sous: ['Progress.', 'Brutale'] }, { nom: 'Course', sous: ['Axée', 'Désaxée'] }, { nom: 'Finish', sous: ['Engagé', 'Relâché'] }] },
-    'Course de haies': { criteres: [{ nom: 'Départ', sous: ['Réactif', 'Lent'] }, { nom: 'Rythme', sous: ['Régulier', 'Irrégulier'] }, { nom: 'Franchiss.', sous: ['Efficient', 'Ralentit'] }, { nom: 'Finish', sous: ['Engagé', 'Relâché'] }, { nom: 'Performance', sous: ['temps téel', 'temps Théorique'] }] },
-    'Course de relais': { criteres: [{ nom: 'Départ', sous: ['Réactif', 'Lent'] }, { nom: 'Course', sous: ['Rapide', 'Lente'] }, { nom: 'Transmission', sous: ['Réussie', 'Ratée'] }, { nom: 'Zone', sous: ['Respectée', 'Faute'] }, { nom: 'Performance', sous: ['temps téel', 'temps Théorique'] }] },
-    'Saut en longueur': { criteres: [{ nom: 'Course', sous: ['Accélérée', 'Irrégulière'] }, { nom: 'Impulsion', sous: ['sur', 'avant', 'mordu'] }, { nom: 'Envol', sous: ['Équilibré', 'Déséquil.'] }, { nom: 'Réception', sous: ['Stable', 'Chute'] }] },
-    'Saut en hauteur': { criteres: [{ nom: 'Course', sous: ['Courbe', 'Droite'] }, { nom: 'Impulsion', sous: ['Pied ext.', 'Autre'] }, { nom: 'Franchis.', sous: ['Dorsal', 'Autre'] }, { nom: 'Réception', sous: ['Dos', 'Danger'] }] },
-    'Course de durée': { criteres: [{ nom: 'Régularité', sous: ['Constante', 'Variable'] }, { nom: 'Allure', sous: ['Adaptée', 'Inadaptée'] }, { nom: 'Posture', sous: ['Correcte', 'Effondrée'] }, { nom: 'Finish', sous: ['Accéléré', 'Ralenti'] }] },
-    'Lancer de poids': { criteres: [{ nom: 'Position', sous: ['Dos aire', 'Face'] }, { nom: 'Tenue', sous: ['Au cou', 'Éloigné'] }, { nom: 'Poussée', sous: ['Complète', 'Partielle'] }, { nom: 'Équilibre', sous: ['Stable', 'Chute'] }] },
-    'Gymnastique': { criteres: [{ nom: 'Amplitude', sous: ['Suffisante', 'Insuffis.'] }, { nom: 'Tenue', sous: ['Gainé', 'Relâché'] }, { nom: 'Liaisons', sous: ['Fluides', 'Arrêts'] }, { nom: 'Réception', sous: ['Stabilisée', 'Déséquil.'] }] },
-    'Tennis de table': { criteres: [{ nom: 'Coup droit', sous: ['Contrôlé', 'Aléatoire'] }, { nom: 'Revers', sous: ['Contrôlé', 'Aléatoire'] }, { nom: 'Service', sous: ['Varié', 'Prévisible'] }, { nom: 'Placement', sous: ['Équilibré', 'Instable'] }] },
-    'Badminton': { criteres: [{ nom: 'Dégagé', sous: ['Fond', 'Court'] }, { nom: 'Amorti', sous: ['Près filet', 'Long'] }, { nom: 'Service', sous: ['Réglem.', 'Faute'] }, { nom: 'Replacement', sous: ['Centre', 'Excentré'] }] },
-    'Basketball 3x3': { criteres: [{ nom: 'Dribble', sous: ['Protection', 'Exposé'] }, { nom: 'Passe', sous: ['Précise', 'Interc.'] }, { nom: 'Ecran', sous: ['Efficace', 'Inutile'] }, { nom: 'Sortie Arc', sous: ['Rapide', 'Lente'] }] },
-    'Rugby': { criteres: [{ nom: 'Passe', sous: ['Arrière', 'En-avant'] }, { nom: 'Plaquage', sous: ['Sécurisé', 'Dangereux'] }, { nom: 'Soutien', sous: ['Présent', 'Absent'] }, { nom: 'Continuité', sous: ['Rapide', 'Lente'] }] }
+    'Handball': { criteres: [{ nom: 'Passe', sous: ['Précise', 'Imprécise'] }, { nom: 'Tir', sous: ['Cadré', 'Hors cadre'] }, { nom: 'Démarquage', sous: ['Actif', 'Statique'] }] },
+    'Football': { criteres: [{ nom: 'Passe', sous: ['Précise', 'Imprécise'] }, { nom: 'Tir', sous: ['Cadré', 'Non cadré'] }, { nom: 'Dribble', sous: ['Maîtrisé', 'Perdu'] }, { nom: 'Démarquage', sous: ['Actif', 'Statique'] }] },
+    'Basketball': { criteres: [{ nom: 'Passe', sous: ['Précise', 'Interceptée'] }, { nom: 'Tir', sous: ['Équilibré', 'Forcé'] }, { nom: 'Dribble', sous: ['Tête haute', 'Yeux balle'] }, { nom: 'Démarquage', sous: ['Actif', 'Statique'] }] },
+    'Volleyball': { criteres: [{ nom: 'Touche haute', sous: ['Précise', 'Tenue'] }, { nom: 'Manchette', sous: ['Bras tendus', 'Bras pliés'] }, { nom: 'Service', sous: ['Réussi', 'Faute'] }, { nom: 'Attaque', sous: ['Dirigée', 'Au hasard'] }] },
+    'Course de vitesse': { criteres: [{ nom: 'Départ', sous: ['Réactif', 'Lent / faux dép.'] }, { nom: 'Mise en action', sous: ['Redressem. prog.', 'Redressem. brutal'] }, { nom: 'Course', sous: ['Axée, avant-pied', 'Désaxée, talons'] }, { nom: 'Finish', sous: ['Maintenue > ligne', 'Décélère avant'] }] },
+    'Course de haies': { criteres: [{ nom: 'Rythme inter-haies', sous: ['Régulier 3/5 app.', 'Piétinement'] }, { nom: 'Franchissement', sous: ['Rasant, j. tendue', 'Sauté / haut'] }, { nom: 'Attaque 1re haie', sous: ['Appuis fixes', 'Hésitation / arrêt'] }, { nom: 'Finish', sous: ['Engagé', 'Relâché'] }] },
+    'Course de relais': { criteres: [{ nom: 'Transmission', sous: ['En vitesse, signal', "À l'arrêt / ratée"] }, { nom: 'Départ receveur', sous: ['Au repère', 'Trop tôt / tard'] }, { nom: 'Zone', sous: ['Respectée', 'Hors zone'] }, { nom: 'Course', sous: ['Vitesse maintenue', 'Décélère'] }] },
+    'Saut en longueur': { criteres: [{ nom: "Course d'élan", sous: ['Accélérée, régul.', 'Ralentie / piétinée'] }, { nom: 'Impulsion', sous: ['Planche / zone', 'Mordu / loin'] }, { nom: 'Envol', sous: ['Équilibré, genou', 'Déséquilibré'] }, { nom: 'Réception', sous: ['Pieds en avant', 'Chute en arrière'] }] },
+    'Saut en hauteur': { criteres: [{ nom: "Course d'élan", sous: ['Courbe, accélérée', 'Droite'] }, { nom: 'Impulsion', sous: ['Pied ext., loin', 'Pied int. / près'] }, { nom: 'Franchissement', sous: ['Dorsal', 'Assis / heurtée'] }, { nom: 'Réception', sous: ['Dos & épaules', 'Dangereuse'] }] },
+    'Course de durée': { criteres: [{ nom: 'Régularité', sous: ['Allure constante', 'Variations fortes'] }, { nom: "Continuité d'effort", sous: ['Course continue', 'Marche / arrêts'] }, { nom: 'Posture & foulée', sous: ['Relâchée, gainée', 'Crispée / effondrée'] }, { nom: 'Finish', sous: ['Accéléré', 'Ralenti'] }] },
+    'Lancer de poids': { criteres: [{ nom: 'Poussée', sous: ['Bras tendu, axe', 'Lancé / jeté'] }, { nom: "Chaîne d'impulsion", sous: ['Jambes-tronc-bras', 'Bras seul'] }, { nom: "Tenue de l'engin", sous: ['Au cou, coude haut', 'Éloigné / paume'] }, { nom: 'Équilibre', sous: ['Stable ds cercle', 'Mordu / sortie'] }] },
+    'Gymnastique': { criteres: [{ nom: '4 familles', sous: ['4 fam.', '< 4 fam.'] }, { nom: 'Série acrob./chor.', sous: ['Validée', 'Absente'] }, { nom: 'Rectitude & ampl.', sous: ['Tenue, pointes', 'Jambes fléchies'] }, { nom: 'Stabilité réceptions', sous: ['Arrêts nets', 'Déséquilibres'] }] },
+    'Tennis de table': { criteres: [{ nom: 'Coup droit', sous: ['Contrôlé', 'Aléatoire'] }, { nom: 'Revers', sous: ['Contrôlé', 'Aléatoire'] }, { nom: 'Service', sous: ['Réglem.', 'Faute'] }, { nom: 'Posture & dépl.', sous: ['Équilibrés', 'Rigides'] }] },
+    'Badminton': { criteres: [{ nom: 'Dégagé', sous: ['Long et haut', 'Court'] }, { nom: 'Déplacement', sous: ['Dynamique', 'Tardif'] }, { nom: 'Amorti', sous: ['Rasant', 'Haut / long'] }, { nom: 'Service', sous: ['Précis', 'Faute'] }] },
+    'Basketball 3x3': { criteres: [{ nom: 'Passe', sous: ['Rapide', 'Interceptée'] }, { nom: 'Tir', sous: ['Équilibré', 'Forcé'] }, { nom: 'Dribble', sous: ['Protégé', 'Perdu'] }, { nom: 'Démarquage', sous: ['Actif', 'Statique'] }] },
+    'Rugby': { criteres: [{ nom: 'Passe', sous: ["Vers l'arrière", 'En-avant'] }, { nom: 'Course ballon', sous: ["Vers l'avant", 'Sur côté'] }, { nom: 'Plaquage', sous: ['Sécurisé', 'Dangereux'] }, { nom: 'Démarquage', sous: ['Actif', 'Statique'] }] }
 };
+
+const GRILLE_CRITS_DUAL = {
+    'Handball': {
+        indiv: [
+            { nom: 'Passe', sous: ['Précise', 'Imprécise'] },
+            { nom: 'Tir', sous: ['Cadré', 'Hors cadre'] },
+            { nom: 'Démarquage', sous: ['Actif', 'Statique'] }
+        ],
+        collectif: [
+            { nom: 'Repli défensif', sous: ['Rapide', 'Tardif'] },
+            { nom: 'Contre-attaque', sous: ['Rapide', 'Lente'] },
+            { nom: 'Occupation espace', sous: ['Étalée', 'En grappe'] }
+        ]
+    },
+    'Basketball': {
+        indiv: [
+            { nom: 'Passe', sous: ['Précise', 'Interceptée'] },
+            { nom: 'Tir', sous: ['Équilibré', 'Forcé'] },
+            { nom: 'Dribble', sous: ['Tête haute', 'Yeux balle'] },
+            { nom: 'Démarquage', sous: ['Actif', 'Statique'] }
+        ],
+        collectif: [
+            { nom: 'Repli défensif', sous: ['Rapide', 'Tardif'] },
+            { nom: 'Contre-attaque', sous: ['Rapide', 'Lente'] },
+            { nom: 'Occupation espace', sous: ['Étalée', 'Regroupée'] }
+        ]
+    },
+    'Basketball 3x3': {
+        indiv: [
+            { nom: 'Passe', sous: ['Rapide', 'Interceptée'] },
+            { nom: 'Tir', sous: ['Équilibré', 'Forcé'] },
+            { nom: 'Dribble', sous: ['Protégé', 'Perdu'] },
+            { nom: 'Démarquage', sous: ['Actif', 'Statique'] }
+        ],
+        collectif: [
+            { nom: "Sortie de l'arc", sous: ['Rapide', 'Oubliée'] },
+            { nom: 'Occupation espace', sous: ['Étalée', 'Regroupée'] },
+            { nom: 'Aide défensive', sous: ['Présente', 'Absente'] }
+        ]
+    },
+    'Football': {
+        indiv: [
+            { nom: 'Passe', sous: ['Précise', 'Imprécise'] },
+            { nom: 'Tir', sous: ['Cadré', 'Non cadré'] },
+            { nom: 'Dribble', sous: ['Maîtrisé', 'Perdu'] },
+            { nom: 'Démarquage', sous: ['Actif', 'Statique'] }
+        ],
+        collectif: [
+            { nom: 'Repli défensif', sous: ['Rapide', 'Tardif'] },
+            { nom: 'Contre-attaque', sous: ['Rapide', 'Lente'] },
+            { nom: 'Occupation espace', sous: ['Large', 'En bloc'] },
+            { nom: 'Soutien porteur', sous: ['Présent', 'Absent'] }
+        ]
+    },
+    'Rugby': {
+        indiv: [
+            { nom: 'Passe', sous: ["Vers l'arrière", 'En-avant'] },
+            { nom: 'Course ballon', sous: ["Vers l'avant", 'Sur côté'] },
+            { nom: 'Plaquage', sous: ['Sécurisé', 'Dangereux'] },
+            { nom: 'Démarquage', sous: ['Actif', 'Statique'] }
+        ],
+        collectif: [
+            { nom: 'Repli défensif', sous: ['Rapide', 'Tardif'] },
+            { nom: 'Soutien porteur', sous: ['Présent', 'Absent'] },
+            { nom: 'Ligne défensive', sous: ['Alignée', 'Hors-jeu'] },
+            { nom: 'Occupation espace', sous: ['Large', 'En bouchon'] }
+        ]
+    },
+    'Volleyball': {
+        indiv: [
+            { nom: 'Touche haute', sous: ['Précise', 'Tenue'] },
+            { nom: 'Manchette', sous: ['Bras tendus', 'Bras pliés'] },
+            { nom: 'Service', sous: ['Réussi', 'Faute'] },
+            { nom: 'Attaque', sous: ['Dirigée', 'Au hasard'] }
+        ],
+        collectif: [
+            { nom: 'Jeu en 3 touches', sous: ['Construit', 'Renvoi direct'] },
+            { nom: 'Placement', sous: ['Respecté', 'Désorganisé'] },
+            { nom: 'Couverture', sous: ['Présente', 'Absente'] },
+            { nom: 'Communication', sous: ['Annoncée', 'Silencieuse'] }
+        ]
+    },
+    'Badminton': {
+        indiv: [
+            { nom: 'Dégagé', sous: ['Long et haut', 'Court'] },
+            { nom: 'Déplacement', sous: ['Dynamique', 'Tardif'] },
+            { nom: 'Amorti', sous: ['Rasant', 'Haut / long'] },
+            { nom: 'Service', sous: ['Précis', 'Faute'] }
+        ],
+        collectif: [
+            { nom: 'Replacement', sous: ['Systématique', 'Excentré'] },
+            { nom: 'Variation', sous: ['Long-court', 'Monotone'] },
+            { nom: 'Zone libre', sous: ['Ciblé', 'Sur joueur'] },
+            { nom: 'Lucidité', sous: ['Maîtrisée', 'Précipitée'] }
+        ]
+    },
+    'Tennis de table': {
+        indiv: [
+            { nom: 'Coup droit', sous: ['Contrôlé', 'Aléatoire'] },
+            { nom: 'Revers', sous: ['Contrôlé', 'Aléatoire'] },
+            { nom: 'Service', sous: ['Réglem.', 'Faute'] },
+            { nom: 'Posture & dépl.', sous: ['Équilibrés', 'Rigides'] }
+        ],
+        collectif: [
+            { nom: 'Placement', sous: ['Varié', 'Centré'] },
+            { nom: 'Régularité', sous: ['Maîtrisée', 'Fautes dir.'] },
+            { nom: 'Lecture du jeu', sous: ['Précoce', 'Tardive'] },
+            { nom: 'Rupture', sous: ['Balle haute att.', 'Jeu subi'] }
+        ]
+    }
+};
+
+const GRILLE_GYM_CONTRATS = {
+    '1AC': { contrat: '3A + 2B + 0C', totalElements: 5, diffMax: 6, procMax: 8, procTotal: 14, compMax: 3, procWeights: [1.5, 2.25, 2.25, 2] },
+    '2AC': { contrat: '3A + 2B + 1C', totalElements: 6, diffMax: 6, procMax: 7, procTotal: 13, compMax: 4, procWeights: [1.5, 1.75, 1.75, 2] },
+    '3AC': { contrat: '2A + 4B + 1C', totalElements: 7, diffMax: 6, procMax: 6, procTotal: 12, compMax: 5, procWeights: [1.5, 1.25, 1.25, 2] },
+    'TC':  { contrat: '2A + 3B + 2C', totalElements: 7, diffMax: 7, procMax: 5, procTotal: 12, compMax: 5, procWeights: [1.6, 0.4, 1.5, 1.5] },
+    '1AB': { contrat: '2B + 3C + 2D', totalElements: 7, diffMax: 7, procMax: 6, procTotal: 13, compMax: 4, procWeights: [1.6, 0.4, 2, 2] },
+    '2AB': { contrat: '2C + 3D + 2E', totalElements: 7, diffMax: 7, procMax: 7, procTotal: 14, compMax: 3, procWeights: [1.6, 0.4, 2.5, 2.5] }
+};
+
+const GRILLE_PERF_UNITS = {
+    'Course de durée': { unit: "min'sec\"", summary: '1000m G / 600m F' },
+    'Course de vitesse': { unit: 's', summary: '80m G / 60m F' },
+    'Course de haies': { unit: 's', summary: '80mH G / 60mH F' },
+    'Course de relais': { unit: 's', summary: 'Relais 4×50m / 4×60m' },
+    'Lancer de poids': { unit: 'm', summary: 'Cercle 2,135m' },
+    'Saut en longueur': { unit: 'm', summary: '3 essais (mordu = 0 m)' },
+    'Saut en hauteur': { unit: 'm', summary: 'Barre montante' },
+    'Gymnastique': { unit: 'élém.', summary: 'Annexe 4 OP' }
+};
+
+function distributeGrilleWeights(count, totalMax) {
+    const n = Math.max(1, count || 1);
+    const totalHalves = Math.max(0, Math.round((Number(totalMax) || 0) * 2));
+    const base = Math.floor(totalHalves / n);
+    const rem = totalHalves % n;
+    return Array.from({ length: n }, (_, i) => (base + (i < rem ? 1 : 0)) / 2);
+}
+
+function getGrilleSpec(aps, niveau) {
+    const rawNiv = String(niveau || '2AB').trim();
+    const nivKey = ({ '1BAC': '1AB', '1AB': '1AB', '2BAC': '2AB', '2AB': '2AB', 'TC': 'TC', '1AC': '1AC', '2AC': '2AC', '3AC': '3AC' })[rawNiv.toUpperCase()] || '2AB';
+    const niveauDisplay = nivKey === '1AB' ? '1Bac' : (nivKey === '2AB' ? '2Bac' : nivKey);
+
+    const athleList = ['Course de durée', 'Course de vitesse', 'Course de haies', 'Course de relais', 'Lancer de poids', 'Saut en longueur', 'Saut en hauteur'];
+    const renvoiList = ['Badminton', 'Tennis de table'];
+    const isAthle = athleList.includes(aps);
+    const isGym = aps === 'Gymnastique';
+    const isRenvoi = renvoiList.includes(aps);
+    const isSpCo = !isAthle && !isGym && !isRenvoi;
+    const isDual = isSpCo || isRenvoi;
+
+    const family = isAthle ? 'athle' : (isGym ? 'gym' : (isRenvoi ? 'renvoi' : 'spco'));
+    const groupeLabel = isAthle ? 'Athlétisme' : (isGym ? 'Gymnastique' : (isRenvoi ? 'Sports de renvoi / Duel' : 'Sports collectifs'));
+
+    let perfMax = 7, procMax = 7, procTotal = 14, concepMax = 3, compMax = 3;
+    if (isAthle) {
+        if (['1AC', '2AC', '3AC', 'TC'].includes(nivKey)) {
+            perfMax = 6; procMax = 6; procTotal = 12; compMax = 5;
+        } else if (nivKey === '1AB') {
+            perfMax = 6; procMax = 7; procTotal = 13; compMax = 4;
+        } else {
+            perfMax = 7; procMax = 7; procTotal = 14; compMax = 3;
+        }
+    } else if (isRenvoi) {
+        if (['1AC', '2AC', '3AC', 'TC'].includes(nivKey)) {
+            perfMax = 6; procMax = 7; procTotal = 13; compMax = 4;
+        } else {
+            perfMax = 7; procMax = 7; procTotal = 14; compMax = 3;
+        }
+    } else if (isSpCo) {
+        if (['1AC', '2AC', '3AC', 'TC'].includes(nivKey)) {
+            perfMax = 6; procMax = 7; procTotal = 13; compMax = 4;
+        } else if (nivKey === '1AB') {
+            perfMax = 7; procMax = 7; procTotal = 14; compMax = 3;
+        } else {
+            perfMax = 6; procMax = 8; procTotal = 14; compMax = 3;
+        }
+    } else {
+        const gc = GRILLE_GYM_CONTRATS[nivKey] || GRILLE_GYM_CONTRATS['2AB'];
+        perfMax = gc.diffMax; procMax = gc.procMax; procTotal = gc.procTotal; compMax = gc.compMax;
+    }
+
+    let crits1A = [];
+    let crits1B = [];
+    if (isDual) {
+        const pair = GRILLE_CRITS_DUAL[aps] || GRILLE_CRITS_DUAL['Handball'];
+        crits1A = pair.indiv.map(c => ({ nom: c.nom, sous: [...c.sous] }));
+        crits1B = pair.collectif.map(c => ({ nom: c.nom, sous: [...c.sous] }));
+        if (aps === 'Rugby' && ['1AC', '2AC', '3AC'].includes(nivKey) && crits1A[2]) {
+            crits1A[2].nom = 'Foulard';
+        }
+    } else if (isGym) {
+        if (['1AC', '2AC', '3AC'].includes(nivKey)) {
+            crits1B = [
+                { nom: 'Exigences (3 fam.)', sous: ['3 fam.', '< 3 fam.'] },
+                { nom: 'Agenc. & rythme', sous: ['Fluide', 'Haché'] },
+                { nom: 'Amplit. & aisance', sous: ['Ample', 'Crispé'] },
+                { nom: 'Exécution', sous: ['Maîtrisée', 'Fautes'] }
+            ];
+        } else {
+            crits1B = CRITERES_OBS['Gymnastique'].criteres.map(c => ({ nom: c.nom, sous: [...c.sous] }));
+        }
+    } else {
+        const base = (CRITERES_OBS[aps] || CRITERES_OBS['Course de durée']).criteres;
+        crits1B = base.map(c => ({ nom: c.nom, sous: [...c.sous] }));
+        if (aps === 'Saut en hauteur' && ['1AC', '2AC'].includes(nivKey)) {
+            crits1B[2] = { nom: 'Franchissement', sous: ['Ciseau', 'Heurté / assis'] };
+            crits1B[3] = { nom: 'Réception', sous: ['Contrôlée', 'Dangereuse'] };
+        }
+    }
+
+    const weights1A = isDual ? distributeGrilleWeights(crits1A.length, perfMax) : [];
+    const weights1B = isGym
+        ? [...(GRILLE_GYM_CONTRATS[nivKey] || GRILLE_GYM_CONTRATS['2AB']).procWeights]
+        : distributeGrilleWeights(crits1B.length, procMax);
+
+    const labelPerf = isSpCo ? 'Capacité Individuelle' : (isRenvoi ? 'Maîtrise Technique' : (isGym ? 'Difficultés (Contrat OP)' : 'Performance (Produit)'));
+    const labelProc = isSpCo ? 'Capacité Collective' : (isRenvoi ? 'Gestion Tactique du Duel' : (isGym ? 'Composition & Exécution' : 'Processus (Exécution)'));
+    const shortPerf = isRenvoi ? 'Tech.' : (isSpCo ? 'Indiv' : 'Note 1A');
+    const shortProc = isRenvoi ? 'Tact.' : (isSpCo ? 'Coll' : 'Total 1B');
+
+    const unitMeta = GRILLE_PERF_UNITS[aps] || { unit: 'pts', summary: '' };
+    let baremeSummary = unitMeta.summary;
+    if (isGym) {
+        const gc = GRILLE_GYM_CONTRATS[nivKey] || GRILLE_GYM_CONTRATS['2AB'];
+        baremeSummary = `Contrat ${gc.contrat} (${gc.totalElements} élém.)`;
+    } else if (aps === 'Lancer de poids') {
+        const engG = ['1AC', '2AC'].includes(nivKey) ? '3 kg' : (['3AC', 'TC'].includes(nivKey) ? '4 kg' : '5 kg');
+        const pos = ['1AC', '2AC'].includes(nivKey) ? 'Profil accepté' : 'Dos à l’aire';
+        baremeSummary = `Engin ${engG} G / 3 kg F · ${pos}`;
+    } else if (aps === 'Saut en hauteur') {
+        baremeSummary = ['1AC', '2AC'].includes(nivKey) ? 'Initiation Ciseau' : 'Fosbury Dorsal';
+    } else if (aps === 'Rugby') {
+        baremeSummary = ['1AC', '2AC', '3AC'].includes(nivKey) ? 'Rugby Foulard (Collège)' : 'Rugby Plaquage sécurisé';
+    }
+
+    return {
+        aps,
+        niveau: nivKey,
+        niveauDisplay,
+        family,
+        groupeLabel,
+        isAthle,
+        isGym,
+        isRenvoi,
+        isSpCo,
+        isDual,
+        perfUnit: unitMeta.unit,
+        baremeSummary,
+        perfMax,
+        procMax,
+        procTotal,
+        concepMax,
+        compMax,
+        labelPerf,
+        labelProc,
+        shortPerf,
+        shortProc,
+        crits1A,
+        crits1B,
+        weights1A,
+        weights1B
+    };
+}
 
 const FALLBACKS = {
     'Handball': {
@@ -1474,6 +1740,7 @@ module.exports = {
     getSituationReference,
     getGroupeAPS,
     CRITERES_OBS,
+    getGrilleSpec,
     FALLBACKS,
     SCHEMAS,
     getSchema,
