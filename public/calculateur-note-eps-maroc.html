@@ -2511,7 +2511,7 @@
                 <option value="Saut en longueur">🦘 Saut en longueur</option>
                 <option value="Saut en hauteur">⬆️ Saut en hauteur</option>
                 <option value="Course de haies">🚧 Course de haies</option>
-                <option value="Course de relais">🏃‍♂️ Course de relais</option>
+                <option value="Course de relais">🏃‍♂️ Course de relais (2×30m · Vitesse OP)</option>
               </optgroup>
               <optgroup label="🤸 Gymnastique (Contrats A, B, C, D, E)">
                 <option value="Gymnastique">🤸 Gymnastique au sol</option>
@@ -3229,7 +3229,7 @@
       'Course de durée': { unit: "min'sec\"", placeholder: "3'15\"", stepHint: "Ex: 3'15\" ou 3:15", type: 'time_minsec', guide: "Saisissez le temps au format minutes'secondes\" (ex. 3'18\" ou 3:18) ou en secondes totales (ex. 198). L'outil applique le barème 1000m pour les Garçons (G) et 600m pour les Filles (F)." },
       'Course de vitesse': { unit: 's', placeholder: '10.6', stepHint: 'Ex: 10.6 s', type: 'sec', guide: "Saisissez le chrono en secondes avec dixième (ex. 10.6 s). Barème officiel calculé sur 80m Garçons ou 60m Filles." },
       'Course de haies': { unit: 's', placeholder: '12.4', stepHint: 'Ex: 12.4 s', type: 'sec', guide: "Saisissez le temps chronométré en secondes sur le parcours réglementaire (80m Haies G / 60m Haies F)." },
-      'Course de relais': { unit: 's', placeholder: '31.5', stepHint: 'Ex: 31.5 s', type: 'sec', guide: "Saisissez le chrono de l'équipe ou du binôme en secondes (ex. 31.5 s)." },
+      'Course de relais': { unit: 's', placeholder: '10.6', stepHint: 'Ex: 10.6 s', type: 'sec', guide: "Test bilan en 2 sessions : saisissez le chrono individuel de la session Vitesse OP (80m Garçons / 60m Filles, ex. 10.6 s) pour calculer la Performance ; la technique est évaluée sur le relais 2×30 m." },
       'Lancer de poids': { unit: 'm', placeholder: '8.45', stepHint: 'Ex: 8.45 m', type: 'meters', guide: "Saisissez la distance du meilleur jet en mètres (ex. 8.45 m). Le calculateur applique l'engin et le barème G/F correspondant au niveau." },
       'Saut en longueur': { unit: 'm', placeholder: '4.65', stepHint: 'Ex: 4.65 m', type: 'meters', guide: "Saisissez la distance mesurée en mètres (ex. 4.65 m ou 7.90 m) depuis la planche jusqu'à la trace la plus proche." },
       'Saut en hauteur': { unit: 'm', placeholder: '1.35', stepHint: 'Ex: 1.35 m', type: 'meters', guide: "Saisissez la plus grande hauteur franchie en mètres (ex. 1.35 m)." },
@@ -3257,10 +3257,11 @@
         { nom: 'Finish', sous: ['Engagé', 'Relâché'], descPos: 'Relance immédiate après la dernière haie jusqu\'à la ligne.', descNeg: 'Relâchement après le dernier obstacle.', tip: 'Maintenir le sprint jusqu\'après la ligne d\'arrivée.' }
       ],
       'Course de relais': [
-        { nom: 'Transmission', sous: ['En vitesse, signal', 'À l\'arrêt / ratée'], descPos: 'Transmission effectuée à pleine vitesse au signal sans chute.', descNeg: 'Transmission à l\'arrêt, ratée ou perte du témoin.', tip: 'Privilégier un signal vocal clair + main cible stable.' },
-        { nom: 'Départ receveur', sous: ['Au repère', 'Trop tôt / tard'], descPos: 'Départ du receveur déclenché exactement à sa marque repère.', descNeg: 'Départ trop tôt (freinage) ou trop tard (rattrapé).', tip: 'Tester la marque d\'étalonnage avant l\'évaluation.' },
-        { nom: 'Zone', sous: ['Respectée', 'Hors zone'], descPos: 'Transmission validée à l\'intérieur de la zone de 20 m.', descNeg: 'Échange hors zone (avant l\'entrée ou après la sortie).', tip: 'Placer des juges de ligne aux entrées et sorties de zone.' },
-        { nom: 'Course', sous: ['Vitesse maintenue', 'Décélère'], descPos: 'Maintien de la vitesse maximale dans sa portion.', descNeg: 'Décélération volontaire à l\'approche du partenaire.', tip: 'Observer l\'engagement continu avant et après l\'échange.' }
+        { nom: 'Départ', sous: ['Réactif', 'Lent'], descPos: 'Départ réactif au signal (ou au repère d\'élan) avec mise en action immédiate.', descNeg: 'Temps de réaction lent ou hésitation au déclenchement de la course.', tip: 'Observer la réactivité dès le départ du relais 2×30 m.' },
+        { nom: 'Accélération', sous: ['Franche', 'Molle'], descPos: 'Accélération franche et progressive jusqu\'à la vitesse maximale avant ou dans la zone.', descNeg: 'Mise en action molle, manque de poussée ou course retenue.', tip: 'Vérifier l\'engagement des premiers appuis sur les 10 premiers mètres.' },
+        { nom: 'Course de relayeur', sous: ['Avant la prise', 'Après la prise'], descPos: 'Lancement anticipé et vitesse construite avant la prise du témoin (ou sortie lancée).', descNeg: 'Attente passive ou prise à l\'arrêt obligeant à accélérer seulement après la prise.', tip: 'Le receveur doit être lancé à pleine vitesse avant la prise du témoin sur le 2×30 m.' },
+        { nom: 'Transmission', sous: ['Début de ZT', 'Fin de ZT'], descPos: 'Transmission fluide et maîtrisée dès le début de la zone de transmission (ZT).', descNeg: 'Transmission tardive en bout/fin de zone de transmission ou avec perte de vitesse.', tip: 'Repérer l\'endroit exact de l\'échange dans la zone de transmission (ZT).' },
+        { nom: 'Finish', sous: ['Engagé', 'Relaché'], descPos: 'Maintien de la vitesse et de l\'engagement jusqu\'au franchissement de la ligne d\'arrivée.', descNeg: 'Relâchement ou décélération anticipée avant la ligne d\'arrivée.', tip: 'Maintenir le sprint engagé jusqu\'après les 30 m.' }
       ],
       'Lancer de poids': [
         { nom: 'Poussée', sous: ['Bras tendu, axe', 'Lancé / jeté'], descPos: 'Poussée bras tendu complet dans l\'axe (sans fouetté du coude).', descNeg: 'Action de jeté / lancé du bras ou flexion tardive.', tip: 'Position de profil acceptée en 1AC-2AC ; dos à l\'aire dès 3AC.' },
@@ -3490,10 +3491,10 @@
       },
       'Course de relais': {
         unit: 'sec_sprint',
-        srTitle: 'Situation de Référence (SR) : Relais 4×50m (Collège) / 4×60m (Lycée)',
-        srDesc: 'Transmettre le témoin en mouvement à pleine vitesse à l\'intérieur de la zone réglementaire de 20m sans chute ni ralentissement.',
-        G: { '1AC': [28.5, 35.0], '2AC': [27.5, 34.0], '3AC': [26.5, 33.0], 'TC': [30.5, 37.5], '1AB': [29.5, 36.5], '2AB': [28.5, 35.5] },
-        F: { '1AC': [31.5, 38.5], '2AC': [30.5, 37.5], '3AC': [29.5, 36.5], 'TC': [34.0, 41.0], '1AB': [33.0, 40.0], '2AB': [32.0, 39.0] }
+        srTitle: 'Situation de Référence (SR) : Relais 2×30 m (Tous niveaux, G/F) + Vitesse OP (80m G / 60m F)',
+        srDesc: 'Test bilan en 2 sessions : 1) Session Vitesse OP (80m Garçons / 60m Filles) avec le barème officiel pour la Performance ; 2) Session Relais 2×30 m pour évaluer la technique (Processus : Départ, Accélération, Course de relayeur, Transmission, Finish).',
+        G: { '1AC': [11.8, 15.0], '2AC': [11.4, 14.6], '3AC': [10.9, 14.2], 'TC': [10.5, 13.8], '1AB': [10.1, 13.4], '2AB': [9.8, 13.1] },
+        F: { '1AC': [10.2, 13.2], '2AC': [9.9, 12.9],  '3AC': [9.6, 12.6],  'TC': [9.3, 12.2],  '1AB': [9.0, 11.9],  '2AB': [8.7, 11.6] }
       },
       'Lancer de poids': {
         unit: 'metres',
@@ -3701,11 +3702,14 @@
       const critWeightsIndiv = isDual
         ? alignWeightsArray(customBareme && customBareme.indWeights, critsIndiv.length, officialPerfMax)
         : [];
+      const relaisDefaultProcWeights = aps === 'Course de relais'
+        ? (officialProcMax === 8 ? [1.5, 1.5, 2, 2, 1] : (officialProcMax === 7 ? [1, 1, 2, 2, 1] : [1, 1, 1.5, 1.5, 1]))
+        : null;
       const critWeights = alignWeightsArray(
         customBareme && customBareme.procWeights,
         critsProc.length,
         officialProcMax,
-        isGym ? gymDefaultProcWeights : null
+        isGym ? gymDefaultProcWeights : relaisDefaultProcWeights
       );
 
       const perfMax = isDual
@@ -3861,8 +3865,11 @@
       if (aps === 'Course de durée') {
         return `${gKey === 'G' ? '1000m G' : '600m F'} · ${cfg.perfMax}/${cfg.perfMax} ≤ ${formatSecToMinSec(bestVal)}`;
       }
-      if (aps === 'Course de vitesse') {
-        return `${gKey === 'G' ? '80m G' : '60m F'} · ${cfg.perfMax}/${cfg.perfMax} ≤ ${bestVal.toFixed(1)}s`;
+      if (aps === 'Course de vitesse' || aps === 'Course de relais') {
+        const distLbl = gKey === 'G' ? '80m G' : '60m F';
+        return aps === 'Course de relais'
+          ? `Vitesse OP (${distLbl}) · ${cfg.perfMax}/${cfg.perfMax} ≤ ${bestVal.toFixed(1)}s`
+          : `${distLbl} · ${cfg.perfMax}/${cfg.perfMax} ≤ ${bestVal.toFixed(1)}s`;
       }
       if (aps === 'Course de haies') {
         return `${gKey === 'G' ? '80mH G' : '60mH F'} · ≤ ${bestVal.toFixed(1)}s`;
@@ -4195,7 +4202,9 @@
           const defaultSprint = ((bestVal + minVal) / 2).toFixed(1);
           const epLabel = currentAps === 'Course de vitesse'
             ? (currentSexe === 'G' ? '80m Garçons' : '60m Filles')
-            : `${currentAps} (${currentSexe === 'G' ? 'Garçons' : 'Filles'})`;
+            : (currentAps === 'Course de relais'
+              ? `Vitesse OP (${currentSexe === 'G' ? '80m Garçons' : '60m Filles'}) · Relais 2×30 m`
+              : `${currentAps} (${currentSexe === 'G' ? 'Garçons' : 'Filles'})`);
           document.getElementById('volet1ASub').textContent = `Épreuve officielle : ${epLabel} — Temps en secondes (s)`;
           container.innerHTML = indivSexeHtml + `
             <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:1rem;align-items:center;background:var(--sky);border:1px solid var(--stone);border-radius:12px;padding:1rem;">
@@ -4434,7 +4443,7 @@
 
       scaleWrap.innerHTML = `
         <div style="font-size:0.75rem;font-weight:800;color:var(--ink-soft);margin-bottom:0.3rem;">
-          Barème de conversion Performance (${currentAps} · ${currentNiveau} · ${currentSexe === 'G' ? 'Garçons' : 'Filles'}) :
+          Barème de conversion Performance (${currentAps === 'Course de relais' ? `Course de relais — Barème Vitesse OP ${currentSexe === 'G' ? '80m G' : '60m F'}` : currentAps} · ${currentNiveau} · ${currentSexe === 'G' ? 'Garçons' : 'Filles'}) :
         </div>
         <div style="overflow-x:auto;">
           <table class="bareme-ref-table" style="margin-top:0;">
