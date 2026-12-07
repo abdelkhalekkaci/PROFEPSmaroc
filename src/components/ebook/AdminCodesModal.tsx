@@ -210,7 +210,7 @@ export const AdminCodesModal: React.FC<AdminCodesModalProps> = ({
   };
 
   const copyWhatsAppDelivery = async (item: AccessCodeRecord) => {
-    const txt = `Bonjour ${item.buyerName || 'collègue'},\nVotre paiement est validé ! Voici votre code d'accès pour "Le Grand Guide EPS : +300 Situations d'Apprentissages" :\n\nCode : ${item.code}\nLien : https://profeps.ma/ebook\n\nEntrez simplement ce code dans la rubrique "Accès membre" pour ouvrir les +300 fiches et exporter le PDF (350 pages).`;
+    const txt = `Bonjour ${item.buyerName || 'collègue'},\nVotre paiement est validé ! Voici votre code d'accès pour "Le Grand Guide EPS : +300 Situations d'Apprentissages" :\n\nCode : ${item.code}\nLien : https://profeps.ma/ebook.html\n\nEntrez simplement ce code dans la rubrique "Accès membre" pour ouvrir les +300 fiches et exporter le PDF (350 pages).`;
     try {
       await navigator.clipboard.writeText(txt);
       setCopiedCode(item.code);
