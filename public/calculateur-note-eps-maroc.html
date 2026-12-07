@@ -3853,7 +3853,8 @@
       const critsIndiv = isDual ? getCritsForAps(aps, 'indiv', niveau) : [];
       const critsProc = isDual ? getCritsForAps(aps, 'collectif', niveau) : getCritsForAps(aps, 'processus', niveau);
       const key = getCustomKey(niveau, aps);
-      const customBareme = customBaremeConfig[key];
+      const hasCustomCrits = Boolean(customCriteriaMap[key]);
+      const customBareme = (currentCritMode === 'custom' || hasCustomCrits) ? customBaremeConfig[key] : null;
 
       const critWeightsIndiv = isDual
         ? alignWeightsArray(customBareme && customBareme.indWeights, critsIndiv.length, officialPerfMax)
@@ -4112,13 +4113,17 @@
       const relaisDefault = (currentAps === 'Course de relais' && critsProc.length === 5)
         ? (cfg.officialProcMax === 8 ? [1.5, 1.5, 2, 2, 1] : (cfg.officialProcMax === 7 ? [1, 1, 2, 2, 1] : [1, 1, 1.5, 1.5, 1]))
         : null;
-      customBaremeConfig[key] = {
-        indWeights: cfg.isDual ? distributeWeightsEvenly(critsIndiv.length, cfg.officialPerfMax) : [],
-        procWeights: (gcGym && critsProc.length === gcGym.procWeights.length)
-          ? [...gcGym.procWeights]
-          : (relaisDefault ? relaisDefault : distributeWeightsEvenly(critsProc.length, cfg.officialProcMax)),
-        negPts: currentCritMode === 'nuance' ? 0.5 : (customBaremeConfig[key]?.negPts || 0)
-      };
+      if (currentCritMode !== 'custom' && !customCriteriaMap[key]) {
+        delete customBaremeConfig[key];
+      } else {
+        customBaremeConfig[key] = {
+          indWeights: cfg.isDual ? distributeWeightsEvenly(critsIndiv.length, cfg.officialPerfMax) : [],
+          procWeights: (gcGym && critsProc.length === gcGym.procWeights.length)
+            ? [...gcGym.procWeights]
+            : (relaisDefault ? relaisDefault : distributeWeightsEvenly(critsProc.length, cfg.officialProcMax)),
+          negPts: currentCritMode === 'nuance' ? 0.5 : (customBaremeConfig[key]?.negPts || 0)
+        };
+      }
       onConfigChange(true);
       showToast(`Points rééquilibrés sur les totaux OP (${cfg.officialPerfMax} + ${cfg.officialProcMax}).`);
     }
@@ -5109,6 +5114,16 @@
 
         if (data.customBaremeConfig && typeof data.customBaremeConfig === 'object') {
           customBaremeConfig = data.customBaremeConfig;
+          const isStaleRelais6 = arr => Array.isArray(arr)
+            && arr.length === 5
+            && Number(arr[0]) === 1 && Number(arr[1]) === 1
+            && Number(arr[2]) === 1.5 && Number(arr[3]) === 1.5
+            && Number(arr[4]) === 1;
+          ['1AC::Course de relais', '2AC::Course de relais', '2AB::Course de relais'].forEach(relKey => {
+            if (customBaremeConfig[relKey] && isStaleRelais6(customBaremeConfig[relKey].procWeights)) {
+              delete customBaremeConfig[relKey];
+            }
+          });
         }
         if (data.customCriteriaMap && typeof data.customCriteriaMap === 'object') {
           customCriteriaMap = data.customCriteriaMap;
@@ -5329,12 +5344,14 @@
       }
 
       const kind = editingCritCtx.kind;
+      const cfgBefore = getBaremeConfig(currentNiveau, currentAps);
+      const origWeights = kind === 'indiv' ? cfgBefore.critWeightsIndiv : cfgBefore.critWeights;
       const entry = ensureCustomCriteriaEntry(currentNiveau, currentAps);
-      const baremeEntry = ensureCustomBaremeEntry(currentNiveau, currentAps);
       const arr = kind === 'indiv' ? entry.indiv : entry.proc;
-      const wArr = kind === 'indiv' ? baremeEntry.indWeights : baremeEntry.procWeights;
 
       if (editingCritCtx.mode === 'add') {
+        const baremeEntry = ensureCustomBaremeEntry(currentNiveau, currentAps);
+        const wArr = kind === 'indiv' ? baremeEntry.indWeights : baremeEntry.procWeights;
         arr.push({
           nom,
           sous: [pos, neg],
@@ -5355,7 +5372,19 @@
         if (arr[idx]) {
           arr[idx].nom = nom;
           arr[idx].sous = [pos, neg];
-          wArr[idx] = weight;
+          const origW = origWeights[idx] !== undefined ? origWeights[idx] : 1.5;
+          const weightChanged = Math.abs(weight - origW) > 0.001;
+          const key = getCustomKey(currentNiveau, currentAps);
+          if (weightChanged || customBaremeConfig[key]) {
+            const baremeEntry = ensureCustomBaremeEntry(currentNiveau, currentAps);
+            const wArr = kind === 'indiv' ? baremeEntry.indWeights : baremeEntry.procWeights;
+            wArr[idx] = weight;
+            if (weightChanged && currentCritMode !== 'custom') {
+              const sel = document.getElementById('selCritMode');
+              if (sel) sel.value = 'custom';
+              currentCritMode = 'custom';
+            }
+          }
           showToast(`Critère « ${nom} » mis à jour.`);
         }
       }
