@@ -239,15 +239,15 @@
       color: var(--primary);
     }
 
-    /* ═══ WORKSPACE TOP : 2 COLONNES ÉQUILIBRÉES (GAUCHE INFOS/STATS/EXPORTS | DROITE CONFIG/PERSONNALISATION) ═══ */
+    /* ═══ WORKSPACE TOP : 2 COLONNES (GAUCHE COMPACTE INFOS/STATS | DROITE CONFIG/PERSONNALISATION ÉLARGIE) ═══ */
     .workspace-top-grid {
       display: grid;
-      grid-template-columns: 1.04fr 1fr;
-      gap: 1rem;
+      grid-template-columns: minmax(310px, 0.76fr) minmax(0, 1.24fr);
+      gap: 0.95rem;
       margin-bottom: 1rem;
       align-items: stretch;
     }
-    @media (max-width: 1080px) {
+    @media (max-width: 1100px) {
       .workspace-top-grid { grid-template-columns: 1fr; }
     }
     .dash-panel {
@@ -258,31 +258,95 @@
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
-      gap: 0.85rem;
+      gap: 0.8rem;
       min-width: 0;
+    }
+    .dash-panel.dash-info-col {
+      padding: 0.72rem 0.88rem;
+      gap: 0.5rem;
     }
     .dash-panel-head {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.5rem;
-      padding-bottom: 0.65rem;
+      gap: 0.45rem;
+      padding-bottom: 0.55rem;
       border-bottom: 1px solid #E2E8F0;
     }
+    .dash-info-col .dash-panel-head {
+      padding-bottom: 0.4rem;
+    }
     .dash-panel-title {
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 800;
       color: var(--ink);
       margin: 0;
       display: flex;
       align-items: center;
-      gap: 0.45rem;
+      gap: 0.4rem;
     }
     .dash-panel-sub {
       font-size: 0.76rem;
       font-weight: 700;
       color: var(--primary-dark);
+    }
+    .stats-class-name-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 9px;
+      padding: 0.28rem 0.55rem;
+    }
+    .stats-class-name-bar label {
+      font-size: 0.69rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--ink-soft);
+      white-space: nowrap;
+      margin: 0;
+    }
+    .stats-class-name-bar .cfg-input {
+      min-height: 30px;
+      padding: 0.22rem 0.55rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      border-radius: 7px;
+    }
+    .stats-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.38rem;
+    }
+    .stat-mini-card {
+      background: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 9px;
+      padding: 0.34rem 0.46rem;
+      min-width: 0;
+    }
+    .stat-mini-lbl {
+      font-size: 0.61rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .stat-mini-val {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.24;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .dash-config-fields {
       display: grid;
@@ -293,11 +357,13 @@
     @media (max-width: 600px) {
       .dash-config-fields { grid-template-columns: 1fr; }
     }
+    .cfg-group-crit-btn .c-btn {
+      width: 100%;
+      min-height: 41px;
+      justify-content: center;
+    }
     .note-main.is-indiv-mode .classe-only-el {
       display: none !important;
-    }
-    .note-main.is-indiv-mode .cfg-group-bareme {
-      grid-column: 1 / -1;
     }
     .dash-action-row {
       display: flex;
@@ -390,77 +456,79 @@
       #classSummaryStatsBar { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
     }
 
-    /* ═══ SITUATION DE RÉFÉRENCE & BARÈME OFFICIEL BANNER ═══ */
+    /* ═══ SITUATION DE RÉFÉRENCE & BARÈME OFFICIEL BANNER (COMPACT) ═══ */
     .sr-banner {
       margin-top: 0;
-      padding: 0.85rem 0.95rem;
-      background: linear-gradient(135deg, #EEF2FF 0%, #F8FAFC 100%);
-      border: 1.5px solid #C7D2FE;
-      border-radius: 12px;
+      padding: 0.58rem 0.72rem;
+      background: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
       display: flex;
       flex-direction: column;
-      gap: 0.7rem;
+      gap: 0.42rem;
     }
     .sr-badge-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.45rem;
-      margin-bottom: 0.35rem;
+      gap: 0.35rem;
+      margin-bottom: 0.18rem;
     }
     .sr-tag-op {
-      background: #3347D6;
-      color: #FFFFFF;
-      font-size: 0.7rem;
+      background: #F1F5F9;
+      color: #334155;
+      border: 1px solid #CBD5E1;
+      font-size: 0.67rem;
       font-weight: 800;
-      padding: 0.2rem 0.55rem;
+      padding: 0.16rem 0.48rem;
       border-radius: 6px;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
     }
     .sr-tag-aps {
       background: #FFFFFF;
-      color: #1E293B;
+      color: #334155;
       border: 1px solid #CBD5E1;
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 700;
-      padding: 0.2rem 0.55rem;
+      padding: 0.14rem 0.46rem;
       border-radius: 6px;
     }
     .sr-title {
-      font-size: 0.9rem;
+      font-size: 0.8rem;
       font-weight: 800;
       color: var(--ink);
-      margin-bottom: 0.2rem;
+      margin-bottom: 0.12rem;
+      line-height: 1.3;
     }
     .sr-desc {
-      font-size: 0.79rem;
+      font-size: 0.72rem;
       color: var(--ink-soft);
-      line-height: 1.42;
+      line-height: 1.34;
     }
     .bareme-split-box {
       background: #FFFFFF;
       border: 1px solid #CBD5E1;
-      border-radius: 10px;
-      padding: 0.65rem 0.8rem;
+      border-radius: 9px;
+      padding: 0.42rem 0.55rem;
     }
     .bareme-split-head {
-      font-size: 0.72rem;
+      font-size: 0.66rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--primary-dark);
-      margin-bottom: 0.45rem;
+      letter-spacing: 0.03em;
+      color: var(--ink-soft);
+      margin-bottom: 0.28rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 0.35rem;
+      gap: 0.3rem;
     }
     .bareme-pills-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 0.45rem;
+      gap: 0.3rem;
     }
     @media (max-width: 520px) {
       .bareme-pills-grid { grid-template-columns: repeat(2, 1fr); }
@@ -468,16 +536,16 @@
     .b-pill {
       background: #F8FAFC;
       border: 1px solid #E2E8F0;
-      border-radius: 8px;
-      padding: 0.4rem 0.45rem;
+      border-radius: 7px;
+      padding: 0.25rem 0.3rem;
       text-align: center;
     }
     .b-pill.proc {
-      background: #EEF2FF;
-      border-color: #C7D2FE;
+      background: #F1F5F9;
+      border-color: #CBD5E1;
     }
     .b-pill-lbl {
-      font-size: 0.68rem;
+      font-size: 0.62rem;
       font-weight: 700;
       color: var(--ink-muted);
       display: block;
@@ -486,13 +554,13 @@
       text-overflow: ellipsis;
     }
     .b-pill-val {
-      font-size: 0.92rem;
+      font-size: 0.82rem;
       font-weight: 800;
       color: var(--ink);
       font-variant-numeric: tabular-nums;
     }
     .b-pill.proc .b-pill-val {
-      color: var(--primary-dark);
+      color: var(--ink);
     }
 
     /* ═══ CALCULATOR 2-COLUMN LAYOUT ═══ */
@@ -990,11 +1058,66 @@
     }
 
     .class-table-container {
-      overflow-x: auto;
       background: #FFFFFF;
       border: 1.5px solid #BFDBFE;
       border-radius: 12px;
       box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    .class-table-scroll {
+      overflow-x: auto;
+    }
+    body.grid-fullscreen-open {
+      overflow: hidden;
+    }
+    .class-table-container.is-fullscreen {
+      position: fixed;
+      inset: 0;
+      z-index: 9900;
+      width: 100vw;
+      height: 100vh;
+      margin: 0;
+      border-radius: 0;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      box-shadow: none;
+    }
+    .class-table-container.is-fullscreen .table-quick-bar {
+      flex-shrink: 0;
+      padding: 0.55rem 1rem;
+    }
+    .class-table-container.is-fullscreen .class-table-scroll {
+      flex: 1 1 auto;
+      overflow: auto;
+    }
+    .class-table-container.is-fullscreen table.sheet-35-table thead {
+      position: sticky;
+      top: 0;
+      z-index: 6;
+    }
+    .class-table-container.is-fullscreen .table-footer-add-bar {
+      flex-shrink: 0;
+      padding: 0.55rem 1rem;
+    }
+    .fs-context-pill {
+      display: none;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.24rem 0.62rem;
+      border-radius: 7px;
+      background: #EEF2FF;
+      border: 1px solid #C7D2FE;
+      color: #1E3A8A;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+    .class-table-container.is-fullscreen .fs-context-pill {
+      display: inline-flex;
+    }
+    .class-table-container.is-fullscreen .fs-hint-text {
+      display: none;
     }
     table.sheet-35-table {
       width: 100%;
@@ -1661,6 +1784,23 @@
       border-color: #334155;
       color: #E8ECFA;
     }
+    html[data-theme="dark"] .sr-tag-op {
+      background: #1E293B;
+      color: #CBD5E1;
+      border-color: #334155;
+    }
+    html[data-theme="dark"] .stats-class-name-bar,
+    html[data-theme="dark"] .stat-mini-card {
+      background: #0F172A;
+      border-color: #263558;
+    }
+    html[data-theme="dark"] .stats-class-name-bar label,
+    html[data-theme="dark"] .stat-mini-lbl {
+      color: #94A3B8;
+    }
+    html[data-theme="dark"] .stat-mini-val {
+      color: #E8ECFA;
+    }
     html[data-theme="dark"] .sr-tag-aps,
     html[data-theme="dark"] .bareme-split-box,
     html[data-theme="dark"] .b-pill,
@@ -1685,7 +1825,10 @@
     }
     html[data-theme="dark"] .b-pill.proc {
       background: #1E293B;
-      border-color: #3B82F6;
+      border-color: #334155;
+    }
+    html[data-theme="dark"] .b-pill.proc .b-pill-val {
+      color: #E8ECFA;
     }
     html[data-theme="dark"] .sexe-toggle {
       background: #0F172A;
@@ -1695,9 +1838,15 @@
       color: #93A8FF;
     }
     html[data-theme="dark"] .processus-table-wrap,
-    html[data-theme="dark"] .class-table-container {
+    html[data-theme="dark"] .class-table-container,
+    html[data-theme="dark"] .class-table-container.is-fullscreen {
       background: #131E3A;
       border-color: #334155;
+    }
+    html[data-theme="dark"] .fs-context-pill {
+      background: #1E293B;
+      border-color: #334155;
+      color: #E8ECFA;
     }
     html[data-theme="dark"] .class-export-card {
       background: linear-gradient(135deg, #172546 0%, #0F172A 100%);
@@ -1705,12 +1854,6 @@
     }
     html[data-theme="dark"] .class-export-info h3 { color: #93C5FD; }
     html[data-theme="dark"] .class-export-info p { color: #CBD5E1; }
-    html[data-theme="dark"] #classSummaryStatsBar > div {
-      background: #131E3A !important;
-      border-color: #263558 !important;
-    }
-    html[data-theme="dark"] #classSummaryStatsBar > div > div:first-child { color: #94A3B8 !important; }
-    html[data-theme="dark"] #classSummaryStatsBar > div > div:last-child { color: #93C5FD !important; }
     html[data-theme="dark"] table.sheet-35-table td,
     html[data-theme="dark"] table.proc-grid-table td,
     html[data-theme="dark"] table.bareme-ref-table td,
@@ -1858,7 +2001,8 @@
       #indivModeSection { display: none !important; }
       html, body { background: #FFFFFF !important; color: #0F172A !important; margin: 0 !important; padding: 0 !important; }
       .note-main { padding: 0 !important; margin: 0 !important; max-width: 100% !important; width: 100% !important; }
-      .class-table-container { border: 1px solid #000 !important; box-shadow: none !important; overflow: visible !important; }
+      .class-table-container { border: 1px solid #000 !important; box-shadow: none !important; overflow: visible !important; position: static !important; width: auto !important; height: auto !important; }
+      .class-table-scroll { overflow: visible !important; }
       table.sheet-35-table { font-size: 7pt !important; }
       table.sheet-35-table th { background: #1E293B !important; color: #FFFFFF !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       body.print-brute-mode #printableClassTableWrap { display: none !important; }
@@ -2410,30 +2554,36 @@
          DROITE : PERSONNALISATION (NIVEAU, APS, BARÈME, CRITÈRES, EXCEL & CLASSE)
          ═══════════════════════════════════════════════════════════════════════ -->
     <section class="workspace-top-grid" aria-label="Tableau de bord, statistiques et personnalisation de la grille">
-      <!-- COLONNE GAUCHE : INFOS, STATS, SITUATION DE RÉFÉRENCE, BARÈME /20 & EXPORTS -->
+      <!-- COLONNE GAUCHE (COMPACTE) : INFOS, NOM CLASSE, STATS, SITUATION DE RÉFÉRENCE & BARÈME /20 -->
       <div class="dash-panel dash-info-col">
         <div class="dash-panel-head">
           <h2 class="dash-panel-title">📊 Infos &amp; Statistiques</h2>
           <span class="sr-tag-op" id="srOpBadge">OP 2007 — 2ème Année Bac (2Bac)</span>
         </div>
 
+        <!-- NOM DE LA CLASSE DANS LA SECTION STATS (MODE CLASSE) -->
+        <div class="stats-class-name-bar classe-only-el">
+          <label for="classNameInput">🏷️ Nom de la Classe</label>
+          <input type="text" id="classNameInput" class="cfg-input" value="Classe 1" placeholder="Ex: TCLSHF-1" onchange="onClassNameChange(this.value)">
+        </div>
+
         <!-- STATISTIQUES DE LA CLASSE (MODE CLASSE) -->
-        <div class="classe-only-el" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0.55rem;" id="classSummaryStatsBar">
-          <div style="background:var(--surface);border:1.5px solid #BFDBFE;border-radius:10px;padding:0.5rem 0.65rem;">
-            <div style="font-size:0.67rem;font-weight:700;color:#475569;text-transform:uppercase;">Moyenne Classe</div>
-            <div style="font-size:1.05rem;font-weight:800;color:#1E3A8A;font-variant-numeric:tabular-nums;" id="clsStatAvg">0.00 / 20</div>
+        <div class="classe-only-el stats-summary-grid" id="classSummaryStatsBar">
+          <div class="stat-mini-card">
+            <div class="stat-mini-lbl">Moyenne Classe</div>
+            <div class="stat-mini-val" id="clsStatAvg">0.00 / 20</div>
           </div>
-          <div style="background:var(--surface);border:1.5px solid #BFDBFE;border-radius:10px;padding:0.5rem 0.65rem;">
-            <div style="font-size:0.67rem;font-weight:700;color:#475569;text-transform:uppercase;">Min / Max</div>
-            <div style="font-size:1.05rem;font-weight:800;color:#1D4ED8;font-variant-numeric:tabular-nums;" id="clsStatMinMax">—</div>
+          <div class="stat-mini-card">
+            <div class="stat-mini-lbl">Min / Max</div>
+            <div class="stat-mini-val" id="clsStatMinMax">—</div>
           </div>
-          <div style="background:var(--surface);border:1.5px solid #BFDBFE;border-radius:10px;padding:0.5rem 0.65rem;">
-            <div style="font-size:0.67rem;font-weight:700;color:#475569;text-transform:uppercase;">Réussite (≥ 10)</div>
-            <div style="font-size:1.05rem;font-weight:800;color:#2434A8;font-variant-numeric:tabular-nums;" id="clsStatPassRate">0% (0/1)</div>
+          <div class="stat-mini-card">
+            <div class="stat-mini-lbl">Réussite (≥ 10)</div>
+            <div class="stat-mini-val" id="clsStatPassRate">0% (0/1)</div>
           </div>
-          <div style="background:var(--surface);border:1.5px solid #BFDBFE;border-radius:10px;padding:0.5rem 0.65rem;">
-            <div style="font-size:0.67rem;font-weight:700;color:#475569;text-transform:uppercase;">Effectif (G / F)</div>
-            <div style="font-size:0.96rem;font-weight:800;color:#1E3A8A;font-variant-numeric:tabular-nums;" id="clsStatStatusCounts">1 (1 G · 0 F)</div>
+          <div class="stat-mini-card">
+            <div class="stat-mini-lbl">Effectif (G / F)</div>
+            <div class="stat-mini-val" id="clsStatStatusCounts">1 (1 G · 0 F)</div>
           </div>
         </div>
 
@@ -2474,7 +2624,7 @@
         </div>
       </div>
 
-      <!-- COLONNE DROITE : PERSONNALISATION DE LA GRILLE (NIVEAU, APS, BARÈME, CRITÈRES, EXCEL & FILTRES) -->
+      <!-- COLONNE DROITE (ÉLARGIE) : PERSONNALISATION DE LA GRILLE (NIVEAU, APS, BARÈME, CRITÈRES, EXCEL & EXPORTS) -->
       <div class="dash-panel dash-config-col">
         <div class="dash-panel-head">
           <div>
@@ -2543,17 +2693,16 @@
             </select>
           </div>
 
-          <div class="cfg-group classe-only-el">
-            <label for="classNameInput">🏷️ Nom de la Classe</label>
-            <input type="text" id="classNameInput" class="cfg-input" value="Classe 1" placeholder="Ex: TCLSHF-1" onchange="onClassNameChange(this.value)">
+          <div class="cfg-group cfg-group-crit-btn">
+            <label for="btnToggleCritAtelier">✎ Critères d'observation</label>
+            <button type="button" class="c-btn" id="btnToggleCritAtelier" onclick="toggleCritAtelierPanel()">✎ Critères &amp; Poids</button>
           </div>
         </div>
 
-        <!-- BOUTONS D'ACTION : CRITÈRES & IMPORT EXCEL -->
-        <div class="dash-action-row">
-          <button type="button" class="c-btn" id="btnToggleCritAtelier" onclick="toggleCritAtelierPanel()">✎ Critères &amp; Poids</button>
+        <!-- IMPORT EXCEL MASSAR -->
+        <div class="dash-action-row classe-only-el">
           <input type="file" id="excelImportInput" accept=".xlsx,.xls,.csv,.txt" style="display:none;" onchange="handleExcelFileSelect(event)">
-          <button type="button" class="c-btn primary classe-only-el" id="btnTriggerExcelImport" onclick="triggerExcelImport()">📥 Importer Excel (Massar)</button>
+          <button type="button" class="c-btn primary" id="btnTriggerExcelImport" onclick="triggerExcelImport()">📥 Importer Excel (Massar)</button>
         </div>
 
         <!-- SECTION EXPORTER SOUS IMPORT EXCEL (MODE CLASSE) -->
@@ -2763,17 +2912,23 @@
     <section class="class-grid-section active" id="classeModeSection" aria-label="Grille d'évaluation de classe jusqu'à 50 élèves">
       <div class="class-table-container" id="printableClassTableWrap">
         <div class="table-quick-bar">
-          <span style="font-size:0.75rem;color:#475569;font-weight:600;">Cliquez sur <strong>✎</strong> ou <strong>×</strong> dans l'en-tête pour modifier/supprimer un critère.</span>
-          <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;gap:0.55rem;flex-wrap:wrap;">
+            <span class="fs-context-pill" id="fsGridContextBadge">Classe 1 · Course de durée (2Bac)</span>
+            <span class="fs-hint-text" style="font-size:0.75rem;color:#475569;font-weight:600;">Cliquez sur <strong>✎</strong> ou <strong>×</strong> dans l'en-tête pour modifier/supprimer un critère.</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.55rem;flex-wrap:wrap;">
             <span style="font-size:0.74rem;font-weight:700;color:#1E40AF;" id="tableRowCountLabel">1 / 50 élèves</span>
+            <button type="button" class="c-btn" id="btnToggleGridFullscreen" onclick="toggleGridFullscreen()" title="Afficher la grille en plein écran pour saisir les notes en ligne" style="padding:0.36rem 0.78rem;min-height:34px;font-size:0.78rem;">⛶ Plein écran</button>
             <button type="button" class="btn-reset-grid" id="btnResetClassData" onclick="confirmResetClassData()">↺ Réinitialiser</button>
           </div>
         </div>
 
-        <table class="sheet-35-table" id="classSheetTable">
-          <thead id="classSheetThead"></thead>
-          <tbody id="classSheetTbody"></tbody>
-        </table>
+        <div class="class-table-scroll">
+          <table class="sheet-35-table" id="classSheetTable">
+            <thead id="classSheetThead"></thead>
+            <tbody id="classSheetTbody"></tbody>
+          </table>
+        </div>
 
         <div class="table-footer-add-bar">
           <button type="button" class="c-btn primary" id="btnAddRowClass" onclick="addBlankClassRow()">➕ Ajouter un élève</button>
@@ -3543,6 +3698,7 @@
     let customCriteriaMap = {};
     let baremeDrawerOpen = false;
     let critAtelierOpen = false;
+    let gridFullscreenOpen = false;
     let editingCritCtx = null;
 
     // Critères en mode Élève (0 = Maîtrisé, 1 = En cours)
@@ -3953,11 +4109,14 @@
       const critsProc = cfg.isDual ? getCritsForAps(currentAps, 'collectif') : getCritsForAps(currentAps, 'processus');
       const key = getCustomKey(currentNiveau, currentAps);
       const gcGym = cfg.isGym ? GYM_CONTRATS[currentNiveau] : null;
+      const relaisDefault = (currentAps === 'Course de relais' && critsProc.length === 5)
+        ? (cfg.officialProcMax === 8 ? [1.5, 1.5, 2, 2, 1] : (cfg.officialProcMax === 7 ? [1, 1, 2, 2, 1] : [1, 1, 1.5, 1.5, 1]))
+        : null;
       customBaremeConfig[key] = {
         indWeights: cfg.isDual ? distributeWeightsEvenly(critsIndiv.length, cfg.officialPerfMax) : [],
         procWeights: (gcGym && critsProc.length === gcGym.procWeights.length)
           ? [...gcGym.procWeights]
-          : distributeWeightsEvenly(critsProc.length, cfg.officialProcMax),
+          : (relaisDefault ? relaisDefault : distributeWeightsEvenly(critsProc.length, cfg.officialProcMax)),
         negPts: currentCritMode === 'nuance' ? 0.5 : (customBaremeConfig[key]?.negPts || 0)
       };
       onConfigChange(true);
@@ -4879,10 +5038,35 @@
       return { pIndiv, pProc, cVal, bVal, total };
     }
 
+    function updateFullscreenContextBadge() {
+      const badge = document.getElementById('fsGridContextBadge');
+      if (!badge) return;
+      const nivLabel = currentNiveau === '1AB' ? '1Bac' : (currentNiveau === '2AB' ? '2Bac' : currentNiveau);
+      badge.textContent = `${currentClassName || 'Classe 1'} · ${currentAps} (${nivLabel})`;
+    }
+
+    function toggleGridFullscreen(forceState) {
+      const wrap = document.getElementById('printableClassTableWrap');
+      const btn = document.getElementById('btnToggleGridFullscreen');
+      if (!wrap) return;
+      gridFullscreenOpen = typeof forceState === 'boolean' ? forceState : !gridFullscreenOpen;
+      wrap.classList.toggle('is-fullscreen', gridFullscreenOpen);
+      document.body.classList.toggle('grid-fullscreen-open', gridFullscreenOpen);
+      updateFullscreenContextBadge();
+      if (btn) {
+        btn.textContent = gridFullscreenOpen ? '✕ Quitter plein écran' : '⛶ Plein écran';
+        btn.classList.toggle('primary', gridFullscreenOpen);
+        btn.title = gridFullscreenOpen
+          ? 'Revenir à l\'affichage normal (ou appuyer sur Échap)'
+          : 'Afficher la grille en plein écran pour saisir les notes en ligne';
+      }
+    }
+
     function onClassNameChange(val) {
       currentClassName = String(val || '').trim() || 'Classe 1';
       const inp = document.getElementById('classNameInput');
       if (inp && inp.value !== currentClassName) inp.value = currentClassName;
+      updateFullscreenContextBadge();
       saveStateToStorage();
     }
 
@@ -5473,6 +5657,7 @@
       if (rowCountLbl) rowCountLbl.textContent = `${classStudents.length} / ${MAX_CLASS_STUDENTS} élève${classStudents.length > 1 ? 's' : ''}`;
       const clsInp = document.getElementById('classNameInput');
       if (clsInp && document.activeElement !== clsInp) clsInp.value = currentClassName || 'Classe 1';
+      updateFullscreenContextBadge();
       const btnAdd = document.getElementById('btnAddRowClass');
       if (btnAdd) btnAdd.disabled = classStudents.length >= MAX_CLASS_STUDENTS;
 
@@ -7164,10 +7349,16 @@
 
         document.addEventListener('keydown', function(ev) {
           if (ev.key === 'Escape') {
-            closeExcelMapModal();
-            closeCompletedExportModal();
-            closeBruteExportModal();
-            closeEditSingleCritModal();
+            const hasOpenModal = ['excelMapModal', 'exportCompletedModal', 'exportBruteModal', 'editSingleCritModal']
+              .some(id => document.getElementById(id)?.classList.contains('open'));
+            if (hasOpenModal) {
+              closeExcelMapModal();
+              closeCompletedExportModal();
+              closeBruteExportModal();
+              closeEditSingleCritModal();
+            } else if (gridFullscreenOpen) {
+              toggleGridFullscreen(false);
+            }
           }
         });
         ['excelMapModal', 'exportCompletedModal', 'exportBruteModal', 'editSingleCritModal'].forEach(id => {
