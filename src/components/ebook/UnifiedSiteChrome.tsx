@@ -339,6 +339,8 @@ export const UnifiedProfepsFooter: React.FC = () => {
               <li><a href="/concours-crmef-hub.html">Hub Concours CRMEF</a></li>
               <li><a href="/hub-outils-sport-performance.html">Hub Calculateurs Sport</a></li>
               <li><a href="/bibliotheque-numerique-eps.html">Grande Bibliothèque EPS</a></li>
+              <li><a href="/ebook.html">Le Grand Guide EPS (650 p.)</a></li>
+              <li><a href="/ebook-volleyball-performance.html">Ebook Volley-ball Performance (202 p.)</a></li>
               <li><a href="/blog.html">Blog &amp; Articles de terrain</a></li>
             </ul>
           </div>

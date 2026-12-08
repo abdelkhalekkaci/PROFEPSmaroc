@@ -1059,6 +1059,44 @@ export const StorefrontView: React.FC<StorefrontViewProps> = ({
         </div>
       </section>
 
+      {/* 6B. CROSS-LINK TO VOLLEY-BALL PERFORMANCE EBOOK */}
+      <section className="w-full border-t border-[#E4E2DA] dark:border-[#24304F] py-12">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6">
+          <div className="rounded-2xl border border-[#E4E2DA] dark:border-[#24304F] bg-white dark:bg-[#131E3A] p-6 sm:p-8 flex flex-col md:flex-row items-center gap-6 shadow-sm">
+            <a
+              href="/ebook-volleyball-performance.html"
+              className="w-32 sm:w-36 shrink-0 rounded-xl overflow-hidden border border-[#E4E2DA] dark:border-[#24304F] shadow-md hover:opacity-95 transition-opacity"
+            >
+              <img
+                src="/assets/ebook-volleyball-previews/cover.jpg"
+                alt="Couverture de l'ebook Volley-ball Performance (202 pages)"
+                className="w-full h-auto block"
+                loading="lazy"
+              />
+            </a>
+            <div className="flex-1 text-center md:text-left">
+              <div className="text-xs font-mono uppercase tracking-widest text-[#C81E2B] dark:text-[#F87171] font-bold">
+                Nouvel Ouvrage Spécialisé · 202 Pages A4 · Offre Lancement 79 DH
+              </div>
+              <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#0E1633] dark:text-white mt-1">
+                Volley-ball Performance : Guide du Coach · Niveau Avancé
+              </h2>
+              <p className="text-sm text-[#475569] dark:text-[#9AA6C4] mt-2 leading-relaxed">
+                Pour les coachs de clubs, sélections et professeurs d&apos;EPS francophones (Maroc, France, Canada, Belgique, Suisse) : 100 situations schématisées 18×9 m, systèmes 4-2 / 6-2 / 5-1, PPS d&apos;intersaison sur 12 semaines, 30 remédiations du coach et 12 séances prêtes à l&apos;emploi.
+              </p>
+            </div>
+            <div className="shrink-0">
+              <a
+                href="/ebook-volleyball-performance.html"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#C81E2B] hover:bg-[#A61722] text-white font-bold text-sm whitespace-nowrap transition-colors shadow-sm"
+              >
+                Découvrir l&apos;ebook Volley-ball →
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Fullscreen Zoom Lightbox Modal for Real PDF Pages */}
       {lightboxImage && (
         <div
