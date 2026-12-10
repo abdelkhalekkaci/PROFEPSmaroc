@@ -11,11 +11,16 @@ const require = createRequire(import.meta.url);
 
 const LEGACY_REDIRECT_FILES = new Set([
   'index.html',
+  'alternative-gratuite-generateur-eps-maroc.html',
   'article-arbitrage-volleyball.html',
+  'article-concours.html',
   'article-gestes-arbitres-volleyball.html',
+  'article-oral-crmef-eps.html',
   'article-seance.html',
   'article-séance.html',
-  'concours-eps-maroc.html'
+  'concours-eps-maroc.html',
+  'qa-fiche-seance-eps.html',
+  'qa-situation-apprentissage-eps.html'
 ]);
 
 const VALID_HTML_SLUGS = new Set(
@@ -29,8 +34,19 @@ const LEGACY_REDIRECTS = new Map<string, string>([
   ['/index.html', '/'],
   ['/article-bareme-eps-bac-maroc', '/qa-coefficient-eps-bac-maroc.html'],
   ['/article-bareme-eps-bac-maroc.html', '/qa-coefficient-eps-bac-maroc.html'],
-  ['/concours-eps-maroc', '/article-concours.html'],
-  ['/concours-eps-maroc.html', '/article-concours.html'],
+  ['/concours', '/concours.html'],
+  ['/concours-eps-maroc', '/concours.html'],
+  ['/concours-eps-maroc.html', '/concours.html'],
+  ['/article-concours', '/concours.html'],
+  ['/article-concours.html', '/concours.html'],
+  ['/article-oral-crmef-eps', '/concours.html'],
+  ['/article-oral-crmef-eps.html', '/concours.html'],
+  ['/alternative-gratuite-generateur-eps-maroc', '/comparatif-generateur-eps-gratuit-maroc.html'],
+  ['/alternative-gratuite-generateur-eps-maroc.html', '/comparatif-generateur-eps-gratuit-maroc.html'],
+  ['/qa-fiche-seance-eps', '/article-structure-seance.html'],
+  ['/qa-fiche-seance-eps.html', '/article-structure-seance.html'],
+  ['/qa-situation-apprentissage-eps', '/article-structure-seance.html'],
+  ['/qa-situation-apprentissage-eps.html', '/article-structure-seance.html'],
   ['/article-séance', '/article-structure-seance.html'],
   ['/article-séance.html', '/article-structure-seance.html'],
   ['/article-seance', '/article-structure-seance.html'],
