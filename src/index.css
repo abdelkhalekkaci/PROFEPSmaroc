@@ -204,11 +204,13 @@ html.dark .peps-logo-tld {
   top: calc(100% + 8px);
   left: 50%;
   transform: translateX(-50%) translateY(6px);
-  min-width: 300px;
+  min-width: 320px;
+  max-height: min(78vh, 560px);
+  overflow-y: auto;
   background: var(--atlas-surface);
   border: 1px solid var(--atlas-stone);
   border-radius: 16px;
-  padding: 0.5rem;
+  padding: 0.55rem;
   box-shadow: var(--atlas-shadow-lg);
   opacity: 0;
   visibility: hidden;
@@ -225,29 +227,147 @@ html.dark .peps-logo-tld {
   transform: translateX(-50%) translateY(0);
 }
 
+.peps-dropdown-section {
+  border-radius: 12px;
+  padding: 0.35rem;
+}
+
+.peps-dropdown-section--tools {
+  background: rgba(51, 71, 214, 0.055);
+  border: 1px solid rgba(51, 71, 214, 0.16);
+  border-left: 3px solid #3347D6;
+}
+
+.peps-dropdown-section--portals {
+  background: rgba(5, 150, 105, 0.055);
+  border: 1px solid rgba(5, 150, 105, 0.2);
+  border-left: 3px solid #059669;
+  margin-top: 0.45rem;
+}
+
+html.dark .peps-dropdown-section--tools,
+html[data-theme="dark"] .peps-dropdown-section--tools {
+  background: rgba(143, 160, 255, 0.09);
+  border-color: rgba(143, 160, 255, 0.24);
+  border-left-color: #8FA0FF;
+}
+
+html.dark .peps-dropdown-section--portals,
+html[data-theme="dark"] .peps-dropdown-section--portals {
+  background: rgba(52, 211, 153, 0.08);
+  border-color: rgba(52, 211, 153, 0.24);
+  border-left-color: #34D399;
+}
+
 .peps-dropdown-item {
   display: flex;
   align-items: center;
   gap: 0.55rem;
-  padding: 0.55rem 0.75rem;
-  border-radius: 10px;
-  font-size: 0.86rem;
+  padding: 0.48rem 0.72rem;
+  border-radius: 9px;
+  font-size: 0.85rem;
   font-weight: 600;
   color: var(--atlas-ink);
   text-decoration: none;
   transition: background-color 0.14s ease, color 0.14s ease;
 }
 
-.peps-dropdown-item:hover {
-  background: var(--atlas-sky);
-  color: var(--atlas-primary);
+.peps-dropdown-section--tools .peps-dropdown-item:hover {
+  background: rgba(51, 71, 214, 0.13);
+  color: #2434A8;
+}
+
+.peps-dropdown-section--portals .peps-dropdown-item:hover {
+  background: rgba(5, 150, 105, 0.13);
+  color: #047857;
+}
+
+html.dark .peps-dropdown-section--tools .peps-dropdown-item:hover,
+html[data-theme="dark"] .peps-dropdown-section--tools .peps-dropdown-item:hover {
+  background: rgba(143, 160, 255, 0.18);
+  color: #C7D2FE;
+}
+
+html.dark .peps-dropdown-section--portals .peps-dropdown-item:hover,
+html[data-theme="dark"] .peps-dropdown-section--portals .peps-dropdown-item:hover {
+  background: rgba(52, 211, 153, 0.18);
+  color: #A7F3D0;
+}
+
+.peps-dropdown-featured {
+  background: rgba(51, 71, 214, 0.11);
+  color: #2434A8;
+  font-weight: 700;
+  margin-bottom: 0.18rem;
+}
+
+html.dark .peps-dropdown-featured,
+html[data-theme="dark"] .peps-dropdown-featured {
+  background: rgba(143, 160, 255, 0.18);
+  color: #C7D2FE;
 }
 
 .peps-dropdown-hub {
   background: var(--atlas-primary-soft);
   color: var(--atlas-primary);
   font-weight: 700;
-  margin-top: 0.25rem;
+  margin-top: 0.22rem;
+}
+
+.peps-dropdown-hub--tools {
+  background: rgba(51, 71, 214, 0.13);
+  color: #2434A8;
+}
+
+html.dark .peps-dropdown-hub--tools,
+html[data-theme="dark"] .peps-dropdown-hub--tools {
+  background: rgba(143, 160, 255, 0.2);
+  color: #C7D2FE;
+}
+
+.peps-dropdown-group-label {
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.28rem 0.68rem 0.32rem;
+  margin-bottom: 0.2rem;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--atlas-slate);
+  border-bottom: 1px solid rgba(14, 22, 51, 0.07);
+}
+
+.peps-dropdown-group-label::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  flex-shrink: 0;
+  background: currentColor;
+}
+
+.peps-dropdown-group-label--tools {
+  color: #2434A8;
+  border-bottom-color: rgba(51, 71, 214, 0.15);
+}
+
+.peps-dropdown-group-label--portals {
+  color: #047857;
+  border-bottom-color: rgba(5, 150, 105, 0.18);
+}
+
+html.dark .peps-dropdown-group-label--tools,
+html[data-theme="dark"] .peps-dropdown-group-label--tools {
+  color: #93A8FF;
+  border-bottom-color: rgba(143, 160, 255, 0.22);
+}
+
+html.dark .peps-dropdown-group-label--portals,
+html[data-theme="dark"] .peps-dropdown-group-label--portals {
+  color: #34D399;
+  border-bottom-color: rgba(52, 211, 153, 0.22);
 }
 
 .peps-nav-right {
@@ -402,6 +522,8 @@ html.dark .peps-logo-tld {
   .peps-dropdown-menu {
     position: static;
     transform: none;
+    max-height: none;
+    overflow-y: visible;
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
