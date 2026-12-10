@@ -213,28 +213,34 @@
 
       <!-- Zone 2: 6 Plain HTML Navigation Links (Crawlable by Google) -->
       <div class="peps-nav-menu" id="pepsNavMenu">
-        <a href="/orientations-pedagogiques-toutes-matieres.html" class="peps-nav-link">Orientations pédagogiques</a>
-        <a href="/hub-aps-sports-eps-maroc.html" class="peps-nav-link">Portail des Sports &amp; APS</a>
         <a href="/generateur.html" class="peps-nav-link">Générateur</a>
-        <a href="/concours-crmef-hub.html" class="peps-nav-link">Concours Taalim</a>
+        <a href="/ebooks.html" class="peps-nav-link">Ebooks</a>
+        <a href="/concours-crmef-hub.html" class="peps-nav-link">Prépa CRMEF &amp; Examens</a>
+        <a href="/calculateur-note-eps-maroc.html" class="peps-nav-link">Notation EPS (/20)</a>
+        <a href="/calculateur-vma.html" class="peps-nav-link">Calculateur VMA</a>
         <div class="peps-dropdown" id="pepsCalcDropdown">
           <a href="/hub-outils-sport-performance.html" class="peps-nav-link" id="pepsDropdownTrigger" aria-expanded="false" aria-haspopup="true">
-            <span id="pepsDropdownTriggerText">Outils</span>
+            <span id="pepsDropdownTriggerText">Outils &amp; Portail</span>
             <span class="peps-dropdown-caret" aria-hidden="true">▾</span>
           </a>
           <div class="peps-dropdown-menu" id="pepsDropdownMenu">
-            <a href="/calculateur-vma.html" class="peps-dropdown-item">⏱️ Calculateur VMA &amp; Groupes d'Allures</a>
-            <a href="/calculateur-note-eps-maroc.html" class="peps-dropdown-item">📊 Calculateur de Notes EPS (/20) — OP 2007/2009</a>
-            <a href="/table-de-marque-volleyball-eps.html" class="peps-dropdown-item">🏐 Table de Marque Volley-Ball FIVB (Rotations P1–P6)</a>
-            <a href="/table-de-marque-basketball-eps.html" class="peps-dropdown-item">🏀 Table de Marque Basket-Ball FIBA (24s/14s &amp; 5 Fautes)</a>
-            <a href="/table-de-marque-handball-eps.html" class="peps-dropdown-item">🤾 Table de Marque Handball IHF (Exclusions 2 min)</a>
-            <a href="/table-de-marque-futsal-football-eps.html" class="peps-dropdown-item">⚽ Table de Marque Futsal &amp; Football (5 Fautes &amp; 4s)</a>
-            <a href="/table-de-marque-badminton-eps.html" class="peps-dropdown-item">🏸 Table de Marque Badminton &amp; Ping-Pong (Pair/Impair)</a>
-            <a href="/table-de-marque-rugby-scolaire-eps.html" class="peps-dropdown-item">🏉 Table de Marque Rugby Scolaire (6 Tags &amp; IGT)</a>
-            <a href="/hub-outils-sport-performance.html" class="peps-dropdown-item peps-dropdown-hub">🧰 Tous les Calculateurs &amp; Tables de Marque (17 outils) →</a>
+            <a href="/tables-de-marque-eps.html" class="peps-dropdown-item peps-dropdown-hub">Tables de Marque (6 Sports) →</a>
+            <div class="peps-dropdown-sep" role="presentation"></div>
+            <div class="peps-dropdown-group-label">Portails &amp; Ressources</div>
+            <a href="/orientations-pedagogiques-toutes-matieres.html" class="peps-dropdown-item">Orientations Pédagogiques (34 PDF)</a>
+            <a href="/hub-aps-sports-eps-maroc.html" class="peps-dropdown-item">Portail des Sports &amp; APS (13 Sports)</a>
+            <a href="/cycles-eps-maroc.html" class="peps-dropdown-item">Cycles EPS (Collège &amp; Lycée)</a>
+            <a href="/bibliotheque-numerique-eps.html" class="peps-dropdown-item">Grande Bibliothèque EPS</a>
+            <a href="/blog.html" class="peps-dropdown-item">Blog &amp; Guides de Terrain</a>
+            <div class="peps-dropdown-sep" role="presentation"></div>
+            <div class="peps-dropdown-group-label">Calculateurs Scientifiques</div>
+            <a href="/calculateur-vdot-asr-endurance.html" class="peps-dropdown-item">Calculateur VDOT &amp; Allures</a>
+            <a href="/calculateur-asr-reserve-vitesse.html" class="peps-dropdown-item">Réserve Anaérobie (ASR)</a>
+            <a href="/calculateur-frequence-cardiaque-karvonen.html" class="peps-dropdown-item">FC Max &amp; Zones Karvonen</a>
+            <a href="/calculateur-charge-rpe-foster-acwr.html" class="peps-dropdown-item">Charge RPE Foster &amp; ACWR</a>
+            <a href="/hub-outils-sport-performance.html" class="peps-dropdown-item peps-dropdown-hub">Tous les Calculateurs &amp; Outils (17) →</a>
           </div>
         </div>
-        <a href="/blog.html" class="peps-nav-link">Blog</a>
       </div>
 
       <!-- Zone 3: Dark Mode Toggle & Mobile Menu Button -->
@@ -315,7 +321,7 @@
 
   syncThemeUI(document.documentElement.getAttribute('data-theme') || 'light');
 
-  // Highlight active navigation link based on current URL or data-current-file
+    // Highlight active navigation link based on current URL or data-current-file
   try {
     var navRoot = document.getElementById('pepsNavbar');
     var curFile = (navRoot && navRoot.getAttribute('data-current-file')) || (window.location.pathname.split('/').pop() || 'index.html');
@@ -324,15 +330,15 @@
       var href = (link.getAttribute('href') || '').replace(/^\//, '');
       if (
         (href === curFile) ||
-        (href === 'orientations-pedagogiques-toutes-matieres.html' && curFile.indexOf('orientations-pedagogiques-') === 0) ||
-        (href === 'hub-aps-sports-eps-maroc.html' && /^(aps-|cycle-|cycles-|hub-aps|fiche-|grille-|programmation-|ressources-atd|bibliotheque-numerique-eps)/.test(curFile)) ||
-        (href === 'concours-crmef-hub.html' && /^(qcm-|concours)/.test(curFile)) ||
-        (href === 'blog.html' && curFile.indexOf('article-') === 0)
+        (href === 'ebooks.html' && /^(ebook|ebooks)/.test(curFile)) ||
+        (href === 'concours-crmef-hub.html' && /^(qcm-|concours|ar-concours)/.test(curFile)) ||
+        (href === 'calculateur-note-eps-maroc.html' && /^calculateur-note-eps/.test(curFile)) ||
+        (href === 'calculateur-vma.html' && /^calculateur-vma/.test(curFile))
       ) {
         link.classList.add('active');
       }
     });
-    if (/^(calculateur-|table-de-marque-|generateur-intermittent|test-navette|bareme-|hub-outils-sport)/.test(curFile)) {
+    if (/^(orientations-pedagogiques-|hub-aps-|hub-outils-|aps-|cycle-|cycles-|table-de-marque-|tables-de-marque|calculateur-(?!vma|note-eps)|bibliotheque-numerique-eps|blog|article-)/.test(curFile)) {
       var trig = document.getElementById('pepsDropdownTrigger');
       if (trig) trig.classList.add('active');
     }

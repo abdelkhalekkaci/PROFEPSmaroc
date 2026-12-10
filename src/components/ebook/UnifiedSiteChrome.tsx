@@ -100,19 +100,22 @@ export const UnifiedProfepsNavbar: React.FC<UnifiedProfepsNavbarProps> = ({
           </span>
         </a>
 
-        {/* Zone 2: 6 Main Portal Links */}
+        {/* Zone 2: Ultra-Short Primary Navigation */}
         <div className={`peps-nav-menu ${mobileOpen ? 'active' : ''}`} id="pepsNavMenu">
-          <a href="/orientations-pedagogiques-toutes-matieres.html" className="peps-nav-link">
-            Orientations pédagogiques
-          </a>
-          <a href="/hub-aps-sports-eps-maroc.html" className="peps-nav-link">
-            Portail des Sports &amp; APS
-          </a>
           <a href="/generateur.html" className="peps-nav-link">
             Générateur
           </a>
+          <a href="/ebooks.html" className="peps-nav-link active">
+            Ebooks
+          </a>
           <a href="/concours-crmef-hub.html" className="peps-nav-link">
-            Concours Taalim
+            Prépa CRMEF &amp; Examens
+          </a>
+          <a href="/calculateur-note-eps-maroc.html" className="peps-nav-link">
+            Notation EPS (/20)
+          </a>
+          <a href="/calculateur-vma.html" className="peps-nav-link">
+            Calculateur VMA
           </a>
 
           <div
@@ -133,43 +136,49 @@ export const UnifiedProfepsNavbar: React.FC<UnifiedProfepsNavbarProps> = ({
                 }
               }}
             >
-              <span>Outils</span>
+              <span>Outils &amp; Portail</span>
               <span className="peps-dropdown-caret" aria-hidden="true">▾</span>
             </a>
             <div className="peps-dropdown-menu" id="pepsDropdownMenu">
-              <a href="/calculateur-vma.html" className="peps-dropdown-item">
-                Calculateur VMA &amp; Groupes d&apos;Allures
+              <a href="/tables-de-marque-eps.html" className="peps-dropdown-item peps-dropdown-hub">
+                Tables de Marque (6 Sports) →
               </a>
-              <a href="/calculateur-note-eps-maroc.html" className="peps-dropdown-item">
-                Calculateur de Notes EPS (/20) — OP 2007/2009
+              <div className="peps-dropdown-sep" role="presentation" />
+              <div className="peps-dropdown-group-label">Portails &amp; Ressources</div>
+              <a href="/orientations-pedagogiques-toutes-matieres.html" className="peps-dropdown-item">
+                Orientations Pédagogiques (34 PDF)
               </a>
-              <a href="/table-de-marque-volleyball-eps.html" className="peps-dropdown-item">
-                Table de Marque Volley-Ball FIVB (Rotations P1–P6)
+              <a href="/hub-aps-sports-eps-maroc.html" className="peps-dropdown-item">
+                Portail des Sports &amp; APS (13 Sports)
               </a>
-              <a href="/table-de-marque-basketball-eps.html" className="peps-dropdown-item">
-                Table de Marque Basket-Ball FIBA (24s/14s &amp; 5 Fautes)
+              <a href="/cycles-eps-maroc.html" className="peps-dropdown-item">
+                Cycles EPS (Collège &amp; Lycée)
               </a>
-              <a href="/table-de-marque-handball-eps.html" className="peps-dropdown-item">
-                Table de Marque Handball IHF (Exclusions 2 min)
+              <a href="/bibliotheque-numerique-eps.html" className="peps-dropdown-item">
+                Grande Bibliothèque EPS
               </a>
-              <a href="/table-de-marque-futsal-football-eps.html" className="peps-dropdown-item">
-                Table de Marque Futsal &amp; Football (5 Fautes &amp; 4s)
+              <a href="/blog.html" className="peps-dropdown-item">
+                Blog &amp; Guides de Terrain
               </a>
-              <a href="/table-de-marque-badminton-eps.html" className="peps-dropdown-item">
-                Table de Marque Badminton &amp; Ping-Pong
+              <div className="peps-dropdown-sep" role="presentation" />
+              <div className="peps-dropdown-group-label">Calculateurs Scientifiques</div>
+              <a href="/calculateur-vdot-asr-endurance.html" className="peps-dropdown-item">
+                Calculateur VDOT &amp; Allures
               </a>
-              <a href="/table-de-marque-rugby-scolaire-eps.html" className="peps-dropdown-item">
-                Table de Marque Rugby Scolaire (6 Tags &amp; IGT)
+              <a href="/calculateur-asr-reserve-vitesse.html" className="peps-dropdown-item">
+                Réserve Anaérobie (ASR)
+              </a>
+              <a href="/calculateur-frequence-cardiaque-karvonen.html" className="peps-dropdown-item">
+                FC Max &amp; Zones Karvonen
+              </a>
+              <a href="/calculateur-charge-rpe-foster-acwr.html" className="peps-dropdown-item">
+                Charge RPE Foster &amp; ACWR
               </a>
               <a href="/hub-outils-sport-performance.html" className="peps-dropdown-item peps-dropdown-hub">
-                Tous les Calculateurs &amp; Tables de Marque (17 outils) →
+                Tous les Calculateurs &amp; Outils (17) →
               </a>
             </div>
           </div>
-
-          <a href="/blog.html" className="peps-nav-link">
-            Blog
-          </a>
         </div>
 
         {/* Zone 3: Theme Toggle & Mobile Hamburger */}
@@ -336,9 +345,10 @@ export const UnifiedProfepsFooter: React.FC = () => {
               <li><a href="/hub-aps-sports-eps-maroc.html">Hub des 13 Sports &amp; APS</a></li>
               <li><a href="/cycles-eps-maroc.html">Projets de Cycles EPS</a></li>
               <li><a href="/generateur.html">Générateur Cycles, Fiches &amp; Grilles</a></li>
-              <li><a href="/concours-crmef-hub.html">Hub Concours CRMEF</a></li>
+              <li><a href="/concours-crmef-hub.html">Prépa CRMEF &amp; Examens</a></li>
               <li><a href="/hub-outils-sport-performance.html">Hub Calculateurs Sport</a></li>
-              <li><a href="/bibliotheque-numerique-eps.html">Grande Bibliothèque EPS</a></li>
+              <li><a href="/tables-de-marque-eps.html">Tables de Marque (6 Sports)</a></li>
+              <li><a href="/ebooks.html">Catalogue Ebooks ProfEPS</a></li>
               <li><a href="/ebook.html">Le Grand Guide EPS (650 p.)</a></li>
               <li><a href="/ebook-volleyball-performance.html">Ebook Volley-ball Performance (202 p.)</a></li>
               <li><a href="/blog.html">Blog &amp; Articles de terrain</a></li>
@@ -351,7 +361,8 @@ export const UnifiedProfepsFooter: React.FC = () => {
             <ul>
               <li><a href="/orientations-pedagogiques-eps-2007-2009.html">OP EPS 2009 (Collège) &amp; 2007 (Lycée)</a></li>
               <li><a href="/calculateur-vma.html">Calculateur VMA &amp; Groupes</a></li>
-              <li><a href="/calculateur-note-eps-maroc.html">Calculateur Notes EPS (/20)</a></li>
+              <li><a href="/calculateur-note-eps-maroc.html">Notation EPS (/20)</a></li>
+              <li><a href="/tables-de-marque-eps.html">Tables de Marque EPS (6 Sports)</a></li>
               <li><a href="/evaluation-eps.html">Cadre Théorique Évaluation EPS</a></li>
               <li><a href="/aps-course-duree-demi-fond-eps-maroc.html">Silo Course en Durée (1000m/600m)</a></li>
               <li><a href="/aps-gymnastique-sol-eps-maroc.html">Silo Gymnastique au Sol (A–E)</a></li>
