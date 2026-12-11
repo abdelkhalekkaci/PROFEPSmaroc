@@ -317,34 +317,38 @@
     }
     .peps-hb-grid {
       display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 1.35rem;
       align-items: stretch;
     }
-    .peps-hb-grid > .peps-hb-card {
-      grid-column: span 2;
+    .peps-hb-grid > .peps-hb-card--pinned {
+      grid-column: 1 / -1;
     }
-    .peps-hb-grid > .peps-hb-card:nth-child(4),
-    .peps-hb-grid > .peps-hb-card:nth-child(5) {
-      grid-column: span 3;
-    }
-    @media (max-width: 1080px) {
-      .peps-hb-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+    @media (min-width: 760px) {
+      .peps-hb-grid > .peps-hb-card--pinned {
+        display: grid;
+        grid-template-columns: 270px 1fr;
       }
-      .peps-hb-grid > .peps-hb-card,
-      .peps-hb-grid > .peps-hb-card:nth-child(4) {
-        grid-column: span 1;
+      .peps-hb-grid > .peps-hb-card--pinned .peps-hb-cover-stage {
+        border-bottom: none;
+        border-right: 1px solid var(--stone);
+        padding: 1.75rem 1.35rem;
       }
-      .peps-hb-grid > .peps-hb-card:nth-child(5) {
-        grid-column: 1 / -1;
+      .peps-hb-grid > .peps-hb-card--pinned .peps-hb-body {
+        padding: 1.5rem 1.65rem;
+        justify-content: center;
+      }
+      .peps-hb-grid > .peps-hb-card--pinned .peps-hb-title {
+        font-size: 1.32rem;
+      }
+      .peps-hb-grid > .peps-hb-card--pinned .peps-hb-actions .peps-hb-btn-primary {
+        flex: 0 0 auto;
+        min-width: 220px;
       }
     }
     @media (max-width: 680px) {
       .peps-hb-grid { grid-template-columns: 1fr; }
-      .peps-hb-grid > .peps-hb-card,
-      .peps-hb-grid > .peps-hb-card:nth-child(4),
-      .peps-hb-grid > .peps-hb-card:nth-child(5) {
+      .peps-hb-grid > .peps-hb-card--pinned {
         grid-column: auto;
       }
     }
@@ -371,6 +375,9 @@
     }
     .peps-hb-card--bb {
       border-color: #EA580C;
+    }
+    .peps-hb-card--pinned {
+      border-color: #4F46E5;
     }
     .peps-hb-cover-stage {
       position: relative;
@@ -413,7 +420,8 @@
     }
     .peps-hb-card--featured .peps-hb-kicker,
     .peps-hb-card--hb .peps-hb-kicker,
-    .peps-hb-card--bb .peps-hb-kicker {
+    .peps-hb-card--bb .peps-hb-kicker,
+    .peps-hb-card--pinned .peps-hb-kicker {
       background: #FFB300;
       color: #0E1633;
     }
@@ -571,6 +579,12 @@
     }
     html[data-theme="dark"] .peps-hb-card--bb {
       border-color: #FB923C !important;
+    }
+    html[data-theme="dark"] .peps-hb-card--pinned {
+      border-color: #818CF8 !important;
+    }
+    html[data-theme="dark"] .peps-hb-card--pinned .peps-hb-cover-stage {
+      border-color: #263558 !important;
     }
     html[data-theme="dark"] .peps-hb-title {
       color: #F8FAFC !important;
@@ -1285,11 +1299,39 @@
         </div>
 
         <div class="peps-hb-grid">
-          <!-- Ebook 1: Handball Performance (Nouveau) -->
+          <!-- Ebook épinglé : Le Grand Guide EPS -->
+          <article class="peps-hb-card peps-hb-card--eps peps-hb-card--pinned">
+            <div class="peps-hb-cover-stage">
+              <span class="peps-hb-kicker">Épinglé · Bilingue FR &amp; Arabe</span>
+              <img
+                src="/assets/ebook-previews/cover-hd.webp"
+                alt="Couverture du Grand Guide EPS : +300 Situations d'Apprentissage (650 pages FR & Arabe)"
+                class="peps-hb-cover-img"
+                width="142"
+                height="198"
+                loading="lazy"
+              />
+            </div>
+            <div class="peps-hb-body">
+              <div class="peps-hb-meta">650 Pages A4 · 15 APSA · Collège &amp; Lycée</div>
+              <h3 class="peps-hb-title">Le Grand Guide EPS : +300 Situations d'Apprentissage</h3>
+              <p class="peps-hb-desc">La référence bilingue Français / Arabe conforme aux OP 2007/2009 : 15 disciplines (dont PPG et Jeux Ludiques) avec 300 fiches FR, 300 pages explicatives en arabe, cycles 12 séances et grilles de notation.</p>
+              <div class="peps-hb-specs">
+                <span>• 15 APSA × 20 Fiches FR</span>
+                <span>• 300 Pages en Arabe</span>
+                <span>• Cycles 12 séances</span>
+                <span>• 15 Grilles 40 élèves</span>
+              </div>
+              <div class="peps-hb-actions">
+                <a href="/ebook.html" class="peps-hb-btn-primary">Découvrir l'ebook →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Ebook 2: Handball Performance -->
           <article class="peps-hb-card peps-hb-card--hb">
             <div class="peps-hb-cover-stage">
               <span class="peps-hb-kicker">Nouveau · IHF 2025</span>
-              <span class="peps-hb-price-tag">79 DH</span>
               <img
                 src="/assets/ebook-handball-previews/cover-handball-performance.webp"
                 alt="Couverture de l'ebook Handball Performance : 104 Fiches & Guide Coach (218 pages)"
@@ -1311,16 +1353,14 @@
               </div>
               <div class="peps-hb-actions">
                 <a href="/ebook-handball-performance.html" class="peps-hb-btn-primary">Découvrir l'ebook →</a>
-                <a href="/extraits/handball-performance-ebook-entrainement-extrait.pdf" class="peps-hb-btn-ghost" title="Télécharger l'extrait PDF gratuit de 5 fiches Handball">Extrait gratuit (5 p.)</a>
               </div>
             </div>
           </article>
 
-          <!-- Ebook 2: Basket-ball Performance (Nouveau) -->
+          <!-- Ebook 3: Basket-ball Performance -->
           <article class="peps-hb-card peps-hb-card--bb">
             <div class="peps-hb-cover-stage">
               <span class="peps-hb-kicker">Nouveau · FIBA 2026</span>
-              <span class="peps-hb-price-tag">79 DH</span>
               <img
                 src="/assets/ebook-basketball-previews/cover-basketball-performance.webp"
                 alt="Couverture de l'ebook Basket-ball Performance : 113 Fiches & Guide Coach (225 pages)"
@@ -1342,16 +1382,14 @@
               </div>
               <div class="peps-hb-actions">
                 <a href="/ebook-basketball-performance.html" class="peps-hb-btn-primary">Découvrir l'ebook →</a>
-                <a href="/extraits/basketball-performance-ebook-entrainement-extrait.pdf" class="peps-hb-btn-ghost" title="Télécharger l'extrait PDF gratuit de 5 fiches Basket-ball">Extrait gratuit (5 p.)</a>
               </div>
             </div>
           </article>
 
-          <!-- Ebook 3: Football Performance -->
+          <!-- Ebook 4: Football Performance -->
           <article class="peps-hb-card peps-hb-card--featured">
             <div class="peps-hb-cover-stage">
               <span class="peps-hb-kicker">Best-seller · Coach &amp; ASS</span>
-              <span class="peps-hb-price-tag">79 DH</span>
               <img
                 src="/assets/ebook-football-previews/cover-football-performance.webp"
                 alt="Couverture de l'ebook Football Performance : 100 Fiches & PPS Coach (222 pages)"
@@ -1373,16 +1411,14 @@
               </div>
               <div class="peps-hb-actions">
                 <a href="/ebook-football-performance.html" class="peps-hb-btn-primary">Découvrir l'ebook →</a>
-                <a href="/extraits/football-performance-ebook-entrainement-extrait.pdf" class="peps-hb-btn-ghost" title="Télécharger l'extrait PDF gratuit de 5 fiches">Extrait gratuit (5 p.)</a>
               </div>
             </div>
           </article>
 
-          <!-- Ebook 2: Volley-ball Performance -->
+          <!-- Ebook 5: Volley-ball Performance -->
           <article class="peps-hb-card peps-hb-card--vb">
             <div class="peps-hb-cover-stage">
               <span class="peps-hb-kicker">Guide Coach FIVB</span>
-              <span class="peps-hb-price-tag">79 DH</span>
               <img
                 src="/assets/ebook-volleyball-previews/cover.jpg"
                 alt="Couverture de l'ebook Volley-ball Performance : 112 Fiches & Systèmes (202 pages)"
@@ -1404,36 +1440,6 @@
               </div>
               <div class="peps-hb-actions">
                 <a href="/ebook-volleyball-performance.html" class="peps-hb-btn-primary">Découvrir l'ebook →</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Ebook 3: Le Grand Guide EPS -->
-          <article class="peps-hb-card peps-hb-card--eps">
-            <div class="peps-hb-cover-stage">
-              <span class="peps-hb-kicker">Bilingue FR &amp; Arabe</span>
-              <span class="peps-hb-price-tag">650 Pages</span>
-              <img
-                src="/assets/ebook-previews/cover-hd.webp"
-                alt="Couverture du Grand Guide EPS : +300 Situations d'Apprentissage (650 pages FR & Arabe)"
-                class="peps-hb-cover-img"
-                width="142"
-                height="198"
-                loading="lazy"
-              />
-            </div>
-            <div class="peps-hb-body">
-              <div class="peps-hb-meta">650 Pages A4 · 15 APSA · Collège &amp; Lycée</div>
-              <h3 class="peps-hb-title">Le Grand Guide EPS : +300 Situations d'Apprentissage</h3>
-              <p class="peps-hb-desc">La référence bilingue Français / Arabe conforme aux OP 2007/2009 : 15 disciplines (dont PPG et Jeux Ludiques) avec 300 fiches FR, 300 pages explicatives en arabe, cycles 12 séances et grilles de notation.</p>
-              <div class="peps-hb-specs">
-                <span>• 15 APSA × 20 Fiches FR</span>
-                <span>• 300 Pages en Arabe</span>
-                <span>• Cycles 12 séances</span>
-                <span>• 15 Grilles 40 élèves</span>
-              </div>
-              <div class="peps-hb-actions">
-                <a href="/ebook.html" class="peps-hb-btn-primary">Découvrir le guide →</a>
               </div>
             </div>
           </article>
