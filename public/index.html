@@ -309,6 +309,232 @@
     .atlas-op-table tr:hover td {
       background: var(--sky);
     }
+
+    /* Modern Homepage Ebooks Section */
+    .peps-home-ebooks {
+      position: relative;
+      background: linear-gradient(180deg, var(--paper) 0%, var(--sky) 100%);
+    }
+    .peps-hb-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.35rem;
+      align-items: stretch;
+    }
+    @media (max-width: 980px) {
+      .peps-hb-grid { grid-template-columns: 1fr; }
+    }
+    .peps-hb-card {
+      background: var(--surface);
+      border: 1px solid var(--stone);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .peps-hb-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-md);
+    }
+    .peps-hb-card--featured {
+      border-color: #16A34A;
+    }
+    .peps-hb-cover-stage {
+      position: relative;
+      padding: 1.35rem 1.25rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #EEF1FF 0%, #F8FAFC 100%);
+      border-bottom: 1px solid var(--stone);
+    }
+    .peps-hb-card--featured .peps-hb-cover-stage {
+      background: linear-gradient(135deg, #0E1633 0%, #143326 60%, #15803D 100%);
+    }
+    .peps-hb-card--vb .peps-hb-cover-stage {
+      background: linear-gradient(135deg, #0E1633 0%, #1E2D7A 65%, #3347D6 100%);
+    }
+    .peps-hb-card--eps .peps-hb-cover-stage {
+      background: linear-gradient(135deg, #1E1B4B 0%, #3347D6 65%, #4F46E5 100%);
+    }
+    .peps-hb-kicker {
+      position: absolute;
+      top: 0.85rem;
+      left: 0.95rem;
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.94);
+      color: #0E1633;
+      box-shadow: 0 2px 8px rgba(14, 22, 51, 0.16);
+    }
+    .peps-hb-card--featured .peps-hb-kicker {
+      background: #FFB300;
+      color: #0E1633;
+    }
+    .peps-hb-price-tag {
+      position: absolute;
+      top: 0.85rem;
+      right: 0.95rem;
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      background: rgba(14, 22, 51, 0.82);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .peps-hb-cover-img {
+      width: 142px;
+      height: 198px;
+      object-fit: cover;
+      border-radius: 8px;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.36);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      transition: transform 0.22s ease;
+    }
+    .peps-hb-card:hover .peps-hb-cover-img {
+      transform: scale(1.03) rotate(-1deg);
+    }
+    .peps-hb-body {
+      padding: 1.25rem 1.35rem 1.35rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 0.65rem;
+    }
+    .peps-hb-meta {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0.01em;
+    }
+    .peps-hb-card--featured .peps-hb-meta {
+      color: #15803D;
+    }
+    .peps-hb-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.16rem;
+      font-weight: 800;
+      line-height: 1.28;
+      color: var(--ink);
+    }
+    .peps-hb-desc {
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.52;
+      color: var(--slate);
+      flex: 1;
+    }
+    .peps-hb-specs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.4rem 0.6rem;
+      padding: 0.65rem 0.75rem;
+      border-radius: 10px;
+      background: var(--sky);
+      border: 1px solid var(--stone);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .peps-hb-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.25rem;
+    }
+    .peps-hb-btn-primary {
+      flex: 1;
+      min-width: 150px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      padding: 0.65rem 0.9rem;
+      border-radius: 10px;
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-decoration: none !important;
+      background: var(--primary);
+      color: #FFFFFF !important;
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+    .peps-hb-btn-primary:hover {
+      background: #2737B0;
+      transform: translateY(-1px);
+    }
+    .peps-hb-card--featured .peps-hb-btn-primary {
+      background: #15803D;
+    }
+    .peps-hb-card--featured .peps-hb-btn-primary:hover {
+      background: #166534;
+    }
+    .peps-hb-btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.65rem 0.85rem;
+      border-radius: 10px;
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none !important;
+      background: transparent;
+      color: var(--ink) !important;
+      border: 1px solid var(--stone);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .peps-hb-btn-ghost:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    html[data-theme="dark"] .peps-home-ebooks {
+      background: linear-gradient(180deg, #0B1226 0%, #0F172A 100%) !important;
+    }
+    html[data-theme="dark"] .peps-hb-card {
+      background: #131E3A !important;
+      border-color: #263558 !important;
+    }
+    html[data-theme="dark"] .peps-hb-card--featured {
+      border-color: #22C55E !important;
+    }
+    html[data-theme="dark"] .peps-hb-title {
+      color: #F8FAFC !important;
+    }
+    html[data-theme="dark"] .peps-hb-desc {
+      color: #CBD5E1 !important;
+    }
+    html[data-theme="dark"] .peps-hb-meta {
+      color: #93A8FF !important;
+    }
+    html[data-theme="dark"] .peps-hb-card--featured .peps-hb-meta {
+      color: #4ADE80 !important;
+    }
+    html[data-theme="dark"] .peps-hb-specs {
+      background: #0B1226 !important;
+      border-color: #263558 !important;
+      color: #E2E8F0 !important;
+    }
+    html[data-theme="dark"] .peps-hb-btn-ghost {
+      color: #E2E8F0 !important;
+      border-color: #334155 !important;
+    }
+    html[data-theme="dark"] .peps-hb-btn-ghost:hover {
+      background: rgba(147, 168, 255, 0.14) !important;
+      border-color: #93A8FF !important;
+    }
   </style>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <!-- Google AdSense -->
@@ -964,33 +1190,6 @@
               </a>
             </div>
           </div>
-
-          <!-- Download Box 4: Le Grand Guide EPS : 300 Situations d'Apprentissage -->
-          <div class="atlas-download-box" style="border-color:#FFB300;background:linear-gradient(135deg,#FFFFFF 0%,#FFFDF5 100%);">
-            <div class="atlas-dl-info">
-              <div class="atlas-dl-icon" style="background:#EEF1FF;color:#3347D6;" aria-hidden="true">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-              </div>
-              <div>
-                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.5rem;">
-                  <h3 style="margin:0;font-size:1.1rem;">Le Grand Guide EPS : +300 Situations d'Apprentissages (650 p. FR / Arabe)</h3>
-                  <span class="atlas-chip atlas-chip-amber">650 Pages FR &amp; Arabe</span>
-                </div>
-                <div class="atlas-dl-meta">
-                  <span>15 APS dont PPG &amp; Jeux Ludiques</span>
-                  <span>·</span>
-                  <span>300 Fiches FR + 300 Pages Arabe</span>
-                  <span>·</span>
-                  <span>15 Grilles 40 Élèves</span>
-                </div>
-              </div>
-            </div>
-            <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
-              <a href="/ebook.html" class="btn-atlas-download" style="background:#3347D6;color:#FFFFFF;">
-                <span>Découvrir le guide →</span>
-              </a>
-            </div>
-          </div>
         </div>
       </div>
     </section>
@@ -1003,6 +1202,114 @@
         <line x1="630" y1="10" x2="1200" y2="10" stroke-dasharray="8 6"/>
       </svg>
     </div>
+
+    <!-- =====================================================================
+         BLOCK 3B: MODERN EBOOKS COLLECTION SHOWCASE
+         ===================================================================== -->
+    <section class="atlas-section peps-home-ebooks" id="ebooks-profeps">
+      <div class="atlas-container">
+        <div class="atlas-section-head">
+          <div>
+            <span class="atlas-hand-note">Éditions Numériques ProfEPS · Fiches Terrain &amp; Guides Coach</span>
+            <h2 style="margin:0.15rem 0 0 0;">La Collection Ebooks EPS &amp; Coaching Sportif</h2>
+          </div>
+          <a href="/ebooks.html" class="btn-atlas-primary">📚 Explorer les 3 ebooks du catalogue →</a>
+        </div>
+
+        <div class="peps-hb-grid">
+          <!-- Ebook 1: Football Performance (Nouveau) -->
+          <article class="peps-hb-card peps-hb-card--featured">
+            <div class="peps-hb-cover-stage">
+              <span class="peps-hb-kicker">Nouveau · Coach &amp; ASS</span>
+              <span class="peps-hb-price-tag">79 DH</span>
+              <img
+                src="/assets/ebook-football-previews/cover-football-performance.webp"
+                alt="Couverture de l'ebook Football Performance : 100 Fiches & PPS Coach (222 pages)"
+                class="peps-hb-cover-img"
+                width="142"
+                height="198"
+                loading="lazy"
+              />
+            </div>
+            <div class="peps-hb-body">
+              <div class="peps-hb-meta">222 Pages A4 · 25 Parties · Édition Coach</div>
+              <h3 class="peps-hb-title">Football Performance : 100 Fiches d'Entraînement &amp; PPS</h3>
+              <p class="peps-hb-desc">Manuel complet pour professeurs d'EPS en ASS, entraîneurs de clubs et formateurs : situations illustrées, systèmes de jeu, préparation physique spécifique 12 semaines et 36 fiches de remédiation.</p>
+              <div class="peps-hb-specs">
+                <span>• 100 Situations illustrées</span>
+                <span>• 29 Fiches PPS (12 sem.)</span>
+                <span>• 36 Remédiations coach</span>
+                <span>• 12 Séances (85 min)</span>
+              </div>
+              <div class="peps-hb-actions">
+                <a href="/ebook-football-performance.html" class="peps-hb-btn-primary">Découvrir l'ebook →</a>
+                <a href="/extraits/football-performance-ebook-entrainement-extrait.pdf" class="peps-hb-btn-ghost" title="Télécharger l'extrait PDF gratuit de 5 fiches">Extrait gratuit (5 p.)</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Ebook 2: Volley-ball Performance -->
+          <article class="peps-hb-card peps-hb-card--vb">
+            <div class="peps-hb-cover-stage">
+              <span class="peps-hb-kicker">Guide Coach FIVB</span>
+              <span class="peps-hb-price-tag">79 DH</span>
+              <img
+                src="/assets/ebook-volleyball-previews/cover.jpg"
+                alt="Couverture de l'ebook Volley-ball Performance : 112 Fiches & Systèmes (202 pages)"
+                class="peps-hb-cover-img"
+                width="142"
+                height="198"
+                loading="lazy"
+              />
+            </div>
+            <div class="peps-hb-body">
+              <div class="peps-hb-meta">202 Pages A4 · 25 Chapitres · ASS &amp; Clubs</div>
+              <h3 class="peps-hb-title">Volley-ball Performance : 112 Fiches, Systèmes &amp; PPS</h3>
+              <p class="peps-hb-desc">De l'initiation scolaire aux systèmes FIVB 4-2, 6-2 et 5-1 : 112 situations illustrées avec schémas, préparation physique spécifique 12 semaines, remédiations coach et feuille de rotations.</p>
+              <div class="peps-hb-specs">
+                <span>• 112 Situations illustrées</span>
+                <span>• Systèmes 4-2 / 6-2 / 5-1</span>
+                <span>• PPS 12 semaines</span>
+                <span>• 36 Remédiations coach</span>
+              </div>
+              <div class="peps-hb-actions">
+                <a href="/ebook-volleyball-performance.html" class="peps-hb-btn-primary">Découvrir l'ebook →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Ebook 3: Le Grand Guide EPS -->
+          <article class="peps-hb-card peps-hb-card--eps">
+            <div class="peps-hb-cover-stage">
+              <span class="peps-hb-kicker">Bilingue FR &amp; Arabe</span>
+              <span class="peps-hb-price-tag">650 Pages</span>
+              <img
+                src="/assets/ebook-previews/cover-hd.webp"
+                alt="Couverture du Grand Guide EPS : +300 Situations d'Apprentissage (650 pages FR & Arabe)"
+                class="peps-hb-cover-img"
+                width="142"
+                height="198"
+                loading="lazy"
+              />
+            </div>
+            <div class="peps-hb-body">
+              <div class="peps-hb-meta">650 Pages A4 · 15 APSA · Collège &amp; Lycée</div>
+              <h3 class="peps-hb-title">Le Grand Guide EPS : +300 Situations d'Apprentissage</h3>
+              <p class="peps-hb-desc">La référence bilingue Français / Arabe conforme aux OP 2007/2009 : 15 disciplines (dont PPG et Jeux Ludiques) avec 300 fiches FR, 300 pages explicatives en arabe, cycles 12 séances et grilles de notation.</p>
+              <div class="peps-hb-specs">
+                <span>• 15 APSA × 20 Fiches FR</span>
+                <span>• 300 Pages en Arabe</span>
+                <span>• Cycles 12 séances</span>
+                <span>• 15 Grilles 40 élèves</span>
+              </div>
+              <div class="peps-hb-actions">
+                <a href="/ebook.html" class="peps-hb-btn-primary">Découvrir le guide →</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
 
     <!-- =====================================================================
          BLOCK 4: SPORTS BENTO GRID (13 Sports, SVG Duotone Icons, Chips, 3 Links)

@@ -250,14 +250,21 @@ async function startServer() {
     res.status(403).json({ success: false, error: 'Accès interdit.' });
   });
 
-  // Servir les fichiers statiques de public/ directement (HTML, CSS, JS, images, PDF avec X-Robots-Tag noindex)
+  // Servir les fichiers statiques de public/ directement (HTML, CSS, JS, images, PDF avec protection des ebooks payants et indexation de l'extrait gratuit)
   app.use(express.static(path.join(__dirname, 'public'), {
     setHeaders: (res, filePath) => {
-      if (/\.(png|jpg|jpeg|gif|svg|webp|ico|woff2?)$/i.test(filePath)) {
+      const normalizedFilePath = filePath.replace(/\\/g, '/');
+      if (/\/assets\/aistudio\//i.test(normalizedFilePath)) {
+        res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+        res.setHeader('Cache-Control', 'private, no-store');
+      } else if (/\/extraits\/football-performance-ebook-entrainement-extrait\.pdf$/i.test(normalizedFilePath)) {
         res.setHeader('Cache-Control', 'public, max-age=604800, stale-while-revalidate=86400');
-      } else if (/\.(html|css|js)$/i.test(filePath)) {
+        res.setHeader('Link', '<https://profeps.ma/ebook-football-performance.html>; rel="canonical"');
+      } else if (/\.(png|jpg|jpeg|gif|svg|webp|ico|woff2?)$/i.test(normalizedFilePath)) {
+        res.setHeader('Cache-Control', 'public, max-age=604800, stale-while-revalidate=86400');
+      } else if (/\.(html|css|js)$/i.test(normalizedFilePath)) {
         res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
-      } else if (/\.pdf$/i.test(filePath)) {
+      } else if (/\.pdf$/i.test(normalizedFilePath)) {
         res.setHeader('Cache-Control', 'public, max-age=604800, stale-while-revalidate=86400');
         res.setHeader('X-Robots-Tag', 'noindex, follow');
       }

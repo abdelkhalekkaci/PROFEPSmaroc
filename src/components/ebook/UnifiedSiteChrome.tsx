@@ -353,6 +353,7 @@ export const UnifiedProfepsFooter: React.FC = () => {
               <li><a href="/tables-de-marque-eps.html">Tables de Marque (6 Sports)</a></li>
               <li><a href="/ebooks.html">Catalogue Ebooks ProfEPS</a></li>
               <li><a href="/ebook.html">Le Grand Guide EPS (650 p.)</a></li>
+              <li><a href="/ebook-football-performance.html">Ebook Football Performance (222 p.)</a></li>
               <li><a href="/ebook-volleyball-performance.html">Ebook Volley-ball Performance (202 p.)</a></li>
               <li><a href="/blog.html">Blog &amp; Articles de terrain</a></li>
             </ul>
