@@ -260,6 +260,12 @@ async function startServer() {
       } else if (/\/extraits\/football-performance-ebook-entrainement-extrait\.pdf$/i.test(normalizedFilePath)) {
         res.setHeader('Cache-Control', 'public, max-age=604800, stale-while-revalidate=86400');
         res.setHeader('Link', '<https://profeps.ma/ebook-football-performance.html>; rel="canonical"');
+      } else if (/\/extraits\/handball-performance-ebook-entrainement-extrait\.pdf$/i.test(normalizedFilePath)) {
+        res.setHeader('Cache-Control', 'public, max-age=604800, stale-while-revalidate=86400');
+        res.setHeader('Link', '<https://profeps.ma/ebook-handball-performance.html>; rel="canonical"');
+      } else if (/\/extraits\/basketball-performance-ebook-entrainement-extrait\.pdf$/i.test(normalizedFilePath)) {
+        res.setHeader('Cache-Control', 'public, max-age=604800, stale-while-revalidate=86400');
+        res.setHeader('Link', '<https://profeps.ma/ebook-basketball-performance.html>; rel="canonical"');
       } else if (/\.(png|jpg|jpeg|gif|svg|webp|ico|woff2?)$/i.test(normalizedFilePath)) {
         res.setHeader('Cache-Control', 'public, max-age=604800, stale-while-revalidate=86400');
       } else if (/\.(html|css|js)$/i.test(normalizedFilePath)) {

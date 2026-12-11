@@ -317,12 +317,36 @@
     }
     .peps-hb-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(6, minmax(0, 1fr));
       gap: 1.35rem;
       align-items: stretch;
     }
-    @media (max-width: 980px) {
+    .peps-hb-grid > .peps-hb-card {
+      grid-column: span 2;
+    }
+    .peps-hb-grid > .peps-hb-card:nth-child(4),
+    .peps-hb-grid > .peps-hb-card:nth-child(5) {
+      grid-column: span 3;
+    }
+    @media (max-width: 1080px) {
+      .peps-hb-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .peps-hb-grid > .peps-hb-card,
+      .peps-hb-grid > .peps-hb-card:nth-child(4) {
+        grid-column: span 1;
+      }
+      .peps-hb-grid > .peps-hb-card:nth-child(5) {
+        grid-column: 1 / -1;
+      }
+    }
+    @media (max-width: 680px) {
       .peps-hb-grid { grid-template-columns: 1fr; }
+      .peps-hb-grid > .peps-hb-card,
+      .peps-hb-grid > .peps-hb-card:nth-child(4),
+      .peps-hb-grid > .peps-hb-card:nth-child(5) {
+        grid-column: auto;
+      }
     }
     .peps-hb-card {
       background: var(--surface);
@@ -342,6 +366,12 @@
     .peps-hb-card--featured {
       border-color: #16A34A;
     }
+    .peps-hb-card--hb {
+      border-color: #0284C7;
+    }
+    .peps-hb-card--bb {
+      border-color: #EA580C;
+    }
     .peps-hb-cover-stage {
       position: relative;
       padding: 1.35rem 1.25rem 1rem;
@@ -353,6 +383,12 @@
     }
     .peps-hb-card--featured .peps-hb-cover-stage {
       background: linear-gradient(135deg, #0E1633 0%, #143326 60%, #15803D 100%);
+    }
+    .peps-hb-card--hb .peps-hb-cover-stage {
+      background: linear-gradient(135deg, #0C1A35 0%, #075985 60%, #0369A1 100%);
+    }
+    .peps-hb-card--bb .peps-hb-cover-stage {
+      background: linear-gradient(135deg, #1E130D 0%, #7C2D12 60%, #C2410C 100%);
     }
     .peps-hb-card--vb .peps-hb-cover-stage {
       background: linear-gradient(135deg, #0E1633 0%, #1E2D7A 65%, #3347D6 100%);
@@ -375,7 +411,9 @@
       color: #0E1633;
       box-shadow: 0 2px 8px rgba(14, 22, 51, 0.16);
     }
-    .peps-hb-card--featured .peps-hb-kicker {
+    .peps-hb-card--featured .peps-hb-kicker,
+    .peps-hb-card--hb .peps-hb-kicker,
+    .peps-hb-card--bb .peps-hb-kicker {
       background: #FFB300;
       color: #0E1633;
     }
@@ -419,6 +457,12 @@
     }
     .peps-hb-card--featured .peps-hb-meta {
       color: #15803D;
+    }
+    .peps-hb-card--hb .peps-hb-meta {
+      color: #0369A1;
+    }
+    .peps-hb-card--bb .peps-hb-meta {
+      color: #C2410C;
     }
     .peps-hb-title {
       margin: 0;
@@ -480,6 +524,18 @@
     .peps-hb-card--featured .peps-hb-btn-primary:hover {
       background: #166534;
     }
+    .peps-hb-card--hb .peps-hb-btn-primary {
+      background: #0369A1;
+    }
+    .peps-hb-card--hb .peps-hb-btn-primary:hover {
+      background: #075985;
+    }
+    .peps-hb-card--bb .peps-hb-btn-primary {
+      background: #C2410C;
+    }
+    .peps-hb-card--bb .peps-hb-btn-primary:hover {
+      background: #9A3412;
+    }
     .peps-hb-btn-ghost {
       display: inline-flex;
       align-items: center;
@@ -510,6 +566,12 @@
     html[data-theme="dark"] .peps-hb-card--featured {
       border-color: #22C55E !important;
     }
+    html[data-theme="dark"] .peps-hb-card--hb {
+      border-color: #38BDF8 !important;
+    }
+    html[data-theme="dark"] .peps-hb-card--bb {
+      border-color: #FB923C !important;
+    }
     html[data-theme="dark"] .peps-hb-title {
       color: #F8FAFC !important;
     }
@@ -521,6 +583,12 @@
     }
     html[data-theme="dark"] .peps-hb-card--featured .peps-hb-meta {
       color: #4ADE80 !important;
+    }
+    html[data-theme="dark"] .peps-hb-card--hb .peps-hb-meta {
+      color: #38BDF8 !important;
+    }
+    html[data-theme="dark"] .peps-hb-card--bb .peps-hb-meta {
+      color: #FB923C !important;
     }
     html[data-theme="dark"] .peps-hb-specs {
       background: #0B1226 !important;
@@ -1213,14 +1281,76 @@
             <span class="atlas-hand-note">Éditions Numériques ProfEPS · Fiches Terrain &amp; Guides Coach</span>
             <h2 style="margin:0.15rem 0 0 0;">La Collection Ebooks EPS &amp; Coaching Sportif</h2>
           </div>
-          <a href="/ebooks.html" class="btn-atlas-primary">📚 Explorer les 3 ebooks du catalogue →</a>
+          <a href="/ebooks.html" class="btn-atlas-primary">📚 Explorer les 5 ebooks du catalogue →</a>
         </div>
 
         <div class="peps-hb-grid">
-          <!-- Ebook 1: Football Performance (Nouveau) -->
+          <!-- Ebook 1: Handball Performance (Nouveau) -->
+          <article class="peps-hb-card peps-hb-card--hb">
+            <div class="peps-hb-cover-stage">
+              <span class="peps-hb-kicker">Nouveau · IHF 2025</span>
+              <span class="peps-hb-price-tag">79 DH</span>
+              <img
+                src="/assets/ebook-handball-previews/cover-handball-performance.webp"
+                alt="Couverture de l'ebook Handball Performance : 104 Fiches & Guide Coach (218 pages)"
+                class="peps-hb-cover-img"
+                width="142"
+                height="198"
+                loading="lazy"
+              />
+            </div>
+            <div class="peps-hb-body">
+              <div class="peps-hb-meta">218 Pages A4 · 13 Chapitres · Édition Coach</div>
+              <h3 class="peps-hb-title">Handball Performance : 104 Fiches, Gardien &amp; PPS</h3>
+              <p class="peps-hb-desc">Manuel spécialisé ASS et clubs : 104 situations (dont 12 fiches gardien), défenses 0-6/1-5/3-2-1, règles IHF 2025, PPS 12 semaines et 34 remédiations.</p>
+              <div class="peps-hb-specs">
+                <span>• 104 Situations (12 GB)</span>
+                <span>• 25 Fiches PPS (12 sem.)</span>
+                <span>• 34 Remédiations coach</span>
+                <span>• 12 Séances (85 min)</span>
+              </div>
+              <div class="peps-hb-actions">
+                <a href="/ebook-handball-performance.html" class="peps-hb-btn-primary">Découvrir l'ebook →</a>
+                <a href="/extraits/handball-performance-ebook-entrainement-extrait.pdf" class="peps-hb-btn-ghost" title="Télécharger l'extrait PDF gratuit de 5 fiches Handball">Extrait gratuit (5 p.)</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Ebook 2: Basket-ball Performance (Nouveau) -->
+          <article class="peps-hb-card peps-hb-card--bb">
+            <div class="peps-hb-cover-stage">
+              <span class="peps-hb-kicker">Nouveau · FIBA 2026</span>
+              <span class="peps-hb-price-tag">79 DH</span>
+              <img
+                src="/assets/ebook-basketball-previews/cover-basketball-performance.webp"
+                alt="Couverture de l'ebook Basket-ball Performance : 113 Fiches & Guide Coach (225 pages)"
+                class="peps-hb-cover-img"
+                width="142"
+                height="198"
+                loading="lazy"
+              />
+            </div>
+            <div class="peps-hb-body">
+              <div class="peps-hb-meta">225 Pages A4 · 13 Chapitres · Édition Coach</div>
+              <h3 class="peps-hb-title">Basket-ball Performance : 113 Fiches, Pick &amp; Roll &amp; PPS</h3>
+              <p class="peps-hb-desc">Guide complet du coach et professeur EPS : tir, Pick &amp; Roll, systèmes Horns, zones/presses, règles FIBA 2026, PPS 12 semaines et 29 remédiations.</p>
+              <div class="peps-hb-specs">
+                <span>• 113 Situations illustrées</span>
+                <span>• 29 Fiches PPS (12 sem.)</span>
+                <span>• 29 Remédiations coach</span>
+                <span>• 12 Séances (85 min)</span>
+              </div>
+              <div class="peps-hb-actions">
+                <a href="/ebook-basketball-performance.html" class="peps-hb-btn-primary">Découvrir l'ebook →</a>
+                <a href="/extraits/basketball-performance-ebook-entrainement-extrait.pdf" class="peps-hb-btn-ghost" title="Télécharger l'extrait PDF gratuit de 5 fiches Basket-ball">Extrait gratuit (5 p.)</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Ebook 3: Football Performance -->
           <article class="peps-hb-card peps-hb-card--featured">
             <div class="peps-hb-cover-stage">
-              <span class="peps-hb-kicker">Nouveau · Coach &amp; ASS</span>
+              <span class="peps-hb-kicker">Best-seller · Coach &amp; ASS</span>
               <span class="peps-hb-price-tag">79 DH</span>
               <img
                 src="/assets/ebook-football-previews/cover-football-performance.webp"

@@ -1059,9 +1059,75 @@ export const StorefrontView: React.FC<StorefrontViewProps> = ({
         </div>
       </section>
 
-      {/* 6B. CROSS-LINKS TO FOOTBALL PERFORMANCE & VOLLEY-BALL PERFORMANCE */}
+      {/* 6B. CROSS-LINKS TO COACHING COLLECTION (HANDBALL, BASKET-BALL, FOOTBALL, VOLLEY-BALL) */}
       <section className="w-full border-t border-[#E4E2DA] dark:border-[#24304F] py-12">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="rounded-2xl border border-[#E4E2DA] dark:border-[#24304F] bg-white dark:bg-[#131E3A] p-6 flex flex-col sm:flex-row items-center gap-5 shadow-sm">
+            <a
+              href="/ebook-handball-performance.html"
+              className="w-28 shrink-0 rounded-xl overflow-hidden border border-[#E4E2DA] dark:border-[#24304F] shadow-md hover:opacity-95 transition-opacity"
+            >
+              <img
+                src="/assets/ebook-handball-previews/cover-handball-performance.webp"
+                alt="Couverture de l'ebook Handball Performance (218 pages)"
+                className="w-full h-auto block"
+                loading="lazy"
+              />
+            </a>
+            <div className="flex-1 text-center sm:text-left">
+              <div className="text-xs font-mono uppercase tracking-widest text-[#0369A1] dark:text-[#38BDF8] font-bold">
+                Nouveau · 218 Pages A4 · 79 DH
+              </div>
+              <h2 className="font-display text-lg font-extrabold text-[#0E1633] dark:text-white mt-1">
+                Handball Performance : 104 Fiches &amp; Guide du Coach
+              </h2>
+              <p className="text-xs sm:text-sm text-[#475569] dark:text-[#9AA6C4] mt-1.5 leading-relaxed">
+                104 situations dont 12 gardien, défenses 0-6/1-5/3-2-1, règles IHF 2025, 25 fiches PPS 12 semaines, 34 remédiations et extrait gratuit.
+              </p>
+              <div className="mt-3">
+                <a
+                  href="/ebook-handball-performance.html"
+                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#0369A1] hover:bg-[#075985] text-white font-bold text-xs sm:text-sm whitespace-nowrap transition-colors shadow-sm"
+                >
+                  Découvrir l&apos;ebook Handball →
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div className="rounded-2xl border border-[#E4E2DA] dark:border-[#24304F] bg-white dark:bg-[#131E3A] p-6 flex flex-col sm:flex-row items-center gap-5 shadow-sm">
+            <a
+              href="/ebook-basketball-performance.html"
+              className="w-28 shrink-0 rounded-xl overflow-hidden border border-[#E4E2DA] dark:border-[#24304F] shadow-md hover:opacity-95 transition-opacity"
+            >
+              <img
+                src="/assets/ebook-basketball-previews/cover-basketball-performance.webp"
+                alt="Couverture de l'ebook Basket-ball Performance (225 pages)"
+                className="w-full h-auto block"
+                loading="lazy"
+              />
+            </a>
+            <div className="flex-1 text-center sm:text-left">
+              <div className="text-xs font-mono uppercase tracking-widest text-[#C2410C] dark:text-[#FB923C] font-bold">
+                Nouveau · 225 Pages A4 · 79 DH
+              </div>
+              <h2 className="font-display text-lg font-extrabold text-[#0E1633] dark:text-white mt-1">
+                Basket-ball Performance : 113 Fiches &amp; Guide du Coach
+              </h2>
+              <p className="text-xs sm:text-sm text-[#475569] dark:text-[#9AA6C4] mt-1.5 leading-relaxed">
+                113 situations (Pick &amp; Roll, Horns, zones), règles FIBA 2026, 29 fiches PPS 12 semaines, 29 remédiations, 12 séances et extrait gratuit.
+              </p>
+              <div className="mt-3">
+                <a
+                  href="/ebook-basketball-performance.html"
+                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#C2410C] hover:bg-[#9A3412] text-white font-bold text-xs sm:text-sm whitespace-nowrap transition-colors shadow-sm"
+                >
+                  Découvrir l&apos;ebook Basket-ball →
+                </a>
+              </div>
+            </div>
+          </div>
+
           <div className="rounded-2xl border border-[#E4E2DA] dark:border-[#24304F] bg-white dark:bg-[#131E3A] p-6 flex flex-col sm:flex-row items-center gap-5 shadow-sm">
             <a
               href="/ebook-football-performance.html"
@@ -1076,7 +1142,7 @@ export const StorefrontView: React.FC<StorefrontViewProps> = ({
             </a>
             <div className="flex-1 text-center sm:text-left">
               <div className="text-xs font-mono uppercase tracking-widest text-[#15803D] dark:text-[#4ADE80] font-bold">
-                Nouveau · 222 Pages A4 · 79 DH
+                Édition Coach · 222 Pages A4 · 79 DH
               </div>
               <h2 className="font-display text-lg font-extrabold text-[#0E1633] dark:text-white mt-1">
                 Football Performance : 100 Fiches &amp; Guide du Coach
