@@ -458,20 +458,20 @@ export const StorefrontView: React.FC<StorefrontViewProps> = ({
       <section
         id="carrousel"
         aria-roledescription="carousel"
-        aria-label="Carrousel d'exemples réels de fiches situations extraites du PDF"
+        aria-label="Carrousel d'exemples réels de fiches situations tirées du PDF"
         className="w-full bg-white dark:bg-[#131E3A] py-14"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
             <div>
               <div className="text-xs font-mono uppercase tracking-widest text-[#3347D6] dark:text-[#8FA0FF] font-bold">
-                Extrait Réel du Nouveau PDF (650 Pages · Français &amp; Arabe)
+                Pages Réelles du PDF (650 Pages · Français &amp; Arabe)
               </div>
               <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0E1633] dark:text-white mt-1">
                 Feuilletez 6 Véritables Fiches Situations Tirées du Guide
               </h2>
               <p className="text-sm text-[#475569] dark:text-[#9AA6C4] mt-1 max-w-2xl">
-                Chaque diapositive affiche la page exacte extraite du nouveau PDF (grand schéma
+                Chaque diapositive affiche la page exacte tirée du nouveau PDF (grand schéma
                 unifié, but de l’élève, déroulement, consignes, critères de réalisation, critères de
                 réussite, variables et sécurité) ainsi que sa page miroir en arabe.
               </p>
@@ -594,7 +594,7 @@ export const StorefrontView: React.FC<StorefrontViewProps> = ({
                 <img
                   key={`${activeSlide.badgeLabel}-${slideLang}`}
                   src={activeSheetImage}
-                  alt={`Extrait réel du PDF — ${activeSlide.badgeLabel} : ${
+                  alt={`Page réelle du PDF — ${activeSlide.badgeLabel} : ${
                     slideLang === 'fr' ? activeSlide.titleFr : activeSlide.titleAr
                   }`}
                   className="w-full h-auto block bg-white"
@@ -1082,7 +1082,7 @@ export const StorefrontView: React.FC<StorefrontViewProps> = ({
                 Handball Performance : 104 Fiches &amp; Guide du Coach
               </h2>
               <p className="text-xs sm:text-sm text-[#475569] dark:text-[#9AA6C4] mt-1.5 leading-relaxed">
-                104 situations dont 12 gardien, défenses 0-6/1-5/3-2-1, règles IHF 2025, 25 fiches PPS 12 semaines, 34 remédiations et extrait gratuit.
+                104 situations dont 12 gardien, défenses 0-6/1-5/3-2-1, règles IHF 2025, 25 fiches PPS 12 semaines et 34 remédiations du coach.
               </p>
               <div className="mt-3">
                 <a
@@ -1115,7 +1115,7 @@ export const StorefrontView: React.FC<StorefrontViewProps> = ({
                 Basket-ball Performance : 113 Fiches &amp; Guide du Coach
               </h2>
               <p className="text-xs sm:text-sm text-[#475569] dark:text-[#9AA6C4] mt-1.5 leading-relaxed">
-                113 situations (Pick &amp; Roll, Horns, zones), règles FIBA 2026, 29 fiches PPS 12 semaines, 29 remédiations, 12 séances et extrait gratuit.
+                113 situations (Pick &amp; Roll, Horns, zones), règles FIBA 2026, 29 fiches PPS 12 semaines, 29 remédiations et 12 séances types.
               </p>
               <div className="mt-3">
                 <a
@@ -1148,7 +1148,7 @@ export const StorefrontView: React.FC<StorefrontViewProps> = ({
                 Football Performance : 100 Fiches &amp; Guide du Coach
               </h2>
               <p className="text-xs sm:text-sm text-[#475569] dark:text-[#9AA6C4] mt-1.5 leading-relaxed">
-                100 situations en 25 parties, systèmes (4-3-3, 4-2-3-1, 3-5-2), PPS 12 semaines, 36 remédiations, 12 séances et extrait gratuit.
+                100 situations en 25 parties, systèmes (4-3-3, 4-2-3-1, 3-5-2), PPS 12 semaines, 36 remédiations et 12 séances types.
               </p>
               <div className="mt-3">
                 <a
@@ -1189,6 +1189,39 @@ export const StorefrontView: React.FC<StorefrontViewProps> = ({
                   className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#C81E2B] hover:bg-[#A61722] text-white font-bold text-xs sm:text-sm whitespace-nowrap transition-colors shadow-sm"
                 >
                   Découvrir l&apos;ebook Volley-ball →
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div className="rounded-2xl border border-[#E4E2DA] dark:border-[#24304F] bg-white dark:bg-[#131E3A] p-6 flex flex-col sm:flex-row items-center gap-5 shadow-sm md:col-span-2">
+            <a
+              href="/ebook-athletisme-performance.html"
+              className="w-28 shrink-0 rounded-xl overflow-hidden border border-[#E4E2DA] dark:border-[#24304F] shadow-md hover:opacity-95 transition-opacity"
+            >
+              <img
+                src="/assets/ebook-athletisme-previews/cover-athletisme-performance.webp"
+                alt="Couverture de l'ebook Athlétisme Performance (238 pages)"
+                className="w-full h-auto block"
+                loading="lazy"
+              />
+            </a>
+            <div className="flex-1 text-center sm:text-left">
+              <div className="text-xs font-mono uppercase tracking-widest text-[#065F46] dark:text-[#34D399] font-bold">
+                Nouveau · 238 Pages A4 · 79 DH
+              </div>
+              <h2 className="font-display text-lg font-extrabold text-[#0E1633] dark:text-white mt-1">
+                Athlétisme Performance : 96 Situations, 12 Épreuves &amp; 13 Cycles
+              </h2>
+              <p className="text-xs sm:text-sm text-[#475569] dark:text-[#9AA6C4] mt-1.5 leading-relaxed">
+                Vitesse, haies, relais, demi-fond, sauts (longueur, triple, hauteur, perche), lancers (poids, disque, javelot), 37 remédiations, 16 fiches PPS et 10 outils jury.
+              </p>
+              <div className="mt-3">
+                <a
+                  href="/ebook-athletisme-performance.html"
+                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#065F46] hover:bg-[#064E3B] text-white font-bold text-xs sm:text-sm whitespace-nowrap transition-colors shadow-sm"
+                >
+                  Découvrir l&apos;ebook Athlétisme →
                 </a>
               </div>
             </div>

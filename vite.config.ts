@@ -16,7 +16,7 @@ export default defineConfig(() => {
       assetsDir: 'assets/ebook',
       rollupOptions: {
         input: {
-          ebook: path.resolve(__dirname, 'ebook.html'),
+          espaceMembre: path.resolve(__dirname, 'espace-membre-ebook.html'),
         },
       },
     },

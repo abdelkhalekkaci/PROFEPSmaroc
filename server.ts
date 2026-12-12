@@ -250,22 +250,13 @@ async function startServer() {
     res.status(403).json({ success: false, error: 'Accès interdit.' });
   });
 
-  // Servir les fichiers statiques de public/ directement (HTML, CSS, JS, images, PDF avec protection des ebooks payants et indexation de l'extrait gratuit)
+  // Servir les fichiers statiques de public/ directement (HTML, CSS, JS, images, PDF)
   app.use(express.static(path.join(__dirname, 'public'), {
     setHeaders: (res, filePath) => {
       const normalizedFilePath = filePath.replace(/\\/g, '/');
       if (/\/assets\/aistudio\//i.test(normalizedFilePath)) {
         res.setHeader('X-Robots-Tag', 'noindex, nofollow');
         res.setHeader('Cache-Control', 'private, no-store');
-      } else if (/\/extraits\/football-performance-ebook-entrainement-extrait\.pdf$/i.test(normalizedFilePath)) {
-        res.setHeader('Cache-Control', 'public, max-age=604800, stale-while-revalidate=86400');
-        res.setHeader('Link', '<https://profeps.ma/ebook-football-performance.html>; rel="canonical"');
-      } else if (/\/extraits\/handball-performance-ebook-entrainement-extrait\.pdf$/i.test(normalizedFilePath)) {
-        res.setHeader('Cache-Control', 'public, max-age=604800, stale-while-revalidate=86400');
-        res.setHeader('Link', '<https://profeps.ma/ebook-handball-performance.html>; rel="canonical"');
-      } else if (/\/extraits\/basketball-performance-ebook-entrainement-extrait\.pdf$/i.test(normalizedFilePath)) {
-        res.setHeader('Cache-Control', 'public, max-age=604800, stale-while-revalidate=86400');
-        res.setHeader('Link', '<https://profeps.ma/ebook-basketball-performance.html>; rel="canonical"');
       } else if (/\.(png|jpg|jpeg|gif|svg|webp|ico|woff2?)$/i.test(normalizedFilePath)) {
         res.setHeader('Cache-Control', 'public, max-age=604800, stale-while-revalidate=86400');
       } else if (/\.(html|css|js)$/i.test(normalizedFilePath)) {
@@ -305,22 +296,23 @@ async function startServer() {
     app.use(express.static(path.join(__dirname, 'dist')));
   }
 
-  app.get(['/ebook', '/ebook.html', '/ebook/*'], async (req: Request, res: Response, next: NextFunction) => {
+  app.get(['/espace-membre-ebook', '/espace-membre-ebook.html', '/espace-membre-ebook/*'], async (req: Request, res: Response, next: NextFunction) => {
     try {
       res.setHeader('Cache-Control', 'no-store');
+      res.setHeader('X-Robots-Tag', 'noindex, nofollow');
       if (process.env.NODE_ENV !== 'production' && viteServer) {
-        const templatePath = path.join(__dirname, 'ebook.html');
+        const templatePath = path.join(__dirname, 'espace-membre-ebook.html');
         const template = fs.readFileSync(templatePath, 'utf-8');
         const html = await viteServer.transformIndexHtml(req.originalUrl, template);
         res.status(200).set({ 'Content-Type': 'text/html' }).end(html);
         return;
       }
-      const distEbookPath = path.join(__dirname, 'dist', 'ebook.html');
-      if (fs.existsSync(distEbookPath)) {
-        res.sendFile(distEbookPath);
+      const distMemberPath = path.join(__dirname, 'dist', 'espace-membre-ebook.html');
+      if (fs.existsSync(distMemberPath)) {
+        res.sendFile(distMemberPath);
         return;
       }
-      res.sendFile(path.join(__dirname, 'ebook.html'));
+      res.sendFile(path.join(__dirname, 'espace-membre-ebook.html'));
     } catch (err) {
       next(err);
     }

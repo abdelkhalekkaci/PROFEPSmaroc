@@ -351,8 +351,9 @@ export const UnifiedProfepsFooter: React.FC = () => {
               <li><a href="/concours-crmef-hub.html">Prépa CRMEF &amp; Examens</a></li>
               <li><a href="/hub-outils-sport-performance.html">Hub Calculateurs Sport</a></li>
               <li><a href="/tables-de-marque-eps.html">Tables de Marque (6 Sports)</a></li>
-              <li><a href="/ebooks.html">Catalogue Ebooks ProfEPS</a></li>
+              <li><a href="/ebooks.html">Catalogue Ebooks ProfEPS (6)</a></li>
               <li><a href="/ebook.html">Le Grand Guide EPS (650 p.)</a></li>
+              <li><a href="/ebook-athletisme-performance.html">Ebook Athlétisme Performance (238 p.)</a></li>
               <li><a href="/ebook-handball-performance.html">Ebook Handball Performance (218 p.)</a></li>
               <li><a href="/ebook-basketball-performance.html">Ebook Basket-ball Performance (225 p.)</a></li>
               <li><a href="/ebook-football-performance.html">Ebook Football Performance (222 p.)</a></li>

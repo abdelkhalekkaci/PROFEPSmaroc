@@ -36,7 +36,7 @@ export const GitHubIntegration: React.FC<GitHubIntegrationProps> = ({
 }) => {
   // GitHub Config State (persisted in localStorage with default repo)
   const [token, setToken] = useState<string>(() => localStorage.getItem('profeps_gh_token') || '');
-  const [repoOwner, setRepoOwner] = useState<string>(() => localStorage.getItem('profeps_gh_owner') || 'abdelkhalekkaci');
+  const [repoOwner, setRepoOwner] = useState<string>(() => localStorage.getItem('profeps_gh_owner') || 'profeps-ma');
   const [repoName, setRepoName] = useState<string>(() => localStorage.getItem('profeps_gh_repo') || 'PROFEPSmaroc');
   const [branch, setBranch] = useState<string>(() => localStorage.getItem('profeps_gh_branch') || 'main');
   const [commitMessage, setCommitMessage] = useState<string>('feat(seo): implement ProfEPS.ma 265 audit corrections & structured data schemas');
@@ -631,7 +631,7 @@ Ce document récapitule la résolution intégrale des 265 anomalies détectées 
                 <label className="text-xs font-medium text-slate-300">Owner (Utilisateur / Org)</label>
                 <input
                   type="text"
-                  placeholder="ex: kacii-abdelkhalek"
+                  placeholder="ex: profeps-ma"
                   value={repoOwner}
                   onChange={(e) => setRepoOwner(e.target.value)}
                   className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500"

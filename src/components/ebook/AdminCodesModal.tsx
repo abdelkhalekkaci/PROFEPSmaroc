@@ -48,7 +48,15 @@ interface OrderRecord {
   createdAtIso: string;
 }
 
-const ADMIN_EMAIL = 'kaci.abdelkhalek.95@gmail.com';
+const ADMIN_EMAIL_SHA256 = 'd8a5571cf936d659e9b1490db5144e6cd1cc9f75ac2134575d9c9948c63998f5';
+
+async function sha256Hex(value: string): Promise<string> {
+  const bytes = new TextEncoder().encode(value.trim().toLowerCase());
+  const digest = await crypto.subtle.digest('SHA-256', bytes);
+  return Array.from(new Uint8Array(digest))
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('');
+}
 
 function generateRandomCode(): string {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -86,9 +94,16 @@ export const AdminCodesModal: React.FC<AdminCodesModalProps> = ({
         setIsAdmin(false);
         return;
       }
-      if (u.email === ADMIN_EMAIL && u.emailVerified) {
-        setIsAdmin(true);
-        return;
+      if (u.email && u.emailVerified) {
+        try {
+          const emailHash = await sha256Hex(u.email);
+          if (emailHash === ADMIN_EMAIL_SHA256) {
+            setIsAdmin(true);
+            return;
+          }
+        } catch {
+          // fallback to Firestore admins collection check below
+        }
       }
       try {
         const adminSnap = await getDoc(doc(db, 'admins', u.uid));
@@ -210,7 +225,7 @@ export const AdminCodesModal: React.FC<AdminCodesModalProps> = ({
   };
 
   const copyWhatsAppDelivery = async (item: AccessCodeRecord) => {
-    const txt = `Bonjour ${item.buyerName || 'collègue'},\nVotre paiement est validé ! Voici votre code d'accès pour "Le Grand Guide EPS : +300 Situations d'Apprentissages" :\n\nCode : ${item.code}\nLien : https://profeps.ma/ebook.html\n\nEntrez simplement ce code dans la rubrique "Accès membre" pour ouvrir les +300 fiches et exporter le PDF (350 pages).`;
+    const txt = `Bonjour ${item.buyerName || 'collègue'},\nVotre paiement est validé ! Voici votre code d'accès pour "Le Grand Guide EPS : +300 Situations d'Apprentissages" :\n\nCode : ${item.code}\nLien : https://profeps.ma/espace-membre-ebook.html\n\nEntrez simplement ce code dans la rubrique "Accès membre" pour ouvrir les +300 fiches et exporter le PDF (650 pages).`;
     try {
       await navigator.clipboard.writeText(txt);
       setCopiedCode(item.code);
