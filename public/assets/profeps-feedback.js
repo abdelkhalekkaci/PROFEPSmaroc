@@ -21,6 +21,16 @@
   var FIRST_DOC_STORAGE_KEY = 'profeps_first_doc_prompted_v1';
   var ADMIN_PASS_SESSION_KEY = 'profeps_admin_mod_pass';
 
+  var EBOOK_FEEDBACK_SLUGS = new Set([
+    'ebooks.html',
+    'ebook.html',
+    'ebook-athletisme-performance.html',
+    'ebook-handball-performance.html',
+    'ebook-basketball-performance.html',
+    'ebook-football-performance.html',
+    'ebook-volleyball-performance.html'
+  ]);
+
   // Exact allowlist of editorial articles from blog.html (excludes APS studios, calculators, QCMs, OP hubs, and library hubs)
   var BLOG_ARTICLE_SLUGS = new Set([
     'absences-conges-enseignant-eps-maroc-droits-procedures.html',
@@ -221,9 +231,10 @@
   }
 
   // =========================================================================
-  // 1. HOMEPAGE TESTIMONIALS SECTION (ONLY ON index.html)
+  // 1. HOMEPAGE & EBOOK PAGES TESTIMONIALS SECTION (index.html, ebooks.html, ebook*.html)
   // =========================================================================
-  function mountHomepageTestimonials() {
+  function mountHomepageTestimonials(feedbackSource) {
+    var activeSource = feedbackSource === 'ebook' ? 'ebook' : 'homepage';
     var existingSection = document.getElementById('peps-home-testimonials');
     if (existingSection && existingSection.getAttribute('data-peps-fb-mounted') === '1') return;
 
@@ -291,7 +302,7 @@
                 '<label for="pepsHomeComment" class="peps-fb-label">Votre commentaire <span class="peps-req">*</span></label>' +
                 '<span id="pepsHomeCharCount" class="peps-char-counter">0 / 800</span>' +
               '</div>' +
-              '<textarea id="pepsHomeComment" class="peps-fb-textarea" rows="3" required minlength="5" maxlength="800" placeholder="Quels outils ou documents vous ont le plus aidé dans votre préparation ?"></textarea>' +
+              '<textarea id="pepsHomeComment" class="peps-fb-textarea" rows="3" required minlength="10" maxlength="800" placeholder="Quels outils ou documents vous ont le plus aidé dans votre préparation ?"></textarea>' +
             '</div>' +
             '<div id="pepsHomeFormStatus" class="peps-fb-status" role="status" aria-live="polite"></div>' +
             '<div class="peps-fb-form-actions">' +
@@ -368,8 +379,8 @@
         setStatusMessage(statusEl, 'error', 'Veuillez indiquer votre nom ou prénom (minimum 2 caractères).');
         return;
       }
-      if (commVal.length < 5) {
-        setStatusMessage(statusEl, 'error', 'Veuillez écrire un avis d\'au moins 5 caractères.');
+      if (commVal.length < 10) {
+        setStatusMessage(statusEl, 'error', 'Veuillez écrire un avis d\'au moins 10 caractères.');
         return;
       }
 
@@ -391,7 +402,7 @@
             profession: profVal,
             city: cityVal,
             comment: commVal,
-            source: 'homepage',
+            source: activeSource,
             website_url: hpVal,
             formOpenedAt: formOpenedAt || Date.now() - 4000,
             dwellMs: Math.max(3500, elapsed + waitBeforeSend)
@@ -1275,11 +1286,11 @@
   function initProfEPSFeedback() {
     var curSlug = getCurrentFileSlug();
 
-    // 1. Mount Testimonials ONLY on Homepage (index.html)
-    if (curSlug === 'index.html') {
-      mountHomepageTestimonials();
+    // 1. Mount Testimonials on Homepage (index.html) and Ebook Catalog / Ebook Pages
+    if (curSlug === 'index.html' || EBOOK_FEEDBACK_SLUGS.has(curSlug)) {
+      mountHomepageTestimonials(curSlug === 'index.html' ? 'homepage' : 'ebook');
     }
-    // 2. Mount Article Comments ONLY on the 129 Editorial Articles from blog.html
+    // 2. Mount Article Comments ONLY on the editorial Articles from blog.html
     else if (BLOG_ARTICLE_SLUGS.has(curSlug)) {
       mountArticleComments(curSlug);
     }

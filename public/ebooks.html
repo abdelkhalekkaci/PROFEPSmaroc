@@ -68,7 +68,7 @@
   <script src="/profeps-cmp.js" defer></script>
   <script src="/profeps-communaute.js" defer></script>
   <link rel="stylesheet" href="/css/profeps-unifier.min.css?v=20261205" />
-  <link rel="stylesheet" href="/assets/site.css?v=20261205" />
+  <link rel="stylesheet" href="/assets/site.css?v=20261212" />
 
   <script type="application/ld+json">
   {
@@ -1587,6 +1587,74 @@
         </div>
       </div>
     </section>
+
+    <!-- =====================================================================
+         TÉMOIGNAGES & AVIS DE LA COMMUNAUTÉ EPS (Cloud Firestore)
+         ===================================================================== -->
+    <section class="atlas-section peps-feedback-section" id="peps-home-testimonials">
+      <div class="atlas-container">
+        <div class="peps-fb-header">
+          <div>
+            <span class="atlas-hand-note">Retours d'expérience de la communauté EPS</span>
+            <h2 class="peps-fb-title">Témoignages des enseignants &amp; candidats CRMEF</h2>
+            <div id="pepsHomeAvgWrap" class="peps-fb-avg-wrap" style="display:none;"></div>
+          </div>
+          <div class="peps-fb-header-actions">
+            <button type="button" id="pepsBtnToggleReviewForm" class="btn-atlas-primary peps-nowrap-btn" style="display:none;">Rédiger un avis</button>
+          </div>
+        </div>
+        <div id="pepsHomeTestimonialsList" class="peps-fb-carousel-wrap" style="display:none;margin-bottom:1.5rem;"></div>
+        <div id="pepsHomeReviewFormWrap" class="peps-fb-form-card" style="display:block;">
+          <form id="pepsHomeReviewForm" novalidate>
+            <div class="peps-fb-form-head">
+              <h3 class="peps-fb-form-subtitle">Partager votre avis sur ProfEPS.ma</h3>
+              <p class="peps-fb-form-note">Les champs marqués d'une astérisque (*) sont obligatoires. Aucun compte requis.</p>
+            </div>
+            <div class="peps-hp-trap" aria-hidden="true">
+              <label for="pepsHomeHpUrl">Ne pas remplir ce champ</label>
+              <input type="text" id="pepsHomeHpUrl" name="website_url" tabindex="-1" autocomplete="off">
+            </div>
+            <div class="peps-fb-field">
+              <label class="peps-fb-label">Votre note globale <span class="peps-req">*</span></label>
+              <div class="peps-star-picker" id="pepsHomeStarPicker" role="radiogroup" aria-label="Choisir une note de 1 à 5 étoiles">
+                <button type="button" class="peps-star-btn" data-star-val="1" id="homeStarBtn1" aria-label="1 étoile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg></button>
+                <button type="button" class="peps-star-btn" data-star-val="2" id="homeStarBtn2" aria-label="2 étoiles"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg></button>
+                <button type="button" class="peps-star-btn" data-star-val="3" id="homeStarBtn3" aria-label="3 étoiles"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg></button>
+                <button type="button" class="peps-star-btn" data-star-val="4" id="homeStarBtn4" aria-label="4 étoiles"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg></button>
+                <button type="button" class="peps-star-btn" data-star-val="5" id="homeStarBtn5" aria-label="5 étoiles"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg></button>
+                <span id="pepsHomeStarHint" class="peps-star-hint">Sélectionnez une note (1 à 5 ★)</span>
+              </div>
+            </div>
+            <div class="peps-fb-grid-3">
+              <div class="peps-fb-field">
+                <label for="pepsHomeName" class="peps-fb-label">Nom ou Prénom <span class="peps-req">*</span></label>
+                <input type="text" id="pepsHomeName" class="peps-fb-input" required minlength="2" maxlength="60" placeholder="Ex : Youssef B.">
+              </div>
+              <div class="peps-fb-field">
+                <label for="pepsHomeProf" class="peps-fb-label">Profession / Statut <span class="peps-opt">(facultatif)</span></label>
+                <input type="text" id="pepsHomeProf" class="peps-fb-input" maxlength="80" placeholder="Ex : Professeur EPS Collège, Candidat CRMEF">
+              </div>
+              <div class="peps-fb-field">
+                <label for="pepsHomeCity" class="peps-fb-label">Ville ou AREF <span class="peps-opt">(facultatif)</span></label>
+                <input type="text" id="pepsHomeCity" class="peps-fb-input" maxlength="80" placeholder="Ex : AREF Casablanca-Settat">
+              </div>
+            </div>
+            <div class="peps-fb-field">
+              <div class="peps-fb-label-row">
+                <label for="pepsHomeComment" class="peps-fb-label">Votre commentaire <span class="peps-req">*</span></label>
+                <span id="pepsHomeCharCount" class="peps-char-counter">0 / 800</span>
+              </div>
+              <textarea id="pepsHomeComment" class="peps-fb-textarea" rows="3" required minlength="10" maxlength="800" placeholder="Quels outils ou documents vous ont le plus aidé dans votre préparation ?"></textarea>
+            </div>
+            <div id="pepsHomeFormStatus" class="peps-fb-status" role="status" aria-live="polite"></div>
+            <div class="peps-fb-form-actions">
+              <button type="button" id="pepsHomeCancelBtn" class="btn-atlas-secondary peps-nowrap-btn" style="display:none;">Annuler</button>
+              <button type="submit" id="pepsHomeSubmitBtn" class="btn-atlas-primary peps-nowrap-btn">Publier mon avis</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
   </main>
 
   <a id="ebStickyWtp" class="eb-sticky-wtp" href="https://wa.me/212708247714" target="_blank" rel="noopener noreferrer" aria-label="Commander les ebooks ProfEPS sur WhatsApp">
@@ -1788,7 +1856,7 @@
     })();
   </script>
   <!-- PROFEPS_FEEDBACK_SCRIPT_START -->
-  <script src="/assets/profeps-feedback.js?v=20261205" defer></script>
+  <script src="/assets/profeps-feedback.js?v=20261212" defer></script>
   <!-- PROFEPS_FEEDBACK_SCRIPT_END -->
 </body>
 </html>
