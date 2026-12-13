@@ -9,7 +9,6 @@ const VALID_HTML_SLUGS = new Set([
   'absences-conges-enseignant-eps-maroc-droits-procedures',
   'accident-scolaire-eps-maroc-rapport-procedure',
   'allure-ajustee-pente-gap-modele-minetti',
-  'alternative-gratuite-generateur-eps-maroc',
   'aps-badminton-tennis-table-eps-maroc',
   'aps-basketball-eps-maroc',
   'aps-course-duree-demi-fond-eps-maroc',
@@ -24,7 +23,6 @@ const VALID_HTML_SLUGS = new Set([
   'aps-saut-longueur-triple-saut-eps-maroc',
   'aps-volleyball-eps-maroc',
   'ar-baremes-bac-sport-maroc',
-  'ar-calculateur-zones-cardiaques-karvonen',
   'ar-concours-crmef-eps-maroc',
   'ar-daraja-momtaza-kharij-salam-chorout-statut-2024',
   'ar-fiches-seance-cycles-eps-maroc',
@@ -57,7 +55,6 @@ const VALID_HTML_SLUGS = new Set([
   'article-concours-examen-professionnel-crmef-primaire',
   'article-concours-inspection-primaire',
   'article-concours-orientation-planification',
-  'article-concours',
   'article-convert-beep-test-to-mas',
   'article-course-duree-eps',
   'article-creer-ass',
@@ -88,7 +85,6 @@ const VALID_HTML_SLUGS = new Set([
   'article-nouveautes-reglement-volleyball-fivb-2026',
   'article-nutrition-sport-eps',
   'article-op',
-  'article-oral-crmef-eps',
   'article-orientation-prof-eps',
   'article-predict-race-times-from-mas-vma',
   'article-prevention-blessures-eps',
@@ -127,6 +123,7 @@ const VALID_HTML_SLUGS = new Set([
   'charge-entrainement-rpe-foster-monotonie-acwr',
   'commissions-paritaires-conseil-discipline-enseignant-maroc-droits',
   'comparatif-generateur-eps-gratuit-maroc',
+  'concours',
   'concours-crmef-hub',
   'concours-inspection-orientation-administration-maroc',
   'conseil-discipline-conseils-etablissement-incident-eps-maroc',
@@ -143,7 +140,13 @@ const VALID_HTML_SLUGS = new Set([
   'cycles-eps-maroc',
   'deplacement-sport-scolaire-ass-frmss-ordre-mission-eps',
   'ebook',
-  'en-heart-rate-zones-karvonen-calculator',
+  'ebook-athletisme-performance',
+  'ebook-basketball-performance',
+  'ebook-football-performance',
+  'ebook-handball-performance',
+  'ebook-volleyball-performance',
+  'ebooks',
+  'espace-membre-ebook',
   'evaluation-eps',
   'faq',
   'formule-karvonen-zones-cardiaques-fc-reserve',
@@ -201,8 +204,6 @@ const VALID_HTML_SLUGS = new Set([
   'qa-difference-op-2007-2009',
   'qa-duree-seance-eps',
   'qa-evaluation-eps-bac',
-  'qa-fiche-seance-eps',
-  'qa-situation-apprentissage-eps',
   'qa-volume-horaire-eps-maroc',
   'qcm-150-questions-crmef-eps',
   'qcm-concours-crmef',
@@ -263,6 +264,7 @@ const VALID_HTML_SLUGS = new Set([
   'table-de-marque-handball-eps',
   'table-de-marque-rugby-scolaire-eps',
   'table-de-marque-volleyball-eps',
+  'tables-de-marque-eps',
   'vma-differencier-course-duree-eps',
   'widget-vma'
 ]);
@@ -272,8 +274,18 @@ const LEGACY_REDIRECTS = new Map([
   ['/index.html', '/'],
   ['/article-bareme-eps-bac-maroc', '/qa-coefficient-eps-bac-maroc.html'],
   ['/article-bareme-eps-bac-maroc.html', '/qa-coefficient-eps-bac-maroc.html'],
-  ['/concours-eps-maroc', '/article-concours.html'],
-  ['/concours-eps-maroc.html', '/article-concours.html'],
+  ['/concours-eps-maroc', '/concours.html'],
+  ['/concours-eps-maroc.html', '/concours.html'],
+  ['/article-concours', '/concours.html'],
+  ['/article-concours.html', '/concours.html'],
+  ['/article-oral-crmef-eps', '/concours.html'],
+  ['/article-oral-crmef-eps.html', '/concours.html'],
+  ['/alternative-gratuite-generateur-eps-maroc', '/comparatif-generateur-eps-gratuit-maroc.html'],
+  ['/alternative-gratuite-generateur-eps-maroc.html', '/comparatif-generateur-eps-gratuit-maroc.html'],
+  ['/qa-fiche-seance-eps', '/article-structure-seance.html'],
+  ['/qa-fiche-seance-eps.html', '/article-structure-seance.html'],
+  ['/qa-situation-apprentissage-eps', '/article-structure-seance.html'],
+  ['/qa-situation-apprentissage-eps.html', '/article-structure-seance.html'],
   ['/article-séance', '/article-structure-seance.html'],
   ['/article-séance.html', '/article-structure-seance.html'],
   ['/article-seance', '/article-structure-seance.html'],
@@ -289,6 +301,8 @@ const LEGACY_REDIRECTS = new Map([
   ['/orientations-pedagogiques-septembre-2007-et-2009.html', '/orientations-pedagogiques-eps-2007-2009.html'],
   ['/bibliothèque-numérique-eps', '/bibliotheque-numerique-eps.html'],
   ['/bibliothèque-numérique-eps.html', '/bibliotheque-numerique-eps.html'],
+  ['/bibliotheque-numerique-', '/bibliotheque-numerique-eps.html'],
+  ['/bibliotheque-numerique', '/bibliotheque-numerique-eps.html'],
   ['/article-cours', '/bibliotheque-numerique-eps.html'],
   ['/article-cours.html', '/bibliotheque-numerique-eps.html'],
   ['/article-arbitrage-volleyball', '/reglement-volleyball-fivb-gestes-arbitrage-eps.html'],
@@ -296,7 +310,11 @@ const LEGACY_REDIRECTS = new Map([
   ['/article-gestes-arbitres-volleyball', '/reglement-volleyball-fivb-gestes-arbitrage-eps.html'],
   ['/article-gestes-arbitres-volleyball.html', '/reglement-volleyball-fivb-gestes-arbitrage-eps.html'],
   ['/volleyball-eps-reglement-cycles-2bac', '/reglement-volleyball-fivb-gestes-arbitrage-eps.html'],
-  ['/volleyball-eps-reglement-cycles-2bac.html', '/reglement-volleyball-fivb-gestes-arbitrage-eps.html']
+  ['/volleyball-eps-reglement-cycles-2bac.html', '/reglement-volleyball-fivb-gestes-arbitrage-eps.html'],
+  ['/ar-calculateur-zones-cardiaques-karvonen', '/calculateur-frequence-cardiaque-karvonen.html'],
+  ['/ar-calculateur-zones-cardiaques-karvonen.html', '/calculateur-frequence-cardiaque-karvonen.html'],
+  ['/en-heart-rate-zones-karvonen-calculator', '/calculateur-frequence-cardiaque-karvonen.html'],
+  ['/en-heart-rate-zones-karvonen-calculator.html', '/calculateur-frequence-cardiaque-karvonen.html']
 ]);
 
 const TOOL_QUERY_PARAMS = new Set(['aps', 'tab', 'niveau', 'level', 'vma', 'type', 'sexe', 'mode']);
@@ -335,13 +353,19 @@ function getRedirectTarget(url) {
   const normalizedRaw = rawPath.length > 1 && rawPath.endsWith('/') ? rawPath.slice(0, -1) : rawPath;
   const normalizedDecoded = decodedPath.length > 1 && decodedPath.endsWith('/') ? decodedPath.slice(0, -1) : decodedPath;
 
-  let canonicalPath = LEGACY_REDIRECTS.get(normalizedRaw) || LEGACY_REDIRECTS.get(normalizedDecoded) || normalizedRaw;
+  let canonicalPath =
+    LEGACY_REDIRECTS.get(normalizedRaw) ||
+    LEGACY_REDIRECTS.get(normalizedDecoded) ||
+    LEGACY_REDIRECTS.get(normalizedDecoded.toLowerCase()) ||
+    normalizedRaw;
 
   // Canonicalize Cloudflare Pretty URLs (/<slug> or /<slug>/) -> /<slug>.html
   if (canonicalPath === normalizedRaw && !canonicalPath.includes('.') && canonicalPath.length > 1 && !canonicalPath.slice(1).includes('/')) {
     const slug = canonicalPath.slice(1);
     if (VALID_HTML_SLUGS.has(slug)) {
       canonicalPath = `/${slug}.html`;
+    } else if (VALID_HTML_SLUGS.has(slug.toLowerCase())) {
+      canonicalPath = `/${slug.toLowerCase()}.html`;
     }
   }
 

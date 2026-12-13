@@ -25,7 +25,7 @@ const LEGACY_REDIRECT_FILES = new Set([
 
 const VALID_HTML_SLUGS = new Set(
   fs.readdirSync(path.join(__dirname, 'public'))
-    .filter((f) => f.endsWith('.html') && !f.startsWith('google') && !LEGACY_REDIRECT_FILES.has(f))
+    .filter((f) => f.endsWith('.html') && f !== '404.html' && !f.startsWith('google') && !LEGACY_REDIRECT_FILES.has(f))
     .map((f) => f.slice(0, -5))
 );
 
@@ -62,6 +62,8 @@ const LEGACY_REDIRECTS = new Map<string, string>([
   ['/orientations-pedagogiques-septembre-2007-et-2009.html', '/orientations-pedagogiques-eps-2007-2009.html'],
   ['/bibliothèque-numérique-eps', '/bibliotheque-numerique-eps.html'],
   ['/bibliothèque-numérique-eps.html', '/bibliotheque-numerique-eps.html'],
+  ['/bibliotheque-numerique-', '/bibliotheque-numerique-eps.html'],
+  ['/bibliotheque-numerique', '/bibliotheque-numerique-eps.html'],
   ['/article-cours', '/bibliotheque-numerique-eps.html'],
   ['/article-cours.html', '/bibliotheque-numerique-eps.html'],
   ['/article-arbitrage-volleyball', '/reglement-volleyball-fivb-gestes-arbitrage-eps.html'],
@@ -69,7 +71,11 @@ const LEGACY_REDIRECTS = new Map<string, string>([
   ['/article-gestes-arbitres-volleyball', '/reglement-volleyball-fivb-gestes-arbitrage-eps.html'],
   ['/article-gestes-arbitres-volleyball.html', '/reglement-volleyball-fivb-gestes-arbitrage-eps.html'],
   ['/volleyball-eps-reglement-cycles-2bac', '/reglement-volleyball-fivb-gestes-arbitrage-eps.html'],
-  ['/volleyball-eps-reglement-cycles-2bac.html', '/reglement-volleyball-fivb-gestes-arbitrage-eps.html']
+  ['/volleyball-eps-reglement-cycles-2bac.html', '/reglement-volleyball-fivb-gestes-arbitrage-eps.html'],
+  ['/ar-calculateur-zones-cardiaques-karvonen', '/calculateur-frequence-cardiaque-karvonen.html'],
+  ['/ar-calculateur-zones-cardiaques-karvonen.html', '/calculateur-frequence-cardiaque-karvonen.html'],
+  ['/en-heart-rate-zones-karvonen-calculator', '/calculateur-frequence-cardiaque-karvonen.html'],
+  ['/en-heart-rate-zones-karvonen-calculator.html', '/calculateur-frequence-cardiaque-karvonen.html']
 ]);
 
 const TOOL_QUERY_PARAMS = new Set(['aps', 'tab', 'niveau', 'level', 'vma', 'type', 'sexe', 'mode']);
@@ -319,7 +325,7 @@ async function startServer() {
   });
 
   app.get('*', (_req: Request, res: Response) => {
-    res.sendFile(path.join(__dirname, 'public', 'index.html'));
+    res.status(404).sendFile(path.join(__dirname, 'public', '404.html'));
   });
 }
 
