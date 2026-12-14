@@ -138,10 +138,16 @@ html {
   scroll-behavior: smooth;
   background-color: var(--paper);
   color: var(--ink);
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
   margin: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
   font-family: var(--font-sans) !important;
   font-size: 1.0625rem; /* 17px */
   line-height: 1.65;
@@ -1231,44 +1237,96 @@ html[data-theme="dark"] .atlas-chip-amber {
    ========================================================================== */
 .footer,
 #profeps-unified-footer {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  overflow-x: hidden !important;
   background: #0B1226 !important;
   color: #E8ECFA !important;
   border-top: 1px solid #24304F !important;
   padding: 3.5rem 1.25rem 2.25rem !important;
-  margin-top: 4rem;
+  margin: 4rem 0 0 0 !important;
 }
 
-.footer-container {
-  max-width: 1320px;
-  margin: 0 auto;
+#profeps-unified-footer *,
+#profeps-unified-footer *::before,
+#profeps-unified-footer *::after {
+  box-sizing: border-box;
 }
 
-.footer-grid {
-  display: grid;
-  grid-template-columns: 1.35fr 0.95fr 1.05fr 1.15fr 0.95fr;
-  gap: 1.85rem;
-  margin-bottom: 2.5rem;
-  align-items: start;
+.footer-container,
+#profeps-unified-footer .footer-container {
+  width: 100% !important;
+  max-width: 1280px !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  min-width: 0 !important;
 }
 
-@media (max-width: 1120px) {
-  .footer-grid {
-    grid-template-columns: repeat(3, 1fr);
+.footer-grid,
+#profeps-unified-footer .footer-grid {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) !important;
+  gap: 1.5rem !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 0 2.25rem 0 !important;
+  padding: 0 !important;
+  border-bottom: none !important;
+  align-items: start !important;
+}
+
+#profeps-unified-footer .footer-grid:has(> :nth-child(5)) {
+  grid-template-columns: minmax(0, 1.28fr) minmax(0, 0.92fr) minmax(0, 1.02fr) minmax(0, 1.12fr) minmax(0, 0.92fr) !important;
+  gap: 1.35rem !important;
+}
+
+#profeps-unified-footer .footer-brand,
+#profeps-unified-footer .footer-col {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+#profeps-unified-footer .footer-brand p {
+  max-width: 100% !important;
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 1180px) {
+  .footer-grid,
+  #profeps-unified-footer .footer-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 1.5rem !important;
   }
-  .footer-brand {
-    grid-column: 1 / -1;
+  #profeps-unified-footer .footer-grid:has(> :nth-child(5)) {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 1.35rem !important;
+  }
+  #profeps-unified-footer .footer-brand {
+    grid-column: 1 / -1 !important;
   }
 }
 
-@media (max-width: 768px) {
-  .footer-grid {
-    grid-template-columns: 1fr 1fr;
+@media (max-width: 880px) {
+  .footer-grid,
+  #profeps-unified-footer .footer-grid,
+  #profeps-unified-footer .footer-grid:has(> :nth-child(5)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 1.5rem !important;
   }
 }
 
-@media (max-width: 540px) {
-  .footer-grid {
-    grid-template-columns: 1fr;
+@media (max-width: 560px) {
+  .footer,
+  #profeps-unified-footer {
+    padding: 2.5rem 1rem 2rem !important;
+  }
+  .footer-grid,
+  #profeps-unified-footer .footer-grid,
+  #profeps-unified-footer .footer-grid:has(> :nth-child(5)) {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 1.5rem !important;
   }
 }
 
@@ -1284,22 +1342,35 @@ html[data-theme="dark"] .atlas-chip-amber {
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.footer-col ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  gap: 0.48rem;
+.footer-col ul,
+#profeps-unified-footer .footer-col ul {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: grid !important;
+  gap: 0.48rem !important;
+  min-width: 0 !important;
+}
+
+#profeps-unified-footer .footer-col li {
+  min-width: 0 !important;
+  max-width: 100% !important;
 }
 
 .footer-col a,
-.footer-col a.footer-hub-highlight {
+.footer-col a.footer-hub-highlight,
+#profeps-unified-footer .footer-col a,
+#profeps-unified-footer .footer-col a.footer-hub-highlight {
   color: #9AA6C4 !important;
   text-decoration: none !important;
-  font-size: 0.86rem !important;
+  font-size: 0.85rem !important;
   font-weight: 500 !important;
   line-height: 1.4 !important;
-  display: inline-block;
+  display: inline-block !important;
+  max-width: 100% !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
   transition: color 0.15s ease, transform 0.15s ease;
 }
 
@@ -1318,25 +1389,39 @@ html[data-theme="dark"] .atlas-chip-amber {
   height: auto !important;
 }
 
-.footer-bottom {
-  border-top: 1px solid #24304F;
-  padding-top: 1.5rem;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  font-size: 0.84rem;
-  color: #9AA6C4;
+.footer-bottom,
+#profeps-unified-footer .footer-bottom {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  border-top: 1px solid #24304F !important;
+  padding: 1.5rem 0 0 0 !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 0.65rem 1.5rem !important;
+  font-size: 0.84rem !important;
+  color: #9AA6C4 !important;
+}
+
+#profeps-unified-footer .footer-bottom > span,
+#profeps-unified-footer .footer-bottom > p {
+  flex: 0 1 auto !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  white-space: normal !important;
+  overflow-wrap: break-word !important;
+  line-height: 1.5 !important;
 }
 
 /* ==========================================================================
    7. Page Templates, Text Alignment, CRMEF/QCM Components & Dark Mode
    ========================================================================== */
 
-/* 7.1 Sticky Navbar Offset Cleanup (Eliminates 80px-140px blank top gaps) */
+/* 7.1 Sticky Navbar Offset Cleanup (allow AdSense top-anchor padding when injected) */
 body {
-  padding-top: 0 !important;
+  padding-top: 0;
 }
 
 header.vma-hero,
