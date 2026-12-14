@@ -269,6 +269,74 @@
       position: relative;
       background: linear-gradient(180deg, var(--paper) 0%, var(--sky) 100%);
     }
+    .peps-hb-top-duo {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.15rem;
+      margin-bottom: 1.15rem;
+      align-items: stretch;
+    }
+    .peps-hb-card--duo-guide,
+    .peps-hb-card--collection {
+      border-color: #4F46E5;
+      height: 100%;
+    }
+    .peps-hb-card--collection {
+      border-color: #0D9488;
+    }
+    .peps-hb-banner-stage {
+      position: relative;
+      background: #0D1528;
+      border-bottom: 1px solid var(--stone);
+      overflow: hidden;
+    }
+    .peps-hb-banner-img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1920 / 720;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+    .peps-hb-card--collection:hover .peps-hb-banner-img {
+      transform: scale(1.02);
+    }
+    .peps-hb-card--collection .peps-hb-kicker {
+      background: #0D9488;
+      color: #FFFFFF;
+    }
+    .peps-hb-card--collection .peps-hb-meta {
+      color: #0D9488;
+    }
+    .peps-hb-card--collection .peps-hb-btn-primary {
+      background: #0D9488;
+    }
+    .peps-hb-card--collection .peps-hb-btn-primary:hover {
+      background: #0F766E;
+    }
+    @media (min-width: 600px) {
+      .peps-hb-card--duo-guide {
+        display: grid;
+        grid-template-columns: 175px 1fr;
+      }
+      .peps-hb-card--duo-guide .peps-hb-cover-stage {
+        border-bottom: none;
+        border-right: 1px solid var(--stone);
+        padding: 1.35rem 1rem;
+      }
+      .peps-hb-card--duo-guide .peps-hb-body {
+        padding: 1.25rem 1.35rem;
+        justify-content: center;
+      }
+      .peps-hb-card--duo-guide .peps-hb-title {
+        font-size: 1.18rem;
+      }
+    }
+    @media (max-width: 960px) {
+      .peps-hb-top-duo {
+        grid-template-columns: 1fr;
+      }
+    }
     .peps-hb-grid {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -607,8 +675,19 @@
     html[data-theme="dark"] .peps-hb-card--pinned {
       border-color: #818CF8 !important;
     }
-    html[data-theme="dark"] .peps-hb-card--pinned .peps-hb-cover-stage {
+    html[data-theme="dark"] .peps-hb-card--pinned .peps-hb-cover-stage,
+    html[data-theme="dark"] .peps-hb-card--duo-guide .peps-hb-cover-stage,
+    html[data-theme="dark"] .peps-hb-banner-stage {
       border-color: #263558 !important;
+    }
+    html[data-theme="dark"] .peps-hb-card--duo-guide {
+      border-color: #818CF8 !important;
+    }
+    html[data-theme="dark"] .peps-hb-card--collection {
+      border-color: #2DD4BF !important;
+    }
+    html[data-theme="dark"] .peps-hb-card--collection .peps-hb-meta {
+      color: #2DD4BF !important;
     }
     html[data-theme="dark"] .peps-hb-title {
       color: #F8FAFC !important;
@@ -1303,12 +1382,13 @@
             <span class="atlas-hand-note">Éditions Numériques ProfEPS · Fiches Terrain &amp; Guides Coach</span>
             <h2 style="margin:0.15rem 0 0 0;">La Collection Ebooks EPS &amp; Coaching Sportif</h2>
           </div>
-          <a href="/ebooks.html" class="btn-atlas-primary">📚 Explorer les 6 ebooks du catalogue →</a>
+          <a href="/ebooks.html" class="btn-atlas-primary">📚 Explorer le catalogue (11 PDF) →</a>
         </div>
 
-        <div class="peps-hb-grid">
-          <!-- Ebook épinglé : Le Grand Guide EPS -->
-          <article class="peps-hb-card peps-hb-card--eps peps-hb-card--pinned">
+        <!-- Duo supérieur : Le Grand Guide EPS + Collection Tout pour enseigner l'EPS côte à côte -->
+        <div class="peps-hb-top-duo">
+          <!-- Ebook 1 : Le Grand Guide EPS -->
+          <article class="peps-hb-card peps-hb-card--eps peps-hb-card--duo-guide">
             <div class="peps-hb-cover-stage">
               <span class="peps-hb-kicker">Épinglé · Bilingue FR &amp; Arabe</span>
               <img
@@ -1331,11 +1411,43 @@
                 <span>• 15 Grilles 40 élèves</span>
               </div>
               <div class="peps-hb-actions">
-                <a href="/ebook.html" class="peps-hb-btn-primary">Découvrir l'ebook →</a>
+                <a href="/ebook.html" class="peps-hb-btn-primary">Découvrir le guide · 99 DH →</a>
               </div>
             </div>
           </article>
 
+          <!-- Bannière Collection : Tout pour enseigner l'EPS -->
+          <article class="peps-hb-card peps-hb-card--collection">
+            <div class="peps-hb-banner-stage">
+              <span class="peps-hb-kicker">Nouvelle Collection · 5 Chapitres PDF</span>
+              <img
+                src="/assets/collection-eps/banner-collection-eps.jpg"
+                alt="Collection Tout pour enseigner l'EPS : 5 chapitres PDF, 608 pages, par Abdelkhalek ELBOUDANI"
+                class="peps-hb-banner-img"
+                width="1920"
+                height="720"
+                loading="lazy"
+              />
+            </div>
+            <div class="peps-hb-body">
+              <div class="peps-hb-meta">608 Pages A4 · 295 Figures · 63 Annexes · Édition 2026-2027</div>
+              <h3 class="peps-hb-title">Collection « Tout pour enseigner l'EPS » (5 chapitres)</h3>
+              <p class="peps-hb-desc">Cinq livres PDF qui se complètent sans répétition : cadre officiel &amp; OP, didactique des APS, pédagogie, sciences de l'EPS, adolescent, évaluation et métier. Offre complète ou par chapitre.</p>
+              <div class="peps-hb-specs">
+                <span>• 5 chapitres (608 p. A4)</span>
+                <span>• 295 figures &amp; schémas</span>
+                <span>• 63 annexes &amp; outils</span>
+                <span>• 199 DH (ou dès 29 DH)</span>
+              </div>
+              <div class="peps-hb-actions">
+                <a href="/collection-tout-pour-enseigner-eps.html" class="peps-hb-btn-primary">Découvrir la collection · 199 DH →</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- En dessous : les 5 livres Performance -->
+        <div class="peps-hb-grid">
           <!-- Ebook 2: Athlétisme Performance -->
           <article class="peps-hb-card peps-hb-card--ath">
             <div class="peps-hb-cover-stage">
@@ -2077,6 +2189,7 @@
           <ul>
             <li><a href="/">Accueil ProfEPS.ma</a></li>
             <li><a href="/ebooks.html">Catalogue Ebooks ProfEPS</a></li>
+            <li><a href="/collection-tout-pour-enseigner-eps.html">Collection Tout pour enseigner l'EPS</a></li>
             <li><a href="/orientations-pedagogiques-toutes-matieres.html">Toutes les OP (34 PDF)</a></li>
             <li><a href="/hub-aps-sports-eps-maroc.html">Hub des 13 Sports &amp; APS</a></li>
             <li><a href="/cycles-eps-maroc.html">Projets de Cycles EPS</a></li>
