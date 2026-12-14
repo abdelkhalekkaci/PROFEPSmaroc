@@ -238,6 +238,7 @@
       align-items: center;
     }
     .ce-hero-bg {
+      display: block;
       position: absolute;
       inset: 0;
       z-index: 0;
@@ -373,11 +374,18 @@
         min-height: auto;
       }
       .ce-hero-bg {
+        display: block;
         position: relative;
+        inset: auto;
+        width: 100%;
         height: auto;
         aspect-ratio: 1920 / 720;
+        overflow: hidden;
       }
       .ce-hero-bg img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
         object-position: center;
       }
       .ce-hero-scrim { display: none; }
@@ -450,24 +458,35 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      scroll-margin-top: 90px;
       transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
     .ce-ch-card:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -14px rgba(14, 22, 51, 0.16); }
-    .ce-ch-top {
-      display: grid;
-      grid-template-columns: 104px minmax(0, 1fr);
-      gap: 1rem;
-      padding: 1.25rem 1.25rem 0.95rem;
-      align-items: start;
+    .ce-ch-cover-stage {
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.03) 0%, rgba(15, 23, 42, 0.07) 100%);
+      background: color-mix(in srgb, var(--ch-color) 8%, var(--ce-surface-muted));
+      padding: 1.25rem 1.25rem 1.05rem;
+      border-bottom: 1px solid var(--ce-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
     .ce-ch-cover {
-      width: 100%;
-      aspect-ratio: 800 / 1132;
-      border-radius: 8px;
-      border: 1px solid var(--ce-border);
-      object-fit: cover;
       display: block;
+      width: 100%;
+      max-width: 215px;
+      height: auto;
+      aspect-ratio: 800 / 1132;
+      border-radius: 10px;
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      box-shadow: 0 14px 28px -10px rgba(13, 21, 40, 0.3);
+      object-fit: contain;
       cursor: zoom-in;
+      transition: transform 0.18s ease;
+    }
+    .ce-ch-cover:hover { transform: scale(1.02); }
+    .ce-ch-header {
+      padding: 1.15rem 1.25rem 0.55rem;
     }
     .ce-ch-num {
       font-family: 'IBM Plex Mono', monospace;
@@ -479,15 +498,15 @@
     }
     .ce-ch-title {
       font-family: 'Bricolage Grotesque', system-ui, sans-serif;
-      font-size: 1.15rem;
+      font-size: 1.18rem;
       font-weight: 800;
       line-height: 1.22;
       color: var(--ce-ink);
-      margin: 0 0 0.5rem;
+      margin: 0 0 0.45rem;
     }
     .ce-ch-meta {
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       color: var(--ce-muted);
     }
     .ce-ch-meta strong { color: var(--ce-ink); }
@@ -1015,14 +1034,14 @@
 
         <div class="ce-chapters-grid">
           <!-- Chapitre 1 -->
-          <article class="ce-ch-card" style="--ch-color: var(--ch1);">
-            <div class="ce-ch-top">
+          <article class="ce-ch-card" id="chapitre-1" style="--ch-color: var(--ch1);">
+            <div class="ce-ch-cover-stage">
               <img src="/assets/collection-eps/chapitre-1-cadre.jpg" alt="Couverture du chapitre 1 de la collection Tout pour enseigner l'EPS : Cadre et programme" class="ce-ch-cover" width="800" height="1131" loading="lazy" data-open-cover="1" />
-              <div>
-                <span class="ce-ch-num">CHAPITRE 1 · SARCELLE</span>
-                <h3 class="ce-ch-title">Cadre et programme</h3>
-                <div class="ce-ch-meta"><strong>45 pages</strong> · <strong>29 DH</strong></div>
-              </div>
+            </div>
+            <div class="ce-ch-header">
+              <span class="ce-ch-num">CHAPITRE 1 · SARCELLE</span>
+              <h3 class="ce-ch-title">Cadre et programme</h3>
+              <div class="ce-ch-meta"><strong>45 pages</strong> · <strong>29 DH</strong></div>
             </div>
             <p class="ce-ch-body">Histoire et finalités de l'EPS, cadre officiel marocain, programme national, lecture des OTI et des OTC, comparaison des niveaux du collège au lycée, concepts clés.</p>
             <div class="ce-ch-actions">
@@ -1032,14 +1051,14 @@
           </article>
 
           <!-- Chapitre 2 -->
-          <article class="ce-ch-card" style="--ch-color: var(--ch2);">
-            <div class="ce-ch-top">
+          <article class="ce-ch-card" id="chapitre-2" style="--ch-color: var(--ch2);">
+            <div class="ce-ch-cover-stage">
               <img src="/assets/collection-eps/chapitre-2-didactique.jpg" alt="Couverture du chapitre 2 de la collection Tout pour enseigner l'EPS : Didactique" class="ce-ch-cover" width="800" height="1132" loading="lazy" data-open-cover="2" />
-              <div>
-                <span class="ce-ch-num">CHAPITRE 2 · INDIGO</span>
-                <h3 class="ce-ch-title">Didactique</h3>
-                <div class="ce-ch-meta"><strong>215 pages</strong> · <strong>69 DH</strong></div>
-              </div>
+            </div>
+            <div class="ce-ch-header">
+              <span class="ce-ch-num">CHAPITRE 2 · INDIGO</span>
+              <h3 class="ce-ch-title">Didactique</h3>
+              <div class="ce-ch-meta"><strong>215 pages</strong> · <strong>69 DH</strong></div>
             </div>
             <p class="ce-ch-body">Analyser une APS, construire les contenus (situation, tâche, exercice ; critères et consignes), didactique des APS du programme, planifier selon les OP, cycles clés en main.</p>
             <div class="ce-ch-actions">
@@ -1049,14 +1068,14 @@
           </article>
 
           <!-- Chapitre 3 -->
-          <article class="ce-ch-card" style="--ch-color: var(--ch3);">
-            <div class="ce-ch-top">
+          <article class="ce-ch-card" id="chapitre-3" style="--ch-color: var(--ch3);">
+            <div class="ce-ch-cover-stage">
               <img src="/assets/collection-eps/chapitre-3-pedagogie.jpg" alt="Couverture du chapitre 3 de la collection Tout pour enseigner l'EPS : Pédagogie" class="ce-ch-cover" width="800" height="1132" loading="lazy" data-open-cover="3" />
-              <div>
-                <span class="ce-ch-num">CHAPITRE 3 · CRAMOISI</span>
-                <h3 class="ce-ch-title">Pédagogie</h3>
-                <div class="ce-ch-meta"><strong>94 pages</strong> · <strong>49 DH</strong></div>
-              </div>
+            </div>
+            <div class="ce-ch-header">
+              <span class="ce-ch-num">CHAPITRE 3 · CRAMOISI</span>
+              <h3 class="ce-ch-title">Pédagogie</h3>
+              <div class="ce-ch-meta"><strong>94 pages</strong> · <strong>49 DH</strong></div>
             </div>
             <p class="ce-ch-body">Didactique, pédagogie et apprentissage moteur, styles d'enseignement, gérer la classe, motiver, différencier et inclure, 5 APS supplémentaires (badminton, tennis de table, lutte, acrosport, football).</p>
             <div class="ce-ch-actions">
@@ -1066,14 +1085,14 @@
           </article>
 
           <!-- Chapitre 4 -->
-          <article class="ce-ch-card" style="--ch-color: var(--ch4);">
-            <div class="ce-ch-top">
+          <article class="ce-ch-card" id="chapitre-4" style="--ch-color: var(--ch4);">
+            <div class="ce-ch-cover-stage">
               <img src="/assets/collection-eps/chapitre-4-sciences.jpg" alt="Couverture du chapitre 4 de la collection Tout pour enseigner l'EPS : Sciences" class="ce-ch-cover" width="800" height="1132" loading="lazy" data-open-cover="4" />
-              <div>
-                <span class="ce-ch-num">CHAPITRE 4 · BLEU</span>
-                <h3 class="ce-ch-title">Sciences</h3>
-                <div class="ce-ch-meta"><strong>184 pages</strong> · <strong>69 DH</strong></div>
-              </div>
+            </div>
+            <div class="ce-ch-header">
+              <span class="ce-ch-num">CHAPITRE 4 · BLEU</span>
+              <h3 class="ce-ch-title">Sciences</h3>
+              <div class="ce-ch-meta"><strong>184 pages</strong> · <strong>69 DH</strong></div>
             </div>
             <p class="ce-ch-body">Le corps au repos et à l'effort, l'élève qui grandit et qui apprend, qualités physiques, biomécanique et tests, santé et premiers secours illustrés, glossaire de 58 termes.</p>
             <div class="ce-ch-actions">
@@ -1083,14 +1102,14 @@
           </article>
 
           <!-- Chapitre 5 -->
-          <article class="ce-ch-card" style="--ch-color: var(--ch5);">
-            <div class="ce-ch-top">
+          <article class="ce-ch-card" id="chapitre-5" style="--ch-color: var(--ch5);">
+            <div class="ce-ch-cover-stage">
               <img src="/assets/collection-eps/chapitre-5-evaluation-metier.jpg" alt="Couverture du chapitre 5 de la collection Tout pour enseigner l'EPS : Adolescent, évaluation, métier" class="ce-ch-cover" width="800" height="1132" loading="lazy" data-open-cover="5" />
-              <div>
-                <span class="ce-ch-num">CHAPITRE 5 · ORANGE</span>
-                <h3 class="ce-ch-title">Adolescent, évaluation, métier</h3>
-                <div class="ce-ch-meta"><strong>70 pages</strong> · <strong>49 DH</strong></div>
-              </div>
+            </div>
+            <div class="ce-ch-header">
+              <span class="ce-ch-num">CHAPITRE 5 · ORANGE</span>
+              <h3 class="ce-ch-title">Adolescent, évaluation, métier</h3>
+              <div class="ce-ch-meta"><strong>70 pages</strong> · <strong>49 DH</strong></div>
             </div>
             <p class="ce-ch-body">Comprendre l'adolescent, évaluer selon les OP (3 contrôles par semestre, grilles par APS), l'ASS et le sport scolaire (note-cadre 088X26), le métier de professeur d'EPS.</p>
             <div class="ce-ch-actions">
