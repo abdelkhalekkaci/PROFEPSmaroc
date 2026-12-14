@@ -108,6 +108,7 @@
       color: #FFFFFF !important;
       margin: 0.5rem 0 1rem;
       max-width: 22ch;
+      text-wrap: balance;
     }
     .atlas-hero-lead {
       font-size: 1.12rem;
@@ -118,34 +119,148 @@
     }
     .atlas-entry-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.15rem;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+      align-items: stretch;
     }
     .atlas-entry-card {
-      background: var(--surface);
-      color: var(--ink) !important;
-      border: 1px solid var(--stone);
-      border-radius: 16px;
-      padding: 1.4rem 1.5rem;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(260px circle at 100% 0%, var(--entry-glow, rgba(56, 189, 248, 0.22)), transparent 68%),
+        linear-gradient(155deg, rgba(14, 23, 56, 0.72) 0%, rgba(9, 15, 38, 0.56) 100%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      backdrop-filter: blur(18px) saturate(140%);
+      color: #FFFFFF !important;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 18px;
+      padding: 1.45rem 1.5rem 1.35rem;
       text-decoration: none !important;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 0.85rem;
-      box-shadow: 0 12px 28px rgba(14, 22, 51, 0.16);
-      transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.18s ease;
+      gap: 1.05rem;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.16),
+        0 18px 40px -16px rgba(5, 8, 24, 0.55);
+      transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .atlas-entry-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--entry-accent, #7DD3FC) 0%, transparent 82%);
+      opacity: 0.92;
+      pointer-events: none;
     }
     .atlas-entry-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--accent);
+      transform: translateY(-4px);
+      border-color: var(--entry-border-hover, rgba(255, 255, 255, 0.38));
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.25),
+        0 24px 46px -16px rgba(5, 8, 24, 0.68);
+    }
+    .atlas-entry-card:focus-visible {
+      outline: 2px solid var(--entry-accent, #7DD3FC);
+      outline-offset: 2px;
+    }
+    .atlas-entry-card--session {
+      --entry-accent: #7DD3FC;
+      --entry-glow: rgba(56, 189, 248, 0.24);
+      --entry-icon-bg: rgba(56, 189, 248, 0.16);
+      --entry-icon-border: rgba(125, 211, 252, 0.34);
+      --entry-border-hover: rgba(125, 211, 252, 0.52);
+    }
+    .atlas-entry-card--op {
+      --entry-accent: #FFD54F;
+      --entry-glow: rgba(251, 191, 36, 0.24);
+      --entry-icon-bg: rgba(251, 191, 36, 0.16);
+      --entry-icon-border: rgba(255, 213, 79, 0.38);
+      --entry-border-hover: rgba(255, 213, 79, 0.58);
+    }
+    .atlas-entry-card--concours {
+      --entry-accent: #6EE7B7;
+      --entry-glow: rgba(52, 211, 153, 0.22);
+      --entry-icon-bg: rgba(52, 211, 153, 0.16);
+      --entry-icon-border: rgba(110, 231, 183, 0.34);
+      --entry-border-hover: rgba(110, 231, 183, 0.52);
+    }
+    .atlas-entry-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
     }
     .atlas-entry-icon {
       width: 44px;
       height: 44px;
+      flex-shrink: 0;
       border-radius: 12px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      background: var(--entry-icon-bg, rgba(125, 211, 252, 0.16));
+      border: 1px solid var(--entry-icon-border, rgba(125, 211, 252, 0.32));
+      color: var(--entry-accent, #7DD3FC);
+    }
+    .atlas-entry-kicker {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: var(--entry-accent, #7DD3FC);
+      text-align: right;
+      line-height: 1.3;
+    }
+    .atlas-entry-title {
+      font-family: var(--font-display);
+      font-size: 1.22rem;
+      font-weight: 800;
+      line-height: 1.3;
+      color: #FFFFFF !important;
+      margin: 0 0 0.45rem 0;
+      text-wrap: balance;
+    }
+    .atlas-entry-ar {
+      color: #FFE57F;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .atlas-entry-desc {
+      font-size: 0.9rem;
+      line-height: 1.56;
+      color: #DCE6FF !important;
+      margin: 0;
+    }
+    .atlas-entry-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.13);
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--entry-accent, #7DD3FC);
+      white-space: nowrap;
+    }
+    .atlas-entry-arrow {
+      display: inline-block;
+      transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .atlas-entry-card:hover .atlas-entry-arrow {
+      transform: translateX(4px);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .atlas-entry-card,
+      .atlas-entry-arrow {
+        transition: none;
+      }
+      .atlas-entry-card:hover {
+        transform: none;
+      }
     }
     .atlas-section {
       padding: 3.5rem 0;
@@ -1217,160 +1332,59 @@
 
         <!-- Three Entry Cards -->
         <div class="atlas-entry-grid">
-          <a href="/generateur.html" class="atlas-entry-card">
+          <a href="/generateur.html" class="atlas-entry-card atlas-entry-card--session">
             <div>
-              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.75rem;">
-                <span class="atlas-entry-icon" style="background:var(--primary-soft);color:var(--primary);">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              <div class="atlas-entry-head">
+                <span class="atlas-entry-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
                 </span>
-                <span class="atlas-chip atlas-chip-college">1AC → 2BAC</span>
+                <span class="atlas-entry-kicker">1AC → 2BAC · Word &amp; PDF</span>
               </div>
-              <h2 style="font-size:1.25rem;margin:0 0 0.35rem 0;">Je prépare ma séance</h2>
-              <p style="font-size:0.9rem;color:var(--slate);margin:0;">Génère et télécharge tes cycles, fiches de séance et grilles d'évaluation sur 20 en Word (.doc) et PDF A4 Paysage.</p>
+              <h2 class="atlas-entry-title">Je prépare ma séance</h2>
+              <p class="atlas-entry-desc">Génère et télécharge tes cycles, fiches de séance et grilles d'évaluation sur 20 en Word (.doc) et PDF A4 Paysage.</p>
             </div>
-            <span style="font-size:0.88rem;font-weight:800;color:var(--primary);display:inline-flex;align-items:center;gap:0.35rem;">Ouvrir le générateur →</span>
+            <span class="atlas-entry-cta">
+              <span>Ouvrir le générateur</span>
+              <span class="atlas-entry-arrow" aria-hidden="true">→</span>
+            </span>
           </a>
 
-          <a href="/orientations-pedagogiques-toutes-matieres.html" class="atlas-entry-card">
+          <a href="/orientations-pedagogiques-toutes-matieres.html" class="atlas-entry-card atlas-entry-card--op">
             <div>
-              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.75rem;">
-                <span class="atlas-entry-icon" style="background:var(--accent-soft);color:#B45309;">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              <div class="atlas-entry-head">
+                <span class="atlas-entry-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                 </span>
-                <span class="atlas-chip atlas-chip-amber">34 PDF</span>
+                <span class="atlas-entry-kicker">34 PDF · Toutes matières</span>
               </div>
-              <h2 style="font-size:1.25rem;margin:0 0 0.35rem 0;">Je cherche un texte officiel</h2>
-              <p style="font-size:0.9rem;color:var(--slate);margin:0;">Accède aux Orientations Pédagogiques EPS (2007/2009) et aux 34 fascicules PDF de toutes les matières (Primaire, Collège, Lycée).</p>
+              <h2 class="atlas-entry-title">Télécharger les OP · <span class="atlas-entry-ar" dir="rtl" lang="ar">التوجيهات التربوية</span></h2>
+              <p class="atlas-entry-desc">Télécharge les Orientations Pédagogiques EPS (2007/2009) et les 34 fascicules PDF officiels (Primaire, Collège, Lycée).</p>
             </div>
-            <span style="font-size:0.88rem;font-weight:800;color:var(--primary);display:inline-flex;align-items:center;gap:0.35rem;">Voir les documents →</span>
+            <span class="atlas-entry-cta">
+              <span>Télécharger les OP (34 PDF)</span>
+              <span class="atlas-entry-arrow" aria-hidden="true">→</span>
+            </span>
           </a>
 
-          <a href="/concours-crmef-hub.html" class="atlas-entry-card">
+          <a href="/concours-crmef-hub.html" class="atlas-entry-card atlas-entry-card--concours">
             <div>
-              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.75rem;">
-                <span class="atlas-entry-icon" style="background:var(--violet-soft);color:var(--violet);">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              <div class="atlas-entry-head">
+                <span class="atlas-entry-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
                 </span>
-                <span class="atlas-chip atlas-chip-lycee">QCM Corrigés</span>
+                <span class="atlas-entry-kicker">340+ QCM · Didactique &amp; SE</span>
               </div>
-              <h2 style="font-size:1.25rem;margin:0 0 0.35rem 0;">Je prépare le concours</h2>
-              <p style="font-size:0.9rem;color:var(--slate);margin:0;">Entraîne-toi sur les simulateurs QCM de Didactique, de Spécialité et de Sciences de l'Éducation (340 questions expliquées).</p>
+              <h2 class="atlas-entry-title">Je prépare le concours</h2>
+              <p class="atlas-entry-desc">Entraîne-toi sur les simulateurs QCM de Didactique, de Spécialité et de Sciences de l'Éducation (340 questions expliquées).</p>
             </div>
-            <span style="font-size:0.88rem;font-weight:800;color:var(--primary);display:inline-flex;align-items:center;gap:0.35rem;">Lancer un QCM →</span>
+            <span class="atlas-entry-cta">
+              <span>Lancer un QCM</span>
+              <span class="atlas-entry-arrow" aria-hidden="true">→</span>
+            </span>
           </a>
         </div>
       </div>
     </header>
-
-    <!-- =====================================================================
-         BLOCK 3: MOST DOWNLOADED (OP EPS 2007/2009 & Top Cycles with Amber CTA)
-         ===================================================================== -->
-    <section class="atlas-section" id="les-plus-telecharges">
-      <div class="atlas-container">
-        <div class="atlas-section-head">
-          <div>
-            <span class="atlas-hand-note">Les plus téléchargés cette semaine</span>
-            <h2 style="margin:0.15rem 0 0 0;">Documents de référence &amp; cycles prêts à l'emploi</h2>
-          </div>
-          <a href="/bibliotheque-numerique-eps.html" class="btn-atlas-secondary">Voir toute la bibliothèque EPS →</a>
-        </div>
-
-        <div style="display:grid;gap:1rem;">
-          <!-- Download Box 1: OP EPS 2009 Collège -->
-          <div class="atlas-download-box">
-            <div class="atlas-dl-info">
-              <div class="atlas-dl-icon" aria-hidden="true">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
-              </div>
-              <div>
-                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.5rem;">
-                  <h3 style="margin:0;font-size:1.1rem;">Orientations Pédagogiques EPS — Cycle Collégial (OP 2009)</h3>
-                  <span class="atlas-chip atlas-chip-college">Collège · 1AC · 2AC · 3AC</span>
-                </div>
-                <div class="atlas-dl-meta">
-                  <span>Format : PDF + Synthèse</span>
-                  <span>·</span>
-                  <span>Édition Août 2009</span>
-                  <span>·</span>
-                  <span>OTI, compétences &amp; barèmes des APSA</span>
-                </div>
-              </div>
-            </div>
-            <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
-              <a href="/orientations-pedagogiques-eps-2007-2009.html#op-2009" class="btn-atlas-download">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                <span>Télécharger OP 2009 (PDF)</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Download Box 2: OP EPS 2007 Lycée -->
-          <div class="atlas-download-box">
-            <div class="atlas-dl-info">
-              <div class="atlas-dl-icon" aria-hidden="true">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
-              </div>
-              <div>
-                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.5rem;">
-                  <h3 style="margin:0;font-size:1.1rem;">Orientations Pédagogiques EPS — Cycle Qualifiant (OP 2007)</h3>
-                  <span class="atlas-chip atlas-chip-lycee">Lycée · TC · 1BAC · 2BAC</span>
-                </div>
-                <div class="atlas-dl-meta">
-                  <span>Format : PDF + Synthèse</span>
-                  <span>·</span>
-                  <span>Édition Novembre 2007</span>
-                  <span>·</span>
-                  <span>Modules semestriels &amp; épreuves Baccalauréat</span>
-                </div>
-              </div>
-            </div>
-            <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
-              <a href="/orientations-pedagogiques-eps-2007-2009.html#op-2007" class="btn-atlas-download">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                <span>Télécharger OP 2007 (PDF)</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Download Box 3: Pack Cycles & Fiches EPS -->
-          <div class="atlas-download-box">
-            <div class="atlas-dl-info">
-              <div class="atlas-dl-icon" aria-hidden="true">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
-              </div>
-              <div>
-                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.5rem;">
-                  <h3 style="margin:0;font-size:1.1rem;">Cycles complets (12 séances) + Fiches &amp; Grilles sur 20</h3>
-                  <span class="atlas-chip atlas-chip-amber">Word (.doc) &amp; PDF A4 Paysage</span>
-                </div>
-                <div class="atlas-dl-meta">
-                  <span>13 Sports couverts</span>
-                  <span>·</span>
-                  <span>1AC à 2BAC</span>
-                  <span>·</span>
-                  <span>Personnalisable avec le nom de ton établissement</span>
-                </div>
-              </div>
-            </div>
-            <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
-              <a href="/generateur.html" class="btn-atlas-download">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                <span>Générer &amp; Télécharger (Word/PDF)</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Court Line Divider -->
-    <div class="atlas-court-divider" aria-hidden="true">
-      <svg width="1200" height="20" viewBox="0 0 1200 20" fill="none" stroke="currentColor" stroke-width="1.5">
-        <line x1="0" y1="10" x2="570" y2="10" stroke-dasharray="8 6"/>
-        <circle cx="600" cy="10" r="7"/>
-        <line x1="630" y1="10" x2="1200" y2="10" stroke-dasharray="8 6"/>
-      </svg>
-    </div>
 
     <!-- =====================================================================
          BLOCK 3B: MODERN EBOOKS COLLECTION SHOWCASE
