@@ -430,20 +430,30 @@
       background: #0F766E;
     }
     @media (min-width: 600px) {
-      .peps-hb-card--duo-guide {
+      .peps-hb-card.peps-hb-card--duo-guide {
         display: grid;
-        grid-template-columns: 175px 1fr;
+        grid-template-columns: 245px 1fr;
+        align-items: stretch;
       }
-      .peps-hb-card--duo-guide .peps-hb-cover-stage {
+      .peps-hb-card.peps-hb-card--duo-guide .peps-hb-cover-stage {
         border-bottom: none;
         border-right: 1px solid var(--stone);
-        padding: 1.35rem 1rem;
+        padding: 0;
+        height: 100%;
       }
-      .peps-hb-card--duo-guide .peps-hb-body {
+      .peps-hb-card.peps-hb-card--duo-guide .peps-hb-cover-img {
+        width: 100%;
+        height: 100% !important;
+        object-fit: cover;
+        border-radius: 0;
+        border: 0;
+        box-shadow: none;
+      }
+      .peps-hb-card.peps-hb-card--duo-guide .peps-hb-body {
         padding: 1.25rem 1.35rem;
         justify-content: center;
       }
-      .peps-hb-card--duo-guide .peps-hb-title {
+      .peps-hb-card.peps-hb-card--duo-guide .peps-hb-title {
         font-size: 1.18rem;
       }
     }
@@ -456,7 +466,7 @@
       border-color: #0B3B45;
       margin-bottom: 1.15rem;
       display: grid;
-      grid-template-columns: 360px 1fr;
+      grid-template-columns: 390px 1fr;
       align-items: stretch;
       overflow: hidden;
     }
@@ -464,26 +474,31 @@
       background: #07262D;
       border-bottom: 0;
       border-right: 1px solid var(--stone);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0.9rem;
+      padding: 0;
+      height: 100%;
     }
     .peps-hb-card.peps-hb-card--pack-exam .peps-hb-banner-img {
       width: 100%;
-      height: auto !important;
-      max-height: 215px;
+      height: 100% !important;
       aspect-ratio: 16 / 9;
-      object-fit: contain;
-      border-radius: 10px;
+      object-fit: cover;
+      border-radius: 0;
+      display: block;
     }
     .peps-hb-card.peps-hb-card--pack-exam .peps-hb-body {
-      padding: 1.15rem 1.45rem;
-      gap: 0.45rem;
+      padding: 1.05rem 1.45rem;
+      gap: 0.42rem;
+      font-family: 'Cairo', 'Plus Jakarta Sans', system-ui, sans-serif;
     }
-    .peps-hb-card.peps-hb-card--pack-exam .peps-hb-kicker {
-      background: #E5A93B;
+    .peps-hb-pack-badge {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 0.2rem 0.65rem;
+      border-radius: 6px;
+      background: #FFB300;
       color: #08242A;
+      font-size: 0.76rem;
+      font-weight: 800;
     }
     .peps-hb-card.peps-hb-card--pack-exam .peps-hb-meta {
       color: #0B3B45;
@@ -493,6 +508,7 @@
     }
     .peps-hb-card.peps-hb-card--pack-exam .peps-hb-btn-primary {
       background: #0B3B45;
+      border: 1px solid rgba(56, 189, 248, 0.32);
     }
     .peps-hb-card.peps-hb-card--pack-exam .peps-hb-btn-primary:hover {
       background: #082D35;
@@ -504,6 +520,10 @@
       .peps-hb-card.peps-hb-card--pack-exam .peps-hb-banner-stage {
         border-right: 0;
         border-bottom: 1px solid var(--stone);
+        height: auto;
+      }
+      .peps-hb-card.peps-hb-card--pack-exam .peps-hb-banner-img {
+        height: auto !important;
       }
     }
     .peps-hb-grid {
@@ -539,20 +559,20 @@
     }
     @media (min-width: 1024px) {
       .peps-hb-grid > .peps-hb-card:not(.peps-hb-card--pinned) .peps-hb-cover-stage {
-        flex-direction: column;
-        gap: 0.75rem;
-        padding: 0.75rem 0.75rem 0.9rem;
+        padding: 0;
       }
       .peps-hb-grid > .peps-hb-card:not(.peps-hb-card--pinned) .peps-hb-kicker {
-        position: static;
-        align-self: flex-start;
-        font-size: 0.62rem;
+        position: absolute;
+        top: 0.65rem;
+        left: 0.65rem;
+        z-index: 2;
+        font-size: 0.64rem;
         letter-spacing: 0.02em;
-        padding: 0.22rem 0.48rem;
+        padding: 0.22rem 0.5rem;
       }
       .peps-hb-grid > .peps-hb-card:not(.peps-hb-card--pinned) .peps-hb-cover-img {
-        width: 112px;
-        height: 158px;
+        width: 100%;
+        height: auto !important;
       }
       .peps-hb-grid > .peps-hb-card:not(.peps-hb-card--pinned) .peps-hb-body {
         padding: 0.95rem 0.9rem 1.05rem;
@@ -626,45 +646,44 @@
     }
     .peps-hb-cover-stage {
       position: relative;
-      padding: 1.35rem 1.25rem 1rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(135deg, #EEF1FF 0%, #F8FAFC 100%);
+      padding: 0;
+      overflow: hidden;
+      background: #0D1528;
       border-bottom: 1px solid var(--stone);
     }
     .peps-hb-card--featured .peps-hb-cover-stage {
-      background: linear-gradient(135deg, #0E1633 0%, #143326 60%, #15803D 100%);
+      background: #0E1633;
     }
     .peps-hb-card--ath .peps-hb-cover-stage {
-      background: linear-gradient(135deg, #06281E 0%, #065F46 60%, #047857 100%);
+      background: #06281E;
     }
     .peps-hb-card--hb .peps-hb-cover-stage {
-      background: linear-gradient(135deg, #0C1A35 0%, #075985 60%, #0369A1 100%);
+      background: #0C1A35;
     }
     .peps-hb-card--bb .peps-hb-cover-stage {
-      background: linear-gradient(135deg, #1E130D 0%, #7C2D12 60%, #C2410C 100%);
+      background: #1E130D;
     }
     .peps-hb-card--vb .peps-hb-cover-stage {
-      background: linear-gradient(135deg, #0E1633 0%, #1E2D7A 65%, #3347D6 100%);
+      background: #0E1633;
     }
     .peps-hb-card--eps .peps-hb-cover-stage {
-      background: linear-gradient(135deg, #1E1B4B 0%, #3347D6 65%, #4F46E5 100%);
+      background: #1E1B4B;
     }
     .peps-hb-kicker {
       position: absolute;
-      top: 0.85rem;
-      left: 0.95rem;
+      top: 0.75rem;
+      left: 0.75rem;
+      z-index: 2;
       font-family: var(--font-display);
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 800;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
       padding: 0.25rem 0.6rem;
       border-radius: 6px;
       background: rgba(255, 255, 255, 0.94);
       color: #0E1633;
-      box-shadow: 0 2px 8px rgba(14, 22, 51, 0.16);
+      box-shadow: 0 2px 8px rgba(14, 22, 51, 0.22);
     }
     .peps-hb-card--featured .peps-hb-kicker,
     .peps-hb-card--ath .peps-hb-kicker,
@@ -678,6 +697,7 @@
       position: absolute;
       top: 0.85rem;
       right: 0.95rem;
+      z-index: 2;
       font-family: var(--font-display);
       font-size: 0.78rem;
       font-weight: 800;
@@ -688,16 +708,18 @@
       border: 1px solid rgba(255, 255, 255, 0.2);
     }
     .peps-hb-cover-img {
-      width: 142px;
-      height: 198px;
+      width: 100%;
+      height: auto !important;
+      aspect-ratio: 1487 / 2105;
       object-fit: cover;
-      border-radius: 8px;
-      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.36);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      transition: transform 0.22s ease;
+      border-radius: 0;
+      box-shadow: none;
+      border: 0;
+      display: block;
+      transition: transform 0.25s ease;
     }
     .peps-hb-card:hover .peps-hb-cover-img {
-      transform: scale(1.03) rotate(-1deg);
+      transform: scale(1.02);
     }
     .peps-hb-body {
       padding: 1.25rem 1.35rem 1.35rem;
@@ -1518,28 +1540,28 @@
         <!-- Pack Examen Professionnel 2026 : Toutes disciplines & cycles -->
         <article class="peps-hb-card peps-hb-card--pack-exam">
           <div class="peps-hb-banner-stage">
-            <span class="peps-hb-kicker">Nouveau Pack 2026 · 89 DH</span>
             <img
               src="/assets/pack-kafaa-2026/pack-hero-1600x900.png"
-              alt="Pack Examen Professionnel 2026 : Guide + 1000 QCM Corrigés (369 pages)"
+              alt="حزمة امتحان الكفاءة المهنية 2026: الدليل المنهجي و1000 سؤال مصحح (369 صفحة)"
               class="peps-hb-banner-img"
               width="1600"
               height="900"
               loading="lazy"
             />
           </div>
-          <div class="peps-hb-body" style="justify-content:center;">
-            <div class="peps-hb-meta">2 PDF Complémentaires · 369 Pages · Toutes disciplines &amp; cycles · Mis à jour déc. 2026</div>
-            <h3 class="peps-hb-title">Pack Examen Professionnel 2026 : Guide (22 leçons) + 1000 QCM Corrigés</h3>
-            <p class="peps-hb-desc">Préparez la <strong>Situation Professionnelle (100 %)</strong> et les <strong>Sciences de l'Éducation (20 %)</strong> pour toutes les matières (Primaire, Collège, Lycée) selon la Loi 59.21, le Décret 2.24.140 et les notes 014×24, 146×24 et 2773/26. <strong>حزمة الكفاءة المهنية 2026 بـ 89 درهم.</strong></p>
+          <div class="peps-hb-body" dir="rtl" lang="ar" style="justify-content:center;">
+            <span class="peps-hb-pack-badge">جديد · دورة 2026 · 89 درهما فقط</span>
+            <div class="peps-hb-meta">كتابان متكاملان PDF · 369 صفحة · جميع التخصصات والأسلاك · محيّن إلى دجنبر 2026</div>
+            <h3 class="peps-hb-title">حزمة امتحان الكفاءة المهنية 2026: الدليل (22 درسا) + 1000 سؤال مصحح</h3>
+            <p class="peps-hb-desc">تحضير شامل لاختبار <strong>الوضعية المهنية (100%)</strong> ومكون <strong>علوم التربية (20%)</strong> لجميع المواد (الابتدائي، الإعدادي والتأهيلي) وفق القانون 59.21 والمرسوم 2.24.140 والمذكرات 014×24 و146×24 و2773/26.</p>
             <div class="peps-hb-specs">
-              <span>• Guide : 135 p. · 22 leçons</span>
-              <span>• Banque : 234 p. · 1000 QCM</span>
-              <span>• 3 Examens blancs chronométrés</span>
-              <span>• Pack complet à 89 DH</span>
+              <span>• الدليل: 135 ص. · 22 درسا</span>
+              <span>• 1000 سؤال مصحح (234 ص.)</span>
+              <span>• 3 امتحانات تجريبية بالتصحيح</span>
+              <span>• الحزمة كاملة بـ 89 درهما</span>
             </div>
             <div class="peps-hb-actions">
-              <a href="/pack-examen-professionnel-2026.html" class="peps-hb-btn-primary">Découvrir le Pack 2026 · 89 DH →</a>
+              <a href="/pack-examen-professionnel-2026.html" class="peps-hb-btn-primary">اكتشف الحزمة كاملة · 89 درهم ←</a>
             </div>
           </div>
         </article>
