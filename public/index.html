@@ -384,24 +384,13 @@
       position: relative;
       background: linear-gradient(180deg, var(--paper) 0%, var(--sky) 100%);
     }
-    .peps-hb-top-duo {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.15rem;
-      margin-bottom: 1.15rem;
-      align-items: stretch;
-    }
-    .peps-hb-card--duo-guide,
-    .peps-hb-card--collection {
-      border-color: #4F46E5;
-      height: 100%;
-    }
     .peps-hb-card--collection {
       border-color: #0D9488;
+      margin-bottom: 1.15rem;
     }
     .peps-hb-banner-stage {
       position: relative;
-      background: #0D1528;
+      background: #0B1226;
       border-bottom: 1px solid var(--stone);
       overflow: hidden;
     }
@@ -409,12 +398,19 @@
       width: 100%;
       height: auto;
       aspect-ratio: 1920 / 720;
-      object-fit: cover;
+      object-fit: contain;
       display: block;
       transition: transform 0.25s ease;
     }
     .peps-hb-card--collection:hover .peps-hb-banner-img {
       transform: scale(1.02);
+    }
+    .peps-hb-card--collection .peps-hb-kicker,
+    .peps-hb-card--duo-guide .peps-hb-kicker,
+    .peps-hb-grid .peps-hb-kicker {
+      position: static;
+      align-self: flex-start;
+      box-shadow: none;
     }
     .peps-hb-card--collection .peps-hb-kicker {
       background: #0D9488;
@@ -429,53 +425,79 @@
     .peps-hb-card--collection .peps-hb-btn-primary:hover {
       background: #0F766E;
     }
-    @media (min-width: 600px) {
-      .peps-hb-card.peps-hb-card--duo-guide {
+    @media (min-width: 860px) {
+      .peps-hb-card.peps-hb-card--collection {
         display: grid;
-        grid-template-columns: 245px 1fr;
+        grid-template-columns: minmax(440px, 52%) 1fr;
         align-items: stretch;
       }
-      .peps-hb-card.peps-hb-card--duo-guide .peps-hb-cover-stage {
-        border-bottom: none;
+      .peps-hb-card.peps-hb-card--collection .peps-hb-banner-stage {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-bottom: 0;
         border-right: 1px solid var(--stone);
-        padding: 0;
         height: 100%;
       }
-      .peps-hb-card.peps-hb-card--duo-guide .peps-hb-cover-img {
-        width: 100%;
-        height: 100% !important;
-        object-fit: cover;
-        border-radius: 0;
-        border: 0;
-        box-shadow: none;
-      }
-      .peps-hb-card.peps-hb-card--duo-guide .peps-hb-body {
-        padding: 1.25rem 1.35rem;
+      .peps-hb-card.peps-hb-card--collection .peps-hb-body {
+        padding: 1.25rem 1.45rem;
         justify-content: center;
       }
-      .peps-hb-card.peps-hb-card--duo-guide .peps-hb-title {
-        font-size: 1.18rem;
+      .peps-hb-card.peps-hb-card--collection .peps-hb-title {
+        font-size: 1.22rem;
       }
+    }
+    .peps-hb-top-duo {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.15rem;
+      margin-bottom: 1.15rem;
+      align-items: stretch;
     }
     @media (max-width: 960px) {
       .peps-hb-top-duo {
         grid-template-columns: 1fr;
       }
     }
+    .peps-hb-card--duo-guide,
+    .peps-hb-card--pack-exam {
+      height: 100%;
+    }
+    .peps-hb-card--duo-guide {
+      border-color: #4F46E5;
+    }
+    .peps-hb-card.peps-hb-card--duo-guide .peps-hb-cover-stage {
+      aspect-ratio: 16 / 9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.9rem 1.1rem;
+      background: linear-gradient(135deg, #1E1B4B 0%, #3347D6 65%, #4F46E5 100%);
+      border-bottom: 1px solid var(--stone);
+    }
+    .peps-hb-card.peps-hb-card--duo-guide .peps-hb-cover-img {
+      width: auto !important;
+      height: 100% !important;
+      max-width: 100%;
+      aspect-ratio: 1487 / 2105;
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.36);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+    .peps-hb-card--duo-guide .peps-hb-kicker {
+      background: #4F46E5;
+      color: #FFFFFF;
+    }
     .peps-hb-card.peps-hb-card--pack-exam {
       border-color: #0B3B45;
-      margin-bottom: 1.15rem;
-      display: grid;
-      grid-template-columns: 390px 1fr;
-      align-items: stretch;
       overflow: hidden;
     }
     .peps-hb-card.peps-hb-card--pack-exam .peps-hb-banner-stage {
+      aspect-ratio: 16 / 9;
       background: #07262D;
-      border-bottom: 0;
-      border-right: 1px solid var(--stone);
+      border-bottom: 1px solid var(--stone);
       padding: 0;
-      height: 100%;
     }
     .peps-hb-card.peps-hb-card--pack-exam .peps-hb-banner-img {
       width: 100%;
@@ -486,18 +508,16 @@
       display: block;
     }
     .peps-hb-card.peps-hb-card--pack-exam .peps-hb-body {
-      padding: 1.05rem 1.45rem;
-      gap: 0.42rem;
       font-family: 'Cairo', 'Plus Jakarta Sans', system-ui, sans-serif;
     }
     .peps-hb-pack-badge {
       display: inline-block;
       align-self: flex-start;
-      padding: 0.2rem 0.65rem;
+      padding: 0.24rem 0.65rem;
       border-radius: 6px;
       background: #FFB300;
       color: #08242A;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 800;
     }
     .peps-hb-card.peps-hb-card--pack-exam .peps-hb-meta {
@@ -513,91 +533,49 @@
     .peps-hb-card.peps-hb-card--pack-exam .peps-hb-btn-primary:hover {
       background: #082D35;
     }
-    @media (max-width: 900px) {
-      .peps-hb-card.peps-hb-card--pack-exam {
-        grid-template-columns: 1fr;
-      }
-      .peps-hb-card.peps-hb-card--pack-exam .peps-hb-banner-stage {
-        border-right: 0;
-        border-bottom: 1px solid var(--stone);
-        height: auto;
-      }
-      .peps-hb-card.peps-hb-card--pack-exam .peps-hb-banner-img {
-        height: auto !important;
-      }
-    }
     .peps-hb-grid {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 0.95rem;
       align-items: stretch;
     }
-    .peps-hb-grid > .peps-hb-card--pinned {
-      grid-column: 1 / -1;
+    .peps-hb-grid > .peps-hb-card .peps-hb-cover-stage {
+      padding: 0;
     }
-    @media (min-width: 760px) {
-      .peps-hb-grid > .peps-hb-card--pinned {
-        display: grid;
-        grid-template-columns: 270px 1fr;
-      }
-      .peps-hb-grid > .peps-hb-card--pinned .peps-hb-cover-stage {
-        border-bottom: none;
-        border-right: 1px solid var(--stone);
-        padding: 1.75rem 1.35rem;
-      }
-      .peps-hb-grid > .peps-hb-card--pinned .peps-hb-body {
-        padding: 1.5rem 1.65rem;
-        justify-content: center;
-      }
-      .peps-hb-grid > .peps-hb-card--pinned .peps-hb-title {
-        font-size: 1.32rem;
-      }
-      .peps-hb-grid > .peps-hb-card--pinned .peps-hb-actions .peps-hb-btn-primary {
-        flex: 0 0 auto;
-        min-width: 220px;
-      }
+    .peps-hb-grid > .peps-hb-card .peps-hb-kicker {
+      font-size: 0.64rem;
+      letter-spacing: 0.02em;
+      padding: 0.22rem 0.52rem;
+    }
+    .peps-hb-grid > .peps-hb-card .peps-hb-cover-img {
+      width: 100%;
+      height: auto !important;
     }
     @media (min-width: 1024px) {
-      .peps-hb-grid > .peps-hb-card:not(.peps-hb-card--pinned) .peps-hb-cover-stage {
-        padding: 0;
-      }
-      .peps-hb-grid > .peps-hb-card:not(.peps-hb-card--pinned) .peps-hb-kicker {
-        position: absolute;
-        top: 0.65rem;
-        left: 0.65rem;
-        z-index: 2;
-        font-size: 0.64rem;
-        letter-spacing: 0.02em;
-        padding: 0.22rem 0.5rem;
-      }
-      .peps-hb-grid > .peps-hb-card:not(.peps-hb-card--pinned) .peps-hb-cover-img {
-        width: 100%;
-        height: auto !important;
-      }
-      .peps-hb-grid > .peps-hb-card:not(.peps-hb-card--pinned) .peps-hb-body {
+      .peps-hb-grid > .peps-hb-card .peps-hb-body {
         padding: 0.95rem 0.9rem 1.05rem;
         gap: 0.5rem;
       }
-      .peps-hb-grid > .peps-hb-card:not(.peps-hb-card--pinned) .peps-hb-meta {
+      .peps-hb-grid > .peps-hb-card .peps-hb-meta {
         font-size: 0.72rem;
         line-height: 1.3;
       }
-      .peps-hb-grid > .peps-hb-card:not(.peps-hb-card--pinned) .peps-hb-title {
+      .peps-hb-grid > .peps-hb-card .peps-hb-title {
         font-size: 0.96rem;
         line-height: 1.26;
         text-wrap: balance;
       }
-      .peps-hb-grid > .peps-hb-card:not(.peps-hb-card--pinned) .peps-hb-desc {
+      .peps-hb-grid > .peps-hb-card .peps-hb-desc {
         font-size: 0.8rem;
         line-height: 1.45;
       }
-      .peps-hb-grid > .peps-hb-card:not(.peps-hb-card--pinned) .peps-hb-specs {
+      .peps-hb-grid > .peps-hb-card .peps-hb-specs {
         grid-template-columns: 1fr;
         gap: 0.28rem;
         padding: 0.55rem 0.65rem;
         font-size: 0.74rem;
       }
-      .peps-hb-grid > .peps-hb-card:not(.peps-hb-card--pinned) .peps-hb-btn-primary {
+      .peps-hb-grid > .peps-hb-card .peps-hb-btn-primary {
         min-width: 0;
         width: 100%;
         padding: 0.58rem 0.7rem;
@@ -681,8 +659,9 @@
       text-transform: uppercase;
       padding: 0.25rem 0.6rem;
       border-radius: 6px;
-      background: rgba(255, 255, 255, 0.94);
-      color: #0E1633;
+      background: #E0E7FF;
+      color: #1E1B4B;
+      border: 1px solid #C7D2FE;
       box-shadow: 0 2px 8px rgba(14, 22, 51, 0.22);
     }
     .peps-hb-card--featured .peps-hb-kicker,
@@ -692,6 +671,7 @@
     .peps-hb-card--pinned .peps-hb-kicker {
       background: #FFB300;
       color: #0E1633;
+      border-color: transparent;
     }
     .peps-hb-price-tag {
       position: absolute;
@@ -1402,7 +1382,7 @@
     </div>
   </div>
   <div class="peps-ebook-strip-actions">
-    <a href="/ebook.html" class="peps-ebook-strip-btn peps-ebook-strip-btn--primary">Découvrir le guide →</a>
+    <a href="/ebook.html" class="peps-ebook-strip-btn peps-ebook-strip-btn--primary">Télécharger le PDF →</a>
   </div>
 </aside>
 <!-- PROFEPS_EBOOK_STRIP_END -->
@@ -1476,12 +1456,40 @@
           <a href="/ebooks.html" class="btn-atlas-primary">📚 Explorer le catalogue (13 PDF) →</a>
         </div>
 
-        <!-- Duo supérieur : Le Grand Guide EPS + Collection Tout pour enseigner l'EPS côte à côte -->
+        <!-- Top : Collection « Tout pour enseigner l'EPS » -->
+        <article class="peps-hb-card peps-hb-card--collection">
+          <div class="peps-hb-banner-stage">
+            <img
+              src="/assets/collection-eps/banner-collection-eps.jpg"
+              alt="Collection Tout pour enseigner l'EPS : 5 chapitres PDF, 608 pages, par Abdelkhalek ELBOUDANI"
+              class="peps-hb-banner-img"
+              width="1920"
+              height="720"
+              loading="lazy"
+            />
+          </div>
+          <div class="peps-hb-body">
+            <span class="peps-hb-kicker">Nouvelle Collection · 5 Chapitres PDF</span>
+            <div class="peps-hb-meta">608 Pages A4 · 295 Figures · 63 Annexes · Édition 2026-2027</div>
+            <h3 class="peps-hb-title">Collection « Tout pour enseigner l'EPS » (5 chapitres)</h3>
+            <p class="peps-hb-desc">Cinq livres PDF qui se complètent sans répétition : cadre officiel &amp; OP, didactique des APS, pédagogie, sciences de l'EPS, adolescent, évaluation et métier. Offre complète ou par chapitre.</p>
+            <div class="peps-hb-specs">
+              <span>• 5 chapitres (608 p. A4)</span>
+              <span>• 295 figures &amp; schémas</span>
+              <span>• 63 annexes &amp; outils</span>
+              <span>• Tous niveaux (1AC–2BAC)</span>
+            </div>
+            <div class="peps-hb-actions">
+              <a href="/collection-tout-pour-enseigner-eps.html" class="peps-hb-btn-primary">Télécharger le PDF →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Duo côte à côte : Le Grand Guide EPS + Pack Examen Professionnel 2026 -->
         <div class="peps-hb-top-duo">
-          <!-- Ebook 1 : Le Grand Guide EPS -->
+          <!-- Ebook : Le Grand Guide EPS -->
           <article class="peps-hb-card peps-hb-card--eps peps-hb-card--duo-guide">
             <div class="peps-hb-cover-stage">
-              <span class="peps-hb-kicker">Épinglé · Bilingue FR &amp; Arabe</span>
               <img
                 src="/assets/ebook-previews/cover-hd.webp"
                 alt="Couverture du Grand Guide EPS : +300 Situations d'Apprentissage (650 pages FR & Arabe)"
@@ -1492,6 +1500,7 @@
               />
             </div>
             <div class="peps-hb-body">
+              <span class="peps-hb-kicker">Épinglé · Bilingue FR &amp; Arabe</span>
               <div class="peps-hb-meta">650 Pages A4 · 15 APSA · Collège &amp; Lycée</div>
               <h3 class="peps-hb-title">Le Grand Guide EPS : +300 Situations d'Apprentissage</h3>
               <p class="peps-hb-desc">La référence bilingue Français / Arabe conforme aux OP 2007/2009 : 15 disciplines (dont PPG et Jeux Ludiques) avec +300 situations illustrées (FR &amp; Arabe), cycles 12 séances et grilles de notation.</p>
@@ -1502,76 +1511,46 @@
                 <span>• 15 Grilles 40 élèves</span>
               </div>
               <div class="peps-hb-actions">
-                <a href="/ebook.html" class="peps-hb-btn-primary">Découvrir le guide · 99 DH →</a>
+                <a href="/ebook.html" class="peps-hb-btn-primary">Télécharger le PDF →</a>
               </div>
             </div>
           </article>
 
-          <!-- Bannière Collection : Tout pour enseigner l'EPS -->
-          <article class="peps-hb-card peps-hb-card--collection">
+          <!-- Pack Examen Professionnel 2026 : Toutes disciplines & cycles -->
+          <article class="peps-hb-card peps-hb-card--pack-exam">
             <div class="peps-hb-banner-stage">
-              <span class="peps-hb-kicker">Nouvelle Collection · 5 Chapitres PDF</span>
               <img
-                src="/assets/collection-eps/banner-collection-eps.jpg"
-                alt="Collection Tout pour enseigner l'EPS : 5 chapitres PDF, 608 pages, par Abdelkhalek ELBOUDANI"
+                src="/assets/pack-kafaa-2026/pack-hero-1600x900.png"
+                alt="حزمة امتحان الكفاءة المهنية 2026: الدليل المنهجي و1000 سؤال مصحح (369 صفحة)"
                 class="peps-hb-banner-img"
-                width="1920"
-                height="720"
+                width="1600"
+                height="900"
                 loading="lazy"
               />
             </div>
-            <div class="peps-hb-body">
-              <div class="peps-hb-meta">608 Pages A4 · 295 Figures · 63 Annexes · Édition 2026-2027</div>
-              <h3 class="peps-hb-title">Collection « Tout pour enseigner l'EPS » (5 chapitres)</h3>
-              <p class="peps-hb-desc">Cinq livres PDF qui se complètent sans répétition : cadre officiel &amp; OP, didactique des APS, pédagogie, sciences de l'EPS, adolescent, évaluation et métier. Offre complète ou par chapitre.</p>
+            <div class="peps-hb-body" dir="rtl" lang="ar">
+              <span class="peps-hb-pack-badge">جديد · دورة 2026 · جميع التخصصات والأسلاك</span>
+              <div class="peps-hb-meta">كتابان متكاملان PDF · 369 صفحة · محيّن إلى دجنبر 2026</div>
+              <h3 class="peps-hb-title">حزمة امتحان الكفاءة المهنية 2026: الدليل (22 درسا) + 1000 سؤال مصحح</h3>
+              <p class="peps-hb-desc">تحضير شامل لاختبار <strong>الوضعية المهنية (100%)</strong> ومكون <strong>علوم التربية (20%)</strong> لجميع المواد (الابتدائي، الإعدادي والتأهيلي) وفق القانون 59.21 والمرسوم 2.24.140 والمذكرات 014×24 و146×24 و2773/26.</p>
               <div class="peps-hb-specs">
-                <span>• 5 chapitres (608 p. A4)</span>
-                <span>• 295 figures &amp; schémas</span>
-                <span>• 63 annexes &amp; outils</span>
-                <span>• 199 DH (ou dès 29 DH)</span>
+                <span>• الدليل: 135 ص. · 22 درسا</span>
+                <span>• 1000 سؤال مصحح (234 ص.)</span>
+                <span>• 3 امتحانات تجريبية بالتصحيح</span>
+                <span>• الابتدائي والإعدادي والتأهيلي</span>
               </div>
               <div class="peps-hb-actions">
-                <a href="/collection-tout-pour-enseigner-eps.html" class="peps-hb-btn-primary">Découvrir la collection · 199 DH →</a>
+                <a href="/pack-examen-professionnel-2026.html" class="peps-hb-btn-primary">تحميل الحزمة PDF ←</a>
               </div>
             </div>
           </article>
         </div>
-
-        <!-- Pack Examen Professionnel 2026 : Toutes disciplines & cycles -->
-        <article class="peps-hb-card peps-hb-card--pack-exam">
-          <div class="peps-hb-banner-stage">
-            <img
-              src="/assets/pack-kafaa-2026/pack-hero-1600x900.png"
-              alt="حزمة امتحان الكفاءة المهنية 2026: الدليل المنهجي و1000 سؤال مصحح (369 صفحة)"
-              class="peps-hb-banner-img"
-              width="1600"
-              height="900"
-              loading="lazy"
-            />
-          </div>
-          <div class="peps-hb-body" dir="rtl" lang="ar" style="justify-content:center;">
-            <span class="peps-hb-pack-badge">جديد · دورة 2026 · 89 درهما فقط</span>
-            <div class="peps-hb-meta">كتابان متكاملان PDF · 369 صفحة · جميع التخصصات والأسلاك · محيّن إلى دجنبر 2026</div>
-            <h3 class="peps-hb-title">حزمة امتحان الكفاءة المهنية 2026: الدليل (22 درسا) + 1000 سؤال مصحح</h3>
-            <p class="peps-hb-desc">تحضير شامل لاختبار <strong>الوضعية المهنية (100%)</strong> ومكون <strong>علوم التربية (20%)</strong> لجميع المواد (الابتدائي، الإعدادي والتأهيلي) وفق القانون 59.21 والمرسوم 2.24.140 والمذكرات 014×24 و146×24 و2773/26.</p>
-            <div class="peps-hb-specs">
-              <span>• الدليل: 135 ص. · 22 درسا</span>
-              <span>• 1000 سؤال مصحح (234 ص.)</span>
-              <span>• 3 امتحانات تجريبية بالتصحيح</span>
-              <span>• الحزمة كاملة بـ 89 درهما</span>
-            </div>
-            <div class="peps-hb-actions">
-              <a href="/pack-examen-professionnel-2026.html" class="peps-hb-btn-primary">اكتشف الحزمة كاملة · 89 درهم ←</a>
-            </div>
-          </div>
-        </article>
 
         <!-- En dessous : les 5 livres Performance -->
         <div class="peps-hb-grid">
           <!-- Ebook 2: Athlétisme Performance -->
           <article class="peps-hb-card peps-hb-card--ath">
             <div class="peps-hb-cover-stage">
-              <span class="peps-hb-kicker">Nouveau · Courses, Sauts &amp; Lancers</span>
               <img
                 src="/assets/ebook-athletisme-previews/cover-athletisme-performance.webp"
                 alt="Couverture de l'ebook Athlétisme Performance : 96 Situations & Guide Coach (238 pages)"
@@ -1582,6 +1561,7 @@
               />
             </div>
             <div class="peps-hb-body">
+              <span class="peps-hb-kicker">Nouveau · Courses, Sauts &amp; Lancers</span>
               <div class="peps-hb-meta">238 Pages A4 · 18 Parties · EPS &amp; Club</div>
               <h3 class="peps-hb-title">Athlétisme Performance : 96 Situations, ATD &amp; PPS</h3>
               <p class="peps-hb-desc">Courses (vitesse, relais, haies, demi-fond VMA), sauts (longueur, triple, hauteur Fosbury) et lancer du poids : 96 situations, 12 ATD, 13 cycles, 37 remédiations et 10 outils jury.</p>
@@ -1592,15 +1572,14 @@
                 <span>• 16 PPS &amp; 10 Outils jury</span>
               </div>
               <div class="peps-hb-actions">
-                <a href="/ebook-athletisme-performance.html" class="peps-hb-btn-primary">Découvrir l'ebook →</a>
+                <a href="/ebook-athletisme-performance.html" class="peps-hb-btn-primary">Télécharger le PDF →</a>
               </div>
             </div>
           </article>
 
-          <!-- Ebook 2: Handball Performance -->
+          <!-- Ebook 3: Handball Performance -->
           <article class="peps-hb-card peps-hb-card--hb">
             <div class="peps-hb-cover-stage">
-              <span class="peps-hb-kicker">Nouveau · IHF 2025</span>
               <img
                 src="/assets/ebook-handball-previews/cover-handball-performance.webp"
                 alt="Couverture de l'ebook Handball Performance : 104 Fiches & Guide Coach (218 pages)"
@@ -1611,6 +1590,7 @@
               />
             </div>
             <div class="peps-hb-body">
+              <span class="peps-hb-kicker">Nouveau · IHF 2025</span>
               <div class="peps-hb-meta">218 Pages A4 · 13 Chapitres · Édition Coach</div>
               <h3 class="peps-hb-title">Handball Performance : 104 Fiches, Gardien &amp; PPS</h3>
               <p class="peps-hb-desc">Manuel spécialisé ASS et clubs : 104 situations (dont 12 fiches gardien), défenses 0-6/1-5/3-2-1, règles IHF 2025, PPS 12 semaines et 34 remédiations.</p>
@@ -1621,15 +1601,14 @@
                 <span>• 12 Séances (85 min)</span>
               </div>
               <div class="peps-hb-actions">
-                <a href="/ebook-handball-performance.html" class="peps-hb-btn-primary">Découvrir l'ebook →</a>
+                <a href="/ebook-handball-performance.html" class="peps-hb-btn-primary">Télécharger le PDF →</a>
               </div>
             </div>
           </article>
 
-          <!-- Ebook 3: Basket-ball Performance -->
+          <!-- Ebook 4: Basket-ball Performance -->
           <article class="peps-hb-card peps-hb-card--bb">
             <div class="peps-hb-cover-stage">
-              <span class="peps-hb-kicker">Nouveau · FIBA 2026</span>
               <img
                 src="/assets/ebook-basketball-previews/cover-basketball-performance.webp"
                 alt="Couverture de l'ebook Basket-ball Performance : 113 Fiches & Guide Coach (225 pages)"
@@ -1640,6 +1619,7 @@
               />
             </div>
             <div class="peps-hb-body">
+              <span class="peps-hb-kicker">Nouveau · FIBA 2026</span>
               <div class="peps-hb-meta">225 Pages A4 · 13 Chapitres · Édition Coach</div>
               <h3 class="peps-hb-title">Basket-ball Performance : 113 Fiches, Pick &amp; Roll &amp; PPS</h3>
               <p class="peps-hb-desc">Guide complet du coach et professeur EPS : tir, Pick &amp; Roll, systèmes Horns, zones/presses, règles FIBA 2026, PPS 12 semaines et 29 remédiations.</p>
@@ -1650,15 +1630,14 @@
                 <span>• 12 Séances (85 min)</span>
               </div>
               <div class="peps-hb-actions">
-                <a href="/ebook-basketball-performance.html" class="peps-hb-btn-primary">Découvrir l'ebook →</a>
+                <a href="/ebook-basketball-performance.html" class="peps-hb-btn-primary">Télécharger le PDF →</a>
               </div>
             </div>
           </article>
 
-          <!-- Ebook 4: Football Performance -->
+          <!-- Ebook 5: Football Performance -->
           <article class="peps-hb-card peps-hb-card--featured">
             <div class="peps-hb-cover-stage">
-              <span class="peps-hb-kicker">Best-seller · Coach &amp; ASS</span>
               <img
                 src="/assets/ebook-football-previews/cover-football-performance.webp"
                 alt="Couverture de l'ebook Football Performance : 100 Fiches & PPS Coach (222 pages)"
@@ -1669,6 +1648,7 @@
               />
             </div>
             <div class="peps-hb-body">
+              <span class="peps-hb-kicker">Best-seller · Coach &amp; ASS</span>
               <div class="peps-hb-meta">222 Pages A4 · 25 Parties · Édition Coach</div>
               <h3 class="peps-hb-title">Football Performance : 100 Fiches d'Entraînement &amp; PPS</h3>
               <p class="peps-hb-desc">Manuel complet pour professeurs d'EPS en ASS, entraîneurs de clubs et formateurs : situations illustrées, systèmes de jeu, préparation physique spécifique 12 semaines et 36 fiches de remédiation.</p>
@@ -1679,7 +1659,7 @@
                 <span>• 12 Séances (85 min)</span>
               </div>
               <div class="peps-hb-actions">
-                <a href="/ebook-football-performance.html" class="peps-hb-btn-primary">Découvrir l'ebook →</a>
+                <a href="/ebook-football-performance.html" class="peps-hb-btn-primary">Télécharger le PDF →</a>
               </div>
             </div>
           </article>
@@ -1687,7 +1667,6 @@
           <!-- Ebook 6: Volley-ball Performance -->
           <article class="peps-hb-card peps-hb-card--vb">
             <div class="peps-hb-cover-stage">
-              <span class="peps-hb-kicker">Guide Coach FIVB</span>
               <img
                 src="/assets/ebook-volleyball-previews/cover.jpg"
                 alt="Couverture de l'ebook Volley-ball Performance : 100 Situations & Systèmes (202 pages)"
@@ -1698,6 +1677,7 @@
               />
             </div>
             <div class="peps-hb-body">
+              <span class="peps-hb-kicker">Guide Coach FIVB</span>
               <div class="peps-hb-meta">202 Pages A4 · 15 Chapitres · ASS &amp; Clubs</div>
               <h3 class="peps-hb-title">Volley-ball Performance : 100 Situations, Systèmes &amp; PPS</h3>
               <p class="peps-hb-desc">De l'initiation scolaire aux systèmes FIVB 4-2, 6-2 et 5-1 : 100 situations illustrées avec schémas, 30 fiches PPS, 30 remédiations coach, 12 séances et feuille de rotations.</p>
@@ -1708,7 +1688,7 @@
                 <span>• 30 Remédiations coach</span>
               </div>
               <div class="peps-hb-actions">
-                <a href="/ebook-volleyball-performance.html" class="peps-hb-btn-primary">Découvrir l'ebook →</a>
+                <a href="/ebook-volleyball-performance.html" class="peps-hb-btn-primary">Télécharger le PDF →</a>
               </div>
             </div>
           </article>
