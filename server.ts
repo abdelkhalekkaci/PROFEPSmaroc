@@ -75,7 +75,9 @@ const LEGACY_REDIRECTS = new Map<string, string>([
   ['/ar-calculateur-zones-cardiaques-karvonen', '/calculateur-frequence-cardiaque-karvonen.html'],
   ['/ar-calculateur-zones-cardiaques-karvonen.html', '/calculateur-frequence-cardiaque-karvonen.html'],
   ['/en-heart-rate-zones-karvonen-calculator', '/calculateur-frequence-cardiaque-karvonen.html'],
-  ['/en-heart-rate-zones-karvonen-calculator.html', '/calculateur-frequence-cardiaque-karvonen.html']
+  ['/en-heart-rate-zones-karvonen-calculator.html', '/calculateur-frequence-cardiaque-karvonen.html'],
+  ['/documents-prof-eps-maroc', '/cahier-journalier-eps-maroc-pdf.html'],
+  ['/documents-prof-eps-maroc.html', '/cahier-journalier-eps-maroc-pdf.html']
 ]);
 
 const TOOL_QUERY_PARAMS = new Set(['aps', 'tab', 'niveau', 'level', 'vma', 'type', 'sexe', 'mode']);
