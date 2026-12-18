@@ -518,7 +518,7 @@ BASKETBALL_HTML = f"""<!DOCTYPE html>
   <link rel="stylesheet" href="/css/profeps-unifier.min.css?v=20261101">
   <link rel="stylesheet" href="/assets/site.css?v=20261117">
   <script defer src="profeps-cmp.js"></script>
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8253776880916865" crossorigin="anonymous"></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8253776880916865" data-overlays="collapsed-bottom" crossorigin="anonymous"></script>
 
   <script type="application/ld+json">
   {{
@@ -1155,7 +1155,7 @@ VOLLEYBALL_HTML = f"""<!DOCTYPE html>
   <link rel="stylesheet" href="/css/profeps-unifier.min.css?v=20261101">
   <link rel="stylesheet" href="/assets/site.css?v=20261117">
   <script defer src="profeps-cmp.js"></script>
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8253776880916865" crossorigin="anonymous"></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8253776880916865" data-overlays="collapsed-bottom" crossorigin="anonymous"></script>
 
   <script type="application/ld+json">
   {{

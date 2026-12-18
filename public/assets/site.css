@@ -1215,20 +1215,34 @@ html[data-theme="dark"] .atlas-chip-amber {
   z-index: 990;
   background: var(--surface);
   border-top: 1px solid var(--stone);
-  padding: 0.6rem 1rem;
+  padding: 0.5rem 0.9rem;
   box-shadow: 0 -6px 20px rgba(14, 22, 51, 0.12);
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: 0.65rem;
+  transform: translateY(115%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.22s ease, opacity 0.22s ease;
 }
 
 @media (max-width: 768px) {
   .atlas-mobile-dl-bar.has-dl {
     display: flex;
   }
+  .atlas-mobile-dl-bar.has-dl.is-scrolled {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+  html.peps-has-bottom-anchor .atlas-mobile-dl-bar.has-dl {
+    transform: translateY(115%) !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
   body.tpl-document,
   body.tpl-sport {
-    padding-bottom: 70px;
+    padding-bottom: 64px;
   }
 }
 
@@ -5375,6 +5389,57 @@ html[data-theme="dark"] .peps-ebook-strip--light .peps-ebook-strip-sub {
   .peps-ebook-strip-btn {
     flex: 1 1 auto;
     text-align: center;
+  }
+}
+
+/* ==========================================================================
+   8. Mobile AdSense Auto Ads UX & Policy-Safe Layout Guardrails
+   ========================================================================== */
+.google-auto-placed {
+  width: 100%;
+  max-width: min(100%, 728px);
+  margin: 1.5rem auto !important;
+  text-align: center !important;
+  overflow-x: hidden;
+  overflow-x: clip;
+  box-sizing: border-box;
+  clear: both;
+}
+
+.google-auto-placed:not(:has(ins[data-anchor-status]))::before {
+  content: "Publicité";
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--slate, #475569);
+  margin-bottom: 0.35rem;
+  opacity: 0.85;
+}
+
+html[data-theme="dark"] .google-auto-placed:not(:has(ins[data-anchor-status]))::before {
+  color: #9AA6C4;
+}
+
+@media (max-width: 768px) {
+  .google-auto-placed {
+    margin: 1rem auto !important;
+    padding-left: 0.25rem;
+    padding-right: 0.25rem;
+  }
+  .peps-navbar,
+  .atlas-header {
+    z-index: 1000;
+  }
+  /* Keep above-the-fold hero spacing crisp without artificial top gaps */
+  .page-hero,
+  .op-hero,
+  .vma-hero,
+  .hero-carousel,
+  .article-hero {
+    position: relative;
   }
 }
 

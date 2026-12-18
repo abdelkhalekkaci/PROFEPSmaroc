@@ -115,7 +115,7 @@
   }
 
   // ---------------------------------------------------------------------------
-  // 2. STICKY MOBILE DOWNLOAD BAR (Document & Sport pages)
+  // 2. STICKY MOBILE DOWNLOAD BAR & ADSENSE BOTTOM-ANCHOR GUARD
   // ---------------------------------------------------------------------------
   function mountMobileDownloadBar() {
     var dlLink = document.querySelector('a[download], a.btn-atlas-download, a.btn-pdf-download, a[href$=".pdf"]');
@@ -127,19 +127,62 @@
     var bar = document.createElement('div');
     bar.className = 'atlas-mobile-dl-bar has-dl';
     bar.innerHTML =
-      '<div style="font-size:0.82rem;font-weight:700;color:var(--ink);line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' +
+      '<div style="font-size:0.8rem;font-weight:700;color:var(--ink);line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' +
         'Document prêt à télécharger (PDF)' +
       '</div>' +
-      '<a href="' + escapeHtml(href) + '" download class="btn-atlas-download" style="min-height:38px;padding:0.45rem 0.95rem;font-size:0.84rem;flex-shrink:0;">' +
+      '<a href="' + escapeHtml(href) + '" download class="btn-atlas-download" style="min-height:36px;padding:0.4rem 0.9rem;font-size:0.82rem;flex-shrink:0;">' +
         'Télécharger PDF' +
       '</a>';
     document.body.appendChild(bar);
+
+    function syncScrollVisibility() {
+      if (window.scrollY > 220) {
+        bar.classList.add('is-scrolled');
+      } else {
+        bar.classList.remove('is-scrolled');
+      }
+    }
+    syncScrollVisibility();
+    window.addEventListener('scroll', syncScrollVisibility, { passive: true });
+  }
+
+  function watchAdSenseBottomAnchor() {
+    var root = document.documentElement;
+    function syncAnchorState() {
+      var anchors = document.querySelectorAll('ins.adsbygoogle[data-anchor-status]');
+      var hasActiveBottomAnchor = false;
+      for (var i = 0; i < anchors.length; i++) {
+        var el = anchors[i];
+        var status = el.getAttribute('data-anchor-status');
+        if (status === 'displayed') {
+          var rect = el.getBoundingClientRect();
+          if (rect.height > 0 && rect.top > window.innerHeight * 0.45) {
+            hasActiveBottomAnchor = true;
+            break;
+          }
+        }
+      }
+      root.classList.toggle('peps-has-bottom-anchor', hasActiveBottomAnchor);
+    }
+
+    syncAnchorState();
+    if (typeof MutationObserver === 'function' && document.body) {
+      var observer = new MutationObserver(syncAnchorState);
+      observer.observe(document.body, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ['data-anchor-status', 'style']
+      });
+    }
+    window.addEventListener('resize', syncAnchorState, { passive: true });
   }
 
   function initModernAtlas() {
     bindSearchBox('atlasSearchInput', 'atlasSearchDropdown');
     bindSearchBox('heroSearchInput', 'heroSearchDropdown');
     mountMobileDownloadBar();
+    watchAdSenseBottomAnchor();
   }
 
   if (document.readyState === 'loading') {

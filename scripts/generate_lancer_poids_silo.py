@@ -101,7 +101,7 @@ def create_lancer_poids_silo_page():
       gtag('js', new Date());
       gtag('config', 'G-TH0Z1SGNXH');
     </script>
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8253776880916865" crossorigin="anonymous"></script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8253776880916865" data-overlays="collapsed-bottom" crossorigin="anonymous"></script>
     <script src="profeps-cmp.js" defer></script>
     <link rel="stylesheet" href="/css/profeps-unifier.min.css?v=20261101">
 
