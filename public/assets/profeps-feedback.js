@@ -561,81 +561,6 @@
     }
 
     var total = homeTestimonialsItems.length;
-
-    if (isHome) {
-      var cardsHome = '';
-      var dotsHome = '';
-      for (var h = 0; h < total; h++) {
-        var rItem = homeTestimonialsItems[h];
-        var mParts = [];
-        if (rItem.profession) mParts.push(escapeHtml(rItem.profession));
-        if (rItem.city) mParts.push(escapeHtml(rItem.city));
-        var dStr = formatDateHuman(rItem.createdAtIso, false);
-        if (dStr) mParts.push(dStr);
-
-        cardsHome +=
-          '<article class="peps-fb-card peps-carousel-item" data-fb-id="' + escapeHtml(rItem.id) + '">' +
-            '<div class="peps-fb-card-top">' +
-              '<div>' +
-                '<strong class="peps-fb-author">' + escapeHtml(rItem.name) + '</strong>' +
-                (mParts.length > 0
-                  ? '<div class="peps-fb-meta">' + mParts.join(' <span aria-hidden="true">·</span> ') + '</div>'
-                  : '') +
-              '</div>' +
-              renderStarsSvg(Number(rItem.rating) || 5) +
-            '</div>' +
-            '<p class="peps-fb-body">' + escapeHtml(rItem.comment) + '</p>' +
-            '<div class="peps-fb-card-foot">' +
-              '<button type="button" class="peps-report-btn" data-report-type="testimonial" data-report-id="' + escapeHtml(rItem.id) + '">Signaler</button>' +
-            '</div>' +
-          '</article>';
-
-        dotsHome +=
-          '<button type="button" class="peps-dot' + (h === 0 ? ' is-active' : '') + '" data-dot-idx="' + h + '" aria-label="Aller à l\'avis ' + (h + 1) + ' sur ' + total + '"></button>';
-      }
-
-      listEl.style.display = 'block';
-      listEl.className = 'peps-home-reviews-wrap';
-      listEl.innerHTML =
-        '<div class="peps-carousel peps-carousel--3" data-peps-carousel aria-label="Avis des enseignants">' +
-          cardsHome +
-        '</div>' +
-        (total > 1 ? '<div class="peps-carousel-dots" data-peps-carousel-dots aria-hidden="false">' + dotsHome + '</div>' : '');
-
-      var track = listEl.querySelector('[data-peps-carousel]');
-      var dotNodes = listEl.querySelectorAll('.peps-dot');
-      if (track && dotNodes.length) {
-        var syncDots = function () {
-          var cards = track.querySelectorAll('.peps-carousel-item');
-          if (!cards.length) return;
-          var bestIdx = 0;
-          var bestDist = Infinity;
-          var trackLeft = track.scrollLeft;
-          for (var i = 0; i < cards.length; i++) {
-            var dist = Math.abs(cards[i].offsetLeft - track.offsetLeft - trackLeft);
-            if (dist < bestDist) { bestDist = dist; bestIdx = i; }
-          }
-          for (var j = 0; j < dotNodes.length; j++) {
-            dotNodes[j].classList.toggle('is-active', j === bestIdx);
-          }
-        };
-        track.addEventListener('scroll', syncDots, { passive: true });
-        for (var dn = 0; dn < dotNodes.length; dn++) {
-          (function (btn) {
-            btn.addEventListener('click', function () {
-              var idx = Number(btn.getAttribute('data-dot-idx'));
-              var cards = track.querySelectorAll('.peps-carousel-item');
-              if (cards[idx]) {
-                track.scrollTo({ left: cards[idx].offsetLeft - track.offsetLeft, behavior: 'smooth' });
-              }
-            });
-          })(dotNodes[dn]);
-        }
-      }
-      wireReportAndDeleteButtons(listEl, function () { loadHomepageTestimonials(true); });
-      return;
-    }
-
     if (homeCarouselIndex < 0 || homeCarouselIndex >= total) {
       homeCarouselIndex = ((homeCarouselIndex % total) + total) % total;
     }
@@ -688,7 +613,7 @@
     }
 
     listEl.style.display = 'block';
-    listEl.className = 'peps-fb-carousel-wrap';
+    listEl.className = 'peps-fb-carousel-wrap' + (isHome ? ' peps-home-reviews-wrap' : '');
     listEl.setAttribute('aria-roledescription', 'carousel');
     listEl.setAttribute('aria-label', 'Carrousel des témoignages vérifiés');
     listEl.innerHTML =
@@ -702,13 +627,13 @@
     if (prevBtn) {
       prevBtn.addEventListener('click', function () {
         homeCarouselIndex = (homeCarouselIndex - 1 + total) % total;
-        renderHomepageTestimonialsCarousel(false);
+        renderHomepageTestimonialsCarousel(isHome);
       });
     }
     if (nextBtn) {
       nextBtn.addEventListener('click', function () {
         homeCarouselIndex = (homeCarouselIndex + 1) % total;
-        renderHomepageTestimonialsCarousel(false);
+        renderHomepageTestimonialsCarousel(isHome);
       });
     }
     var dotBtns = listEl.querySelectorAll('.peps-fb-dot');
@@ -718,13 +643,13 @@
           var idx = Number(btn.getAttribute('data-carousel-idx'));
           if (!isNaN(idx)) {
             homeCarouselIndex = idx;
-            renderHomepageTestimonialsCarousel(false);
+            renderHomepageTestimonialsCarousel(isHome);
           }
         });
       })(dotBtns[b]);
     }
 
-    wireReportAndDeleteButtons(listEl, function () { loadHomepageTestimonials(false); });
+    wireReportAndDeleteButtons(listEl, function () { loadHomepageTestimonials(isHome); });
   }
 
   function loadHomepageTestimonials(isHome) {
@@ -735,7 +660,7 @@
     var cancelBtn = document.getElementById('pepsHomeCancelBtn');
     if (!listEl) return;
 
-    if (!isHome && !homeResizeBound && typeof window !== 'undefined') {
+    if (!homeResizeBound && typeof window !== 'undefined') {
       homeResizeBound = true;
       var lastCols = getHomeVisibleCount();
       window.addEventListener('resize', function () {
@@ -743,7 +668,7 @@
         if (nextCols !== lastCols) {
           lastCols = nextCols;
           if (homeTestimonialsItems.length > 0) {
-            renderHomepageTestimonialsCarousel(false);
+            renderHomepageTestimonialsCarousel(isHome);
           }
         }
       });

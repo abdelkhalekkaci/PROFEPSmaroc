@@ -139,11 +139,25 @@
 
     /* ---------- SECTION 1: HERO ---------- */
     .peps-hero {
-      padding: 2.6rem 0 2.8rem;
-      background: var(--paper);
-      border-bottom: 1px solid var(--stone);
+      padding: 2.9rem 0 3.1rem;
+      background: var(--grad);
+      color: #FFFFFF;
+      border-bottom: 4px solid var(--accent);
+      position: relative;
+      overflow: hidden;
+    }
+    .peps-hero-watermark {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.08;
+      color: #FFFFFF;
     }
     .peps-hero-grid {
+      position: relative;
+      z-index: 2;
       display: grid;
       grid-template-columns: minmax(0, 1fr) 320px;
       gap: 2.2rem;
@@ -156,14 +170,14 @@
       font-weight: 800;
       line-height: 1.09;
       letter-spacing: -0.025em;
-      color: var(--ink);
+      color: #FFFFFF;
       max-width: 17ch;
     }
     .peps-hero-sub {
       margin: 0 0 1.35rem;
       font-size: 1.04rem;
       line-height: 1.52;
-      color: var(--slate);
+      color: rgba(255, 255, 255, 0.9);
       max-width: 58ch;
     }
 
@@ -376,22 +390,26 @@
       box-shadow: var(--shadow-md);
     }
     .peps-hero-card--primary {
-      background: var(--grad);
+      background: #0E1633;
       color: #FFFFFF;
-      border: 1px solid transparent;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 12px 26px -8px rgba(14, 22, 51, 0.42);
     }
-    .peps-hero-card--primary .peps-hc-kicker { color: #FFE082; }
+    .peps-hero-card--primary:hover {
+      border-color: var(--accent);
+    }
+    .peps-hero-card--primary .peps-hc-kicker { color: #FFB300; }
     .peps-hero-card--primary .peps-hc-title { color: #FFFFFF; }
-    .peps-hero-card--primary .peps-hc-desc { color: rgba(255, 255, 255, 0.88); }
-    .peps-hero-card--primary .peps-hc-cta { color: #FFFFFF; }
+    .peps-hero-card--primary .peps-hc-desc { color: rgba(255, 255, 255, 0.86); }
+    .peps-hero-card--primary .peps-hc-cta { color: #FFB300; }
     .peps-hero-card--surface {
       background: var(--surface);
       color: var(--ink);
-      border: 1.5px solid var(--stone);
-      box-shadow: var(--shadow-sm);
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 12px 26px -8px rgba(14, 22, 51, 0.25);
     }
     .peps-hero-card--surface:hover {
-      border-color: var(--primary);
+      border-color: var(--accent);
     }
     .peps-hc-kicker {
       font-size: 0.69rem;
@@ -432,16 +450,16 @@
       padding: 1.25rem 1.2rem;
       border-radius: 18px;
       background: var(--surface);
-      border: 1px solid var(--stone);
-      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 20px 44px -10px rgba(14, 22, 51, 0.36);
       text-decoration: none;
       color: var(--ink);
       transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
     }
     .peps-hero-guide:hover {
       transform: translateY(-2px);
-      border-color: var(--primary);
-      box-shadow: var(--shadow-lg);
+      border-color: var(--accent);
+      box-shadow: 0 24px 48px -10px rgba(14, 22, 51, 0.45);
     }
     .peps-hero-guide-img {
       width: 170px;
@@ -594,21 +612,29 @@
     }
     .peps-eb-media {
       background: var(--sky);
-      aspect-ratio: 16 / 10;
+      width: 100%;
+      height: 280px;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 0.9rem;
+      padding: 18px 16px;
       border-bottom: 1px solid var(--stone);
     }
-    .peps-eb-media img {
-      max-height: 100%;
-      max-width: 100%;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      border-radius: 6px;
-      box-shadow: 0 8px 18px rgba(14, 22, 51, 0.16);
+    .peps-eb-cover {
+      width: 184px;
+      height: 244px;
+      border-radius: 8px;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 10px 24px rgba(14, 22, 51, 0.22);
+      background: #0E1633;
+    }
+    .peps-eb-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
     }
     .peps-eb-body {
       display: flex;
@@ -856,16 +882,49 @@
       box-shadow: var(--shadow-md);
     }
     .peps-art-thumb {
-      aspect-ratio: 16 / 10;
+      position: relative;
+      height: 150px;
       width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       overflow: hidden;
       border-bottom: 1px solid var(--stone);
-      background: var(--sky);
     }
-    .peps-art-thumb svg {
-      width: 100%;
-      height: 100%;
-      display: block;
+    .peps-art-thumb--carriere   { background: linear-gradient(135deg, #78350f 0%, #b45309 100%); }
+    .peps-art-thumb--documents  { background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%); }
+    .peps-art-thumb--pratique   { background: linear-gradient(135deg, #085E77 0%, #065E77 100%); }
+    .peps-art-badge {
+      position: absolute;
+      top: 0.65rem;
+      right: 0.65rem;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #FFFFFF;
+      padding: 0.22rem 0.62rem;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .peps-art-icon-box {
+      width: 60px;
+      height: 60px;
+      background: #FFFFFF;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+      flex-shrink: 0;
+    }
+    .peps-art-icon-box svg {
+      width: 34px;
+      height: 34px;
+      transition: transform 0.22s ease;
+    }
+    .peps-art-card:hover .peps-art-icon-box svg {
+      transform: scale(1.1);
     }
     .peps-art-body {
       display: flex;
@@ -881,6 +940,12 @@
       text-transform: uppercase;
       color: var(--primary);
     }
+    .peps-art-kicker--carriere  { color: #b45309; }
+    .peps-art-kicker--documents { color: #1d4ed8; }
+    .peps-art-kicker--pratique  { color: #065E77; }
+    html[data-theme="dark"] .peps-art-kicker--carriere  { color: #FBBF24; }
+    html[data-theme="dark"] .peps-art-kicker--documents { color: #93C5FD; }
+    html[data-theme="dark"] .peps-art-kicker--pratique  { color: #38BDF8; }
     .peps-art-title {
       margin: 0;
       font-family: var(--font-display) !important;
@@ -1556,6 +1621,13 @@
   <main class="atlas-main">
     <!-- SECTION 1: HERO -->
     <section class="peps-hero" aria-label="Présentation ProfEPS.ma">
+      <svg class="peps-hero-watermark" viewBox="0 0 1200 500" fill="none" stroke="currentColor" stroke-width="2" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect x="60" y="40" width="1080" height="420" rx="24"/>
+        <line x1="600" y1="40" x2="600" y2="460"/>
+        <circle cx="600" cy="250" r="85"/>
+        <path d="M60 130 A140 140 0 0 1 60 370"/>
+        <path d="M1140 130 A140 140 0 0 0 1140 370"/>
+      </svg>
       <div class="peps-wrap">
         <div class="peps-hero-grid">
           <div>
@@ -1683,7 +1755,9 @@
         <div class="peps-carousel peps-carousel--3" data-peps-carousel="ebooks">
           <article class="peps-eb-card peps-carousel-item">
             <div class="peps-eb-media">
-              <img src="/assets/collection-eps/pack-5-chapitres.png" alt="Collection Tout pour enseigner l'EPS — 5 chapitres" width="320" height="200" loading="lazy" />
+              <div class="peps-eb-cover">
+                <img src="/assets/collection-eps/chapitre-1-cadre.jpg" alt="Collection Tout pour enseigner l'EPS — 5 chapitres" width="184" height="244" loading="lazy" />
+              </div>
             </div>
             <div class="peps-eb-body">
               <span class="peps-eb-kicker">Collection · 5 chapitres · 608 pages</span>
@@ -1696,7 +1770,9 @@
 
           <article class="peps-eb-card peps-carousel-item">
             <div class="peps-eb-media">
-              <img src="/assets/pack-kafaa-2026/pack-portrait-1080x1350.png" alt="Pack Examen Pro : guide 24 leçons et 1360 QCM corrigés" width="320" height="200" loading="lazy" />
+              <div class="peps-eb-cover">
+                <img src="/assets/ebooks-catalog/pack-examen-pro-covers.png" alt="Pack Examen Pro : guide 24 leçons et 1360 QCM corrigés" width="184" height="244" loading="lazy" />
+              </div>
             </div>
             <div class="peps-eb-body">
               <span class="peps-eb-kicker">Pack · 2 PDF · −15 %</span>
@@ -1709,7 +1785,9 @@
 
           <article class="peps-eb-card peps-carousel-item">
             <div class="peps-eb-media">
-              <img src="/assets/ebook-volleyball-previews/cover.jpg" alt="Guide Volley-ball Performance — 202 pages" width="320" height="200" loading="lazy" />
+              <div class="peps-eb-cover">
+                <img src="/assets/ebook-volleyball-previews/cover.jpg" alt="Guide Volley-ball Performance — 202 pages" width="184" height="244" loading="lazy" />
+              </div>
             </div>
             <div class="peps-eb-body">
               <span class="peps-eb-kicker">Guide Performance · 202 pages</span>
@@ -1866,80 +1944,42 @@
 
         <div class="peps-carousel peps-carousel--3" data-peps-carousel="articles">
           <a href="/concours.html#oral-msp" class="peps-art-card peps-carousel-item">
-            <div class="peps-art-thumb" aria-hidden="true">
-              <svg viewBox="0 0 320 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                  <linearGradient id="artGrad1" x1="0" y1="0" x2="320" y2="200" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#3347D6"/><stop offset="100%" stop-color="#6D4AFF"/>
-                  </linearGradient>
-                </defs>
-                <rect width="320" height="200" fill="url(#artGrad1)"/>
-                <circle cx="270" cy="40" r="68" fill="#FFFFFF" fill-opacity="0.08"/>
-                <rect x="44" y="42" width="144" height="118" rx="12" fill="#FFFFFF" fill-opacity="0.96"/>
-                <rect x="64" y="64" width="68" height="8" rx="4" fill="#3347D6"/>
-                <rect x="64" y="84" width="102" height="6" rx="3" fill="#CBD5E1"/>
-                <rect x="64" y="100" width="90" height="6" rx="3" fill="#CBD5E1"/>
-                <rect x="64" y="118" width="52" height="18" rx="6" fill="#FFB300"/>
-                <circle cx="226" cy="112" r="36" fill="#FFB300"/>
-                <path d="M210 112l11 11 22-22" stroke="#0E1633" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
+            <div class="peps-art-thumb peps-art-thumb--carriere" aria-hidden="true">
+              <span class="peps-art-badge">CRMEF Écrit &amp; Oral</span>
+              <div class="peps-art-icon-box">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M18 2H6v7a6 6 0 0 0 12 0V2z" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" stroke-linejoin="round"/></svg>
+              </div>
             </div>
             <div class="peps-art-body">
-              <span class="peps-art-kicker">Concours CRMEF</span>
+              <span class="peps-art-kicker peps-art-kicker--carriere">Concours CRMEF</span>
               <h3 class="peps-art-title">Comment réussir l'épreuve écrite et orale du concours CRMEF EPS</h3>
               <span class="peps-art-meta">Abdelkhalek ELBOUDANI · 28 oct. 2026 · 7 min</span>
             </div>
           </a>
 
           <a href="/article-difference-op-2007-2009-eps.html" class="peps-art-card peps-carousel-item">
-            <div class="peps-art-thumb" aria-hidden="true">
-              <svg viewBox="0 0 320 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                  <linearGradient id="artGrad2" x1="0" y1="0" x2="320" y2="200" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#065E77"/><stop offset="100%" stop-color="#3347D6"/>
-                  </linearGradient>
-                </defs>
-                <rect width="320" height="200" fill="url(#artGrad2)"/>
-                <circle cx="48" cy="176" r="76" fill="#FFFFFF" fill-opacity="0.08"/>
-                <rect x="42" y="38" width="236" height="124" rx="14" fill="#FFFFFF" fill-opacity="0.96"/>
-                <rect x="62" y="58" width="90" height="9" rx="4.5" fill="#065E77"/>
-                <rect x="62" y="82" width="54" height="58" rx="8" fill="#EEF1FF"/>
-                <rect x="132" y="82" width="54" height="58" rx="8" fill="#FFF8E1"/>
-                <rect x="202" y="82" width="54" height="58" rx="8" fill="#E6F6FA"/>
-                <rect x="74" y="102" width="30" height="6" rx="3" fill="#3347D6"/>
-                <rect x="144" y="96" width="30" height="6" rx="3" fill="#FFB300"/>
-                <rect x="214" y="108" width="30" height="6" rx="3" fill="#065E77"/>
-              </svg>
+            <div class="peps-art-thumb peps-art-thumb--documents" aria-hidden="true">
+              <span class="peps-art-badge">OP Lycée vs Collège</span>
+              <div class="peps-art-icon-box">
+                <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="2" stroke="#2563eb" stroke-width="2" fill="none"/><line x1="12" y1="4" x2="12" y2="20" stroke="#2563eb" stroke-width="2" stroke-dasharray="2 2"/></svg>
+              </div>
             </div>
             <div class="peps-art-body">
-              <span class="peps-art-kicker">Programmation</span>
+              <span class="peps-art-kicker peps-art-kicker--documents">Programmation</span>
               <h3 class="peps-art-title">Construire sa programmation annuelle et ses cycles en EPS (OP 2007 &amp; 2009)</h3>
               <span class="peps-art-meta">Abdelkhalek ELBOUDANI · 19 oct. 2026 · 6 min</span>
             </div>
           </a>
 
           <a href="/article-gestion-grands-effectifs-dispenses-eps-maroc.html" class="peps-art-card peps-carousel-item">
-            <div class="peps-art-thumb" aria-hidden="true">
-              <svg viewBox="0 0 320 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                  <linearGradient id="artGrad3" x1="0" y1="0" x2="320" y2="200" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#1E2B6B"/><stop offset="100%" stop-color="#5B38EB"/>
-                  </linearGradient>
-                </defs>
-                <rect width="320" height="200" fill="url(#artGrad3)"/>
-                <rect x="34" y="34" width="252" height="132" rx="14" stroke="#FFFFFF" stroke-opacity="0.4" stroke-width="2.5"/>
-                <line x1="160" y1="34" x2="160" y2="166" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2"/>
-                <circle cx="160" cy="100" r="24" stroke="#FFFFFF" stroke-opacity="0.4" stroke-width="2"/>
-                <circle cx="88" cy="78" r="11" fill="#FFB300"/>
-                <circle cx="122" cy="126" r="11" fill="#FFFFFF"/>
-                <circle cx="204" cy="74" r="11" fill="#FFFFFF"/>
-                <circle cx="234" cy="124" r="11" fill="#FFB300"/>
-                <path d="M98 84l16 32" stroke="#FFB300" stroke-width="3" stroke-dasharray="5 5"/>
-                <path d="M210 83l18 32" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="5 5"/>
-              </svg>
+            <div class="peps-art-thumb peps-art-thumb--pratique" aria-hidden="true">
+              <span class="peps-art-badge">Terrain Maroc · 40+ Élèves &amp; Dispensés</span>
+              <div class="peps-art-icon-box">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke="#047857" stroke-width="2"/><circle cx="9" cy="7" r="4" stroke="#047857" stroke-width="2"/><path d="M23 21v-2a4 4 0 0 0-3-3.87" stroke="#991b1b" stroke-width="2"/></svg>
+              </div>
             </div>
             <div class="peps-art-body">
-              <span class="peps-art-kicker">Terrain</span>
+              <span class="peps-art-kicker peps-art-kicker--pratique">Terrain</span>
               <h3 class="peps-art-title">Gestion des grands effectifs et sécurité active sur le plateau d'EPS</h3>
               <span class="peps-art-meta">Abdelkhalek ELBOUDANI · 12 oct. 2026 · 5 min</span>
             </div>
@@ -2156,7 +2196,7 @@
     </div>
   </footer>
   <!-- PROFEPS_FEEDBACK_SCRIPT_START -->
-  <script src="/assets/profeps-feedback.js?v=20261220" defer></script>
+  <script src="/assets/profeps-feedback.js?v=20261220b" defer></script>
   <!-- PROFEPS_FEEDBACK_SCRIPT_END -->
   <script src="/assets/profeps-search.js?v=20261220" defer></script>
   <script>
