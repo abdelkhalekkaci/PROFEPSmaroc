@@ -235,6 +235,7 @@
   // =========================================================================
   function mountHomepageTestimonials(feedbackSource) {
     var activeSource = feedbackSource === 'ebook' ? 'ebook' : 'homepage';
+    var isHome = activeSource === 'homepage';
     var existingSection = document.getElementById('peps-home-testimonials');
     if (existingSection && existingSection.getAttribute('data-peps-fb-mounted') === '1') return;
 
@@ -242,111 +243,208 @@
     if (!existingSection && !targetAnchor) return;
 
     var section = existingSection || document.createElement('section');
-    section.className = 'atlas-section peps-feedback-section';
+    section.className = 'atlas-section peps-feedback-section' + (isHome ? ' peps-feedback-section--home' : '');
     section.id = 'peps-home-testimonials';
     section.setAttribute('data-peps-fb-mounted', '1');
-    section.innerHTML =
-      '<div class="atlas-container">' +
-        '<div class="peps-fb-header">' +
-          '<div>' +
-            '<span class="atlas-hand-note">Retours d\'expérience de la communauté EPS</span>' +
-            '<h2 class="peps-fb-title">Témoignages des enseignants &amp; candidats CRMEF</h2>' +
-            '<div id="pepsHomeAvgWrap" class="peps-fb-avg-wrap" style="display:none;"></div>' +
+
+    if (isHome) {
+      section.innerHTML =
+        '<div class="atlas-container">' +
+          '<div class="peps-fb-header">' +
+            '<div>' +
+              '<span class="peps-sec-kicker">AVIS</span>' +
+              '<h2 class="peps-fb-title">Témoignages des enseignants &amp; candidats CRMEF</h2>' +
+              '<div id="pepsHomeAvgWrap" class="peps-fb-avg-wrap" style="display:none;"></div>' +
+            '</div>' +
           '</div>' +
-          '<div class="peps-fb-header-actions">' +
-            '<button type="button" id="pepsBtnToggleReviewForm" class="btn-atlas-primary peps-nowrap-btn" style="display:none;">' +
-              'Rédiger un avis' +
+
+          '<div id="pepsHomeTestimonialsList" class="peps-home-reviews-wrap" style="display:none;"></div>' +
+
+          '<div class="peps-fb-cta-bar">' +
+            '<div class="peps-fb-cta-copy">' +
+              '<strong>Vous utilisez ProfEPS ?</strong>' +
+              '<span>Partagez votre expérience avec les autres enseignants et candidats.</span>' +
+            '</div>' +
+            '<button type="button" id="pepsBtnToggleReviewForm" class="peps-fb-cta-btn peps-nowrap-btn" aria-expanded="false" aria-controls="pepsHomeReviewFormWrap">' +
+              '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>' +
+              '<span>Rédiger un avis</span>' +
             '</button>' +
           '</div>' +
-        '</div>' +
 
-        '<!-- Received Testimonials List (hidden when 0 reviews) -->' +
-        '<div id="pepsHomeTestimonialsList" class="peps-fb-cards-grid" style="display:none;margin-bottom:1.5rem;"></div>' +
+          '<div id="pepsHomeReviewFormWrap" class="peps-fb-form-card peps-fb-accordion" hidden>' +
+            '<form id="pepsHomeReviewForm" novalidate>' +
+              '<div class="peps-fb-form-head">' +
+                '<h3 class="peps-fb-form-subtitle">Partager votre avis sur ProfEPS.ma</h3>' +
+                '<p class="peps-fb-form-note">Les champs marqués d\'une astérisque (*) sont obligatoires. Aucun compte requis.</p>' +
+              '</div>' +
+              '<div class="peps-hp-trap" aria-hidden="true">' +
+                '<label for="pepsHomeHpUrl">Ne pas remplir ce champ</label>' +
+                '<input type="text" id="pepsHomeHpUrl" name="website_url" tabindex="-1" autocomplete="off">' +
+              '</div>' +
+              '<div class="peps-fb-field">' +
+                '<label class="peps-fb-label">Votre note globale <span class="peps-req">*</span></label>' +
+                '<div class="peps-star-picker" id="pepsHomeStarPicker" role="radiogroup" aria-label="Choisir une note de 1 à 5 étoiles">' +
+                  createStarPickerButtonsHtml('home') +
+                  '<span id="pepsHomeStarHint" class="peps-star-hint">Sélectionnez une note (1 à 5 ★)</span>' +
+                '</div>' +
+              '</div>' +
+              '<div class="peps-fb-grid-3">' +
+                '<div class="peps-fb-field">' +
+                  '<label for="pepsHomeName" class="peps-fb-label">Nom ou Prénom <span class="peps-req">*</span></label>' +
+                  '<input type="text" id="pepsHomeName" class="peps-fb-input" required minlength="2" maxlength="60" placeholder="Ex : Youssef B.">' +
+                '</div>' +
+                '<div class="peps-fb-field">' +
+                  '<label for="pepsHomeProf" class="peps-fb-label">Profession / Statut <span class="peps-opt">(facultatif)</span></label>' +
+                  '<input type="text" id="pepsHomeProf" class="peps-fb-input" maxlength="80" placeholder="Ex : Professeur EPS Collège, Candidat CRMEF">' +
+                '</div>' +
+                '<div class="peps-fb-field">' +
+                  '<label for="pepsHomeCity" class="peps-fb-label">Ville ou AREF <span class="peps-opt">(facultatif)</span></label>' +
+                  '<input type="text" id="pepsHomeCity" class="peps-fb-input" maxlength="80" placeholder="Ex : AREF Casablanca-Settat">' +
+                '</div>' +
+              '</div>' +
+              '<div class="peps-fb-field">' +
+                '<div class="peps-fb-label-row">' +
+                  '<label for="pepsHomeComment" class="peps-fb-label">Votre commentaire <span class="peps-req">*</span></label>' +
+                  '<span id="pepsHomeCharCount" class="peps-char-counter">0 / 800</span>' +
+                '</div>' +
+                '<textarea id="pepsHomeComment" class="peps-fb-textarea" rows="3" required minlength="10" maxlength="800" placeholder="Quels outils ou documents vous ont le plus aidé dans votre préparation ?"></textarea>' +
+              '</div>' +
+              '<div id="pepsHomeFormStatus" class="peps-fb-status" role="status" aria-live="polite"></div>' +
+              '<div class="peps-fb-form-actions">' +
+                '<button type="button" id="pepsHomeCancelBtn" class="btn-atlas-secondary peps-nowrap-btn">Fermer</button>' +
+                '<button type="submit" id="pepsHomeSubmitBtn" class="btn-atlas-primary peps-nowrap-btn">Publier mon avis</button>' +
+              '</div>' +
+            '</form>' +
+          '</div>' +
+        '</div>';
+    } else {
+      section.innerHTML =
+        '<div class="atlas-container">' +
+          '<div class="peps-fb-header">' +
+            '<div>' +
+              '<span class="atlas-hand-note">Retours d\'expérience de la communauté EPS</span>' +
+              '<h2 class="peps-fb-title">Témoignages des enseignants &amp; candidats CRMEF</h2>' +
+              '<div id="pepsHomeAvgWrap" class="peps-fb-avg-wrap" style="display:none;"></div>' +
+            '</div>' +
+            '<div class="peps-fb-header-actions">' +
+              '<button type="button" id="pepsBtnToggleReviewForm" class="btn-atlas-primary peps-nowrap-btn" style="display:none;">' +
+                'Rédiger un avis' +
+              '</button>' +
+            '</div>' +
+          '</div>' +
 
-        '<!-- Review Form on Homepage (shown directly when 0 reviews exist, or toggled via Rédiger un avis) -->' +
-        '<div id="pepsHomeReviewFormWrap" class="peps-fb-form-card" style="display:block;">' +
-          '<form id="pepsHomeReviewForm" novalidate>' +
-            '<div class="peps-fb-form-head">' +
-              '<h3 class="peps-fb-form-subtitle">Partager votre avis sur ProfEPS.ma</h3>' +
-              '<p class="peps-fb-form-note">Les champs marqués d\'une astérisque (*) sont obligatoires. Aucun compte requis.</p>' +
-            '</div>' +
-            '<!-- Honeypot field (hidden from humans) -->' +
-            '<div class="peps-hp-trap" aria-hidden="true">' +
-              '<label for="pepsHomeHpUrl">Ne pas remplir ce champ</label>' +
-              '<input type="text" id="pepsHomeHpUrl" name="website_url" tabindex="-1" autocomplete="off">' +
-            '</div>' +
-            '<!-- Star Rating Selector (0/5 by default) -->' +
-            '<div class="peps-fb-field">' +
-              '<label class="peps-fb-label">Votre note globale <span class="peps-req">*</span></label>' +
-              '<div class="peps-star-picker" id="pepsHomeStarPicker" role="radiogroup" aria-label="Choisir une note de 1 à 5 étoiles">' +
-                createStarPickerButtonsHtml('home') +
-                '<span id="pepsHomeStarHint" class="peps-star-hint">Sélectionnez une note (1 à 5 ★)</span>' +
+          '<div id="pepsHomeTestimonialsList" class="peps-fb-cards-grid" style="display:none;margin-bottom:1.5rem;"></div>' +
+
+          '<div id="pepsHomeReviewFormWrap" class="peps-fb-form-card" style="display:block;">' +
+            '<form id="pepsHomeReviewForm" novalidate>' +
+              '<div class="peps-fb-form-head">' +
+                '<h3 class="peps-fb-form-subtitle">Partager votre avis sur ProfEPS.ma</h3>' +
+                '<p class="peps-fb-form-note">Les champs marqués d\'une astérisque (*) sont obligatoires. Aucun compte requis.</p>' +
               '</div>' +
-            '</div>' +
-            '<div class="peps-fb-grid-3">' +
-              '<div class="peps-fb-field">' +
-                '<label for="pepsHomeName" class="peps-fb-label">Nom ou Prénom <span class="peps-req">*</span></label>' +
-                '<input type="text" id="pepsHomeName" class="peps-fb-input" required minlength="2" maxlength="60" placeholder="Ex : Youssef B.">' +
+              '<div class="peps-hp-trap" aria-hidden="true">' +
+                '<label for="pepsHomeHpUrl">Ne pas remplir ce champ</label>' +
+                '<input type="text" id="pepsHomeHpUrl" name="website_url" tabindex="-1" autocomplete="off">' +
               '</div>' +
               '<div class="peps-fb-field">' +
-                '<label for="pepsHomeProf" class="peps-fb-label">Profession / Statut <span class="peps-opt">(facultatif)</span></label>' +
-                '<input type="text" id="pepsHomeProf" class="peps-fb-input" maxlength="80" placeholder="Ex : Professeur EPS Collège, Candidat CRMEF">' +
+                '<label class="peps-fb-label">Votre note globale <span class="peps-req">*</span></label>' +
+                '<div class="peps-star-picker" id="pepsHomeStarPicker" role="radiogroup" aria-label="Choisir une note de 1 à 5 étoiles">' +
+                  createStarPickerButtonsHtml('home') +
+                  '<span id="pepsHomeStarHint" class="peps-star-hint">Sélectionnez une note (1 à 5 ★)</span>' +
+                '</div>' +
+              '</div>' +
+              '<div class="peps-fb-grid-3">' +
+                '<div class="peps-fb-field">' +
+                  '<label for="pepsHomeName" class="peps-fb-label">Nom ou Prénom <span class="peps-req">*</span></label>' +
+                  '<input type="text" id="pepsHomeName" class="peps-fb-input" required minlength="2" maxlength="60" placeholder="Ex : Youssef B.">' +
+                '</div>' +
+                '<div class="peps-fb-field">' +
+                  '<label for="pepsHomeProf" class="peps-fb-label">Profession / Statut <span class="peps-opt">(facultatif)</span></label>' +
+                  '<input type="text" id="pepsHomeProf" class="peps-fb-input" maxlength="80" placeholder="Ex : Professeur EPS Collège, Candidat CRMEF">' +
+                '</div>' +
+                '<div class="peps-fb-field">' +
+                  '<label for="pepsHomeCity" class="peps-fb-label">Ville ou AREF <span class="peps-opt">(facultatif)</span></label>' +
+                  '<input type="text" id="pepsHomeCity" class="peps-fb-input" maxlength="80" placeholder="Ex : AREF Casablanca-Settat">' +
+                '</div>' +
               '</div>' +
               '<div class="peps-fb-field">' +
-                '<label for="pepsHomeCity" class="peps-fb-label">Ville ou AREF <span class="peps-opt">(facultatif)</span></label>' +
-                '<input type="text" id="pepsHomeCity" class="peps-fb-input" maxlength="80" placeholder="Ex : AREF Casablanca-Settat">' +
+                '<div class="peps-fb-label-row">' +
+                  '<label for="pepsHomeComment" class="peps-fb-label">Votre commentaire <span class="peps-req">*</span></label>' +
+                  '<span id="pepsHomeCharCount" class="peps-char-counter">0 / 800</span>' +
+                '</div>' +
+                '<textarea id="pepsHomeComment" class="peps-fb-textarea" rows="3" required minlength="10" maxlength="800" placeholder="Quels outils ou documents vous ont le plus aidé dans votre préparation ?"></textarea>' +
               '</div>' +
-            '</div>' +
-            '<div class="peps-fb-field">' +
-              '<div class="peps-fb-label-row">' +
-                '<label for="pepsHomeComment" class="peps-fb-label">Votre commentaire <span class="peps-req">*</span></label>' +
-                '<span id="pepsHomeCharCount" class="peps-char-counter">0 / 800</span>' +
+              '<div id="pepsHomeFormStatus" class="peps-fb-status" role="status" aria-live="polite"></div>' +
+              '<div class="peps-fb-form-actions">' +
+                '<button type="button" id="pepsHomeCancelBtn" class="btn-atlas-secondary peps-nowrap-btn" style="display:none;">Annuler</button>' +
+                '<button type="submit" id="pepsHomeSubmitBtn" class="btn-atlas-primary peps-nowrap-btn">Publier mon avis</button>' +
               '</div>' +
-              '<textarea id="pepsHomeComment" class="peps-fb-textarea" rows="3" required minlength="10" maxlength="800" placeholder="Quels outils ou documents vous ont le plus aidé dans votre préparation ?"></textarea>' +
-            '</div>' +
-            '<div id="pepsHomeFormStatus" class="peps-fb-status" role="status" aria-live="polite"></div>' +
-            '<div class="peps-fb-form-actions">' +
-              '<button type="button" id="pepsHomeCancelBtn" class="btn-atlas-secondary peps-nowrap-btn" style="display:none;">Annuler</button>' +
-              '<button type="submit" id="pepsHomeSubmitBtn" class="btn-atlas-primary peps-nowrap-btn">Publier mon avis</button>' +
-            '</div>' +
-          '</form>' +
-        '</div>' +
-      '</div>';
+            '</form>' +
+          '</div>' +
+        '</div>';
+    }
 
     if (!existingSection && targetAnchor && targetAnchor.parentNode) {
       targetAnchor.parentNode.insertBefore(section, targetAnchor);
     }
 
     var selectedRating = 0;
-    var formOpenedAt = Date.now();
+    var formOpenedAt = 0;
     var formWrap = document.getElementById('pepsHomeReviewFormWrap');
     var toggleBtn = document.getElementById('pepsBtnToggleReviewForm');
     var cancelBtn = document.getElementById('pepsHomeCancelBtn');
     var commentInput = document.getElementById('pepsHomeComment');
     var charCount = document.getElementById('pepsHomeCharCount');
 
+    function setToggleLabel(isOpen) {
+      if (!toggleBtn) return;
+      toggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      if (isHome) {
+        var span = toggleBtn.querySelector('span');
+        if (span) span.textContent = isOpen ? 'Fermer' : 'Rédiger un avis';
+        else toggleBtn.textContent = isOpen ? 'Fermer' : 'Rédiger un avis';
+      } else {
+        toggleBtn.textContent = isOpen ? 'Fermer le formulaire' : 'Rédiger un avis';
+      }
+    }
+
     function openHomeForm() {
-      if (!formOpenedAt) formOpenedAt = Date.now();
-      formWrap.style.display = 'block';
-      toggleBtn.textContent = 'Fermer le formulaire';
+      formOpenedAt = Date.now();
+      if (isHome) {
+        formWrap.hidden = false;
+        formWrap.classList.add('is-open');
+      } else {
+        formWrap.style.display = 'block';
+      }
+      setToggleLabel(true);
       var nameEl = document.getElementById('pepsHomeName');
       if (nameEl) nameEl.focus();
     }
 
     function closeHomeForm() {
+      if (isHome) {
+        formWrap.classList.remove('is-open');
+        formWrap.hidden = true;
+        setToggleLabel(false);
+        return;
+      }
       var listEl = document.getElementById('pepsHomeTestimonialsList');
       if (listEl && listEl.querySelector('.peps-fb-card')) {
         formWrap.style.display = 'none';
-        toggleBtn.textContent = 'Rédiger un avis';
+        setToggleLabel(false);
       }
     }
 
-    toggleBtn.addEventListener('click', function () {
-      if (formWrap.style.display === 'none') openHomeForm();
-      else closeHomeForm();
-    });
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', function () {
+        var isClosed = isHome ? formWrap.hidden : formWrap.style.display === 'none';
+        if (isClosed) openHomeForm();
+        else closeHomeForm();
+      });
+    }
 
-    cancelBtn.addEventListener('click', closeHomeForm);
+    if (cancelBtn) {
+      cancelBtn.addEventListener('click', closeHomeForm);
+    }
 
     if (commentInput && charCount) {
       commentInput.addEventListener('input', function () {
@@ -421,12 +519,14 @@
             if (charCount) charCount.textContent = '0 / 800';
             selectedRating = 0;
             resetStarPicker('pepsHomeStarPicker', 'pepsHomeStarHint');
-            setStatusMessage(statusEl, 'success', 'Merci ! Votre avis a été publié avec succès.');
-            loadHomepageTestimonials();
-            setTimeout(function () {
-              closeHomeForm();
-              setStatusMessage(statusEl, '', '');
-            }, 1800);
+            setStatusMessage(statusEl, 'success', 'Merci, votre avis sera publié après vérification.');
+            loadHomepageTestimonials(isHome);
+            if (!isHome) {
+              setTimeout(function () {
+                closeHomeForm();
+                setStatusMessage(statusEl, '', '');
+              }, 2400);
+            }
           })
           .catch(function () {
             submitBtn.disabled = false;
@@ -436,7 +536,7 @@
       }, waitBeforeSend);
     });
 
-    loadHomepageTestimonials();
+    loadHomepageTestimonials(isHome);
   }
 
   var homeTestimonialsItems = [];
@@ -450,7 +550,7 @@
     return 3;
   }
 
-  function renderHomepageTestimonialsCarousel() {
+  function renderHomepageTestimonialsCarousel(isHome) {
     var listEl = document.getElementById('pepsHomeTestimonialsList');
     if (!listEl) return;
 
@@ -461,6 +561,81 @@
     }
 
     var total = homeTestimonialsItems.length;
+
+    if (isHome) {
+      var cardsHome = '';
+      var dotsHome = '';
+      for (var h = 0; h < total; h++) {
+        var rItem = homeTestimonialsItems[h];
+        var mParts = [];
+        if (rItem.profession) mParts.push(escapeHtml(rItem.profession));
+        if (rItem.city) mParts.push(escapeHtml(rItem.city));
+        var dStr = formatDateHuman(rItem.createdAtIso, false);
+        if (dStr) mParts.push(dStr);
+
+        cardsHome +=
+          '<article class="peps-fb-card peps-carousel-item" data-fb-id="' + escapeHtml(rItem.id) + '">' +
+            '<div class="peps-fb-card-top">' +
+              '<div>' +
+                '<strong class="peps-fb-author">' + escapeHtml(rItem.name) + '</strong>' +
+                (mParts.length > 0
+                  ? '<div class="peps-fb-meta">' + mParts.join(' <span aria-hidden="true">·</span> ') + '</div>'
+                  : '') +
+              '</div>' +
+              renderStarsSvg(Number(rItem.rating) || 5) +
+            '</div>' +
+            '<p class="peps-fb-body">' + escapeHtml(rItem.comment) + '</p>' +
+            '<div class="peps-fb-card-foot">' +
+              '<button type="button" class="peps-report-btn" data-report-type="testimonial" data-report-id="' + escapeHtml(rItem.id) + '">Signaler</button>' +
+            '</div>' +
+          '</article>';
+
+        dotsHome +=
+          '<button type="button" class="peps-dot' + (h === 0 ? ' is-active' : '') + '" data-dot-idx="' + h + '" aria-label="Aller à l\'avis ' + (h + 1) + ' sur ' + total + '"></button>';
+      }
+
+      listEl.style.display = 'block';
+      listEl.className = 'peps-home-reviews-wrap';
+      listEl.innerHTML =
+        '<div class="peps-carousel peps-carousel--3" data-peps-carousel aria-label="Avis des enseignants">' +
+          cardsHome +
+        '</div>' +
+        (total > 1 ? '<div class="peps-carousel-dots" data-peps-carousel-dots aria-hidden="false">' + dotsHome + '</div>' : '');
+
+      var track = listEl.querySelector('[data-peps-carousel]');
+      var dotNodes = listEl.querySelectorAll('.peps-dot');
+      if (track && dotNodes.length) {
+        var syncDots = function () {
+          var cards = track.querySelectorAll('.peps-carousel-item');
+          if (!cards.length) return;
+          var bestIdx = 0;
+          var bestDist = Infinity;
+          var trackLeft = track.scrollLeft;
+          for (var i = 0; i < cards.length; i++) {
+            var dist = Math.abs(cards[i].offsetLeft - track.offsetLeft - trackLeft);
+            if (dist < bestDist) { bestDist = dist; bestIdx = i; }
+          }
+          for (var j = 0; j < dotNodes.length; j++) {
+            dotNodes[j].classList.toggle('is-active', j === bestIdx);
+          }
+        };
+        track.addEventListener('scroll', syncDots, { passive: true });
+        for (var dn = 0; dn < dotNodes.length; dn++) {
+          (function (btn) {
+            btn.addEventListener('click', function () {
+              var idx = Number(btn.getAttribute('data-dot-idx'));
+              var cards = track.querySelectorAll('.peps-carousel-item');
+              if (cards[idx]) {
+                track.scrollTo({ left: cards[idx].offsetLeft - track.offsetLeft, behavior: 'smooth' });
+              }
+            });
+          })(dotNodes[dn]);
+        }
+      }
+      wireReportAndDeleteButtons(listEl, function () { loadHomepageTestimonials(true); });
+      return;
+    }
+
     if (homeCarouselIndex < 0 || homeCarouselIndex >= total) {
       homeCarouselIndex = ((homeCarouselIndex % total) + total) % total;
     }
@@ -527,13 +702,13 @@
     if (prevBtn) {
       prevBtn.addEventListener('click', function () {
         homeCarouselIndex = (homeCarouselIndex - 1 + total) % total;
-        renderHomepageTestimonialsCarousel();
+        renderHomepageTestimonialsCarousel(false);
       });
     }
     if (nextBtn) {
       nextBtn.addEventListener('click', function () {
         homeCarouselIndex = (homeCarouselIndex + 1) % total;
-        renderHomepageTestimonialsCarousel();
+        renderHomepageTestimonialsCarousel(false);
       });
     }
     var dotBtns = listEl.querySelectorAll('.peps-fb-dot');
@@ -543,16 +718,16 @@
           var idx = Number(btn.getAttribute('data-carousel-idx'));
           if (!isNaN(idx)) {
             homeCarouselIndex = idx;
-            renderHomepageTestimonialsCarousel();
+            renderHomepageTestimonialsCarousel(false);
           }
         });
       })(dotBtns[b]);
     }
 
-    wireReportAndDeleteButtons(listEl, loadHomepageTestimonials);
+    wireReportAndDeleteButtons(listEl, function () { loadHomepageTestimonials(false); });
   }
 
-  function loadHomepageTestimonials() {
+  function loadHomepageTestimonials(isHome) {
     var listEl = document.getElementById('pepsHomeTestimonialsList');
     var avgWrap = document.getElementById('pepsHomeAvgWrap');
     var formWrap = document.getElementById('pepsHomeReviewFormWrap');
@@ -560,7 +735,7 @@
     var cancelBtn = document.getElementById('pepsHomeCancelBtn');
     if (!listEl) return;
 
-    if (!homeResizeBound && typeof window !== 'undefined') {
+    if (!isHome && !homeResizeBound && typeof window !== 'undefined') {
       homeResizeBound = true;
       var lastCols = getHomeVisibleCount();
       window.addEventListener('resize', function () {
@@ -568,7 +743,7 @@
         if (nextCols !== lastCols) {
           lastCols = nextCols;
           if (homeTestimonialsItems.length > 0) {
-            renderHomepageTestimonialsCarousel();
+            renderHomepageTestimonialsCarousel(false);
           }
         }
       });
@@ -587,13 +762,17 @@
           }
           listEl.style.display = 'none';
           listEl.innerHTML = '';
-          if (formWrap) formWrap.style.display = 'block';
-          if (toggleBtn) toggleBtn.style.display = 'none';
-          if (cancelBtn) cancelBtn.style.display = 'none';
+          if (isHome) {
+            if (formWrap) { formWrap.hidden = true; formWrap.classList.remove('is-open'); }
+            if (toggleBtn) { toggleBtn.style.display = 'inline-flex'; toggleBtn.setAttribute('aria-expanded', 'false'); }
+          } else {
+            if (formWrap) formWrap.style.display = 'block';
+            if (toggleBtn) toggleBtn.style.display = 'none';
+            if (cancelBtn) cancelBtn.style.display = 'none';
+          }
           return;
         }
 
-        // Rule #4: Show average rating ONLY if >= 3 reviews exist, without Schema.org AggregateRating
         if (avgWrap) {
           if (items.length >= 3) {
             var sum = 0;
@@ -614,20 +793,27 @@
         if (homeCarouselIndex >= items.length) {
           homeCarouselIndex = 0;
         }
-        renderHomepageTestimonialsCarousel();
-        if (toggleBtn) {
-          toggleBtn.style.display = 'inline-flex';
-          toggleBtn.textContent = (formWrap && formWrap.style.display === 'block') ? 'Fermer le formulaire' : 'Rédiger un avis';
+        renderHomepageTestimonialsCarousel(isHome);
+        if (!isHome) {
+          if (toggleBtn) {
+            toggleBtn.style.display = 'inline-flex';
+            toggleBtn.textContent = (formWrap && formWrap.style.display === 'block') ? 'Fermer le formulaire' : 'Rédiger un avis';
+          }
+          if (cancelBtn) cancelBtn.style.display = 'inline-flex';
         }
-        if (cancelBtn) cancelBtn.style.display = 'inline-flex';
       })
       .catch(function () {
         homeTestimonialsItems = [];
         listEl.style.display = 'none';
         listEl.innerHTML = '';
-        if (formWrap) formWrap.style.display = 'block';
-        if (toggleBtn) toggleBtn.style.display = 'none';
-        if (cancelBtn) cancelBtn.style.display = 'none';
+        if (isHome) {
+          if (formWrap) { formWrap.hidden = true; formWrap.classList.remove('is-open'); }
+          if (toggleBtn) { toggleBtn.style.display = 'inline-flex'; toggleBtn.setAttribute('aria-expanded', 'false'); }
+        } else {
+          if (formWrap) formWrap.style.display = 'block';
+          if (toggleBtn) toggleBtn.style.display = 'none';
+          if (cancelBtn) cancelBtn.style.display = 'none';
+        }
       });
   }
 
@@ -999,9 +1185,9 @@
               setStatusMessage(statusEl, 'error', (data && data.error) || 'Erreur lors de l\'envoi.');
               return;
             }
-            setStatusMessage(statusEl, 'success', 'Merci pour votre avis ! Il est désormais publié sur la page d\'accueil.');
+            setStatusMessage(statusEl, 'success', 'Merci, votre avis sera publié après vérification.');
             if (typeof loadHomepageTestimonials === 'function' && document.getElementById('pepsHomeTestimonialsList')) {
-              loadHomepageTestimonials();
+              loadHomepageTestimonials(getCurrentFileSlug() === 'index.html');
             }
             setTimeout(closeModal, 1400);
           })
