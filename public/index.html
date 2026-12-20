@@ -140,11 +140,17 @@
     /* ---------- SECTION 1: HERO ---------- */
     .peps-hero {
       padding: 2.9rem 0 3.1rem;
-      background: var(--grad);
+      background-color: #2434A8;
+      background-image: var(--grad);
       color: #FFFFFF;
       border-bottom: 4px solid var(--accent);
       position: relative;
       overflow: hidden;
+    }
+    html[data-theme="dark"] .peps-hero,
+    html.dark .peps-hero {
+      background-color: #2838B0;
+      background-image: var(--grad);
     }
     .peps-hero-watermark {
       position: absolute;
@@ -161,7 +167,7 @@
       display: grid;
       grid-template-columns: minmax(0, 1fr) 320px;
       gap: 2.2rem;
-      align-items: start;
+      align-items: center;
     }
     .peps-hero-h1 {
       margin: 0 0 0.75rem;
@@ -170,15 +176,81 @@
       font-weight: 800;
       line-height: 1.09;
       letter-spacing: -0.025em;
-      color: #FFFFFF;
+      color: #FFFFFF !important;
       max-width: 17ch;
     }
     .peps-hero-sub {
       margin: 0 0 1.35rem;
       font-size: 1.04rem;
       line-height: 1.52;
-      color: rgba(255, 255, 255, 0.9);
+      color: rgba(255, 255, 255, 0.92) !important;
       max-width: 58ch;
+    }
+    html[data-theme="dark"] .peps-hero-h1,
+    html.dark .peps-hero-h1 {
+      color: #FFFFFF !important;
+    }
+    html[data-theme="dark"] .peps-hero-sub,
+    html.dark .peps-hero-sub {
+      color: rgba(255, 255, 255, 0.92) !important;
+    }
+    html[data-theme="dark"] .peps-hero-card--primary .peps-hc-kicker,
+    html.dark .peps-hero-card--primary .peps-hc-kicker,
+    html[data-theme="dark"] .peps-hero-card--primary .peps-hc-cta,
+    html.dark .peps-hero-card--primary .peps-hc-cta {
+      color: #FFB300 !important;
+    }
+    html[data-theme="dark"] .peps-hero-card--primary .peps-hc-title,
+    html.dark .peps-hero-card--primary .peps-hc-title {
+      color: #FFFFFF !important;
+    }
+    html[data-theme="dark"] .peps-hero-card--primary .peps-hc-desc,
+    html.dark .peps-hero-card--primary .peps-hc-desc {
+      color: rgba(255, 255, 255, 0.88) !important;
+    }
+    html[data-theme="dark"] .peps-hero-card--surface,
+    html.dark .peps-hero-card--surface,
+    html[data-theme="dark"] .peps-hero-guide,
+    html.dark .peps-hero-guide {
+      background: #131E3A !important;
+      border-color: #2A3B66 !important;
+      color: #E8ECFA !important;
+    }
+    html[data-theme="dark"] .peps-hero-card--surface .peps-hc-title,
+    html.dark .peps-hero-card--surface .peps-hc-title,
+    html[data-theme="dark"] .peps-hero-guide-title,
+    html.dark .peps-hero-guide-title {
+      color: #E8ECFA !important;
+    }
+    html[data-theme="dark"] .peps-hero-card--surface .peps-hc-desc,
+    html.dark .peps-hero-card--surface .peps-hc-desc {
+      color: #B4C0DE !important;
+    }
+    html[data-theme="dark"] .peps-hero-card--surface .peps-hc-kicker,
+    html.dark .peps-hero-card--surface .peps-hc-kicker,
+    html[data-theme="dark"] .peps-hero-card--surface .peps-hc-cta,
+    html.dark .peps-hero-card--surface .peps-hc-cta,
+    html[data-theme="dark"] .peps-hero-guide-eyebrow,
+    html.dark .peps-hero-guide-eyebrow {
+      color: #9EB0FF !important;
+    }
+    html[data-theme="dark"] .peps-hero-guide-btn,
+    html.dark .peps-hero-guide-btn {
+      background: #FFB300 !important;
+      color: #0E1633 !important;
+    }
+    html[data-theme="dark"] .peps-hero .peps-search-bar,
+    html.dark .peps-hero .peps-search-bar {
+      background: #131E3A !important;
+      border-color: #33446E !important;
+    }
+    html[data-theme="dark"] .peps-hero .peps-search-input,
+    html.dark .peps-hero .peps-search-input {
+      color: #E8ECFA !important;
+    }
+    html[data-theme="dark"] .peps-hero .peps-search-input::placeholder,
+    html.dark .peps-hero .peps-search-input::placeholder {
+      color: #9AA6C4 !important;
     }
 
     /* Instant Search Combobox */
@@ -1028,6 +1100,13 @@
     }
 
     /* ---------- SECTION 8: AUTHOR & TRUST ---------- */
+    .peps-sec--author {
+      border-bottom: 0 !important;
+      margin-bottom: 0 !important;
+    }
+    #profeps-unified-footer {
+      margin-top: 0 !important;
+    }
     .peps-author-grid {
       display: grid;
       grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
@@ -1533,7 +1612,7 @@
         if (!el || !el.tagName) continue;
         var tag = el.tagName;
         if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'SVG' || tag === 'PATH' || tag === 'CIRCLE' || tag === 'LINE' || tag === 'RECT') continue;
-        if (el.closest && el.closest('.bg-amber-400, .bg-yellow-400, .practice-pill.active, [style*="#FFB300" i]')) continue;
+        if (el.closest && el.closest('.peps-hero, .bg-amber-400, .bg-yellow-400, .practice-pill.active, [style*="#FFB300" i]')) continue;
         var cs = window.getComputedStyle(el);
         var fg = parseRgb(cs.color);
         if (!fg) continue;
@@ -2018,7 +2097,7 @@
     </section>
 
     <!-- SECTION 8: QUI EST DERRIÈRE PROFEPS ? -->
-    <section class="peps-sec peps-sec--alt" aria-labelledby="sec-author-title">
+    <section class="peps-sec peps-sec--alt peps-sec--author" aria-labelledby="sec-author-title">
       <div class="peps-wrap">
         <div class="peps-author-grid">
           <div>
@@ -2125,11 +2204,6 @@
           <p class="footer-col-title">Navigation</p>
           <ul>
             <li><a href="/">Accueil ProfEPS.ma</a></li>
-            <li><a href="/cahier-journalier-eps-maroc-pdf.html">Cahier Journalier EPS (PDF)</a></li>
-            <li><a href="/cahier-ass-eps-maroc-pdf.html">Cahier d'A.S.S Scolaire (PDF)</a></li>
-            <li><a href="/cahier-de-textes-eps-maroc-pdf.html">Cahier de Textes EPS (PDF)</a></li>
-            <li><a href="/ebooks.html">Catalogue Ebooks ProfEPS</a></li>
-            <li><a href="/collection-tout-pour-enseigner-eps.html">Collection Tout pour enseigner l'EPS</a></li>
             <li><a href="/orientations-pedagogiques-toutes-matieres.html">Toutes les OP (34 PDF)</a></li>
             <li><a href="/textes-officiels-menps-maroc.html">Textes Officiels MENPS (14 PDF)</a></li>
             <li><a href="/hub-aps-sports-eps-maroc.html">Hub des 13 Sports &amp; APS</a></li>
