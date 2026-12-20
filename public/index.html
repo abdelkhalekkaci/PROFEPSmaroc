@@ -407,6 +407,7 @@
     }
     .peps-hb-card--collection .peps-hb-kicker,
     .peps-hb-card--duo-guide .peps-hb-kicker,
+    .peps-hb-card--duo-allure .peps-hb-kicker,
     .peps-hb-grid .peps-hb-kicker {
       position: static;
       align-self: flex-start;
@@ -449,29 +450,44 @@
     }
     .peps-hb-top-duo {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 1.15rem;
       margin-bottom: 1.15rem;
       align-items: stretch;
     }
-    @media (max-width: 960px) {
+    @media (max-width: 1060px) {
+      .peps-hb-top-duo {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .peps-hb-top-duo > :last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+      }
+    }
+    @media (max-width: 680px) {
       .peps-hb-top-duo {
         grid-template-columns: 1fr;
       }
+      .peps-hb-top-duo > :last-child:nth-child(odd) {
+        grid-column: auto;
+      }
     }
     .peps-hb-card--duo-guide,
-    .peps-hb-card--pack-exam {
+    .peps-hb-card--pack-exam,
+    .peps-hb-card--duo-allure {
       height: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
     }
     .peps-hb-card--duo-guide {
       border-color: #4F46E5;
     }
     .peps-hb-card.peps-hb-card--duo-guide .peps-hb-cover-stage {
-      aspect-ratio: 16 / 9;
+      aspect-ratio: 4 / 5;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 0.9rem 1.1rem;
+      padding: 0.75rem;
       background: linear-gradient(135deg, #1E1B4B 0%, #3347D6 65%, #4F46E5 100%);
       border-bottom: 1px solid var(--stone);
     }
@@ -491,27 +507,74 @@
     }
     .peps-hb-card.peps-hb-card--pack-exam {
       border-color: #0B3B45;
-      overflow: hidden;
     }
     .peps-hb-card.peps-hb-card--pack-exam .peps-hb-banner-stage {
-      aspect-ratio: 16 / 9;
+      aspect-ratio: 4 / 5;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 0.9rem 1.1rem;
-      background: linear-gradient(145deg, #062026 0%, #0B3B45 65%, #0F4C59 100%);
+      padding: 0;
+      background: #0B3B45;
       border-bottom: 1px solid var(--stone);
+      overflow: hidden;
     }
     .peps-hb-card.peps-hb-card--pack-exam .peps-hb-banner-img {
-      width: auto !important;
+      width: 100% !important;
       height: 100% !important;
-      max-width: 100%;
-      aspect-ratio: 4 / 5;
-      object-fit: contain;
-      border-radius: 10px;
-      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.36);
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      object-fit: cover;
+      border-radius: 0;
+      box-shadow: none;
+      border: none;
       display: block;
+    }
+    .peps-hb-card.peps-hb-card--duo-allure {
+      border-color: #B83E28;
+    }
+    .peps-hb-card.peps-hb-card--duo-allure .peps-hb-banner-stage {
+      aspect-ratio: 4 / 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      background: #1D2432;
+      border-bottom: 1px solid var(--stone);
+      overflow: hidden;
+    }
+    .peps-hb-card.peps-hb-card--duo-allure .peps-hb-banner-img {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover;
+      border-radius: 0;
+      box-shadow: none;
+      border: none;
+      display: block;
+    }
+    .peps-hb-card--duo-allure .peps-hb-kicker {
+      background: #F2B233;
+      color: #181D27;
+    }
+    .peps-hb-card--duo-allure .peps-hb-meta {
+      color: #B83E28;
+    }
+    html[data-theme="dark"] .peps-hb-card--duo-allure {
+      border-color: #E26D56 !important;
+    }
+    html[data-theme="dark"] .peps-hb-card--duo-allure .peps-hb-meta {
+      color: #F4BA46 !important;
+    }
+    .peps-hb-card--duo-allure .peps-hb-btn-primary {
+      background: #B83E28;
+    }
+    .peps-hb-card--duo-allure .peps-hb-btn-primary:hover {
+      background: #9A3320;
+    }
+    .peps-hb-top-duo .peps-hb-body {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+    }
+    .peps-hb-top-duo .peps-hb-actions {
+      margin-top: auto;
     }
     .peps-hb-card.peps-hb-card--pack-exam .peps-hb-body {
       font-family: 'Cairo', 'Plus Jakarta Sans', system-ui, sans-serif;
@@ -1516,17 +1579,17 @@
           </div>
         </article>
 
-        <!-- Duo côte à côte : Le Grand Guide EPS + Pack Examen Professionnel 2026 -->
+        <!-- Trio portrait côte à côte : Le Grand Guide EPS + Pack Examen Professionnel 2026 + L'Allure Juste -->
         <div class="peps-hb-top-duo">
-          <!-- Ebook : Le Grand Guide EPS -->
+          <!-- Ebook 1 : Le Grand Guide EPS -->
           <article class="peps-hb-card peps-hb-card--eps peps-hb-card--duo-guide">
             <div class="peps-hb-cover-stage">
               <img
                 src="/assets/ebook-previews/cover-hd.webp"
                 alt="Couverture du Grand Guide EPS : +300 Situations d'Apprentissage (650 pages FR & Arabe)"
                 class="peps-hb-cover-img"
-                width="142"
-                height="198"
+                width="1487"
+                height="2105"
                 loading="lazy"
               />
             </div>
@@ -1534,7 +1597,7 @@
               <span class="peps-hb-kicker">Épinglé · Bilingue FR &amp; Arabe</span>
               <div class="peps-hb-meta">650 Pages A4 · 15 APSA · Collège &amp; Lycée</div>
               <h3 class="peps-hb-title">Le Grand Guide EPS : +300 Situations d'Apprentissage</h3>
-              <p class="peps-hb-desc">La référence bilingue Français / Arabe conforme aux OP 2007/2009 : 15 disciplines (dont PPG et Jeux Ludiques) avec +300 situations illustrées (FR &amp; Arabe), cycles 12 séances et grilles de notation.</p>
+              <p class="peps-hb-desc">La référence bilingue Français / Arabe conforme aux OP 2007/2009 : 15 disciplines (dont PPG et Jeux Ludiques) avec +300 situations illustrées, cycles 12 séances et grilles de notation.</p>
               <div class="peps-hb-specs">
                 <span>• 15 APSA × 20 Fiches FR</span>
                 <span>• +300 situations</span>
@@ -1547,7 +1610,7 @@
             </div>
           </article>
 
-          <!-- Pack Examen Professionnel 2026 : Toutes disciplines & cycles -->
+          <!-- Ebook 2 : Pack Examen Professionnel 2026 -->
           <article class="peps-hb-card peps-hb-card--pack-exam">
             <div class="peps-hb-banner-stage">
               <img
@@ -1560,14 +1623,14 @@
               />
             </div>
             <div class="peps-hb-body" dir="rtl" lang="ar">
-              <span class="peps-hb-pack-badge">الحزمة الكاملة · جميع التخصصات والأسلاك · 87 درهم</span>
-              <div class="peps-hb-meta">كتابان متكاملان PDF · 493 صفحة · محيّن وفق توصيف الامتحان</div>
-              <h3 class="peps-hb-title">الحزمة الكاملة لامتحان الكفاءة المهنية: الدليل (24 درسا) + 1360 سؤالا مصححا</h3>
-              <p class="peps-hb-desc">افهم، تدرّب، ثم ادخل قاعة الامتحان وأنت تعرف ما ينتظرك: تغطية كاملة لاختبار <strong>الوضعية المهنية (100%)</strong> و<strong>علوم التربية (20%)</strong> لجميع الأسلاك والتخصصات مع 4 امتحانات بالوثائق وفق صيغة الاختبار.</p>
+              <span class="peps-hb-pack-badge">الحزمة الكاملة · جميع التخصصات · 87 درهم</span>
+              <div class="peps-hb-meta">كتابان PDF · 493 صفحة · محيّن وفق توصيف الامتحان</div>
+              <h3 class="peps-hb-title">الحزمة الكاملة لامتحان الكفاءة المهنية: الدليل + 1360 سؤالا مصححا</h3>
+              <p class="peps-hb-desc">تغطية كاملة لاختبار <strong>الوضعية المهنية (100%)</strong> و<strong>علوم التربية (20%)</strong> لجميع الأسلاك والتخصصات مع 4 امتحانات بالوثائق وفق صيغة الاختبار.</p>
               <div class="peps-hb-specs">
                 <span>• الدليل: 146 ص. · 24 درسا</span>
                 <span>• 1360 سؤالا مصححا (347 ص.)</span>
-                <span>• 54 وضعية و7 امتحانات (4 بالوثائق)</span>
+                <span>• 54 وضعية و7 امتحانات</span>
                 <span>• السعر الكامل: 87 درهما</span>
               </div>
               <div class="peps-hb-actions">
@@ -1575,19 +1638,16 @@
               </div>
             </div>
           </article>
-        </div>
 
-        <!-- En dessous : L'Allure Juste + les 5 livres Performance -->
-        <div class="peps-hb-grid">
-          <!-- Nouvel Ebook : L'Allure Juste -->
-          <article class="peps-hb-card peps-hb-card--aj">
-            <div class="peps-hb-cover-stage">
+          <!-- Ebook 3 : L'Allure Juste -->
+          <article class="peps-hb-card peps-hb-card--duo-allure">
+            <div class="peps-hb-banner-stage">
               <img
-                src="/assets/allure-juste/couverture.png"
-                alt="Couverture de l'ebook L'Allure Juste : course en durée et cross (221 pages)"
-                class="peps-hb-cover-img"
-                width="142"
-                height="198"
+                src="/assets/allure-juste/portrait-1080x1350.png"
+                alt="L'Allure Juste : enseigner la course en durée et préparer les championnats de cross (221 pages · 56 DH)"
+                class="peps-hb-banner-img"
+                width="1080"
+                height="1350"
                 loading="lazy"
               />
             </div>
@@ -1607,7 +1667,10 @@
               </div>
             </div>
           </article>
+        </div>
 
+        <!-- En dessous : les 5 livres Performance -->
+        <div class="peps-hb-grid">
           <!-- Ebook 2: Athlétisme Performance -->
           <article class="peps-hb-card peps-hb-card--ath">
             <div class="peps-hb-cover-stage">
