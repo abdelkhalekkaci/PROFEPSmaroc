@@ -30,3 +30,9 @@ Un changement par page et par période de 28 jours. Pour chaque ligne : relever 
 | /article-criteres.html | Critère de Réalisation vs Réussite en EPS (+ Tableau APS) | Critères de réalisation et de réussite EPS : exemples APS | non | 18/01/2027 | | | | | | |
 | /calculateur-vma.html | Calculateur VMA en Ligne : Cooper, VAMEVAL & Allures | Calculateur VMA gratuit : Cooper, VAMEVAL, Léger, 6 min | non | 18/01/2027 | | | | | | |
 | /article-mas-pace-chart-track-lap-splits.html | MAS Pace Chart & 400m Track Splits (10–22 km/h) | MAS pace chart: lap times by % VMA (100 to 400 m) | non | 18/01/2027 | | | | | | |
+
+### Contenu (hors titre)
+
+| Page | Changement | Commit | Contrôle J+28 | Clics avant | CTR avant | Pos. avant | Clics J+28 | CTR J+28 | Pos. J+28 |
+|---|---|---|---|---|---|---|---|---|---|
+| /orientations-pedagogiques-eps-2007-2009.html | PDF officiels arabes OP EPS 2009 collège et 2007 lycée hébergés (/documents/op/), boutons directs au lieu du dossier Drive ; dates/sources corrigées. Titre, H1, URL inchangés | voir « feat(op) » du 21/12/2026 | 18/01/2027 | | | | | | |
