@@ -10,6 +10,9 @@ Le diagnostic, les chiffres Search Console / GA4 et les objectifs du plan d'orig
 - ✅ Boucle de redirection de concours.html corrigée et vérifiée en production.
 - ✅ Semaine 1 : 6 outils du kit en ligne (bande son + MP3 + fiches PDF, convertisseur, chronomètre, tirage au sort, Ruffier-Dickson, 1RM), inscrits au sitemap, au middleware, à llms.txt et à l'index de recherche ; liens internes ajoutés ; compteurs d'outils retirés du hub et du pied de page.
 - ✅ Section 3 : 10 titres réécrits (sans « PDF » là où la page n'en propose pas). Le titre FR du calculateur VMA était aussi réécrit par JavaScript : aligné.
+- ✅ OP EPS : PDF officiels arabes (collège 2009, lycée 2007) hébergés, boutons directs sur la page OP (titre/H1/URL inchangés). Traductions françaises non publiées (droits des traducteurs à régler).
+- ✅ Nouvelle page textes-officiels-eps-sport-scolaire-maroc.html : 48 PDF (sport scolaire 2026-2027, dispense, ASS, sport-études, matériel EPS 2026, lois 51.17/59.21, CRMEF 2026, modèles ProfEPS).
+- ⏭ Après le 18/01/2027 : lien vers les documents CRMEF depuis concours.html et ar-concours-crmef-eps-maroc.html.
 - 📒 Suivi dans docs/JOURNAL-SEO.md (contrôle J+28 le 18/01/2027).
 - ⏭ Suite : fusion article-op → OP EPS (une par semaine), puis mois 2.
 
