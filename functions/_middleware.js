@@ -272,7 +272,8 @@ const VALID_HTML_SLUGS = new Set([
   'chronometre-minuteur-eps',
   'tirage-au-sort-equipes',
   'test-ruffier-dickson-calcul',
-  'calculateur-1rm-force-maximale'
+  'calculateur-1rm-force-maximale',
+  'textes-officiels-eps-sport-scolaire-maroc'
 ]);
 
 const LEGACY_REDIRECTS = new Map([

@@ -36,3 +36,4 @@ Un changement par page et par période de 28 jours. Pour chaque ligne : relever 
 | Page | Changement | Commit | Contrôle J+28 | Clics avant | CTR avant | Pos. avant | Clics J+28 | CTR J+28 | Pos. J+28 |
 |---|---|---|---|---|---|---|---|---|---|
 | /orientations-pedagogiques-eps-2007-2009.html | PDF officiels arabes OP EPS 2009 collège et 2007 lycée hébergés (/documents/op/), boutons directs au lieu du dossier Drive ; dates/sources corrigées. Titre, H1, URL inchangés | voir « feat(op) » du 21/12/2026 | 18/01/2027 | | | | | | |
+| /textes-officiels-eps-sport-scolaire-maroc.html | Nouvelle page : 48 PDF (notes sport scolaire 2026-2027, dispense, assurance, ASS, sport-études, matériel EPS 2026, lois 51.17 et 59.21, documents CRMEF 2026, modèles ProfEPS) ; liens depuis 6 pages voisines | voir « feat(textes) » du 21/12/2026 | 18/01/2027 | — | — | — | | | |
