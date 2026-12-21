@@ -146,8 +146,12 @@ html {
 body {
   margin: 0;
   max-width: 100%;
-  overflow-x: hidden;
-  overflow-x: clip;
+  /* Horizontal clipping is done by <html> only. Any non-visible overflow on
+     <body> turns it into a scroll container and silently kills the sticky
+     navbar on mobile (84 page templates set body{overflow-x:hidden}).
+     Both axes are forced: if only overflow-x were visible, an inline
+     overflow:hidden from JS would still compute overflow-x to auto. */
+  overflow: visible !important;
   font-family: var(--font-sans) !important;
   font-size: 1.0625rem; /* 17px */
   line-height: 1.65;
@@ -155,6 +159,14 @@ body {
   color: var(--ink) !important;
   -webkit-font-smoothing: antialiased;
   transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+/* Scroll lock moved to the root: ~160 pages lock scrolling with
+   document.body.style.overflow = 'hidden' (old menus, modals, lightboxes).
+   Body overflow is now forced visible, so mirror that lock onto <html>. */
+html:has(> body[style*="overflow: hidden"]),
+html:has(> body[style*="overflow:hidden"]) {
+  overflow: hidden;
 }
 
 html[lang="ar"] body,
@@ -760,7 +772,10 @@ html.dark .peps-dropdown-group-label--portals {
 }
 
 @media (max-width: 920px) {
-  body.peps-nav-open {
+  /* Scroll lock on the root only: putting overflow:hidden on <body> made it a
+     scroll container (html has overflow-x:clip), which broke the sticky navbar
+     — it jumped back to the top of the document and left a gap above the menu. */
+  html:has(body.peps-nav-open) {
     overflow: hidden;
   }
   .peps-nav-container {
@@ -775,7 +790,6 @@ html.dark .peps-dropdown-group-label--portals {
   .peps-nav-backdrop {
     position: fixed;
     inset: 0;
-    top: 58px;
     background: rgba(14, 22, 51, 0.42);
     backdrop-filter: blur(3px);
     -webkit-backdrop-filter: blur(3px);
@@ -789,13 +803,17 @@ html.dark .peps-dropdown-group-label--portals {
     opacity: 1;
     pointer-events: auto;
   }
+  /* Anchored to the navbar itself (container is position:relative), so it always
+     opens flush under the bar whatever the bar height. */
   .peps-nav-menu {
-    position: fixed;
-    top: 59px;
+    position: absolute;
+    top: 100%;
     left: 0;
     right: 0;
-    max-height: calc(100dvh - 59px);
+    max-height: calc(100vh - 60px);
+    max-height: calc(100dvh - 60px);
     overflow-y: auto;
+    overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
     background: var(--surface) !important;
     border-bottom: 2px solid var(--primary);
@@ -882,12 +900,9 @@ html.dark .peps-dropdown-group-label--portals {
     border-radius: 9px;
   }
   .peps-nav-menu {
-    top: 53px;
-    max-height: calc(100dvh - 53px);
+    max-height: calc(100vh - 54px);
+    max-height: calc(100dvh - 54px);
     padding: 0.75rem 0.85rem 1.15rem;
-  }
-  .peps-nav-backdrop {
-    top: 53px;
   }
 }
 
