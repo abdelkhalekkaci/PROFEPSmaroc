@@ -5,6 +5,16 @@ Le diagnostic, les chiffres Search Console / GA4 et les objectifs du plan d'orig
 
 ---
 
+## État d'avancement (21/12/2026)
+
+- ✅ Boucle de redirection de concours.html corrigée et vérifiée en production.
+- ✅ Semaine 1 : 6 outils du kit en ligne (bande son + MP3 + fiches PDF, convertisseur, chronomètre, tirage au sort, Ruffier-Dickson, 1RM), inscrits au sitemap, au middleware, à llms.txt et à l'index de recherche ; liens internes ajoutés ; compteurs d'outils retirés du hub et du pied de page.
+- ✅ Section 3 : 10 titres réécrits (sans « PDF » là où la page n'en propose pas). Le titre FR du calculateur VMA était aussi réécrit par JavaScript : aligné.
+- 📒 Suivi dans docs/JOURNAL-SEO.md (contrôle J+28 le 18/01/2027).
+- ⏭ Suite : fusion article-op → OP EPS (une par semaine), puis mois 2.
+
+---
+
 ## ⚠ URGENT (constaté en production le 21 déc. 2026) : `concours.html` en boucle de redirection
 
 `https://profeps.ma/concours.html` répond 308 → `/concours`, puis 301 → `/concours.html`, sans fin. Les navigateurs et Google reçoivent une erreur « trop de redirections » au lieu de la page. `/article-concours.html` (1 471 clics) aboutit dans la même boucle. **La 2ᵉ page du site est donc inaccessible.**

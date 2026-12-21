@@ -1,0 +1,32 @@
+# Journal SEO — ProfEPS.ma
+
+Un changement par page et par période de 28 jours. Pour chaque ligne : relever clics, CTR et position **avant** (28 jours précédant le changement) puis **à J+28** dans Search Console (Performances → filtre Page → Comparer). Revenir en arrière si les clics baissent de plus de 20 % à saison égale (`git revert <commit>`).
+
+## 21/12/2026
+
+| Page | Changement | Commit | Contrôle J+28 | Clics avant | CTR avant | Pos. avant | Clics J+28 | CTR J+28 | Pos. J+28 |
+|---|---|---|---|---|---|---|---|---|---|
+| /concours.html | Correction de la boucle de redirection 308/301 (page inaccessible) | b5396ff | 18/01/2027 | | | | | | |
+| /bande-son-vameval-luc-leger.html | Nouvelle page | 2738a5e | 18/01/2027 | — | — | — | | | |
+| /convertisseur-allure-vitesse-course.html | Nouvelle page | 2738a5e | 18/01/2027 | — | — | — | | | |
+| /chronometre-minuteur-eps.html | Nouvelle page | 2738a5e | 18/01/2027 | — | — | — | | | |
+| /tirage-au-sort-equipes.html | Nouvelle page | 2738a5e | 18/01/2027 | — | — | — | | | |
+| /test-ruffier-dickson-calcul.html | Nouvelle page | 2738a5e | 18/01/2027 | — | — | — | | | |
+| /calculateur-1rm-force-maximale.html | Nouvelle page | 2738a5e | 18/01/2027 | — | — | — | | | |
+| /hub-outils-sport-performance.html | Section « Outils de terrain », compteurs retirés, nouvelle description | aefe29e | 18/01/2027 | | | | | | |
+| /article-test-vameval-vma.html | Bouton bande son en haut, FAQ « où trouver la bande son » corrigée | aefe29e | 18/01/2027 | | | | | | |
+
+### Titres et descriptions (commit : voir « seo(titles) » du 21/12/2026)
+
+| Page | Ancien titre | Nouveau titre | Description changée | Contrôle J+28 | Clics avant | CTR avant | Pos. avant | Clics J+28 | CTR J+28 | Pos. J+28 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| /index.html | ProfEPS.ma : générateur de cycles et séances EPS, QCM CRMEF, ebooks et outils pour l'EPS au Maroc | EPS Maroc : cours, OP, concours et outils pour profs d'EPS | oui | 18/01/2027 | | | | | | |
+| /concours.html | Concours EPS Maroc (CRMEF 2025/2026) : Annales PDF, QCM & Oral MSP \| ProfEPS | Concours EPS Maroc 2026/2027 : annales PDF, QCM et oral | oui | 18/01/2027 | | | | | | |
+| /ar-concours-crmef-eps-maroc.html | مباراة التعليم 2026 تخصص التربية البدنية: التوصيف والديداكتيك | مباراة التعليم 2026 التربية البدنية: التوصيف والديداكتيك | oui | 18/01/2027 | | | | | | |
+| /article-structure-seance.html | Structure d'une Séance EPS, Fiche de Préparation & Situation d'Apprentissage (OP 2007/2009) \| ProfEPS | Structure d'une séance d'EPS : modèle, fiche et exemple | oui | 18/01/2027 | | | | | | |
+| /article-course-duree-eps.html | Cycle Course en Durée EPS Maroc : VMA, Séances & Barème /20 | Course de durée EPS : cycle collège et lycée, barème /20 | oui | 18/01/2027 | | | | | | |
+| /article-orientation-prof-eps.html | Prof d'EPS Maroc 2026 : Études, Salaire, Concours & Privé | Devenir prof d'EPS au Maroc : études, diplômes, concours | non | 18/01/2027 | | | | | | |
+| /programme-eps-maroc.html | Programme EPS Maroc : Horaires, Modules & MEN \| ProfEPS | Programme EPS Maroc officiel : horaires, collège et lycée | non | 18/01/2027 | | | | | | |
+| /article-criteres.html | Critère de Réalisation vs Réussite en EPS (+ Tableau APS) | Critères de réalisation et de réussite EPS : exemples APS | non | 18/01/2027 | | | | | | |
+| /calculateur-vma.html | Calculateur VMA en Ligne : Cooper, VAMEVAL & Allures | Calculateur VMA gratuit : Cooper, VAMEVAL, Léger, 6 min | non | 18/01/2027 | | | | | | |
+| /article-mas-pace-chart-track-lap-splits.html | MAS Pace Chart & 400m Track Splits (10–22 km/h) | MAS pace chart: lap times by % VMA (100 to 400 m) | non | 18/01/2027 | | | | | | |
