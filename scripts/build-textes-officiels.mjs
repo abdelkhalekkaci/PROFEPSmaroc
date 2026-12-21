@@ -320,6 +320,15 @@ const CSS = `
 .tx-meta{font-size:.76rem;color:#64748b;display:flex;flex-wrap:wrap;gap:.6rem}
 .tx-dl{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:.4rem;padding:.5rem .9rem;border-radius:10px;background:#3347D6;color:#fff;font-weight:800;font-size:.82rem;text-decoration:none}
 .tx-dl:hover{background:#2434A8}
+.tx-acts{margin-top:auto;display:flex;flex-wrap:wrap;gap:.5rem}
+.tx-acts .tx-dl{margin-top:0}
+.tx-ex{display:inline-flex;align-items:center;gap:.4rem;padding:.5rem .9rem;border-radius:10px;background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0;font-family:'Tajawal',system-ui,sans-serif;font-weight:800;font-size:.85rem;text-decoration:none}
+.tx-ex:hover{background:#d1fae5}
+.tx-more{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.7rem}
+.tx-more a{display:block;padding:.8rem 1rem;border:1px solid #e2e8f0;border-radius:12px;background:#fff;text-decoration:none;color:#0f172a;font-weight:700;font-size:.9rem}
+.tx-more a span{display:block;font-size:.76rem;font-weight:600;color:#64748b;margin-top:.2rem}
+html[data-theme="dark"] .tx-ex{background:#064e3b;color:#d1fae5;border-color:#065f46}
+html[data-theme="dark"] .tx-more a{background:#111827;border-color:#334155;color:#f1f5f9}
 .tx-note{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:.85rem 1rem;font-size:.85rem;color:#78350f;margin:1.5rem 0 0}
 .tx-faq h3{font-size:1rem;font-weight:800;color:#0f172a;margin:1rem 0 .3rem}
 .tx-faq p{font-size:.9rem;color:#475569;margin:0}
@@ -331,21 +340,43 @@ html[data-theme="dark"] .tx-note{background:#422006;border-color:#92400e;color:#
 head = head.replace('</head>', `  <style id="profeps-textes-officiels-css">${CSS}</style>\n</head>`);
 
 const mo = (n) => (n / 1048576 >= 1 ? `${(n / 1048576).toFixed(1).replace('.', ',')} Mo` : `${Math.max(1, Math.round(n / 1024))} Ko`);
+// Pages explicatives générées par build-doc-pages.mjs (PDF -> page).
+const DOC_INDEX = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts', 'doc-pages', 'index.json'), 'utf8'));
+const EXPLAIN = new Map(DOC_INDEX.map((x) => [x.pdf, x.slug]));
+for (const part of ['secondaire-partie-2', 'primaire-prescolaire']) EXPLAIN.set(`/pdf/textes-officiels/liste-materiel-eps-2026-${part}-ar.pdf`, 'ar-qaimat-adawat-tarbiya-badaniya-2026');
 const card = ([, , name, ar, fr, date]) => {
   const m = meta.get(name);
+  const ex = EXPLAIN.get(m.url);
   const label = ar ? 'Télécharger le PDF' : 'Télécharger';
   const titleHtml = ar ? `<h3 class="tx-ar" dir="rtl" lang="ar">${esc(ar)}</h3>\n        <p class="tx-fr">${esc(fr)}</p>`
     : `<h3 class="tx-fr">${esc(MODEL_TITLES[name])}</h3>\n        <p class="tx-fr">${esc(fr)}</p>`;
   return `      <article class="tx-card">
         ${titleHtml}
         <div class="tx-meta"><span>📅 ${esc(date)}</span><span>📄 ${m.pages} p.</span><span>💾 ${mo(m.size)}</span></div>
-        <a class="tx-dl" href="${m.url}" target="_blank" rel="noopener">📥 ${label}</a>
+        <div class="tx-acts">${ex ? `<a class="tx-ex" href="${ex}.html" dir="rtl" lang="ar">📖 اقرأ الشرح</a>` : ''}<a class="tx-dl" href="${m.url}" target="_blank" rel="noopener">📥 ${label}</a></div>
       </article>`;
 };
+
+const OTHER_TEXTS = [
+  ['ar-marsoum-2-10-628-qanoun-30-09-tarbiya-badaniya-riyada.html', 'المرسوم 2.10.628 والقانون 30.09 للتربية البدنية والرياضة', 'Décret 2.10.628 · loi 30.09'],
+  ['ar-marsoum-2-02-376-nidam-assassi-moassassat-taalim.html', 'المرسوم 2.02.376: النظام الأساسي لمؤسسات التربية والتعليم', 'Décret 2.02.376'],
+  ['ar-marsoum-2-24-140-nidam-assassi-modakhal-2024.html', 'المرسوم 2.24.140: النظام الأساسي لموظفي الوزارة', 'Statut particulier 2024'],
+  ['ar-modakira-014-24-machrouaa-moassassa-mondamij-pei.html', 'المذكرة 014.24: مشروع المؤسسة المندمج', 'Note 014-24 · PEI'],
+  ['ar-qarar-047-19-modakira-0531-19-tarbiya-damija-maroc.html', 'القرار 047.19 والمذكرة 0531.19: التربية الدامجة', 'Éducation inclusive'],
+  ['ar-modakira-106-19-machrouaa-chakhsi-lilmotallim-tawjih.html', 'المذكرة 106.19: المشروع الشخصي للمتعلم', 'Note 106-19'],
+  ['ar-modakira-46-2004-mithaq-hossn-solouk-mowadaf.html', 'المذكرة 46 (2004): ميثاق حسن سلوك الموظف', 'Note 46-2004'],
+  ['ar-machrouaa-qanoun-59-21-taalim-madrassi-maroc.html', 'مشروع القانون 59.21 المتعلق بالتعليم المدرسي', 'Projet de loi 59.21'],
+  ['loi-cadre-51-17-systeme-education-formation-maroc.html', 'Loi-cadre 51.17 (version française)', 'Loi-cadre 51.17'],
+  ['ar-orientations-pedagogiques-eps-maroc.html', 'التوجيهات التربوية لمادة التربية البدنية', 'Orientations pédagogiques EPS'],
+  ['vision-strategique-reforme-2015-2030-maroc.html', 'Vision stratégique de la réforme 2015-2030', 'CSEFRS'],
+  ['feuille-de-route-2022-2026-menps-maroc.html', 'Feuille de route 2022-2026 du MENPS', 'Feuille de route'],
+];
+for (const [h] of OTHER_TEXTS) if (!fs.existsSync(path.join(PUB, h))) throw new Error(`Texte associé absent : ${h}`);
 
 const body = `  <div class="tx">
     <nav class="tx-toc" aria-label="Sommaire">
 ${SECTIONS.map((s) => `      <a href="#${s.id}">${s.icon} ${esc(s.title)}</a>`).join('\n')}
+      <a href="#autres-textes">📚 Autres textes expliqués</a>
     </nav>
 ${SECTIONS.map((s) => `    <section class="tx-sec" id="${s.id}">
       <h2>${s.icon} ${esc(s.title)}</h2>
@@ -354,6 +385,13 @@ ${SECTIONS.map((s) => `    <section class="tx-sec" id="${s.id}">
 ${s.docs.map(card).join('\n')}
       </div>
     </section>`).join('\n')}
+    <section class="tx-sec" id="autres-textes">
+      <h2>📚 Autres textes officiels expliqués sur ProfEPS</h2>
+      <p>Textes de législation scolaire déjà présentés sur une page dédiée, avec résumé et PDF.</p>
+      <div class="tx-more">
+${OTHER_TEXTS.map(([h, t, k]) => `        <a href="${h}"${/[\u0600-\u06FF]/.test(t) ? ' dir="rtl" lang="ar"' : ''}>${esc(t)}<span>${esc(k)}</span></a>`).join('\n')}
+      </div>
+    </section>
     <p class="tx-note">Ces copies sont fournies pour faciliter la consultation. Le texte publié par le ministère de l’Éducation nationale ou au Bulletin officiel fait foi. Les orientations pédagogiques EPS 2007 et 2009 sont sur la page <a href="orientations-pedagogiques-eps-2007-2009.html">Orientations pédagogiques EPS</a>.</p>
     <section class="tx-sec tx-faq">
       <h2>Questions fréquentes</h2>

@@ -53,3 +53,11 @@ Un changement par page et par période de 28 jours. Pour chaque ligne : relever 
 | /bibliotheque-numerique-eps.html | Bibliothèque Numérique EPS Maroc : OP 2007/2009, Cahier \| ProfEPS | Bibliothèque EPS Maroc : OP 2007/2009, cahiers et guides PDF | 18/01/2027 | | | | | | |
 | /cahier-de-textes-obligations-horaires-professeur-eps-maroc.html | Cahier de Textes EPS, Note 155, Correspondance \| ProfEPS | Cahier de textes EPS : note 155 et obligations horaires PDF | 18/01/2027 | | | | | | |
 | /ar-orientations-pedagogiques-eps-maroc.html | (titre inchangé) | Boutons de téléchargement des 2 PDF officiels arabes ajoutés ; dates corrigées (يوليوز 2007، غشت 2009) | 18/01/2027 | | | | | | |
+
+## 22/12/2026 — Pages explicatives des textes officiels (AR)
+
+| Page | Changement | Commit | Contrôle J+28 |
+|---|---|---|---|
+| 39 pages `/ar-*.html` (liste : `scripts/doc-pages/index.json`) | Nouvelles pages : une page explicative en arabe par texte officiel du hub (résumé, tableaux, FAQ, PDF) | voir « feat(textes) » | 19/01/2027 |
+| /textes-officiels-eps-sport-scolaire-maroc.html | Bouton « اقرأ الشرح » sur 41 cartes + section « Autres textes officiels expliqués » (12 pages) | voir « feat(textes) » | 19/01/2027 |
+| /bibliotheque-numerique-eps.html | Section de 39 cartes des textes officiels (8 catégories) | voir « feat(textes) » | 19/01/2027 |
