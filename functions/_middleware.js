@@ -266,7 +266,13 @@ const VALID_HTML_SLUGS = new Set([
   'table-de-marque-volleyball-eps',
   'tables-de-marque-eps',
   'vma-differencier-course-duree-eps',
-  'widget-vma'
+  'widget-vma',
+  'bande-son-vameval-luc-leger',
+  'convertisseur-allure-vitesse-course',
+  'chronometre-minuteur-eps',
+  'tirage-au-sort-equipes',
+  'test-ruffier-dickson-calcul',
+  'calculateur-1rm-force-maximale'
 ]);
 
 const LEGACY_REDIRECTS = new Map([
