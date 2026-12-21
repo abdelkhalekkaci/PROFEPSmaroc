@@ -37,3 +37,19 @@ Un changement par page et par période de 28 jours. Pour chaque ligne : relever 
 |---|---|---|---|---|---|---|---|---|---|
 | /orientations-pedagogiques-eps-2007-2009.html | PDF officiels arabes OP EPS 2009 collège et 2007 lycée hébergés (/documents/op/), boutons directs au lieu du dossier Drive ; dates/sources corrigées. Titre, H1, URL inchangés | voir « feat(op) » du 21/12/2026 | 18/01/2027 | | | | | | |
 | /textes-officiels-eps-sport-scolaire-maroc.html | Nouvelle page : 48 PDF (notes sport scolaire 2026-2027, dispense, assurance, ASS, sport-études, matériel EPS 2026, lois 51.17 et 59.21, documents CRMEF 2026, modèles ProfEPS) ; liens depuis 6 pages voisines | voir « feat(textes) » du 21/12/2026 | 18/01/2027 | — | — | — | | | |
+
+### Lot 2 : « PDF » dans le titre des pages qui proposent un PDF (commit : voir « seo(titles) lot 2 » du 21/12/2026)
+
+| Page | Ancien titre | Nouveau titre | Contrôle J+28 | Clics avant | CTR avant | Pos. avant | Clics J+28 | CTR J+28 | Pos. J+28 |
+|---|---|---|---|---|---|---|---|---|---|
+| /orientations-pedagogiques-histoire-geographie-lycee-2007.html | Orientations Pédagogiques Histoire-Géographie Lycée \| ProfEPS | OP Histoire-Géographie Lycée 2007 : texte officiel PDF | 18/01/2027 | | | | | | |
+| /orientations-pedagogiques-histoire-geographie-college-2009.html | Orientations Pédagogiques Histoire-Géographie Collège \| ProfEPS | OP Histoire-Géographie Collège 2009 : texte officiel PDF | 18/01/2027 | | | | | | |
+| /orientations-pedagogiques-physique-chimie-lycee-2007.html | Orientations Pédagogiques Physique-Chimie Lycée 2007 \| ProfEPS | OP Physique-Chimie Lycée 2007 Maroc : texte officiel PDF | 18/01/2027 | | | | | | |
+| /orientations-pedagogiques-physique-chimie-college-2009.html | Orientations Pédagogiques Physique-Chimie Collège 2009 \| ProfEPS | OP Physique-Chimie Collège 2009 Maroc : texte officiel PDF | 18/01/2027 | | | | | | |
+| /orientations-pedagogiques-education-plastique-college-2009.html | Orientations Pédagogiques Éducation Plastique (Arts Plastiques) | OP Éducation Plastique Collège 2009 : texte officiel PDF | 18/01/2027 | | | | | | |
+| /orientations-pedagogiques-technologie-industrielle-college-2009.html | Orientations Pédagogiques Technologie Industrielle Collège 2009 | OP Technologie Industrielle Collège 2009 : PDF officiel | 18/01/2027 | | | | | | |
+| /orientations-pedagogiques-education-familiale-college-2009.html | Orientations Pédagogiques Éducation Familiale Collège 2009 Maroc | OP Éducation Familiale Collège 2009 : texte officiel PDF | 18/01/2027 | | | | | | |
+| /orientations-pedagogiques-economie-gestion-lycee-2007.html | Orientations Pédagogiques Économie et Gestion Lycée 2007 Maroc | OP Économie et Gestion Lycée 2007 Maroc : texte officiel PDF | 18/01/2027 | | | | | | |
+| /bibliotheque-numerique-eps.html | Bibliothèque Numérique EPS Maroc : OP 2007/2009, Cahier \| ProfEPS | Bibliothèque EPS Maroc : OP 2007/2009, cahiers et guides PDF | 18/01/2027 | | | | | | |
+| /cahier-de-textes-obligations-horaires-professeur-eps-maroc.html | Cahier de Textes EPS, Note 155, Correspondance \| ProfEPS | Cahier de textes EPS : note 155 et obligations horaires PDF | 18/01/2027 | | | | | | |
+| /ar-orientations-pedagogiques-eps-maroc.html | (titre inchangé) | Boutons de téléchargement des 2 PDF officiels arabes ajoutés ; dates corrigées (يوليوز 2007، غشت 2009) | 18/01/2027 | | | | | | |
