@@ -16,7 +16,8 @@ Le diagnostic, les chiffres Search Console / GA4 et les objectifs du plan d'orig
 - 📒 Suivi dans docs/JOURNAL-SEO.md (contrôle J+28 le 18/01/2027).
 - ✅ 22/12/2026 : article-op.html fusionnée dans la page OP EPS (301, FAQ + FAQPage, date de mise à jour visible).
 - ✅ 22/12/2026 : hub des documents officiels à 108 PDF, une page explicative par document ; guide du projet pédagogique EPS et d’ASS.
-- ⏭ Suite : mois 2 (page OP : bloc Grand Guide ; hub CRMEF ; pages VAMEVAL/Cooper ; page pilier course de durée).
+- ✅ 22/12/2026 : 6 pages outils à 800 mots et plus ; cycles-eps-maroc enrichie ; barème harmonisé (perf/processus/comportemental/conceptuel).
+- ⏭ Suite : page pilier course de durée (décision à prendre avec Search Console), hub CRMEF, blocs ebooks.
 
 ---
 
@@ -159,8 +160,8 @@ Règles inchangées : le mot exact recherché en premier, une promesse concrète
 - [ ] **Hub CRMEF** (`concours-crmef-hub.html`) : bloc « Taalim 2027 : en attente de l'annonce officielle » avec la date de mise à jour visible, conditions (âge, diplôme), épreuves et coefficients (aujourd'hui seulement 2 mentions), FAQ enrichie, compte à rebours (absent aujourd'hui) activé dès l'annonce, lien vers la page inscription.
 - [ ] **Page concours en arabe** : mêmes compléments, en arabe.
 - [ ] **Page inscription** (kit `pages/inscription-concours-taalim-wolouj.html`) : la mettre en ligne en version 2027 (section 0, ligne 13), reliée au hub et à la page en arabe.
-- [ ] **Page OP EPS** : 4 liens PDF distincts (un fichier par document, hébergé dans `public/pdf/` ou un lien Drive par fichier), une FAQ avec FAQPage (absente aujourd'hui), « Mis à jour le … » visible, bloc Grand Guide juste après les boutons de téléchargement.
-- [ ] **Pages VAMEVAL, Cooper, demi-Cooper** : bande son et calculateur en haut de page ; liens croisés Cooper ↔ demi-Cooper ↔ VAMEVAL ↔ bande son.
+- [x] **Page OP EPS** (22/12 : PDF hébergés, FAQ + FAQPage, date visible ; bandeau Grand Guide déjà présent sous l’en-tête) : 4 liens PDF distincts (un fichier par document, hébergé dans `public/pdf/` ou un lien Drive par fichier), une FAQ avec FAQPage (absente aujourd'hui), « Mis à jour le … » visible, bloc Grand Guide juste après les boutons de téléchargement.
+- [x] **Pages VAMEVAL, Cooper, demi-Cooper** (22/12 : barre outils + autres tests avant la 1re section, scripts/vma-tests-nav.mjs) : bande son et calculateur en haut de page ; liens croisés Cooper ↔ demi-Cooper ↔ VAMEVAL ↔ bande son.
 - [ ] **Page pilier « Course de durée EPS »** : décider laquelle de `article-course-duree-eps`, `aps-course-duree-demi-fond-eps-maroc` et `vma-differencier-course-duree-eps` est la page pilier, et que les deux autres pointent vers elle avec l'ancre exacte.
 - [ ] **Blocs ebooks** sur les 10 pages les plus vues (tableau 7.1 du plan d'origine) ; générateur : déplacer `PROFEPS_EBOOK_STRIP` **sous** le résultat généré.
 

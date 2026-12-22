@@ -12,7 +12,8 @@ Un changement par page et par période de 28 jours. Pour chaque ligne : relever 
 | /orientations-pedagogiques-eps-2007-2009.html | Fusion d’article-op.html (301), FAQ + FAQPage, date de mise à jour | ec1a6c9 | 19/01/2027 | | | | | | |
 | /article-op.html | 301 vers la page OP EPS, retirée du sitemap | ec1a6c9 | 19/01/2027 | | | | | | |
 | 6 pages outils (bande son, convertisseur, chronomètre, tirage, Ruffier, 1RM) | Guide de 800 mots et plus, FAQ étendue | 38eca4b | 19/01/2027 | | | | | | |
-| /cycles-eps-maroc.html | Contenu informatif (définition, barème par niveau, méthode, exemple, erreurs, FAQ + FAQPage), nouveau titre et description, correction OP 2009 collège / OP 2007 lycée | (ce commit) | 19/01/2027 | | | | | | |
+| /cycles-eps-maroc.html | Contenu informatif (définition, barème par niveau, méthode, exemple, erreurs, FAQ + FAQPage), nouveau titre et description, correction OP 2009 collège / OP 2007 lycée | 29e9068 | 19/01/2027 | | | | | | |
+| /article-test-vameval-vma.html, /article-test-cooper-12-minutes.html, /article-test-demi-cooper-vma.html | Barre « outils pour faire passer le test » + liens croisés entre les 3 tests | (ce commit) | 19/01/2027 | | | | | | |
 
 ## 21/12/2026
 
