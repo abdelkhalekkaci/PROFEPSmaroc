@@ -324,6 +324,9 @@ const CSS = `
 .tx-acts .tx-dl{margin-top:0}
 .tx-ex{display:inline-flex;align-items:center;gap:.4rem;padding:.5rem .9rem;border-radius:10px;background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0;font-family:'Tajawal',system-ui,sans-serif;font-weight:800;font-size:.85rem;text-decoration:none}
 .tx-ex:hover{background:#d1fae5}
+.tx-ex-fr{font-family:inherit}
+.tx-card h3.tx-fr a{color:inherit;text-decoration:none}
+.tx-card h3.tx-fr a:hover{text-decoration:underline}
 .tx-more{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.7rem}
 .tx-more a{display:block;padding:.8rem 1rem;border:1px solid #e2e8f0;border-radius:12px;background:#fff;text-decoration:none;color:#0f172a;font-weight:700;font-size:.9rem}
 .tx-more a span{display:block;font-size:.76rem;font-weight:600;color:#64748b;margin-top:.2rem}
@@ -343,17 +346,20 @@ const mo = (n) => (n / 1048576 >= 1 ? `${(n / 1048576).toFixed(1).replace('.', '
 // Pages explicatives générées par build-doc-pages.mjs (PDF -> page).
 const DOC_INDEX = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts', 'doc-pages', 'index.json'), 'utf8'));
 const EXPLAIN = new Map(DOC_INDEX.map((x) => [x.pdf, x.slug]));
+// Pages des modèles ProfEPS générées par build-model-pages.mjs : la carte mène à la page, sans téléchargement direct.
+const MODEL_PAGES = new Map(JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts', 'model-pages', 'index.json'), 'utf8')).map((x) => [x.pdf, x.slug]));
 for (const part of ['secondaire-partie-2', 'primaire-prescolaire']) EXPLAIN.set(`/pdf/textes-officiels/liste-materiel-eps-2026-${part}-ar.pdf`, 'ar-qaimat-adawat-tarbiya-badaniya-2026');
 const card = ([, , name, ar, fr, date]) => {
   const m = meta.get(name);
   const ex = EXPLAIN.get(m.url);
+  const page = MODEL_PAGES.get(m.url);
   const label = ar ? 'Télécharger le PDF' : 'Télécharger';
   const titleHtml = ar ? `<h3 class="tx-ar" dir="rtl" lang="ar">${esc(ar)}</h3>\n        <p class="tx-fr">${esc(fr)}</p>`
-    : `<h3 class="tx-fr">${esc(MODEL_TITLES[name])}</h3>\n        <p class="tx-fr">${esc(fr)}</p>`;
+    : `<h3 class="tx-fr">${page ? `<a href="${page}.html">${esc(MODEL_TITLES[name])}</a>` : esc(MODEL_TITLES[name])}</h3>\n        <p class="tx-fr">${esc(fr)}</p>`;
   return `      <article class="tx-card">
         ${titleHtml}
         <div class="tx-meta"><span>📅 ${esc(date)}</span><span>📄 ${m.pages} p.</span><span>💾 ${mo(m.size)}</span></div>
-        <div class="tx-acts">${ex ? `<a class="tx-ex" href="${ex}.html" dir="rtl" lang="ar">📖 اقرأ الشرح</a>` : ''}<a class="tx-dl" href="${m.url}" target="_blank" rel="noopener">📥 ${label}</a></div>
+        <div class="tx-acts">${page ? `<a class="tx-ex tx-ex-fr" href="${page}.html">📖 Voir le modèle</a>` : `${ex ? `<a class="tx-ex" href="${ex}.html" dir="rtl" lang="ar">📖 اقرأ الشرح</a>` : ''}<a class="tx-dl" href="${m.url}" target="_blank" rel="noopener">📥 ${label}</a>`}</div>
       </article>`;
 };
 

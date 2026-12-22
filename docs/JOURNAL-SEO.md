@@ -61,3 +61,11 @@ Un changement par page et par période de 28 jours. Pour chaque ligne : relever 
 | 39 pages `/ar-*.html` (liste : `scripts/doc-pages/index.json`) | Nouvelles pages : une page explicative en arabe par texte officiel du hub (résumé, tableaux, FAQ, PDF) | voir « feat(textes) » | 19/01/2027 |
 | /textes-officiels-eps-sport-scolaire-maroc.html | Bouton « اقرأ الشرح » sur 41 cartes + section « Autres textes officiels expliqués » (12 pages) | voir « feat(textes) » | 19/01/2027 |
 | /bibliotheque-numerique-eps.html | Section de 39 cartes des textes officiels (8 catégories) | voir « feat(textes) » | 19/01/2027 |
+
+## 22/12/2026 — Pages des 7 modèles ProfEPS (FR)
+
+| Page | Changement | Commit | Contrôle J+28 |
+|---|---|---|---|
+| 7 pages (liste : `scripts/model-pages/index.json`) : fiche de séance, cycle course de durée, cours de didactique, feuilles de match basketball, handball, volleyball, futsal | Nouvelles pages en français : contenu du modèle, mode d'emploi, aperçu PDF, FAQ, liens ; le téléchargement se fait depuis la page | voir « feat(modeles) » | 19/01/2027 |
+| /textes-officiels-eps-sport-scolaire-maroc.html | Les 7 cartes « Modèles ProfEPS » mènent à la page (« Voir le modèle »), plus de téléchargement direct depuis la carte | voir « feat(modeles) » | 19/01/2027 |
+| /hub-tables-de-marque.html | 301 vers /tables-de-marque-eps.html (URL imprimée dans le pied de 5 PDF, répondait 404) | voir « feat(modeles) » | — |

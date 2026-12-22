@@ -1,0 +1,58 @@
+export default {
+  slug: 'modele-fiche-de-seance-eps-pdf',
+  pdf: '/pdf/modeles/fiche-seance-eps-modele-vierge-exemple.pdf',
+  pages: 2,
+  title: 'Fiche de séance EPS : modèle vierge PDF et exemple rempli',
+  desc: 'Fiche de séance EPS à imprimer : modèle vierge (OTC, objectif, phases, consignes, critères de réussite, variables) et exemple rempli en handball. PDF gratuit.',
+  keywords: 'fiche de séance eps pdf, modèle fiche de séance eps, fiche de préparation eps maroc, exemple fiche séance handball, بطاقة حصة التربية البدنية',
+  crumb: 'Fiche de séance EPS (modèle vierge et exemple)',
+  kicker: 'Modèle ProfEPS · Préparation de séance',
+  h1: 'Fiche de séance EPS : modèle vierge à photocopier et exemple rempli',
+  ar: 'بطاقة تحضير حصة التربية البدنية: نموذج فارغ ومثال معبأ',
+  lead: 'Une page vierge pour préparer n’importe quelle séance, et une deuxième page qui montre la même fiche remplie pour une vraie séance de handball en 1re année du collège.',
+  meta: [['Type', 'Modèle à imprimer'], ['Niveau', 'Collège et lycée'], ['Exemple', 'Handball, 1re AC']],
+  stats: [['2', 'pages : vierge + exemple'], ['5', 'phases de séance'], ['6', 'colonnes par phase']],
+  summary: [
+    'La <strong>page 1</strong> est le modèle vierge. En haut : établissement, niveau et classe, effectif (garçons / filles), APS, cycle, numéro de séance, date, durée et enseignant. Viennent ensuite trois cadres : <strong>objectif terminal du cycle (OTC)</strong>, <strong>objectif de la séance</strong> et <strong>matériel</strong>.',
+    'Le cœur de la fiche est un tableau de <strong>cinq phases</strong> (mise en train, situation 1, situation 2, situation de synthèse, retour au calme) avec, pour chacune, la durée, la situation et son organisation, les consignes, les critères de réussite et les variables. Un cadre <strong>bilan de la séance</strong> termine la page.',
+    'La <strong>page 2</strong> montre la fiche remplie : séance 3 sur 10 d’un cycle de handball en 1re année du collège, 90 minutes de pratique.',
+  ],
+  sections: [
+    { id: 'remplir', num: 'Mode d’emploi', toc: 'Remplir la fiche', h2: 'Comment remplir la fiche, case par case', blocks: [
+      { type: 'steps', items: [
+        ['En-tête', 'Notez la classe, l’effectif réel et le numéro de la séance dans le cycle (par exemple 3 / 10) : cela situe la séance dans la progression.'],
+        ['OTC', 'Recopiez l’objectif terminal du cycle, le même pour toutes les séances du cycle.'],
+        ['Objectif de la séance', 'Une seule étape observable vers l’OTC, formulée du point de vue de l’élève, avec un verbe d’action.'],
+        ['Matériel', 'Listez tout le matériel avec les quantités, pour installer vite et sans oubli.'],
+        ['Les cinq phases', 'Pour chaque situation : la durée, l’organisation (espace, groupes), deux ou trois consignes, un critère de réussite mesurable et la variable qui simplifie ou complique.'],
+        ['Bilan', 'Juste après la séance : ce qui a marché, les difficultés observées et ce que vous changez à la séance suivante.'],
+      ] },
+      { type: 'callout', tone: 'info', html: 'Vous préférez une fiche déjà remplie ? Le <a href="/generateur.html">générateur de fiches ProfEPS</a> propose une séance complète à partir de l’APS, du niveau et de l’objectif, que vous pouvez ensuite recopier ou adapter sur ce modèle.' },
+    ] },
+    { id: 'exemple', num: 'Exemple', toc: 'Exemple handball', h2: 'L’exemple rempli : handball, 1re année du collège', blocks: [
+      { type: 'prose', html: '<p><strong>OTC :</strong> en situation de match à effectif réduit, conserver collectivement le ballon et progresser vers la cible pour marquer, dans le respect des règles.<br><strong>Objectif de la séance :</strong> se démarquer et passer au partenaire disponible pour conserver le ballon et progresser.<br><strong>Matériel :</strong> 8 ballons, 16 plots, 16 chasubles de 2 couleurs, 2 buts, sifflet, grilles d’observation.</p>' },
+      { type: 'table', head: ['Phase', 'Durée', 'Situation', 'Critère de réussite', 'Variable'], rows: [
+        ['Mise en train', '12 min', 'Course lente en dispersion, passes à deux en déplacement, mobilisation articulaire.', 'Aucune perte de balle sur 10 passes.', 'Distance entre partenaires.'],
+        ['Situation 1 : passe et démarquage', '20 min', '4 contre 2 dans un carré de 15 × 15 m ; 5 passes = 1 point.', '5 passes réussies, 3 fois sur 5.', 'Taille du carré, nombre de défenseurs.'],
+        ['Situation 2 : progression vers la cible', '25 min', '4 contre 3 sur demi-terrain avec gardien.', 'Au moins 1 tir par attaque ; 1 but sur 4 attaques.', 'Défenseur supplémentaire, zone de tir imposée.'],
+        ['Situation de synthèse', '25 min', 'Match 5 contre 5 avec gardiens, 2 × 8 min, observateurs avec grille.', 'L’équipe garde le ballon et marque.', 'But valable après 3 passes.'],
+        ['Retour au calme', '8 min', 'Étirements, bilan collectif.', 'Participation de chaque élève.', '–'],
+      ], caption: 'Extrait de la page 2 du PDF.' },
+      { type: 'callout', html: '<strong>Bilan noté dans l’exemple :</strong> la conservation est meilleure en 4 contre 2 ; en 4 contre 3, les élèves se regroupent autour du porteur. La séance 4 travaillera donc l’occupation de la largeur.' },
+    ] },
+  ],
+  faq: [
+    ['Que doit contenir une fiche de séance d’EPS ?', 'L’en-tête (classe, effectif, APS, numéro de séance), l’objectif terminal du cycle, l’objectif de la séance, le matériel, puis pour chaque phase la durée, l’organisation, les consignes, les critères de réussite et les variables, et enfin un bilan.'],
+    ['Quelle différence entre l’OTC et l’objectif de la séance ?', 'L’OTC est ce que l’élève doit savoir faire à la fin du cycle ; il reste le même toute la durée du cycle. L’objectif de séance est une étape précise et observable vers cet OTC.'],
+    ['Ce modèle convient-il à toutes les APS ?', 'Oui : les phases et les colonnes sont communes à toutes les activités. L’exemple est en handball, mais la même fiche sert en athlétisme, en gymnastique ou en sport de raquette.'],
+    ['Puis-je modifier le modèle ?', 'Oui, il est libre d’utilisation en classe. Il reste à adapter aux orientations pédagogiques et au projet de votre établissement.'],
+  ],
+  related: [
+    ['generateur.html', 'Générateur de fiches de séance EPS', 'Outil'],
+    ['article-structure-seance.html', 'Structure d’une séance d’EPS', 'Article'],
+    ['cycle-handball-college-eps-maroc.html', 'Cycle handball au collège', 'Cycle'],
+    ['cycles-eps-maroc.html', 'Tous les cycles EPS', 'Cycles'],
+    ['ar-fiches-seance-cycles-eps-maroc.html', 'بطاقات الحصص والوحدات', 'بالعربية'],
+    ['cours-didactique-eps-pdf.html', 'Cours de didactique de l’EPS', 'Modèle ProfEPS'],
+  ],
+};

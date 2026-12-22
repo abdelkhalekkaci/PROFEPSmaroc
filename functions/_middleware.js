@@ -312,12 +312,21 @@ const VALID_HTML_SLUGS = new Set([
   'ar-raiz-mihani-amthila-wadaiyat',
   'ar-crmef-baramij-rasmiya-mubarat-eps-2024',
   'ar-qanoun-59-21-taalim-madrasi',
-  'ar-qanoun-itar-51-17-manzumat-tarbiya'
+  'ar-qanoun-itar-51-17-manzumat-tarbiya',
+  'cours-didactique-eps-pdf',
+  'cycle-course-de-duree-eps-college-lycee-pdf',
+  'feuille-de-match-basketball-pdf',
+  'feuille-de-match-futsal-pdf',
+  'feuille-de-match-handball-pdf',
+  'feuille-de-match-volleyball-pdf',
+  'modele-fiche-de-seance-eps-pdf'
 ]);
 
 const LEGACY_REDIRECTS = new Map([
   ['/index', '/'],
   ['/index.html', '/'],
+  ['/hub-tables-de-marque', '/tables-de-marque-eps.html'],
+  ['/hub-tables-de-marque.html', '/tables-de-marque-eps.html'],
   ['/article-bareme-eps-bac-maroc', '/qa-coefficient-eps-bac-maroc.html'],
   ['/article-bareme-eps-bac-maroc.html', '/qa-coefficient-eps-bac-maroc.html'],
   ['/concours-eps-maroc', '/concours.html'],
