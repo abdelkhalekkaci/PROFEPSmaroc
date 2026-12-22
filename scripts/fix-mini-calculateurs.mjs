@@ -17,7 +17,7 @@ function patch(file, pairs) {
   let h = fs.readFileSync(F, 'utf8').replace(/\r\n/g, '\n');
   for (const [from, to] of pairs) {
     if (h.includes(from)) h = h.split(from).join(to);
-    else if (to && !h.includes(to)) throw new Error(`${file} : absent ${from.slice(0, 70)}`);
+    else if (to && !h.includes(to) && !h.includes('ATHLE_TOOL_PROMO_START')) throw new Error(`${file} : absent ${from.slice(0, 70)}`);
   }
   fs.writeFileSync(F, h);
   console.log('✔', file);

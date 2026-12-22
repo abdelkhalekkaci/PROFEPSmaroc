@@ -18,7 +18,7 @@ export default {
   bareme: BAREME_ATHLE('saut en longueur et en triple saut'),
   cards: [
     ...cartesCommunes('saut en longueur'),
-    ['#volet-calculateur-sauts', '🧮', 'Calculateur d’élan et de triple saut', 'Étalonnez la course d’élan et répartissez les trois bonds du triple saut.', 'Ouvrir le calculateur'],
+    ['calculateur-marque-elan-saut-longueur-triple-saut.html', '📏', 'Outil : marque d’élan et triple saut', 'Taille et foulées donnent la marque de départ, en mètres et en pieds ; marques des 3 bonds.', 'Ouvrir l’outil'],
     carteTerrain,
     ['reglement-saut-longueur-triple-saut-athletisme-eps.html', '📘', 'Règlement du saut en longueur', 'Planche d’appel, mordu, mesure, vent et règles du triple saut.', 'Voir le règlement'],
     carteBac,

@@ -18,7 +18,7 @@ export default {
   bareme: BAREME_ATHLE('saut en hauteur'),
   cards: [
     ...cartesCommunes('saut en hauteur'),
-    ['#volet-calculateur-hauteur', '🧮', 'Calculateur de course en J', 'Étalonnez la course d’élan et départagez les ex aequo selon les règles officielles.', 'Ouvrir le calculateur'],
+    ['calculateur-course-elan-j-fosbury-saut-hauteur.html', '↪️', 'Outil : course en J et départage', 'Pied d’appel et taille donnent la marque de départ ; départagez aussi les ex aequo.', 'Ouvrir l’outil'],
     carteTerrain,
     ['reglement-saut-hauteur-perche-athletisme-eps.html', '📘', 'Règlement du saut en hauteur', 'Essais, barre, impulsion sur un pied, départage et saut à la perche.', 'Voir le règlement'],
     carteBac,

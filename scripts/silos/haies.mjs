@@ -18,7 +18,7 @@ export default {
   bareme: BAREME_ATHLE('course de haies'),
   cards: [
     ...cartesCommunes('la course de haies'),
-    ['#volet-calculateur-haies', '🧮', 'Calculateur d’indice d’obstacle', 'Temps sur haies moins temps sur le plat : l’indice ΔT, le couloir conseillé et la note motrice.', 'Calculer l’indice'],
+    ['calculateur-haies-indice-perte-intervalle.html', '⏱️', 'Outil : temps perdu et intervalle', 'Deux chronos donnent le temps perdu par haie ; la taille donne le couloir et les zones d’appel.', 'Ouvrir l’outil'],
     carteTerrain,
     ['reglement-course-haies-100m-110m-400m-athletisme-eps.html', '📘', 'Règlement de la course de haies', 'Hauteurs, intervalles, haies renversées et disqualification, du 100 m haies au 400 m haies.', 'Voir le règlement'],
     ['aps-course-vitesse-relais-eps-maroc.html', '⚡', 'Course de vitesse et relais', 'La page de la course de vitesse et du relais : cycles, ATD et règlements.', 'Voir la vitesse'],
