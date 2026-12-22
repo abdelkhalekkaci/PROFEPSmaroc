@@ -70,7 +70,7 @@ for (const f of fs.readdirSync(DIR).filter((x) => x.endsWith('.mjs'))) {
   // 1. Porte d'entrée
   const P = path.join(PUB, d.hub);
   let h = fs.readFileSync(P, 'utf8');
-  h = h.replace(/<!-- SILO_ENTREE_START -->[\s\S]*?<!-- SILO_ENTREE_END -->\n/, '');
+  h = h.replace(/\n?<!-- SILO_ENTREE_START -->[\s\S]*?<!-- SILO_ENTREE_END -->\n/, '').replace(/(<main class="silo-main">)\n{2,}/, '$1\n');
   once(h, '<main class="silo-main">', d.hub);
   h = h.replace('<main class="silo-main">', '<main class="silo-main">\n' + entree(d));
 
