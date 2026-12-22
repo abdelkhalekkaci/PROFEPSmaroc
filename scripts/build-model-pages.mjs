@@ -71,9 +71,11 @@ function section(id, num, h2, inner) {
 // ---------------------------------------------------------------------------
 function build(d, slugs) {
   const url = `${SITE}/${d.slug}.html`;
-  const pdfPath = path.join(PUB, d.pdf);
-  if (!fs.existsSync(pdfPath)) throw new Error(`${d.slug} : PDF absent ${d.pdf}`);
-  const size = fs.statSync(pdfPath).size;
+  // Page sans PDF unique (hub) : d.cta = [[href, libellé], ...] remplace les boutons de téléchargement.
+  const hasPdf = Boolean(d.pdf);
+  if (hasPdf && !fs.existsSync(path.join(PUB, d.pdf))) throw new Error(`${d.slug} : PDF absent ${d.pdf}`);
+  if (!hasPdf && !(d.cta && d.cta.length)) throw new Error(`${d.slug} : ni pdf ni cta`);
+  const size = hasPdf ? fs.statSync(path.join(PUB, d.pdf)).size : 0;
   const mo = size >= 1048576 ? `${(size / 1048576).toFixed(1).replace('.', ',')} Mo` : `${Math.round(size / 1024)} Ko`;
   if (d.title.length > 70) throw new Error(`${d.slug} : titre trop long (${d.title.length})`);
   if (d.desc.length > 165) throw new Error(`${d.slug} : description trop longue (${d.desc.length})`);
@@ -112,7 +114,7 @@ function build(d, slugs) {
         url, mainEntityOfPage: url, datePublished: TODAY, dateModified: TODAY,
         author: { '@type': 'Person', name: 'Abdelkhalek ELBOUDANI', url: `${SITE}/a-propos.html` },
         publisher: { '@id': `${SITE}/#organization` }, image: `${SITE}/images/og-profeps-banner.png`,
-        associatedMedia: { '@type': 'DigitalDocument', name: d.crumb, encodingFormat: 'application/pdf', contentUrl: SITE + d.pdf, inLanguage: 'fr', isAccessibleForFree: true },
+        ...(hasPdf ? { associatedMedia: { '@type': 'DigitalDocument', name: d.crumb, encodingFormat: 'application/pdf', contentUrl: SITE + d.pdf, inLanguage: 'fr', isAccessibleForFree: true } } : {}),
       },
       { '@type': 'FAQPage', mainEntity: d.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: strip(a) } })) },
     ],
@@ -135,16 +137,17 @@ function build(d, slugs) {
     sections.push(section(s.id, `${String(i + 2).padStart(2, '0')} · ${s.num}`, s.h2, s.blocks.map(renderBlock).join('\n      ')));
   });
   const n = d.sections.length + 2;
-  sections.push(section('apercu', `${String(n).padStart(2, '0')} · Aperçu`, 'Aperçu du PDF',
+  if (hasPdf) sections.push(section('apercu', `${String(n).padStart(2, '0')} · Aperçu`, 'Aperçu du PDF',
     `<div class="arch-pdf-frame-wrap"><iframe class="arch-pdf-object" src="${d.pdf}#view=FitH" loading="lazy" title="${esc(d.crumb)} (PDF)" style="width:100%;height:78vh;border:0;border-radius:14px;background:#f1f5f9"></iframe></div>
       <p class="dp-src">Si l’aperçu ne s’affiche pas sur votre téléphone, <a href="${d.pdf}" target="_blank" rel="noopener">ouvrez le PDF directement</a>.</p>`));
-  sections.push(section('faq', `${String(n + 1).padStart(2, '0')} · Questions`, 'Questions fréquentes',
+  const nf = hasPdf ? n + 1 : n;
+  sections.push(section('faq', `${String(nf).padStart(2, '0')} · Questions`, 'Questions fréquentes',
     `<div class="arch-faq-list">${d.faq.map(([q, a], i) => `<details class="arch-faq-item"${i === 0 ? ' open' : ''}><summary>${esc(q)}</summary><div class="arch-faq-answer"><p>${a}</p></div></details>`).join('')}</div>`));
   for (const [href] of d.related) if (!slugs.has(href.replace(/\.html$/, '')) && !fs.existsSync(path.join(PUB, href))) throw new Error(`${d.slug} : lien associé absent ${href}`);
-  sections.push(section('liens', `${String(n + 2).padStart(2, '0')} · Pour aller plus loin`, 'Pages et outils liés',
+  sections.push(section('liens', `${String(nf + 1).padStart(2, '0')} · Pour aller plus loin`, 'Pages et outils liés',
     `<div class="arch-links-grid">${d.related.map(([href, t, k]) => `<a class="arch-rel-card" href="/${href}"><span class="arch-rel-kicker">${esc(k || 'ProfEPS')}</span><span class="arch-rel-title">${esc(t)}</span><span class="arch-rel-cta">Voir →</span></a>`).join('')}</div>`));
 
-  const toc = [['essentiel', 'L’essentiel'], ...d.sections.map((s) => [s.id, s.toc || s.h2]), ['apercu', 'Aperçu'], ['faq', 'Questions']];
+  const toc = [['essentiel', 'L’essentiel'], ...d.sections.map((s) => [s.id, s.toc || s.h2]), ...(hasPdf ? [['apercu', 'Aperçu']] : []), ['faq', 'Questions']];
   const main = `
   <main class="arch-main" lang="fr" dir="ltr">
     <nav class="arch-breadcrumb" aria-label="Fil d'Ariane">
@@ -162,11 +165,12 @@ function build(d, slugs) {
       <p class="arch-lead">${d.lead}</p>
       <dl class="arch-meta-dl">
 ${meta}
-        <div class="arch-meta-item"><dt>Fichier</dt><dd>PDF · ${pages} · ${mo}</dd></div>
+${hasPdf ? `        <div class="arch-meta-item"><dt>Fichier</dt><dd>PDF · ${pages} · ${mo}</dd></div>` : ''}
       </dl>
       <div class="arch-actions">
-        <a href="${d.pdf}" download class="arch-btn arch-btn-primary"><span>📥 Télécharger le PDF (${mo})</span></a>
-        <a href="${d.pdf}" target="_blank" rel="noopener" class="arch-btn"><span>Ouvrir pour imprimer</span></a>
+${hasPdf ? `        <a href="${d.pdf}" download class="arch-btn arch-btn-primary"><span>📥 Télécharger le PDF (${mo})</span></a>
+        <a href="${d.pdf}" target="_blank" rel="noopener" class="arch-btn"><span>Ouvrir pour imprimer</span></a>`
+          : d.cta.map(([href, t], i) => `        <a href="/${href}" class="arch-btn${i === 0 ? ' arch-btn-primary' : ''}"><span>${esc(t)}</span></a>`).join('\n')}
         <button type="button" class="arch-btn" id="copyCitationBtn" data-citation="${esc(d.crumb)} (ProfEPS.ma) : ${url}"><span>Copier le lien</span></button>
       </div>
       <nav class="dp-toc" aria-label="Sommaire de la page">${toc.map(([id, t]) => `<a href="#${id}">${esc(t)}</a>`).join('')}</nav>
@@ -174,7 +178,8 @@ ${meta}
 
 ${sections.join('\n\n')}
 
-    <div class="dp-dl-band"><div><b>${esc(d.crumb)}</b><span>PDF · ${pages} · ${mo} · gratuit, format A4</span></div><a href="${d.pdf}" download>📥 Télécharger le PDF</a></div>
+    ${hasPdf ? `<div class="dp-dl-band"><div><b>${esc(d.crumb)}</b><span>PDF · ${pages} · ${mo} · gratuit, format A4</span></div><a href="${d.pdf}" download>📥 Télécharger le PDF</a></div>`
+      : `<div class="dp-dl-band"><div><b>${esc(d.crumb)}</b><span>${esc(d.ctaNote || 'Gratuit, à imprimer')}</span></div><a href="/${d.cta[0][0]}">${esc(d.cta[0][1])}</a></div>`}
     <p class="dp-src">${d.note || 'Modèle original ProfEPS.ma, libre d’utilisation en classe et en club avec mention de la source.'} Dernière mise à jour : ${TODAY.split('-').reverse().join('/')}.</p>
   </main>
 
@@ -214,7 +219,7 @@ for (const d of docs) {
 }
 
 // Registre lu par le hub : PDF -> page.
-fs.writeFileSync(path.join(DATA, 'index.json'), JSON.stringify(docs.map((d) => ({ slug: d.slug, pdf: d.pdf, crumb: d.crumb })), null, 1));
+fs.writeFileSync(path.join(DATA, 'index.json'), JSON.stringify(docs.filter((d) => d.pdf).map((d) => ({ slug: d.slug, pdf: d.pdf, crumb: d.crumb })), null, 1));
 
 const smPath = path.join(PUB, 'sitemap.xml');
 let sm = fs.readFileSync(smPath, 'utf8');

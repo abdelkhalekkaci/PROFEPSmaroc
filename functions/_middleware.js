@@ -319,7 +319,8 @@ const VALID_HTML_SLUGS = new Set([
   'feuille-de-match-futsal-pdf',
   'feuille-de-match-handball-pdf',
   'feuille-de-match-volleyball-pdf',
-  'modele-fiche-de-seance-eps-pdf'
+  'modele-fiche-de-seance-eps-pdf',
+  'cahiers-eps-maroc-pdf'
 ]);
 
 const LEGACY_REDIRECTS = new Map([
