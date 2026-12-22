@@ -104,3 +104,5 @@ Un changement par page et par période de 28 jours. Pour chaque ligne : relever 
 | Pied de page (332 pages) | Raccourcis « Cahiers d'EPS » et « Hub documents officiels PDF » | voir « feat(cahiers) » | — |
 | /ar-dars-tashri-madrasi-najjari-ens-fes.html, /ar-mojazoat-tashri-madrasi-fadeep.html, /fiche-releve-vameval-luc-leger-pdf.html | Nouvelles pages | voir « feat(hub) » | 19/01/2027 |
 | 26 pages `/ar-*.html` + 4 feuilles de match | Contenu étoffé à 800 mots et plus : sections pratiques, étapes, FAQ supplémentaires | voir « content(docs) » | 19/01/2027 |
+| /calculateur-note-eps-maroc.html | Barème corrigé selon les OP : gymnastique TC 6 + 6 (au lieu de 7 + 5), gymnastique 1re Bac 6 + 7, athlétisme 1re Bac 6 + 7 (au lieu de 7 + 6) ; tableau et FAQ alignés | voir « fix(calculateur) » | 19/01/2027 |
+| 13 pages `/aps-*.html` | Grilles sommatives par niveau supprimées (elles répétaient le calculateur, environ 490 Ko en moins) ; fiche d'observation et grille de l'élève dispensé conservées, avec un lien vers le calculateur | voir « refactor(silos) » | 19/01/2027 |
