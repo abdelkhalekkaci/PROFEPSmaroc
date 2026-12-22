@@ -6,9 +6,11 @@ Un changement par page et par période de 28 jours. Pour chaque ligne : relever 
 
 | Page | Changement | Commit | Contrôle J+28 | Clics avant | CTR avant | Pos. avant | Clics J+28 | CTR J+28 | Pos. J+28 |
 |---|---|---|---|---|---|---|---|---|---|
-| /guide-projet-pedagogique-eps-ass-pdf.html | Nouvelle page (guide PDF 28 p. avec bibliographie) | (ce commit) | 19/01/2027 | — | — | — | | | |
-| /ar-qanoun-30-09-tarbiya-badaniya-riyada.html | Nouvelle page (loi 30-09, PDF du dahir 1.10.150) | (ce commit) | 19/01/2027 | — | — | — | | | |
-| /textes-officiels-eps-sport-scolaire-maroc.html | 2 cartes ajoutées (108 au total) | (ce commit) | 19/01/2027 | | | | | | |
+| /guide-projet-pedagogique-eps-ass-pdf.html | Nouvelle page (guide PDF 28 p. avec bibliographie) | 43441bb | 19/01/2027 | — | — | — | | | |
+| /ar-qanoun-30-09-tarbiya-badaniya-riyada.html | Nouvelle page (loi 30-09, PDF du dahir 1.10.150) | 43441bb | 19/01/2027 | — | — | — | | | |
+| /textes-officiels-eps-sport-scolaire-maroc.html | 2 cartes ajoutées (108 au total) | 43441bb | 19/01/2027 | | | | | | |
+| /orientations-pedagogiques-eps-2007-2009.html | Fusion d’article-op.html (301), FAQ + FAQPage, date de mise à jour | (ce commit) | 19/01/2027 | | | | | | |
+| /article-op.html | 301 vers la page OP EPS, retirée du sitemap | (ce commit) | 19/01/2027 | | | | | | |
 
 ## 21/12/2026
 

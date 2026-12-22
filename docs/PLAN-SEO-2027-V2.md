@@ -5,7 +5,7 @@ Le diagnostic, les chiffres Search Console / GA4 et les objectifs du plan d'orig
 
 ---
 
-## État d'avancement (21/12/2026)
+## État d'avancement (22/12/2026)
 
 - ✅ Boucle de redirection de concours.html corrigée et vérifiée en production.
 - ✅ Semaine 1 : 6 outils du kit en ligne (bande son + MP3 + fiches PDF, convertisseur, chronomètre, tirage au sort, Ruffier-Dickson, 1RM), inscrits au sitemap, au middleware, à llms.txt et à l'index de recherche ; liens internes ajoutés ; compteurs d'outils retirés du hub et du pied de page.
@@ -14,7 +14,9 @@ Le diagnostic, les chiffres Search Console / GA4 et les objectifs du plan d'orig
 - ✅ Nouvelle page textes-officiels-eps-sport-scolaire-maroc.html : 48 PDF (sport scolaire 2026-2027, dispense, ASS, sport-études, matériel EPS 2026, lois 51.17/59.21, CRMEF 2026, modèles ProfEPS).
 - ⏭ Après le 18/01/2027 : lien vers les documents CRMEF depuis concours.html et ar-concours-crmef-eps-maroc.html.
 - 📒 Suivi dans docs/JOURNAL-SEO.md (contrôle J+28 le 18/01/2027).
-- ⏭ Suite : fusion article-op → OP EPS (une par semaine), puis mois 2.
+- ✅ 22/12/2026 : article-op.html fusionnée dans la page OP EPS (301, FAQ + FAQPage, date de mise à jour visible).
+- ✅ 22/12/2026 : hub des documents officiels à 108 PDF, une page explicative par document ; guide du projet pédagogique EPS et d’ASS.
+- ⏭ Suite : mois 2 (page OP : bloc Grand Guide ; hub CRMEF ; pages VAMEVAL/Cooper ; page pilier course de durée).
 
 ---
 
@@ -24,9 +26,9 @@ Le diagnostic, les chiffres Search Console / GA4 et les objectifs du plan d'orig
 
 - **Cause :** la ligne `/concours /concours.html 301` de `public/_redirects`. Pour éviter le 308 de Cloudflare, le middleware lit le contenu de chaque page `.html` à l'adresse `/slug`. Pour `/concours`, cette lecture tombe sur la règle de `_redirects` et reçoit une 301 au lieu de la page. C'est la seule page concernée.
 - **Correction (faite dans le dépôt local le 21 déc.) :** ligne supprimée. Le middleware redirige déjà `/concours` → `/concours.html` (le slug est dans `VALID_HTML_SLUGS`).
-- [ ] Commit et push, puis vérifier : `curl -I https://profeps.ma/concours.html` doit répondre **200**, et `/article-concours.html` une seule 301 vers `/concours.html`.
+- [x] Commit et push, puis vérifier : `curl -I https://profeps.ma/concours.html` doit répondre **200**, et `/article-concours.html` une seule 301 vers `/concours.html`.
 - [ ] Search Console : inspecter `https://profeps.ma/concours.html` et demander l'indexation.
-- [ ] Ajouter à `JOURNAL-SEO.md` : « 21/12/2026 : correction de la boucle sur concours.html ». Toute baisse des clics concours avant cette date vient de la boucle, pas des titres.
+- [x] Ajouter à `JOURNAL-SEO.md` : « 21/12/2026 : correction de la boucle sur concours.html ». Toute baisse des clics concours avant cette date vient de la boucle, pas des titres.
 - **Règle à retenir :** ne jamais mettre dans `_redirects` une règle `/slug → /slug.html` pour une page qui existe.
 
 ---
@@ -60,12 +62,12 @@ Le diagnostic, les chiffres Search Console / GA4 et les objectifs du plan d'orig
 
 ### 1.1 Travailler dans le dépôt git
 Le site est versionné sur GitHub, mais le dossier local `PROFEPSmaroc-main` est une copie téléchargée en ZIP, sans historique. Or la méthode sans risque repose sur « revenir à l'ancienne version si les clics baissent de plus de 20 % ».
-- [ ] Cloner le dépôt (`git clone`) et y travailler, ou recopier les modifications locales (`public/_redirects`, `docs/PLAN-SEO-2027-V2.md`) dans le clone.
-- [ ] Un commit par changement SEO, avec la page et la date dans le message : c'est aussi le journal de retour arrière.
+- [x] Cloner le dépôt (`git clone`) et y travailler, ou recopier les modifications locales (`public/_redirects`, `docs/PLAN-SEO-2027-V2.md`) dans le clone.
+- [x] Un commit par changement SEO, avec la page et la date dans le message : c'est aussi le journal de retour arrière.
 
 ### 1.2 Figer la ligne de base
 - [ ] Exporter Search Console sur 3 mois (requêtes, pages, pays, appareils) et GA4 (acquisition, pages) : c'est le « avant ».
-- [ ] Créer `docs/JOURNAL-SEO.md` : un tableau avec date, page, changement, et clics, position et CTR avant puis à J+28.
+- [x] Créer `docs/JOURNAL-SEO.md` : un tableau avec date, page, changement, et clics, position et CTR avant puis à J+28.
 - [ ] Noter le nombre de requêtes dans le top 3 (indicateur « à mesurer en janvier »).
 
 ### 1.3 La checklist « nouvelle page » (8 endroits à mettre à jour)
@@ -111,13 +113,13 @@ Ordre de mise en ligne, avec le titre raccourci à utiliser :
 | `test-ruffier-dickson-calcul.html` | Test de Ruffier-Dickson : calcul en ligne et interprétation | hub outils, IMC sportif, Karvonen |
 | `calculateur-1rm-force-maximale.html` | Calculateur 1RM : estimer sa charge maximale (Epley) | hub outils |
 
-- [ ] Renommer les MP3 sans espaces ni majuscules (`/audio/vameval-bande-son-20m.mp3`, `/audio/luc-leger-navette-20m.mp3`) et les PDF de la même façon (`/pdf/fiche-releve-vameval.pdf`), puis mettre à jour les liens dans la page.
+- [x] Renommer les MP3 sans espaces ni majuscules (`/audio/vameval-bande-son-20m.mp3`, `/audio/luc-leger-navette-20m.mp3`) et les PDF de la même façon (`/pdf/fiche-releve-vameval.pdf`), puis mettre à jour les liens dans la page.
 - [ ] Remplacer le bloc `:root{}` des pages du kit par les variables du site, ou insérer leur `<body>` dans le gabarit.
 - [ ] Tester sur téléphone : le son démarre au toucher, l'annonce vocale est en français.
-- [ ] Appliquer la checklist 1.3 à chaque page.
+- [x] Appliquer la checklist 1.3 à chaque page.
 
 ### Hub outils
-- [ ] Après l'ajout du kit, compter les outils réels et mettre **le même chiffre** dans le titre, la description, le H1 et le texte de `hub-outils-sport-performance.html`. Le plus sûr : un titre sans chiffre, par exemple « Calculateurs et outils sportifs EPS gratuits (VMA, FC…) ».
+- [x] Après l'ajout du kit, compter les outils réels et mettre **le même chiffre** dans le titre, la description, le H1 et le texte de `hub-outils-sport-performance.html`. Le plus sûr : un titre sans chiffre, par exemple « Calculateurs et outils sportifs EPS gratuits (VMA, FC…) ».
 
 ---
 
@@ -143,11 +145,11 @@ Règles inchangées : le mot exact recherché en premier, une promesse concrète
 | `concours-crmef-hub.html` | déjà en 2026-2027 | Titre conservé ; le travail porte sur le contenu (section 4). |
 | `orientations-pedagogiques-eps-2007-2009.html` | — | **Ne pas toucher** au titre, au H1 ni à l'URL (CTR 26 %). |
 
-- [ ] Une ligne dans `JOURNAL-SEO.md` par titre changé, avec la date.
+- [x] Une ligne dans `JOURNAL-SEO.md` par titre changé, avec la date.
 - [ ] Contrôle à J+28 ; revenir à l'ancien titre si les clics baissent de plus de 20 % à saison égale.
 
 ### Fusions encore à faire (une seule par semaine, avec la checklist 1.4)
-- [ ] `article-op.html` → 301 vers `orientations-pedagogiques-eps-2007-2009.html` (reprendre la FAQ de synthèse OTI/OTC dans la page OP avant de rediriger).
+- [x] `article-op.html` → 301 vers `orientations-pedagogiques-eps-2007-2009.html` (reprendre la FAQ de synthèse OTI/OTC dans la page OP avant de rediriger).
 - [ ] Choisir une intention pour chaque paire : `article-securite` / `securite-eps`, `article-eval` / `evaluation-eps`, `article-gestes-arbitres-basketball` / `reglement-basketball-fiba-gestes-arbitrage-eps`. Si les deux pages d'une paire disent la même chose : 301 de la plus faible (selon Search Console) vers la plus forte.
 
 ---

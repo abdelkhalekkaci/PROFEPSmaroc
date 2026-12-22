@@ -96,7 +96,6 @@
     'article-mas-team-sports-conditioning-soccer-rugby.html',
     'article-mas-vs-vo2max-running-economy.html',
     'article-nutrition-sport-eps.html',
-    'article-op.html',
     'article-orientation-prof-eps.html',
     'article-predict-race-times-from-mas-vma.html',
     'article-prevention-blessures-eps.html',

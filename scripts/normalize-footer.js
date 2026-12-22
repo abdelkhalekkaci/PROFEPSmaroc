@@ -58,7 +58,7 @@ const FOOTER_HTML = `    <footer class="footer">
                 <h4>Ressources</h4>
                 <ul>
                     <li><a href="blog.html"><span class="dot"></span>Articles</a></li>
-                    <li><a href="article-op.html"><span class="dot"></span>Orientations Pédagogiques</a></li>
+                    <li><a href="orientations-pedagogiques-eps-2007-2009.html"><span class="dot"></span>Orientations Pédagogiques</a></li>
                     <li><a href="article-eval.html"><span class="dot"></span>Évaluation en EPS</a></li>
                     <li><a href="article-securite.html"><span class="dot"></span>Sécurité en EPS</a></li>
                     <li><a href="bibliotheque-numerique-eps.html"><span class="dot"></span>Bibliothèque numérique</a></li>
