@@ -14,9 +14,12 @@ Un changement par page et par période de 28 jours. Pour chaque ligne : relever 
 | 6 pages outils (bande son, convertisseur, chronomètre, tirage, Ruffier, 1RM) | Guide de 800 mots et plus, FAQ étendue | 38eca4b | 19/01/2027 | | | | | | |
 | /cycles-eps-maroc.html | Contenu informatif (définition, barème par niveau, méthode, exemple, erreurs, FAQ + FAQPage), nouveau titre et description, correction OP 2009 collège / OP 2007 lycée | 29e9068 | 19/01/2027 | | | | | | |
 | /article-test-vameval-vma.html, /article-test-cooper-12-minutes.html, /article-test-demi-cooper-vma.html | Barre « outils pour faire passer le test » + liens croisés entre les 3 tests | 2cc1cfc | 19/01/2027 | | | | | | |
-| Cocon course de durée (4 pages) | Pilier = article-course-duree-eps (210 clics / 5 000 impr.) ; encadré « Dossier course de durée » sur les 4 pages | (ce commit) | 19/01/2027 | 210 | 4,2 % | | | | |
-| /aps-course-duree-demi-fond-eps-maroc.html | Recentrée demi-fond : titre, description, H1 ; libellé du pied de page (328 pages) « Demi-fond & VMA » | (ce commit) | 19/01/2027 | 12 | 5,7 % | | | | |
-| /vma-differencier-course-duree-eps.html | Titre recentré « Groupes de VMA » | (ce commit) | 19/01/2027 | 8 | 1,5 % | | | | |
+| Cocon course de durée (4 pages) | Pilier = article-course-duree-eps (210 clics / 5 000 impr.) ; encadré « Dossier course de durée » sur les 4 pages | 7b49106 | 19/01/2027 | 210 | 4,2 % | | | | |
+| /aps-course-duree-demi-fond-eps-maroc.html | Recentrée demi-fond : titre, description, H1 ; libellé du pied de page (328 pages) « Demi-fond & VMA » | 7b49106 | 19/01/2027 | 12 | 5,7 % | | | | |
+| /vma-differencier-course-duree-eps.html | Titre recentré « Groupes de VMA » | 7b49106 | 19/01/2027 | 8 | 1,5 % | | | | |
+| /aps-handball-eps-maroc.html | Pilote « porte d’entrée » : section l’essentiel + barème + cartes vers les pages spécialisées ; table de marque embarquée remplacée par des renvois ; nouveau titre, H1, description | (ce commit) | 19/01/2027 | 51 | 7,6 % | 5,8 | | | |
+| 6 pages handball (article, cycles, règlement, table, feuille) | Encadré « Dossier handball » | (ce commit) | 19/01/2027 | | | | | | |
+| /table-de-marque-handball-eps.html | Ne subit plus la concurrence de la table embarquée sur aps-handball | (ce commit) | 19/01/2027 | 3 | 2,5 % | 24 | | | |
 
 ## 21/12/2026
 
