@@ -151,7 +151,7 @@ function closeOf(h, i, tag) {
 
 for (const [file, aps, du, eb] of PAGES) {
   const P = path.join(PUB, file);
-  let h = fs.readFileSync(P, 'utf8');
+  let h = fs.readFileSync(P, 'utf8').replace(/\r\n/g, '\n');
   const log = [];
 
   // 1. Section des grilles → cartes évaluation
@@ -190,8 +190,9 @@ for (const [file, aps, du, eb] of PAGES) {
   }
 
   // 4. Alignement
-  h = h.replace(/<!-- SILO_ALIGN_CSS_START -->[\s\S]*?<!-- SILO_ALIGN_CSS_END -->\n/, '');
-  h = h.replace('</head>', CSS + '</head>');
+  // remplacé sur place (l'ordre des feuilles reste stable quand silo-nav.mjs tourne aussi)
+  if (h.includes('<!-- SILO_ALIGN_CSS_START -->')) h = h.replace(/<!-- SILO_ALIGN_CSS_START -->[\s\S]*?<!-- SILO_ALIGN_CSS_END -->\n/, () => CSS);
+  else h = h.replace('</head>', CSS + '</head>');
 
   fs.writeFileSync(P, h);
   console.log('✔', file, log.join(', ') || '(à jour)');
@@ -199,7 +200,7 @@ for (const [file, aps, du, eb] of PAGES) {
 
 // Le générateur ouvre la grille d'observation avec ?tab=grille&grille=observation
 const G = path.join(PUB, 'generateur.html');
-let g = fs.readFileSync(G, 'utf8');
+let g = fs.readFileSync(G, 'utf8').replace(/\r\n/g, '\n');
 const OLD = "if (tg) tg.value = 'evaluation';";
 const NEW = "if (tg) tg.value = ((params.get('grille') || '').toLowerCase() === 'observation') ? 'observation' : 'evaluation';";
 if (g.includes(OLD)) { g = g.replace(OLD, NEW); fs.writeFileSync(G, g); console.log('✔ generateur.html : paramètre grille=observation'); }

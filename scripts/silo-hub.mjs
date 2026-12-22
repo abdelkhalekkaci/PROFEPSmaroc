@@ -69,7 +69,7 @@ for (const f of fs.readdirSync(DIR).filter((x) => x.endsWith('.mjs'))) {
 
   // 1. Porte d'entrée
   const P = path.join(PUB, d.hub);
-  let h = fs.readFileSync(P, 'utf8');
+  let h = fs.readFileSync(P, 'utf8').replace(/\r\n/g, '\n');
   h = h.replace(/\n?<!-- SILO_ENTREE_START -->[\s\S]*?<!-- SILO_ENTREE_END -->\n/, '').replace(/(<main class="silo-main">)\n{2,}/, '$1\n');
   once(h, '<main class="silo-main">', d.hub);
   h = h.replace('<main class="silo-main">', '<main class="silo-main">\n' + entree(d));
@@ -80,6 +80,15 @@ for (const f of fs.readdirSync(DIR).filter((x) => x.endsWith('.mjs'))) {
     if (!re.test(h)) throw new Error(d.hub + ' : panneau ' + d.replacePanel + ' introuvable');
     h = h.replace(re, (m, a, b) => a + '\n' + match(d) + b);
   }
+  // Outils de match ajoutés après un volet conservé (ex. rugby : le calculateur IGT reste)
+  if (d.matchAfterPanel) {
+    h = h.replace(/\n?<!-- SILO_MATCH_PANEL_START -->[\s\S]*?<!-- SILO_MATCH_PANEL_END -->/, '');
+    const i = h.indexOf(`<section id="${d.matchAfterPanel}"`);
+    if (i < 0) throw new Error(d.hub + ' : volet ' + d.matchAfterPanel + ' introuvable');
+    const re = /<section\b|<\/section>/g; re.lastIndex = i; let depth = 0, m, end = -1;
+    while ((m = re.exec(h))) { depth += m[0][1] === '/' ? -1 : 1; if (depth === 0) { end = m.index + m[0].length; break; } }
+    h = h.slice(0, end) + '\n<!-- SILO_MATCH_PANEL_START -->\n        <section id="volet-match" class="volet-panel" aria-label="Outils de match">\n' + match(d) + '\n        </section>\n<!-- SILO_MATCH_PANEL_END -->' + h.slice(end);
+  }
   for (const [from, to] of d.textFixes || []) { if (h.includes(from)) h = h.split(from).join(to); else if (!h.includes(to)) throw new Error(d.hub + ' : texte absent ' + from.slice(0, 60)); }
 
   // Titre, description, H1
@@ -87,7 +96,7 @@ for (const f of fs.readdirSync(DIR).filter((x) => x.endsWith('.mjs'))) {
   h = h.replace(/<title>[^<]*<\/title>/, `<title>${esc(d.title)}</title>`);
   for (const k of ['og:title', 'twitter:title']) set(new RegExp(`(<meta (?:property|name)="${k}" content=")[^"]*`), d.title);
   for (const k of ['description', 'og:description', 'twitter:description']) set(new RegExp(`(<meta (?:property|name)="${k}" content=")[^"]*`), d.desc);
-  h = h.replace(/(<h1 class="silo-title">)[^<]*(<\/h1>)/, (m, a, b) => a + esc(d.h1) + b);
+  h = h.replace(/(<h1 class="silo-title">)[\s\S]*?(<\/h1>)/, (m, a, b) => a + esc(d.h1) + b);
   fs.writeFileSync(P, h);
   console.log(`✔ ${d.hub} (titre ${d.title.length} car., description ${d.desc.length} car.)`);
 
@@ -95,7 +104,7 @@ for (const f of fs.readdirSync(DIR).filter((x) => x.endsWith('.mjs'))) {
   for (const [sf] of d.dossier) {
     if (sf === d.hub) continue;
     const sp = path.join(PUB, sf);
-    let s = fs.readFileSync(sp, 'utf8').replace(/<!-- SILO_DOSSIER_START -->[\s\S]*?<!-- SILO_DOSSIER_END -->\n?/, '');
+    let s = fs.readFileSync(sp, 'utf8').replace(/\r\n/g, '\n').replace(/<!-- SILO_DOSSIER_START -->[\s\S]*?<!-- SILO_DOSSIER_END -->\n?/, '');
     const i1 = s.indexOf('<h1');
     const i2 = s.indexOf('<h2', i1);
     if (i1 < 0 || i2 < 0) throw new Error(sf + ' : pas de h1/h2');

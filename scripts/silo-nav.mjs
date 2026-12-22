@@ -74,7 +74,7 @@ const LIENS = () => `<!-- SILO_GRILLES_LIENS_START -->
 
 for (const [file] of APS) {
   const p = 'public/' + file;
-  let s = fs.readFileSync(p, 'utf8');
+  let s = fs.readFileSync(p, 'utf8').replace(/\r\n/g, '\n');
   const a = s.indexOf('<!-- PROFEPS_APS_2LINE_STICKY_START -->'), b = s.indexOf('<!-- PROFEPS_APS_2LINE_STICKY_END -->');
   if (a < 0 || b < 0) throw new Error(file + ' : barre collante introuvable');
   const chips = APS.map(([f, ico, label]) => f === file
@@ -93,8 +93,8 @@ for (const [file] of APS) {
     `;
   s = s.slice(0, a) + bar + s.slice(b);
   // CSS
-  s = s.replace(/<style id="silo-nav-css">[\s\S]*?<\/style>\s*/, '');
-  s = s.replace('</head>', CSS + '\n</head>');
+  if (s.includes('<style id="silo-nav-css">')) s = s.replace(/<style id="silo-nav-css">[\s\S]*?<\/style>/, () => CSS);
+  else s = s.replace('</head>', CSS + '\n</head>');
   s = s.replace(/<script id="silo-nav-js">[\s\S]*?<\/script>\s*/, '');
   { const i = s.lastIndexOf('</body>'); s = s.slice(0, i) + JS + '\n' + s.slice(i); }
   // renvois dans le volet grilles
