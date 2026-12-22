@@ -24,7 +24,6 @@ export default {
     ['reglement-volleyball-fivb-gestes-arbitrage-eps.html', '📘', 'Règlement FIVB et gestes de l’arbitre', 'Terrain 18×9 m, rotations, fautes, sanctions et les 25 gestes de l’arbitre illustrés.', 'Voir le règlement'],
     ['article-beach-volley-eps.html', '🏖️', 'Beach-volley en EPS', 'Le jeu à 2 contre 2 adapté à l’école : règles, situations et différences avec le volley-ball.', 'Découvrir le beach-volley'],
     ['calculateur-note-eps-maroc.html', '📊', 'Grilles d’évaluation et calcul des notes', 'La grille de classe /20 de chaque niveau, du 1AC à la 2e Bac, avec calcul automatique.', 'Ouvrir le calculateur'],
-    ['generateur.html', '🔍', 'Grilles d’observation', 'Les grilles d’observation du volley-ball, prêtes à imprimer, dans le générateur.', 'Ouvrir le générateur'],
   ],
   replacePanel: 'volet-calculateur',
   h2Match: '⚖️ Matchs et arbitrage : les outils',

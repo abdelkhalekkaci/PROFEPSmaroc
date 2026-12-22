@@ -24,6 +24,9 @@ function card([href, icon, title, text, cta]) {
 }
 
 function entree(d) {
+  const td = (v, i) => `<td style="padding:.45rem .6rem;border-bottom:1px solid #e2e8f0${i ? ';text-align:center' : ''}">${i ? v : '<strong>' + v + '</strong>'}</td>`;
+  const custom = d.baremeTable; // { head: [...], rows: [[...]] } pour une APS au barème particulier (gymnastique)
+  const rowsC = custom ? custom.rows.map((r) => `<tr>${r.map(td).join('')}</tr>`).join('') : '';
   const rows = BAREME.map(([n, a, b, c, e]) => `<tr><td style="padding:.45rem .6rem;border-bottom:1px solid #e2e8f0"><strong>${n}</strong></td><td style="padding:.45rem .6rem;border-bottom:1px solid #e2e8f0;text-align:center">${a}</td><td style="padding:.45rem .6rem;border-bottom:1px solid #e2e8f0;text-align:center">${b}</td><td style="padding:.45rem .6rem;border-bottom:1px solid #e2e8f0;text-align:center">${c}</td><td style="padding:.45rem .6rem;border-bottom:1px solid #e2e8f0;text-align:center">${e}</td></tr>`).join('');
   return `<!-- SILO_ENTREE_START -->
         <section id="volet-entree" class="volet-panel" aria-label="${esc(d.sport)} en EPS : l'essentiel" style="max-width:1180px;margin:0 auto 2.25rem;padding:0 1.25rem">
@@ -36,8 +39,8 @@ function entree(d) {
             </div>
             <h3 style="margin:1.4rem 0 .5rem;font-size:1.05rem;font-weight:800;color:#0f172a">Le barème d’un cycle de ${esc(d.sportLower)} (sur 20)</h3>
             <p style="margin:.3rem 0 .6rem;color:#334155;line-height:1.6">${d.bareme}</p>
-            <div style="overflow-x:auto;border:1px solid #e2e8f0;border-radius:12px;background:#fff"><table style="width:100%;border-collapse:collapse;font-size:.9rem"><thead><tr style="background:#0f172a;color:#fff"><th style="padding:.55rem .6rem;text-align:left">Niveau</th><th style="padding:.55rem .6rem">Performance${d.collectif ? ' (individuel)' : ''}</th><th style="padding:.55rem .6rem">Processus${d.collectif ? ' (collectif)' : ''}</th><th style="padding:.55rem .6rem">Comportemental</th><th style="padding:.55rem .6rem">Conceptuel</th></tr></thead><tbody>${rows}</tbody></table></div>
-            <p style="margin:.6rem 0 0;font-size:.85rem;color:#64748b">Le conceptuel vaut toujours 3 points ; le processus reçoit la plus grande part de la note procédurale. Détails : <a href="/cycles-eps-maroc.html#bareme" style="color:#065E77;font-weight:700">le barème des cycles d’EPS</a>.</p>
+            <div style="overflow-x:auto;border:1px solid #e2e8f0;border-radius:12px;background:#fff"><table style="width:100%;border-collapse:collapse;font-size:.9rem"><thead><tr style="background:#0f172a;color:#fff">${custom ? custom.head.map((t, i) => `<th style="padding:.55rem .6rem${i ? '' : ';text-align:left'}">${t}</th>`).join('') : `<th style="padding:.55rem .6rem;text-align:left">Niveau</th><th style="padding:.55rem .6rem">Performance${d.collectif ? ' (individuel)' : ''}</th><th style="padding:.55rem .6rem">Processus${d.collectif ? ' (collectif)' : ''}</th><th style="padding:.55rem .6rem">Comportemental</th><th style="padding:.55rem .6rem">Conceptuel</th>`}</tr></thead><tbody>${custom ? rowsC : rows}</tbody></table></div>
+            <p style="margin:.6rem 0 0;font-size:.85rem;color:#64748b">${d.baremeNote || 'Le conceptuel vaut toujours 3 points ; le processus reçoit la plus grande part de la note procédurale.'} Détails : <a href="/cycles-eps-maroc.html#bareme" style="color:#065E77;font-weight:700">le barème des cycles d’EPS</a>.</p>
           </div>
         </section>
 <!-- SILO_ENTREE_END -->
@@ -103,6 +106,7 @@ for (const f of fs.readdirSync(DIR).filter((x) => x.endsWith('.mjs'))) {
   // 2. Encadré « Dossier » sur les pages spécialisées
   for (const [sf] of d.dossier) {
     if (sf === d.hub) continue;
+    if (d.dossierOnly && !d.dossierOnly.includes(sf)) continue; // pages déjà dans un autre encadré (cocon)
     const sp = path.join(PUB, sf);
     let s = fs.readFileSync(sp, 'utf8').replace(/\r\n/g, '\n').replace(/<!-- SILO_DOSSIER_START -->[\s\S]*?<!-- SILO_DOSSIER_END -->\n?/, '');
     const i1 = s.indexOf('<h1');
