@@ -20,6 +20,7 @@ Un changement par page et par période de 28 jours. Pour chaque ligne : relever 
 | /aps-handball-eps-maroc.html | Pilote « porte d’entrée » : section l’essentiel + barème + cartes vers les pages spécialisées ; table de marque embarquée remplacée par des renvois ; nouveau titre, H1, description | (ce commit) | 19/01/2027 | 51 | 7,6 % | 5,8 | | | |
 | 6 pages handball (article, cycles, règlement, table, feuille) | Encadré « Dossier handball » | (ce commit) | 19/01/2027 | | | | | | |
 | /table-de-marque-handball-eps.html | Ne subit plus la concurrence de la table embarquée sur aps-handball | (ce commit) | 19/01/2027 | 3 | 2,5 % | 24 | | | |
+| 13 pages /aps-*.html (grilles sommatives) | Grilles par niveau 1AC → 2e Bac au barème officiel (6/8/3/3 … 7/7/3/3) à la place des grilles collège 12+3+5 / lycée 14+3+3 ; pondérations du studio et textes séance 10 corrigés | (ce commit) | 19/01/2027 | | | | | | |
 
 ## 21/12/2026
 
