@@ -46,6 +46,7 @@ const L = '/pdf/legislation/';
 // [pdf, page, titre (ar ou fr), sous-titre fr, date, arabe ?]
 const LEGISLATION = [
   [L + 'statut-particulier-menps-decret-2-24-140-bo-7277.pdf', 'ar-marsoum-2-24-140-nidam-assassi-modakhal-2024.html', 'المرسوم 2.24.140: النظام الأساسي الجديد لموظفي الوزارة', 'Statut particulier des fonctionnaires du MENPS (2024, BO 7277)', '2024', true],
+  [L + 'loi-30-09-dahir-1-10-150-education-physique-sports-ar.pdf', 'ar-qanoun-30-09-tarbiya-badaniya-riyada.html', 'القانون 30.09 المتعلق بالتربية البدنية والرياضة (ظهير 1.10.150)', 'Loi 30-09 relative à l’éducation physique et aux sports (BO 5885)', '2010', true],
   [L + 'decret-2-10-628-loi-30-09-eps-sport-scolaire-maroc-bo-5997.pdf', 'ar-marsoum-2-10-628-qanoun-30-09-tarbiya-badaniya-riyada.html', 'المرسوم 2.10.628 بتطبيق القانون 30.09 المتعلق بالتربية البدنية والرياضة', 'Décret d’application de la loi 30-09 sur l’EPS et le sport (BO 5997)', '2011', true],
   [L + 'decret-2-02-376-statut-etablissements-scolaires-maroc-ar.pdf', 'ar-marsoum-2-02-376-nidam-assassi-moassassat-taalim.html', 'المرسوم 2.02.376: النظام الأساسي لمؤسسات التربية والتعليم العمومي', 'Statut des établissements d’éducation et d’enseignement public', '2002', true],
   [L + 'loi-cadre-51-17-systeme-education-formation-maroc-fr.pdf', 'loi-cadre-51-17-systeme-education-formation-maroc.html', 'Loi-cadre 51.17 relative au système d’éducation, de formation et de recherche scientifique', 'Version française, 59 articles', '2019', false],
@@ -100,6 +101,7 @@ const CAHIERS = [
   ['/assets/aistudio/Cahier_ASS_Classique_610ffa2c.pdf', 'cahier-ass-eps-maroc-pdf.html', 'Cahier d’A.S.S (association sportive scolaire)', 'Bureau, budget, séances et tournois · 8 éditions', '2026', false],
 ];
 const TERRAIN = [
+  ['/pdf/modeles/guide-projet-pedagogique-eps-projet-ass-profeps.pdf', 'guide-projet-pedagogique-eps-ass-pdf.html', 'Guide du projet pédagogique EPS et du projet d’ASS', 'Méthode en 8 étapes, 10 fiches outils, bibliographie des textes officiels', '2026', false],
   ['/pdf/fiche-releve-vameval.pdf', 'fiche-releve-vameval-luc-leger-pdf.html', 'Fiches de relevé VAMEVAL et Luc Léger', 'Deux fiches de 32 élèves pour les tests de VMA', '2026', false],
 ];
 

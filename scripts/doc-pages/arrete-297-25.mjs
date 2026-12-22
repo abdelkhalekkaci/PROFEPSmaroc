@@ -84,6 +84,7 @@ export default {
     ['ar-murasala-4223-24-jamiyat-riyadiya-massar.html', 'المراسلة 4223/24: الجمعيات عبر مسار', 'نص رسمي'],
     ['ar-dalil-jamiyat-riyadiya-madrasiya-2017.html', 'دليل الجمعيات الرياضية المدرسية 2017', 'دليل رسمي'],
     ['ar-marsoum-2-10-628-qanoun-30-09-tarbiya-badaniya-riyada.html', 'المرسوم 2.10.628 والقانون 30.09', 'نص قانوني'],
+    ['guide-projet-pedagogique-eps-ass-pdf.html', 'دليل المشروع البيداغوجي ومشروع الجمعية الرياضية PDF', 'دليل ProfEPS'],
     ['cahier-ass-eps-maroc-pdf.html', 'دفتر الجمعية الرياضية المدرسية PDF', 'نموذج'],
     ['textes-officiels-eps-sport-scolaire-maroc.html', 'كل النصوص الرسمية للتربية البدنية', 'البوابة'],
   ],

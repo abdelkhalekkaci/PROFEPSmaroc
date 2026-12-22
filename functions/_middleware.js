@@ -323,7 +323,9 @@ const VALID_HTML_SLUGS = new Set([
   'cahiers-eps-maroc-pdf',
   'ar-dars-tashri-madrasi-najjari-ens-fes',
   'ar-mojazoat-tashri-madrasi-fadeep',
-  'fiche-releve-vameval-luc-leger-pdf'
+  'fiche-releve-vameval-luc-leger-pdf',
+  'ar-qanoun-30-09-tarbiya-badaniya-riyada',
+  'guide-projet-pedagogique-eps-ass-pdf'
 ]);
 
 const LEGACY_REDIRECTS = new Map([
