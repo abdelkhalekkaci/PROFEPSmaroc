@@ -9,8 +9,10 @@ Un changement par page et par période de 28 jours. Pour chaque ligne : relever 
 | /guide-projet-pedagogique-eps-ass-pdf.html | Nouvelle page (guide PDF 28 p. avec bibliographie) | 43441bb | 19/01/2027 | — | — | — | | | |
 | /ar-qanoun-30-09-tarbiya-badaniya-riyada.html | Nouvelle page (loi 30-09, PDF du dahir 1.10.150) | 43441bb | 19/01/2027 | — | — | — | | | |
 | /textes-officiels-eps-sport-scolaire-maroc.html | 2 cartes ajoutées (108 au total) | 43441bb | 19/01/2027 | | | | | | |
-| /orientations-pedagogiques-eps-2007-2009.html | Fusion d’article-op.html (301), FAQ + FAQPage, date de mise à jour | (ce commit) | 19/01/2027 | | | | | | |
-| /article-op.html | 301 vers la page OP EPS, retirée du sitemap | (ce commit) | 19/01/2027 | | | | | | |
+| /orientations-pedagogiques-eps-2007-2009.html | Fusion d’article-op.html (301), FAQ + FAQPage, date de mise à jour | ec1a6c9 | 19/01/2027 | | | | | | |
+| /article-op.html | 301 vers la page OP EPS, retirée du sitemap | ec1a6c9 | 19/01/2027 | | | | | | |
+| 6 pages outils (bande son, convertisseur, chronomètre, tirage, Ruffier, 1RM) | Guide de 800 mots et plus, FAQ étendue | 38eca4b | 19/01/2027 | | | | | | |
+| /cycles-eps-maroc.html | Contenu informatif (définition, barème par niveau, méthode, exemple, erreurs, FAQ + FAQPage), nouveau titre et description, correction OP 2009 collège / OP 2007 lycée | (ce commit) | 19/01/2027 | | | | | | |
 
 ## 21/12/2026
 
