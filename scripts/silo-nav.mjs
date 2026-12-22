@@ -99,9 +99,12 @@ for (const [file] of APS) {
   { const i = s.lastIndexOf('</body>'); s = s.slice(0, i) + JS + '\n' + s.slice(i); }
   // renvois dans le volet grilles
   s = s.replace(/<!-- SILO_GRILLES_LIENS_START -->[\s\S]*?<!-- SILO_GRILLES_LIENS_END -->\s*/, '');
+  // les cartes de scripts/silo-evaluation-ebook.mjs remplacent ces renvois
+  if (!s.includes('<!-- SILO_EVAL_START -->')) {
   const m = s.match(/<section id="volet-grilles"[^>]*>\s*/);
   if (!m) throw new Error(file + ' : volet grilles introuvable');
   s = s.replace(m[0], m[0] + LIENS() + '\n            ');
+  }
   fs.writeFileSync(p, s);
   console.log('✔', file);
 }
