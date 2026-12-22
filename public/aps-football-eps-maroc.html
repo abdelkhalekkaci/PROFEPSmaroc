@@ -564,6 +564,39 @@
   <link rel="stylesheet" href="/assets/site.css?v=20261218">
   <script src="profeps-communaute.js" defer></script>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style id="silo-nav-css">
+/* Toutes les parties de la page sont visibles (plus d'onglets) */
+.volet-panel{display:block!important;margin-bottom:2.25rem;scroll-margin-top:calc(var(--peps-navbar-h,61px) + 70px)}
+/* Barre « 13 APS » */
+.volet-nav-wrapper.silo-aps-sticky{padding:.5rem 1rem!important;background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(248,250,252,.97))!important;border-bottom:1px solid #e2e8f0!important;box-shadow:0 8px 22px rgba(15,23,42,.06)!important}
+.silo-aps-nav{max-width:1340px;margin:0 auto;display:flex;align-items:center;gap:.6rem}
+.silo-aps-nav__label{flex:0 0 auto;display:inline-flex;align-items:center;gap:.4rem;font-size:.72rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#065E77;background:#ecfeff;border:1px solid #a5f3fc;padding:.38rem .7rem;border-radius:999px}
+.silo-aps-nav__track{flex:1 1 auto;display:flex;gap:.45rem;overflow-x:auto;scrollbar-width:none;padding:.15rem .1rem;-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);mask-image:linear-gradient(90deg,#000 92%,transparent)}
+.silo-aps-nav__track::-webkit-scrollbar{display:none}
+.silo-aps-chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:.45rem;padding:.3rem .8rem .3rem .3rem;border-radius:999px;background:#fff;border:1px solid #e2e8f0;color:#0f172a!important;font-size:.82rem;font-weight:700;text-decoration:none!important;white-space:nowrap;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+.silo-aps-chip__ico{display:inline-grid;place-items:center;width:1.75rem;height:1.75rem;border-radius:50%;background:#f1f5f9;font-size:.95rem;line-height:1}
+.silo-aps-chip:hover{transform:translateY(-1px);border-color:#94a3b8;box-shadow:0 6px 14px rgba(15,23,42,.08)}
+.silo-aps-chip.is-active{background:linear-gradient(135deg,#3347D6,#065E77);border-color:transparent;color:#fff!important;box-shadow:0 6px 16px rgba(51,71,214,.28)}
+.silo-aps-chip.is-active .silo-aps-chip__ico{background:rgba(255,255,255,.2)}
+.silo-aps-nav__hub{flex:0 0 auto;font-size:.8rem;font-weight:800;color:#3347D6!important;text-decoration:none!important;padding:.38rem .75rem;border-radius:999px;border:1px dashed #a5b4fc;white-space:nowrap}
+.silo-aps-nav__hub:hover{background:#eef2ff}
+@media (max-width:640px){.silo-aps-nav__label,.silo-aps-nav__hub{display:none}}
+html[data-theme="dark"] .volet-nav-wrapper.silo-aps-sticky{background:linear-gradient(180deg,rgba(15,23,42,.97),rgba(2,6,23,.97))!important;border-bottom-color:#1e293b!important}
+html[data-theme="dark"] .silo-aps-nav__label{background:#083344;border-color:#155e75;color:#a5f3fc}
+html[data-theme="dark"] .silo-aps-chip{background:#0f172a;border-color:#334155;color:#e2e8f0!important}
+html[data-theme="dark"] .silo-aps-chip__ico{background:#1e293b}
+html[data-theme="dark"] .silo-aps-chip.is-active{color:#fff!important}
+html[data-theme="dark"] .silo-aps-nav__hub{color:#a5b4fc!important;border-color:#4338ca}
+/* Renvois du volet grilles */
+.silo-grilles-liens{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.8rem;margin:0 0 1.4rem}
+.silo-grilles-liens a{display:block;padding:1rem 1.1rem;border-radius:14px;background:#fff;border:1px solid #e2e8f0;border-left:5px solid #3347D6;text-decoration:none!important;color:#0f172a!important;box-shadow:0 4px 12px rgba(15,23,42,.05)}
+.silo-grilles-liens a+a{border-left-color:#065E77}
+.silo-grilles-liens strong{display:block;font-size:1rem;margin-bottom:.25rem}
+.silo-grilles-liens span{font-size:.88rem;color:#475569}
+.silo-grilles-liens em{display:inline-block;margin-top:.45rem;font-style:normal;font-weight:800;color:#3347D6}
+html[data-theme="dark"] .silo-grilles-liens a{background:#0f172a;border-color:#334155;color:#e2e8f0!important}
+html[data-theme="dark"] .silo-grilles-liens span{color:#cbd5e1}
+</style>
 </head>
 <body class="tpl-sport ">
 <!-- PROFEPS_UNIFIED_NAVBAR_START -->
@@ -1017,34 +1050,26 @@
 </script>
 <!-- PROFEPS_UNIFIED_NAVBAR_END -->
     <!-- PROFEPS_APS_2LINE_STICKY_START -->
-    <div class="volet-nav-wrapper" id="profepsStickySubnav" role="navigation" aria-label="Navigation du contenu et des APS">
-        <div class="volet-nav">
-            <div class="volet-tabs" role="tablist" aria-label="Sections de la page">
-                <button type="button" class="volet-tab-btn active" id="tab-btn-studio" onclick="switchFootballVolet('studio')">⚡ 1. Studio Cycles &amp; Fiches (1AC → 2Bac)</button>
-                <button type="button" class="volet-tab-btn" id="tab-btn-calculateur" onclick="switchFootballVolet('calculateur')">⚖️ 2. Table de Marque Futsal, 5 Fautes &amp; TAB</button>
-                <button type="button" class="volet-tab-btn" id="tab-btn-atd" onclick="switchFootballVolet('atd')">📐 3. ATD Football &amp; Futsal Complet</button>
-                <button type="button" class="volet-tab-btn" id="tab-btn-grilles" onclick="switchFootballVolet('grilles')">📊 4. Grilles d'Observation &amp; Évaluation (/20)</button>
-                <button type="button" class="volet-tab-btn" id="tab-btn-terrain" onclick="switchFootballVolet('terrain')">🏟️ 5. Terrain 40+ Élèves &amp; Règles FIFA/IFAB</button>
-                <button type="button" class="volet-tab-btn" id="tab-btn-articles" onclick="switchFootballVolet('articles')">📚 6. Articles &amp; Dossiers Foot/Futsal (7)</button>
-            </div>
-            <div class="profeps-sticky-row-aps" role="navigation" aria-label="Navigation rapide entre les 13 APS">
-                <span class="profeps-aps-row-label">🏟️ Autres APS :</span>
-                <a href="aps-handball-eps-maroc.html" class="profeps-aps-mini-link" style="color:#3347D6;">🤾 Handball</a>
-                <a href="aps-basketball-eps-maroc.html" class="profeps-aps-mini-link" style="color:#065E77;">🏀 Basket</a>
-                <a href="aps-volleyball-eps-maroc.html" class="profeps-aps-mini-link" style="color:#1e40af;">🏐 Volley</a>
-                <a href="aps-football-eps-maroc.html" class="profeps-aps-mini-link active" style="background:#b45309 !important;color:#ffffff !important;border-color:#b45309 !important;" aria-current="page">⚽ Foot</a>
-                <a href="aps-rugby-scolaire-tag-eps-maroc.html" class="profeps-aps-mini-link" style="color:#15803d;">🏉 Rugby</a>
-                <a href="aps-gymnastique-sol-eps-maroc.html" class="profeps-aps-mini-link" style="color:#7c3aed;">🤸 Gym Sol</a>
-                <a href="aps-course-vitesse-relais-eps-maroc.html" class="profeps-aps-mini-link" style="color:#dc2626;">⚡ Vitesse/Relais</a>
-                <a href="aps-course-duree-demi-fond-eps-maroc.html" class="profeps-aps-mini-link" style="color:#0f766e;">🏃 Durée/VMA</a>
-                <a href="aps-course-haies-eps-maroc.html" class="profeps-aps-mini-link" style="color:#c2410c;">🚧 Haies</a>
-                <a href="aps-lancer-poids-eps-maroc.html" class="profeps-aps-mini-link" style="color:#475569;">🏋️ Poids</a>
-                <a href="aps-saut-longueur-triple-saut-eps-maroc.html" class="profeps-aps-mini-link" style="color:#b45309;">🦘 Longueur/TS</a>
-                <a href="aps-saut-hauteur-fosbury-eps-maroc.html" class="profeps-aps-mini-link" style="color:#1d4ed8;">🆙 Hauteur</a>
-                <a href="aps-badminton-tennis-table-eps-maroc.html" class="profeps-aps-mini-link" style="color:#0f766e;">🏸 Badminton/Ping</a>
-                <a href="hub-aps-sports-eps-maroc.html" class="profeps-aps-mini-link profeps-aps-hub-back">← Portail des Sports</a>
-            </div>
+    <div class="volet-nav-wrapper silo-aps-sticky" id="profepsStickySubnav" role="navigation" aria-label="Les 13 APS">
+      <nav class="silo-aps-nav" aria-label="Changer d’APS">
+        <span class="silo-aps-nav__label">🏟️ 13 APS</span>
+        <div class="silo-aps-nav__track">
+          <a href="aps-handball-eps-maroc.html" class="silo-aps-chip"><span class="silo-aps-chip__ico">🤾</span>Handball</a>
+          <a href="aps-basketball-eps-maroc.html" class="silo-aps-chip"><span class="silo-aps-chip__ico">🏀</span>Basket</a>
+          <a href="aps-volleyball-eps-maroc.html" class="silo-aps-chip"><span class="silo-aps-chip__ico">🏐</span>Volley</a>
+          <a href="aps-football-eps-maroc.html" class="silo-aps-chip is-active" aria-current="page"><span class="silo-aps-chip__ico">⚽</span>Foot</a>
+          <a href="aps-rugby-scolaire-tag-eps-maroc.html" class="silo-aps-chip"><span class="silo-aps-chip__ico">🏉</span>Rugby</a>
+          <a href="aps-badminton-tennis-table-eps-maroc.html" class="silo-aps-chip"><span class="silo-aps-chip__ico">🏸</span>Badminton · Ping</a>
+          <a href="aps-gymnastique-sol-eps-maroc.html" class="silo-aps-chip"><span class="silo-aps-chip__ico">🤸</span>Gym au sol</a>
+          <a href="aps-course-vitesse-relais-eps-maroc.html" class="silo-aps-chip"><span class="silo-aps-chip__ico">⚡</span>Vitesse · Relais</a>
+          <a href="aps-course-duree-demi-fond-eps-maroc.html" class="silo-aps-chip"><span class="silo-aps-chip__ico">🏃</span>Demi-fond · VMA</a>
+          <a href="aps-course-haies-eps-maroc.html" class="silo-aps-chip"><span class="silo-aps-chip__ico">🚧</span>Haies</a>
+          <a href="aps-lancer-poids-eps-maroc.html" class="silo-aps-chip"><span class="silo-aps-chip__ico">🏋️</span>Poids</a>
+          <a href="aps-saut-longueur-triple-saut-eps-maroc.html" class="silo-aps-chip"><span class="silo-aps-chip__ico">🦘</span>Longueur · Triple</a>
+          <a href="aps-saut-hauteur-fosbury-eps-maroc.html" class="silo-aps-chip"><span class="silo-aps-chip__ico">🆙</span>Hauteur</a>
         </div>
+        <a href="hub-aps-sports-eps-maroc.html" class="silo-aps-nav__hub">Portail des sports →</a>
+      </nav>
     </div>
     <!-- PROFEPS_APS_2LINE_STICKY_END -->
     <!-- EN-TÊTE & INTRODUCTION PÉDAGOGIQUE DU FOOTBALL SCOLAIRE & FUTSAL (FIFA / IFAB) -->
@@ -1504,6 +1529,12 @@
         <!-- VOLET 3 : GRILLES D'OBSERVATION & D'ÉVALUATION SOMMATIVE (/20)     -->
         <!-- ================================================================== -->
         <section id="volet-grilles" class="volet-panel" aria-label="Grilles d'Observation et d'Évaluation Football et Futsal">
+            <!-- SILO_GRILLES_LIENS_START -->
+            <div class="silo-grilles-liens" style="max-width:1180px;margin-left:auto;margin-right:auto">
+              <a href="/calculateur-note-eps-maroc.html"><strong>📊 Calculateur de notes et grille de classe (/20)</strong><span>Grilles d’évaluation de toutes les APS, du 1AC à la 2e Bac : saisie des élèves, calcul automatique de la note et export de la grille de classe.</span><em>Ouvrir le calculateur →</em></a>
+              <a href="/generateur.html"><strong>🔍 Grilles d’observation (générateur)</strong><span>Grilles d’observation de toutes les APS, prêtes à imprimer en Word ou en PDF, avec les fiches de séance.</span><em>Ouvrir le générateur →</em></a>
+            </div>
+            <!-- SILO_GRILLES_LIENS_END -->
             <div class="studio-shell">
                 <div class="studio-top-bar" style="background:#065E77;">
                     <div>
@@ -3033,6 +3064,16 @@
   <!-- PROFEPS_FEEDBACK_SCRIPT_START -->
   <script src="/assets/profeps-feedback.js?v=20261205" defer></script>
   <!-- PROFEPS_FEEDBACK_SCRIPT_END -->
+<script id="silo-nav-js">
+/* Plus d'onglets : les fonctions switch…Volet() et les liens #volet-… font défiler jusqu'à la partie visée */
+(function(){
+  function go(id){ var el = document.getElementById(id) || document.getElementById('volet-' + id); if (el) setTimeout(function(){ el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); }
+  function wrap(){ Object.keys(window).forEach(function(k){ if (/^switch\w*Volet$/.test(k) && typeof window[k] === 'function' && !window[k].__silo) { var f = window[k]; var w = function(id){ var r = f.apply(this, arguments); go(String(id)); return r; }; w.__silo = true; window[k] = w; } }); }
+  document.addEventListener('DOMContentLoaded', function(){ wrap(); var t = document.querySelector('.silo-aps-nav__track'), c = t && t.querySelector('.is-active'); if (c) t.scrollLeft = c.offsetLeft - t.offsetLeft - 12; if (/^#volet-/.test(location.hash)) go(location.hash.slice(1)); });
+  window.addEventListener('load', wrap);
+  document.addEventListener('click', function(e){ var a = e.target.closest && e.target.closest('a[href^="#volet-"]'); if (a) go(a.getAttribute('href').slice(1)); });
+})();
+</script>
 </body>
 </html>
 

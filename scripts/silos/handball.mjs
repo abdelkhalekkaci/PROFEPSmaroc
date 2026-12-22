@@ -22,6 +22,8 @@ export default {
     ['#volet-atd', '📐', 'Analyse et traitement didactique', 'L’ATD du handball : logique interne, problèmes fondamentaux, conduites typiques.', 'Aller à l’ATD'],
     ['ressources-atd.html', '📥', 'Télécharger l’ATD en PDF', 'Les ATD des APS en PDF, prêtes à imprimer pour le projet de cycle.', 'Télécharger'],
     ['reglement-handball-ihf-gestes-arbitrage-eps.html', '📘', 'Règlement et gestes d’arbitrage', 'Règles IHF 2026, gestes de l’arbitre et adaptations scolaires.', 'Voir le règlement'],
+    ['calculateur-note-eps-maroc.html', '📊', 'Grilles d’évaluation et calcul des notes', 'La grille de classe /20 de chaque niveau, du 1AC à la 2e Bac, avec calcul automatique.', 'Ouvrir le calculateur'],
+    ['generateur.html', '🔍', 'Grilles d’observation', 'Les grilles d’observation du handball, prêtes à imprimer, dans le générateur.', 'Ouvrir le générateur'],
   ],
   replacePanel: 'volet-calculateur',
   h2Match: '⚖️ Matchs et arbitrage : les outils',
@@ -33,7 +35,6 @@ export default {
     ['tirage-au-sort-equipes.html', '🎲', 'Tirage au sort des équipes', 'Équipes équilibrées par niveau et mixité, en un clic.', 'Former les équipes'],
   ],
   textFixes: [
-    ['>⚖️ 2. Table de Marque IHF, 2 Min &amp; Jeu Passif</button>', '>⚖️ 2. Matchs : table de marque et arbitrage</button>'],
     ['<div><strong>Évaluation OP</strong>Collège (143-09) : 12+3+5 (/20) · Lycée (142-10) : 14+3+3 (/20)</div>', '<div><strong>Barème (/20)</strong>Performance + processus + comportemental + conceptuel · 1AC 6+8+3+3 · 2e Bac 7+7+3+3</div>'],
   ],
   dossier: [
