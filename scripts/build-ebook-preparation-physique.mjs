@@ -6,18 +6,18 @@ const tpl = fs.readFileSync(ROOT + '/public/ebook-futsal-performance.html', 'utf
 const SLUG = 'ebook-preparation-physique-prevention-blessures';
 const URL = 'https://profeps.ma/' + SLUG + '.html';
 const A = '/assets/ebook-preparation-physique-previews/';
-const PRICE = '57';
+const PRICE = '75';
 const PAGES = 187;
 const NAME = 'Préparation physique et prévention des blessures';
 const COVER_ABS = 'https://profeps.ma' + A + 'cover-preparation-physique.png';
 
 const TITLE = 'Préparation Physique &amp; Prévention des Blessures (PDF) | ProfEPS';
-const DESC = "Ebook PDF de 187 pages : préparation physique et prévention des blessures en football et futsal, de zéro à la maîtrise. 22 modules, 34 situations, 200 quiz, examen corrigé. 57 DH.";
+const DESC = "Ebook PDF de 187 pages : préparation physique et prévention des blessures en football et futsal, de zéro à la maîtrise. 22 modules, 34 situations, 200 quiz, examen corrigé. 75 DH.";
 const OG_T = 'Préparation physique et prévention des blessures : de zéro à la maîtrise · 187 pages PDF';
-const OG_D = "Formation complète en 5 niveaux pour le football et le futsal : 22 modules, 34 situations schématisées adaptées aux minimes, 200 questions de quiz et un examen final corrigé. 57 DH (≈ 6 € / 8 $ CA).";
+const OG_D = "Formation complète en 5 niveaux pour le football et le futsal : 22 modules, 34 situations schématisées adaptées aux minimes, 200 questions de quiz et un examen final corrigé. 75 DH (≈ 7 € / 11 $ CA) ou Pack Football 170 DH.";
 
 const FAQ = [
-  ['Comment je reçois le guide ?', "Vous commandez sur WhatsApp, vous réglez 57 DH et le PDF de 187 pages vous est envoyé après paiement. Il n'y a ni abonnement ni compte à créer."],
+  ['Comment je reçois le guide ?', "Vous commandez sur WhatsApp, vous réglez 75 DH (ou 170 DH pour le Pack Football) et le PDF de 187 pages vous est envoyé après paiement. Il n'y a ni abonnement ni compte à créer."],
   ["Faut-il des connaissances en physiologie pour suivre la formation ?", "Non. Le niveau 1 part de zéro : le corps en mouvement, les trois filières énergétiques, la façon dont le corps progresse et les qualités physiques. Chaque notion est expliquée avec des mots simples, une figure légendée et un quiz."],
   ['Les situations sont-elles adaptées aux jeunes joueurs ?', "Oui. Les 34 situations schématisées sont adaptées aux minimes. Chacune donne un dosage en trois niveaux (débutant, confirmé, avancé), une variante pour simplifier et une autre pour complexifier."],
   ['Le guide sert-il aussi pour le futsal ?', "Oui. Le module 05 compare les exigences du football et du futsal, et les tests, les séances et les programmes de prévention s'appliquent aux deux pratiques."],
@@ -51,7 +51,7 @@ const jsonld = {
 };
 
 // ---------- HEAD ----------
-let head = tpl.slice(0, tpl.indexOf('  <main>'));
+let head = tpl.slice(0, tpl.indexOf('  <main>')).replace(/<style id="ebook-prepa-card-css">[\s\S]*?<\/style>\n?/, '');
 const rep = (s, a, b) => { if (!s.includes(a)) throw new Error('introuvable: ' + a.slice(0, 80)); return s.split(a).join(b); };
 head = head.replace(/<title>[^<]*<\/title>/, '<title>' + TITLE + '</title>');
 head = head.replace(/<meta name="description" content="[^"]*" \/>/, '<meta name="description" content="' + DESC + '" />');
@@ -107,7 +107,7 @@ const MAIN = `  <main>
 
             <div class="hb-price-line">
               <span class="hb-price-main hb-mono">${PRICE} DH</span>
-              <span class="hb-price-meta">≈ 6 € / 8 $ CA · PDF de ${PAGES} pages</span>
+              <span class="hb-price-meta">≈ 7 € / 11 $ CA · PDF de ${PAGES} pages</span>
             </div>
 
             <div class="hb-cta-row">
@@ -116,7 +116,7 @@ const MAIN = `  <main>
             </div>
 
             <p class="hb-pack-hero-line">
-              Le complément physique de <a href="/ebook-football-performance.html">Football Performance</a> et de <a href="/ebook-futsal-performance.html">Futsal Performance</a> : vos séances de jeu d'un côté, la préparation et la prévention de l'autre.
+              Le complément physique de <a href="/ebook-football-performance.html">Football Performance</a> et de <a href="/ebook-futsal-performance.html">Futsal Performance</a> . Les trois guides sont réunis dans le <a href="#telechargement" data-select-pack="true">Pack Football (170 DH au lieu de 189 DH · −10 %)</a>.
             </p>
 
             <div class="hb-hero-meta">
@@ -425,31 +425,32 @@ ${FAQ.map(([q, a], i) => `          <details class="hb-faq-item"${i === 0 ? ' op
               <p class="hb-sec-desc" style="margin-bottom:1.1rem;">22 modules, 34 situations schématisées, 200 questions de quiz et un examen final corrigé, dans un seul guide de ${PAGES} pages.</p>
               <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:0.5rem 0.9rem;">
                 <span class="hb-mono" id="hbOfferPrice" style="font-size:2.1rem;font-weight:800;color:var(--hb-ink);">${PRICE} DH</span>
-                <span id="hbOfferEquiv" style="font-size:0.94rem;font-weight:600;color:var(--hb-muted);">≈ 6 € / 8 $ CA · Paiement unique, sans abonnement · Aucun compte requis</span>
+                <span id="hbOfferEquiv" style="font-size:0.94rem;font-weight:600;color:var(--hb-muted);">≈ 7 € / 11 $ CA · Paiement unique, sans abonnement · Aucun compte requis</span>
               </div>
               <p style="margin:0.65rem 0 0;font-size:0.9rem;color:var(--hb-muted);">📩 PDF envoyé après paiement</p>
             </div>
           </div>
 
-          <div class="hb-choice-grid" role="group" aria-label="Votre commande">
+          <div class="hb-choice-grid" role="group" aria-label="Choisir entre le guide seul et le Pack Football">
             <button type="button" class="hb-choice-card hb-choice-card--single" id="hbChoiceSingle" aria-pressed="true">
               <img src="${A}cover-preparation-physique.png" alt="Couverture Préparation physique et prévention des blessures" class="hb-single-thumb" loading="lazy" />
               <span class="hb-choice-single-copy">
                 <span class="hb-mono" style="font-size:0.78rem;color:var(--hb-muted);">Guide de formation · ${PAGES} pages</span>
                 <strong class="hb-display" style="font-size:1.2rem;color:var(--hb-ink);">Préparation physique &amp; prévention · ${PRICE} DH</strong>
-                <span style="font-size:0.86rem;color:var(--hb-muted);line-height:1.45;">≈ 6 € / 8 $ CA · 22 modules, 34 situations, 200 quiz &amp; examen corrigé.</span>
+                <span style="font-size:0.86rem;color:var(--hb-muted);line-height:1.45;">≈ 7 € / 11 $ CA · 22 modules, 34 situations, 200 quiz &amp; examen corrigé.</span>
               </span>
             </button>
 
-            <a href="/ebook-football-performance.html" class="hb-choice-card" style="text-decoration:none;">
-              <span class="hb-choice-badge">Complément idéal</span>
-              <strong class="hb-display" style="font-size:1.2rem;color:var(--hb-ink);">Football Performance ou Futsal Performance · ${PRICE} DH</strong>
-              <span style="font-size:0.86rem;color:var(--hb-muted);line-height:1.45;">Les guides du coach : 100 situations de jeu, séances complètes et remédiations, pour compléter la préparation physique.</span>
+            <button type="button" class="hb-choice-card" id="hbChoicePack" aria-pressed="false">
+              <span class="hb-choice-badge">19 DH économisés · −10 %</span>
+              <strong class="hb-display" style="font-size:1.2rem;color:var(--hb-ink);">Pack Football (3 guides) · 170 DH (au lieu de <s style="opacity:0.65;">189 DH</s>)</strong>
+              <span style="font-size:0.86rem;color:var(--hb-muted);line-height:1.45;">≈ 16 € / 24 $ CA · Football Performance + Futsal Performance + <strong>Préparation physique</strong> (625 pages PDF).</span>
               <span class="hb-pack-thumbs" aria-hidden="true">
                 <img src="/assets/ebook-football-previews/cover-football-performance.webp" alt="" loading="lazy" />
                 <img src="/assets/ebook-futsal-previews/cover-futsal-performance.png" alt="" loading="lazy" />
+                <img src="${A}cover-preparation-physique.png" alt="" loading="lazy" />
               </span>
-            </a>
+            </button>
           </div>
 
           <div role="group" aria-label="Sélectionnez votre zone géographique" class="hb-zone-bar">
@@ -524,7 +525,7 @@ ${FAQ.map(([q, a], i) => `          <details class="hb-faq-item"${i === 0 ? ' op
 `;
 
 // ---------- FIN (témoignages, lightbox, footer, scripts) ----------
-let tail = tpl.slice(tpl.indexOf('    <!-- TÉMOIGNAGES'));
+let tail = tpl.slice(tpl.indexOf('    <!-- TÉMOIGNAGES')).replace(/\n?[ \t]*<!-- EBOOK_PREPA_CARD_START -->[\s\S]*?<!-- EBOOK_PREPA_CARD_END -->/, '');
 tail = rep(tail, 'Aperçu Futsal Performance</div>', 'Aperçu du guide Préparation physique</div>');
 tail = rep(tail, '<img class="hb-lightbox-img" id="hbLightboxImg" src="/assets/ebook-futsal-previews/screen-01-1c1-cote.png" alt="Aperçu Futsal Performance" />', '<img class="hb-lightbox-img" id="hbLightboxImg" src="' + A + 'p3-sommaire.png" alt="Aperçu du guide Préparation physique et prévention des blessures" />');
 tail = rep(tail, 'aria-label="Commander Futsal Performance sur WhatsApp"', 'aria-label="Commander le guide Préparation physique sur WhatsApp"');
@@ -541,12 +542,31 @@ tail = tail.replace(/var STATIC_IMGS = \{[\s\S]*?\};/, `var STATIC_IMGS = {
     };`);
 tail = rep(tail, 'var BOOK_NAME = "Futsal Performance";', 'var BOOK_NAME = "Préparation physique et prévention des blessures";');
 tail = rep(tail, 'var BOOK_PAGES = 216;', 'var BOOK_PAGES = ' + PAGES + ';');
-// zones : pas de pack pour ce guide → pack = single
-tail = tail.replace(/var ZONES = \{[\s\S]*?\n    \};/, m => m.replace(/\n        pack: \{[^\n]*\}/g, ''));
-tail = tail.replace(/if \(currentOffer === "pack"\) return [^\n]*\n/, '');
-tail = rep(tail, 'var data = ZONES[currentZone][currentOffer];', 'var data = ZONES[currentZone].single;');
-tail = tail.replace(/single: \{ price: "57 DH",/g, 'single: { price: "' + PRICE + ' DH",');
-tail = rep(tail, '(currentOffer === "pack" ? "Pack Performance (6 guides) · " : "PDF WhatsApp · ")', '"PDF WhatsApp · "');
+// zones : guide seul (75 DH) ou Pack Football (170 DH)
+const W = '<span class=\\"hb-mono\\">+212 708 247 714</span>';
+const ZONES_JS = `var ZONES = {
+      maroc: {
+        single: { price: "75 DH", equiv: "≈ 7 € / 11 $ CA · Paiement unique, sans abonnement · Aucun compte requis", info: "<strong>Maroc :</strong> Écrivez sur WhatsApp au ${W}, effectuez le règlement de <strong>75 DH</strong> : PDF envoyé après paiement (" + BOOK_PAGES + " pages)." },
+        pack: { price: "170 DH", equiv: "≈ 16 € / 24 $ CA · Pack Football 3 guides (au lieu de 189 DH · −19 DH · −10 %)", info: "<strong>Maroc :</strong> Écrivez sur WhatsApp au ${W}, effectuez le règlement de <strong>170 DH</strong> : Football Performance, Futsal Performance et Préparation physique (625 pages) sont envoyés après paiement." }
+      },
+      europe: {
+        single: { price: "75 DH (≈ 7 €)", equiv: "France · Belgique · Suisse · Paiement unique, sans abonnement", info: "<strong>Europe :</strong> Écrivez sur WhatsApp au ${W} pour régler simplement (≈ 7 €). PDF envoyé après paiement (" + BOOK_PAGES + " pages)." },
+        pack: { price: "170 DH (≈ 16 €)", equiv: "France · Belgique · Suisse · Pack Football (3 guides)", info: "<strong>Europe :</strong> Écrivez sur WhatsApp au ${W} pour commander le Pack Football (≈ 16 €)." }
+      },
+      canada: {
+        single: { price: "75 DH (≈ 11 $ CA)", equiv: "Canada / Québec · Paiement unique, sans abonnement", info: "<strong>Canada / Québec :</strong> Écrivez sur WhatsApp au ${W} (≈ 11 $ CA). PDF envoyé après paiement (" + BOOK_PAGES + " pages)." },
+        pack: { price: "170 DH (≈ 24 $ CA)", equiv: "Canada / Québec · Pack Football (3 guides)", info: "<strong>Canada / Québec :</strong> Écrivez sur WhatsApp au ${W} pour le Pack Football (≈ 24 $ CA)." }
+      },
+      afrique: {
+        single: { price: "75 DH", equiv: "Afrique francophone · Paiement unique, sans abonnement", info: "<strong>Afrique francophone :</strong> Écrivez sur WhatsApp au ${W} pour choisir la solution de transfert la plus simple depuis votre pays." },
+        pack: { price: "170 DH", equiv: "Afrique francophone · Pack Football (3 guides)", info: "<strong>Afrique francophone :</strong> Écrivez sur WhatsApp au ${W} pour commander le Pack Football (170 DH)." }
+      }
+    };`;
+tail = tail.replace(/var ZONES = \{[\s\S]*?\n    \};/, () => ZONES_JS);
+tail = tail.replace(/if \(currentOffer === "pack"\) return [^\n]*/, () => 'if (currentOffer === "pack") return "Bonjour ProfEPS.ma, je souhaite commander le Pack Football (Football Performance, Futsal Performance et Préparation physique · 625 pages) au prix de 170 DH (zone : " + currentZone + ").";');
+tail = tail.replace('au prix de 57 DH (zone', 'au prix de ' + PRICE + ' DH (zone');
+tail = rep(tail, '(currentOffer === "pack" ? "Pack Performance (6 guides) · " : "PDF WhatsApp · ")', '(currentOffer === "pack" ? "Pack Football (3 guides) · " : "PDF WhatsApp · ")');
+tail = rep(tail, 'PDF WhatsApp · 57 DH', 'PDF WhatsApp · ' + PRICE + ' DH');
 
 let out = head + MAIN + tail;
 out = out.replace('single: {', 'single: {'); // no-op

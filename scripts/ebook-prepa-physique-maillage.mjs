@@ -47,7 +47,7 @@ const card = (title, text) => `<section class="pp-ebook" aria-label="Ebook Prép
         <h2 class="pp-ebook__title">${title}</h2>
         <p class="pp-ebook__text">${text}</p>
         <ul class="pp-ebook__chips"><li>22 modules en 5 niveaux</li><li>34 situations schématisées</li><li>200 questions de quiz</li><li>Examen final corrigé</li></ul>
-        <div class="pp-ebook__cta"><a class="pp-ebook__btn" href="${HREF}">Découvrir le PDF →</a><span class="pp-ebook__price"><strong>57 DH</strong> · PDF envoyé après paiement</span></div>
+        <div class="pp-ebook__cta"><a class="pp-ebook__btn" href="${HREF}">Découvrir le PDF →</a><span class="pp-ebook__price"><strong>75 DH</strong> · ou <a href="/ebooks.html#packs" style="color:inherit;font-weight:700;">Pack Football 170 DH</a></span></div>
       </div>
     </section>`;
 
@@ -110,7 +110,7 @@ for (const [f, mode, title, text] of PAGES) {
               <span class="peps-eb-kicker">Nouveau · Guide de formation · 187 pages</span>
               <h3 class="peps-eb-title">Préparation physique et prévention des blessures</h3>
               <p class="peps-eb-desc">De zéro à la maîtrise : 22 modules, 34 situations, quiz et examen corrigé (foot et futsal).</p>
-              <div class="peps-eb-price"><strong>57 DH</strong></div>
+              <div class="peps-eb-price"><strong>75 DH</strong></div>
               <a href="${HREF}" class="peps-eb-btn">Découvrir</a>
             </div>
           </article>`;
@@ -138,7 +138,7 @@ for (const [f, mode, title, text] of PAGES) {
               <h3 class="eb-card-title">Préparation physique &amp; prévention des blessures</h3>
               <p class="eb-card-desc">De zéro à la maîtrise (foot et futsal) : 5 niveaux, 200 quiz et examen final corrigé.</p>
               <div class="eb-card-foot">
-                <div class="eb-price">57 DH <small>≈ 6 € / 8 $ CA</small></div>
+                <div class="eb-price">75 DH <small>≈ 7 € / 11 $ CA</small></div>
                 <a href="${HREF}" class="eb-cta-primary" style="background:#1d4ed8;">Découvrir →</a>
               </div>
             </article>
@@ -149,6 +149,7 @@ for (const [f, mode, title, text] of PAGES) {
   h = h.slice(0, ftEnd) + '\n\n' + CAT + h.slice(ftEnd);
 
   // 3b. schéma ItemList
+  h = h.replace(/,\n            \{\n              "@type": "ListItem",\n              "position": 15,\n              "item": \{\n                "@type": "Book",\n                "name": "Préparation physique et prévention des blessures"[\s\S]*?\n              \}\n            \}(?=\n          \])/, '');
   if (!h.includes('"url": "https://profeps.ma' + HREF + '"')) {
     const anchor = '"url": "https://profeps.ma/ebooks.html#packs" }\n              }\n            }\n          ]';
     if (!h.includes(anchor)) throw new Error('ebooks : fin ItemList introuvable');
@@ -167,7 +168,7 @@ for (const [f, mode, title, text] of PAGES) {
                 "inLanguage": "fr",
                 "author": { "@id": "https://profeps.ma/a-propos.html#author" },
                 "description": "Guide de formation de zéro à la maîtrise (football et futsal) : 22 modules en 5 niveaux, 34 situations schématisées, 200 questions de quiz et examen final corrigé.",
-                "offers": { "@type": "Offer", "price": "57", "priceCurrency": "MAD", "availability": "https://schema.org/InStock", "url": "https://profeps.ma${HREF}" }
+                "offers": { "@type": "Offer", "price": "75", "priceCurrency": "MAD", "availability": "https://schema.org/InStock", "url": "https://profeps.ma${HREF}" }
               }
             }
           ]`;
@@ -175,10 +176,12 @@ for (const [f, mode, title, text] of PAGES) {
     h = h.replace('"numberOfItems": 13,', '"numberOfItems": 15,');
   }
   // 3c. sélecteur de commande
-  const OPT = '<option value="Préparation physique et prévention des blessures (187 p.)|57 DH">Préparation physique &amp; prévention (187 p.) — 57 DH (≈ 6 € / 8 $ CA)</option>';
+  const OPT = '<option value="Préparation physique et prévention des blessures (187 p.)|75 DH">Préparation physique &amp; prévention (187 p.) — 75 DH (≈ 7 € / 11 $ CA)</option>';
+  h = h.replace(/\n[ ]*<option value="Préparation physique et prévention des blessures \(187 p\.\)\|57 DH">[^\n]*<\/option>/, '');
   if (!h.includes(OPT)) h = h.replace(/(<option value="Futsal Performance \(216 p\.\)\|57 DH">[^\n]*<\/option>)/, '$1\n                ' + OPT);
   // 3d. footer
-  const FL = `<li><a href="${HREF}">Préparation physique &amp; prévention (57 DH)</a></li>`;
+  const FL = `<li><a href="${HREF}">Préparation physique &amp; prévention (75 DH)</a></li>`;
+  h = h.split(`<li><a href="${HREF}">Préparation physique &amp; prévention (57 DH)</a></li>`).join(FL);
   if (!h.includes(FL)) h = h.replace('<li><a href="/ebook-futsal-performance.html">Futsal Performance (57 DH)</a></li>', '<li><a href="/ebook-futsal-performance.html">Futsal Performance (57 DH)</a></li>\n            ' + FL);
   // 3e. compteurs (15 → 16 PDF, 3 293 → 3 480 pages)
   h = h.split('15 PDF').join('16 PDF').split('3 293 pages').join('3 480 pages');
