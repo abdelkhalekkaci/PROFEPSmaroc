@@ -34,8 +34,28 @@ export default {
         ['📱', 'Version en ligne', 'Pour afficher le score sur un écran ou un téléphone : la <a href="/table-de-marque-basketball-eps.html">table de marque basketball</a>.'],
       ] },
     ] },
+    { id: 'erreurs', num: 'Secrétaire', toc: 'Erreurs fréquentes', h2: 'Les erreurs fréquentes du secrétaire de table', blocks: [
+      { type: 'check', items: [
+        'Oublier de barrer la marque cumulée après un panier à 3 points : le score affiché et la feuille divergent, et il devient difficile de retrouver l’erreur.',
+        'Attribuer une faute au mauvais numéro : faites confirmer le numéro par l’arbitre avant de cocher la case.',
+        'Ne pas remettre à zéro les fautes d’équipe au début de chaque quart-temps : les lancers francs de pénalité seraient accordés à tort.',
+        'Laisser un joueur continuer après sa 5e faute : prévenez l’arbitre dès que la 5e case est cochée.',
+        'Accorder un temps mort de trop : au basketball FIBA, chaque équipe dispose de 2 temps morts en première mi-temps, 3 en seconde et 1 par prolongation ; cochez-les au fur et à mesure.',
+      ] },
+      { type: 'prose', html: '<p>En EPS, le rôle de secrétaire est un vrai rôle d’apprentissage : il oblige l’élève à connaître le règlement et à rester attentif au jeu. Pour un premier essai, confiez la feuille à deux élèves (l’un pour la marque, l’autre pour les fautes) et faites-les tourner à chaque rencontre, afin que chacun passe par la table de marque au cours du cycle.</p>' },
+    ] },
+    { id: 'tournoi', num: 'Tournoi', toc: 'Organiser un tournoi', h2: 'Organiser un tournoi scolaire avec la feuille', blocks: [
+      { type: 'steps', items: [
+        ['Imprimer', 'Une feuille par rencontre, plus quelques feuilles de réserve.'],
+        ['Préparer', 'Remplir à l’avance l’en-tête (compétition, date, lieu, équipes) de chaque match du tableau.'],
+        ['Jouer', 'Un secrétaire et un chronométreur par terrain, désignés parmi les équipes au repos.'],
+        ['Valider', 'Faire signer arbitres et capitaines à la fin de chaque match avant de reporter le résultat.'],
+        ['Classer', 'Reporter les scores finaux dans le tableau du tournoi ; garder les feuilles en cas de contestation.'],
+      ] },
+    ] },
   ],
   faq: [
+    ['Faut-il une feuille par match ou par équipe ?', 'Une feuille par match : elle contient les deux équipes, côte à côte.'],
     ['Combien de fautes avant qu’un joueur soit éliminé ?', 'Au basketball FIBA, un joueur quitte le jeu à sa 5e faute ; la feuille prévoit donc cinq cases par joueur.'],
     ['À quoi sert la marque cumulée ?', 'Le secrétaire barre le nouveau total à chaque panier ; on peut ainsi vérifier le score à tout moment et retrouver l’ordre des paniers.'],
     ['La feuille convient-elle au basket 3x3 ?', 'Elle est prévue pour le basket à 5 (quart-temps, fautes d’équipe). Pour le 3x3, voir le <a href="/reglement-basket-3x3-fiba-arbitrage-eps.html">règlement du 3x3</a>.'],

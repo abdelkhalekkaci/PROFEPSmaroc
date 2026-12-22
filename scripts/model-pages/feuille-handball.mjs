@@ -34,8 +34,29 @@ export default {
         ['📱', 'Version en ligne', 'Pour afficher le score et le chrono : la <a href="/table-de-marque-handball-eps.html">table de marque handball</a>.'],
       ] },
     ] },
+    { id: 'erreurs', num: 'Secrétaire', toc: 'Erreurs fréquentes', h2: 'Les erreurs fréquentes du secrétaire de table', blocks: [
+      { type: 'check', items: [
+        'Ne pas noter la minute d’une exclusion de 2 minutes : sans elle, impossible de savoir quand le joueur peut revenir sur le terrain.',
+        'Oublier qu’une troisième exclusion d’un même joueur entraîne sa disqualification : surveillez la troisième case « 2 min ».',
+        'Accorder un quatrième temps mort : chaque équipe en a trois par match, deux au plus par mi-temps, et un seul dans les cinq dernières minutes.',
+        'Barrer la marque cumulée de la mauvaise équipe après un but rapide : annoncez le score à voix haute à chaque but.',
+        'Reporter le score de mi-temps après la reprise : notez-le au coup de sifflet de la pause.',
+      ] },
+      { type: 'prose', html: '<p>En EPS, tenir la feuille de handball apprend aux élèves la différence entre les sanctions : l’avertissement, l’exclusion temporaire de 2 minutes et la disqualification. Pour une classe, vous pouvez simplifier (une seule exclusion avant disqualification, mi-temps plus courtes) : la feuille reste utilisable, il suffit de ne pas remplir toutes les cases.</p>' },
+    ] },
+    { id: 'tournoi', num: 'Tournoi', toc: 'Organiser un tournoi', h2: 'Organiser un tournoi scolaire avec la feuille', blocks: [
+      { type: 'steps', items: [
+        ['Imprimer', 'Une feuille par rencontre, plus quelques feuilles de réserve.'],
+        ['Préparer', 'Remplir l’en-tête de chaque match du tableau avant le début du tournoi.'],
+        ['Jouer', 'Un secrétaire et un chronométreur par terrain, pris parmi les équipes au repos.'],
+        ['Valider', 'Signatures des arbitres et des capitaines à la fin de chaque match.'],
+        ['Classer', 'Reporter les scores dans le tableau du tournoi et garder les feuilles.'],
+      ] },
+    ] },
   ],
   faq: [
+    ['Que noter dans la colonne avertissement ?', 'La minute de l’avertissement (carton jaune). Un joueur ne reçoit en principe qu’un seul avertissement ; une faute plus grave ou répétée est ensuite sanctionnée d’une exclusion de 2 minutes.'],
+    ['Faut-il une feuille par match ou par équipe ?', 'Une feuille par match : elle contient les deux équipes, côte à côte.'],
     ['Pourquoi trois cases de 2 minutes par joueur ?', 'Selon le règlement IHF, la troisième exclusion de 2 minutes d’un même joueur entraîne sa disqualification.'],
     ['Combien de temps morts par équipe ?', 'Trois par match, deux au plus par mi-temps : la feuille prévoit trois cases par équipe.'],
     ['À quoi sert la marque cumulée ?', 'Le secrétaire barre le nouveau score à chaque but, ce qui permet de vérifier le score à tout moment.'],

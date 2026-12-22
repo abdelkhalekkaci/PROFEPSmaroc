@@ -69,3 +69,14 @@ Un changement par page et par période de 28 jours. Pour chaque ligne : relever 
 | 7 pages (liste : `scripts/model-pages/index.json`) : fiche de séance, cycle course de durée, cours de didactique, feuilles de match basketball, handball, volleyball, futsal | Nouvelles pages en français : contenu du modèle, mode d'emploi, aperçu PDF, FAQ, liens ; le téléchargement se fait depuis la page | voir « feat(modeles) » | 19/01/2027 |
 | /textes-officiels-eps-sport-scolaire-maroc.html | Les 7 cartes « Modèles ProfEPS » mènent à la page (« Voir le modèle »), plus de téléchargement direct depuis la carte | voir « feat(modeles) » | 19/01/2027 |
 | /hub-tables-de-marque.html | 301 vers /tables-de-marque-eps.html (URL imprimée dans le pied de 5 PDF, répondait 404) | voir « feat(modeles) » | — |
+
+## 22/12/2026 — Hub de tous les PDF, cahiers d'EPS, pages ≥ 800 mots
+
+| Page | Changement | Commit | Contrôle J+28 |
+|---|---|---|---|
+| /textes-officiels-eps-sport-scolaire-maroc.html | Tous les PDF du site (106 cartes) ; chaque bouton « Télécharger le PDF » mène à la page du document, plus de lien PDF direct ; 4 nouvelles sections | voir « feat(hub) » | 19/01/2027 |
+| /bibliotheque-numerique-eps.html | Section « Tous les documents officiels et modèles EPS en PDF » (106 cartes, 12 catégories), boutons vers les pages | voir « feat(hub) » | 19/01/2027 |
+| /cahiers-eps-maroc-pdf.html | Nouvelle page regroupant les cahiers journalier, A.S.S et textes | voir « feat(cahiers) » | 19/01/2027 |
+| Pied de page (332 pages) | Raccourcis « Cahiers d'EPS » et « Hub documents officiels PDF » | voir « feat(cahiers) » | — |
+| /ar-dars-tashri-madrasi-najjari-ens-fes.html, /ar-mojazoat-tashri-madrasi-fadeep.html, /fiche-releve-vameval-luc-leger-pdf.html | Nouvelles pages | voir « feat(hub) » | 19/01/2027 |
+| 26 pages `/ar-*.html` + 4 feuilles de match | Contenu étoffé à 800 mots et plus : sections pratiques, étapes, FAQ supplémentaires | voir « content(docs) » | 19/01/2027 |

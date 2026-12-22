@@ -34,8 +34,28 @@ export default {
         ['📱', 'Version en ligne', 'Pour afficher le score et les fautes : la <a href="/table-de-marque-futsal-football-eps.html">table de marque futsal</a>.'],
       ] },
     ] },
+    { id: 'erreurs', num: 'Secrétaire', toc: 'Erreurs fréquentes', h2: 'Les erreurs fréquentes du secrétaire de table', blocks: [
+      { type: 'check', items: [
+        'Ne pas annoncer la 5e faute cumulée : l’arbitre et les équipes doivent savoir que la faute suivante sera sanctionnée d’un coup franc direct sans mur.',
+        'Oublier de remettre les fautes cumulées à zéro en 2e période.',
+        'Accorder un second temps mort dans la même période : chaque équipe n’en a qu’un par période.',
+        'Ne pas noter la minute des buts : la liste des buteurs sert en cas de contestation et pour le bilan.',
+        'Oublier qu’un second carton jaune vaut un carton rouge pour le joueur.',
+      ] },
+      { type: 'prose', html: '<p>En futsal, les remplacements sont illimités et se font « à la volée », sans arrêter le jeu : la feuille ne les recense donc pas. En EPS, vous pouvez adapter la durée des périodes à la séance ; gardez en revanche le principe des fautes cumulées, qui apprend aux élèves à défendre sans faute.</p>' },
+    ] },
+    { id: 'tournoi', num: 'Tournoi', toc: 'Organiser un tournoi', h2: 'Organiser un tournoi scolaire avec la feuille', blocks: [
+      { type: 'steps', items: [
+        ['Imprimer', 'Une feuille par rencontre, plus quelques feuilles de réserve.'],
+        ['Préparer', 'Remplir l’en-tête de chaque match du tableau avant le tournoi.'],
+        ['Jouer', 'Un secrétaire par terrain pour les fautes cumulées et les buts.'],
+        ['Valider', 'Signatures des arbitres et des capitaines à la fin de chaque match.'],
+        ['Classer', 'Reporter les scores dans le tableau du tournoi ; en cas d’égalité, la liste des buts aide à départager selon le règlement choisi.'],
+      ] },
+    ] },
   ],
   faq: [
+    ['Les remplacements sont-ils notés sur la feuille ?', 'Non : en futsal, les remplacements sont illimités et se font à la volée, sans arrêt du jeu.'],
     ['Que se passe-t-il à la 6e faute cumulée ?', 'Selon les Lois du jeu du futsal, à partir de la 6e faute cumulée d’une équipe dans une période, chaque faute est sanctionnée d’un coup franc direct sans mur.'],
     ['Combien de temps morts en futsal ?', 'Un temps mort par équipe et par période, d’où une case par période sur la feuille.'],
     ['Les fautes cumulées sont-elles remises à zéro ?', 'Oui, au début de la 2e période : la feuille prévoit une ligne de fautes pour chaque période.'],
