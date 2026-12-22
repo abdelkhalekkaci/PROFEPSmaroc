@@ -63,8 +63,14 @@ function buildLevel(base, isCollege, [key, label, , perf, proc, comp, conc]) {
   const rows = h.split('<tr><td><strong>');
   for (let i = 1; i < rows.length; i++) {
     const r = rows[i];
-    if (/^\d\. Habiletés Motrices — Processus/.test(r)) rows[i] = rescaleRow(r, old.proc, proc);
-    else if (/^\d\. Habiletés Motrices — Produit/.test(r)) rows[i] = rescaleRow(r, old.perf, perf);
+    // Sports collectifs (décision de l'auteur) : performance = jeu individuel, processus = jeu collectif.
+    // Ligne 1 (maîtrise technico-tactique individuelle) → Performance individuelle ; ligne 2 (efficacité, gain des matchs) → Processus collectif.
+    if (/^\d\. Habiletés Motrices — Processus/.test(r)) rows[i] = rescaleRow(r, old.proc, perf)
+      .replace(/^1\. Habiletés Motrices — Processus(?: Technico-Tactique| \(Maîtrise technique &amp; tactique individuelle\))/, '1. Performance individuelle (maîtrise technique &amp; tactique du joueur)');
+    else if (/^\d\. Habiletés Motrices — Produit/.test(r)) rows[i] = rescaleRow(r, old.perf, proc)
+      .replace(/^2\. Habiletés Motrices — Produit \([^)]*\)/, '2. Processus collectif (organisation et efficacité de l’équipe)')
+      .replace("Indice d'efficacité individuelle (", 'Indice de contribution au jeu collectif (')
+      .replace('Efficacité individuelle (', 'Contribution au jeu collectif (');
     else if (/^\d\. Connaissances Comportementales/.test(r)) rows[i] = rescaleRow(r, old.comp, comp);
     else if (/^\d\. Connaissances Conceptuelles/.test(r)) rows[i] = rescaleRow(r, old.conc, conc);
   }
@@ -72,7 +78,7 @@ function buildLevel(base, isCollege, [key, label, , perf, proc, comp, conc]) {
   h = h.replace(/\(\/1[24] pts moteurs\)/g, `(/${perf + proc} pts moteurs)`);
   h = h.replace(/Barème OP 200[79]/, `Barème ${SHORT[key]}`);
   h = h.replace(/(<h3>[^<]*?) — CYCLE [^<(]*\(\/20\)<\/h3>/, `$1 — ${label.toUpperCase()} (/20)</h3>`);
-  h = h.replace(/(<\/h3><p>)[^<]*(<\/p>)/, `$1Barème du niveau : performance ${perf} + processus ${proc} + comportemental ${comp} + conceptuel ${conc} = 20 points (OP ${isCollege ? '2009' : '2007'})$2`);
+  h = h.replace(/(<\/h3><p>)[^<]*(<\/p>)/, `$1Barème du niveau : performance individuelle ${perf} + processus collectif ${proc} + comportemental ${comp} + conceptuel ${conc} = 20 points (OP ${isCollege ? '2009' : '2007'})$2`);
   h = h.replace(/NOTE SOMMATIVE TOTALE [^:<]*:/, `NOTE SOMMATIVE TOTALE — ${label.toUpperCase()} :`);
   return h;
 }

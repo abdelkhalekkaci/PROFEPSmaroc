@@ -169,11 +169,11 @@ const PAGES = [
     file: 'aps-rugby-scolaire-tag-eps-maroc.html', kind: 'D', fn: 'switchRugbyGridTab', ids: ['rgrid-college', 'rgrid-lycee'],
     college: {
       segs: [['A. Maîtrise Individuelle', '</tr>', (L) => [7, L.perf]], ['B. Efficacité Collective', '</tr>', (L) => [5, L.proc]], ['3. Comportement', '</tr>', 'comp']],
-      edits: (t, L) => R(t, '(12 points)', `(${M(L)} points)`),
+      edits: (t, L) => R(R(R(t, '(12 points)', `(${M(L)} points)`), 'A. Maîtrise Individuelle', 'A. Performance individuelle — Maîtrise Individuelle'), 'B. Efficacité Collective', 'B. Processus collectif — Efficacité Collective'),
     },
     lycee: {
       segs: [['A. Efficacité Individuelle', '</tr>', (L) => [8, L.perf]], ['B. Organisation Collective', '</tr>', (L) => [6, L.proc]], ["3. Comportement &amp; Rôles d'Officiel", '</tr>', 'comp']],
-      edits: (t, L) => R(t, '(14 points)', `(${M(L)} points)`),
+      edits: (t, L) => R(R(R(t, '(14 points)', `(${M(L)} points)`), 'A. Efficacité Individuelle', 'A. Performance individuelle — Efficacité Individuelle'), 'B. Organisation Collective', 'B. Processus collectif — Organisation Collective'),
     },
   },
 ];

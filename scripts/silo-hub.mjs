@@ -36,7 +36,7 @@ function entree(d) {
             </div>
             <h3 style="margin:1.4rem 0 .5rem;font-size:1.05rem;font-weight:800;color:#0f172a">Le barème d’un cycle de ${esc(d.sportLower)} (sur 20)</h3>
             <p style="margin:.3rem 0 .6rem;color:#334155;line-height:1.6">${d.bareme}</p>
-            <div style="overflow-x:auto;border:1px solid #e2e8f0;border-radius:12px;background:#fff"><table style="width:100%;border-collapse:collapse;font-size:.9rem"><thead><tr style="background:#0f172a;color:#fff"><th style="padding:.55rem .6rem;text-align:left">Niveau</th><th style="padding:.55rem .6rem">Performance</th><th style="padding:.55rem .6rem">Processus</th><th style="padding:.55rem .6rem">Comportemental</th><th style="padding:.55rem .6rem">Conceptuel</th></tr></thead><tbody>${rows}</tbody></table></div>
+            <div style="overflow-x:auto;border:1px solid #e2e8f0;border-radius:12px;background:#fff"><table style="width:100%;border-collapse:collapse;font-size:.9rem"><thead><tr style="background:#0f172a;color:#fff"><th style="padding:.55rem .6rem;text-align:left">Niveau</th><th style="padding:.55rem .6rem">Performance${d.collectif ? ' (individuel)' : ''}</th><th style="padding:.55rem .6rem">Processus${d.collectif ? ' (collectif)' : ''}</th><th style="padding:.55rem .6rem">Comportemental</th><th style="padding:.55rem .6rem">Conceptuel</th></tr></thead><tbody>${rows}</tbody></table></div>
             <p style="margin:.6rem 0 0;font-size:.85rem;color:#64748b">Le conceptuel vaut toujours 3 points ; le processus reçoit la plus grande part de la note procédurale. Détails : <a href="/cycles-eps-maroc.html#bareme" style="color:#065E77;font-weight:700">le barème des cycles d’EPS</a>.</p>
           </div>
         </section>

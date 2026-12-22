@@ -13,7 +13,8 @@ export default {
     'Son intérêt éducatif tient à la <strong>conservation du ballon à la main</strong>, plus facile qu’au pied, qui permet très vite un vrai jeu collectif : se démarquer, progresser vers la cible, tirer, puis défendre en repli. Les élèves y apprennent aussi les rôles sociaux d’arbitre, de marqueur et de chronométreur.',
     'Cette page sert de porte d’entrée : elle présente l’analyse didactique (ATD), le studio de fiches et les grilles d’évaluation, et renvoie vers les pages spécialisées pour les cycles complets, la séance type, le règlement et les outils de match.',
   ],
-  bareme: 'Comme pour toutes les APS, la note de fin de cycle de handball se répartit entre la performance (le résultat : buts, réussite des tirs), le processus (la qualité du jeu individuel et collectif), le comportemental (engagement, règles, rôles sociaux) et le conceptuel (règlement, principes d’action).',
+  collectif: true,
+  bareme: 'Comme pour tous les sports collectifs, la note de fin de cycle de handball se répartit entre la performance individuelle (la maîtrise technique et tactique du joueur), le processus collectif (l’organisation et l’efficacité de l’équipe), le comportemental (engagement, règles, rôles sociaux) et le conceptuel (règlement, principes d’action).',
   cards: [
     ['cycle-handball-college-eps-maroc.html', '🏫', 'Cycle handball collège', 'Progression complète 1AC, 2AC et 3AC : objectifs, situations de référence et séances.', 'Voir le cycle collège'],
     ['cycle-handball-lycee-eps-maroc.html', '🎓', 'Cycle handball lycée', 'Tronc commun, 1re et 2e Bac : situations, fiches et évaluation.', 'Voir le cycle lycée'],
