@@ -74,6 +74,7 @@ function build(d, slugs) {
   // Page sans PDF unique (hub) : d.cta = [[href, libellé], ...] remplace les boutons de téléchargement.
   const hasPdf = Boolean(d.pdf);
   if (hasPdf && !fs.existsSync(path.join(PUB, d.pdf))) throw new Error(`${d.slug} : PDF absent ${d.pdf}`);
+  if (d.alsoPdf && !fs.existsSync(path.join(PUB, d.alsoPdf[0]))) throw new Error(`${d.slug} : PDF absent ${d.alsoPdf[0]}`);
   if (!hasPdf && !(d.cta && d.cta.length)) throw new Error(`${d.slug} : ni pdf ni cta`);
   const size = hasPdf ? fs.statSync(path.join(PUB, d.pdf)).size : 0;
   const mo = size >= 1048576 ? `${(size / 1048576).toFixed(1).replace('.', ',')} Mo` : `${Math.round(size / 1024)} Ko`;
@@ -168,8 +169,8 @@ ${meta}
 ${hasPdf ? `        <div class="arch-meta-item"><dt>Fichier</dt><dd>PDF · ${pages} · ${mo}</dd></div>` : ''}
       </dl>
       <div class="arch-actions">
-${hasPdf ? `        <a href="${d.pdf}" download class="arch-btn arch-btn-primary"><span>📥 Télécharger le PDF (${mo})</span></a>
-        <a href="${d.pdf}" target="_blank" rel="noopener" class="arch-btn"><span>Ouvrir pour imprimer</span></a>`
+${hasPdf ? `        <a href="${d.pdf}" download class="arch-btn arch-btn-primary"><span>📥 ${esc(d.pdfLabel || 'Télécharger le PDF')} (${mo})</span></a>
+${d.alsoPdf ? `        <a href="${d.alsoPdf[0]}" download class="arch-btn arch-btn-primary"><span>📥 ${esc(d.alsoPdf[1])}</span></a>` : `        <a href="${d.pdf}" target="_blank" rel="noopener" class="arch-btn"><span>Ouvrir pour imprimer</span></a>`}`
           : d.cta.map(([href, t], i) => `        <a href="/${href}" class="arch-btn${i === 0 ? ' arch-btn-primary' : ''}"><span>${esc(t)}</span></a>`).join('\n')}
         <button type="button" class="arch-btn" id="copyCitationBtn" data-citation="${esc(d.crumb)} (ProfEPS.ma) : ${url}"><span>Copier le lien</span></button>
       </div>
@@ -178,7 +179,7 @@ ${hasPdf ? `        <a href="${d.pdf}" download class="arch-btn arch-btn-primary
 
 ${sections.join('\n\n')}
 
-    ${hasPdf ? `<div class="dp-dl-band"><div><b>${esc(d.crumb)}</b><span>PDF · ${pages} · ${mo} · gratuit, format A4</span></div><a href="${d.pdf}" download>📥 Télécharger le PDF</a></div>`
+    ${hasPdf ? `<div class="dp-dl-band"><div><b>${esc(d.crumb)}</b><span>PDF · ${pages} · ${mo} · gratuit, format A4</span></div><a href="${d.pdf}" download>📥 ${esc(d.pdfLabel || 'Télécharger le PDF')}</a>${d.alsoPdf ? `<a href="${d.alsoPdf[0]}" download style="margin-left:.5rem">📥 ${esc(d.alsoPdf[1])}</a>` : ''}</div>`
       : `<div class="dp-dl-band"><div><b>${esc(d.crumb)}</b><span>${esc(d.ctaNote || 'Gratuit, à imprimer')}</span></div><a href="/${d.cta[0][0]}">${esc(d.cta[0][1])}</a></div>`}
     <p class="dp-src">${d.note || 'Modèle original ProfEPS.ma, libre d’utilisation en classe et en club avec mention de la source.'} Dernière mise à jour : ${TODAY.split('-').reverse().join('/')}.</p>
   </main>
@@ -219,7 +220,7 @@ for (const d of docs) {
 }
 
 // Registre lu par le hub : PDF -> page.
-fs.writeFileSync(path.join(DATA, 'index.json'), JSON.stringify(docs.filter((d) => d.pdf).map((d) => ({ slug: d.slug, pdf: d.pdf, crumb: d.crumb })), null, 1));
+fs.writeFileSync(path.join(DATA, 'index.json'), JSON.stringify(docs.filter((d) => d.pdf).flatMap((d) => [d.pdf, ...(d.alsoPdf ? [d.alsoPdf[0]] : [])].map((pdf) => ({ slug: d.slug, pdf, crumb: d.crumb }))), null, 1));
 
 const smPath = path.join(PUB, 'sitemap.xml');
 let sm = fs.readFileSync(smPath, 'utf8');

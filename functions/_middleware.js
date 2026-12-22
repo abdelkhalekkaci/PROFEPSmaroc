@@ -320,7 +320,10 @@ const VALID_HTML_SLUGS = new Set([
   'feuille-de-match-handball-pdf',
   'feuille-de-match-volleyball-pdf',
   'modele-fiche-de-seance-eps-pdf',
-  'cahiers-eps-maroc-pdf'
+  'cahiers-eps-maroc-pdf',
+  'ar-dars-tashri-madrasi-najjari-ens-fes',
+  'ar-mojazoat-tashri-madrasi-fadeep',
+  'fiche-releve-vameval-luc-leger-pdf'
 ]);
 
 const LEGACY_REDIRECTS = new Map([

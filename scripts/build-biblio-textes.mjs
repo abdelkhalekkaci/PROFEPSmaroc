@@ -1,18 +1,17 @@
 #!/usr/bin/env node
 /**
  * Insère (ou remplace) dans bibliotheque-numerique-eps.html une section de cartes
- * « Textes officiels expliqués » : une carte par page générée par build-doc-pages.mjs,
- * groupées par catégorie, avec liens vers l'explication et le PDF.
+ * qui reprend TOUS les documents du hub textes-officiels-eps-sport-scolaire-maroc.html,
+ * avec les mêmes catégories. Le bouton « Télécharger le PDF » mène à la page du
+ * document, où se fait le téléchargement. Lancer après build-hub-all-docs.mjs.
  *
  *   node scripts/build-biblio-textes.mjs
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { pathToFileURL } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
 const PUB = path.join(ROOT, 'public');
-const DATA = path.join(ROOT, 'scripts', 'doc-pages');
 const PAGE = path.join(PUB, 'bibliotheque-numerique-eps.html');
 const START = '<!-- PROFEPS_TEXTES_OFFICIELS_CARDS_START -->';
 const END = '<!-- PROFEPS_TEXTES_OFFICIELS_CARDS_END -->';
@@ -20,35 +19,35 @@ const ANCHOR = '    <!-- Grille des Dossiers Scientifiques par Famille d\'APS --
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-const CATS = [
-  ['sport-scolaire', '🏟️', 'الرياضة المدرسية والحصص'],
-  ['associations', '🏅', 'الجمعيات الرياضية والجمعيات'],
-  ['dispense-assurance', '🩺', 'الإعفاء والتأمين والحوادث'],
-  ['infrastructures', '🏐', 'العتاد والملاعب'],
-  ['sport-etudes', '🎓', 'رياضة ودراسة والتميز'],
-  ['organisation', '🗓️', 'تنظيم السنة الدراسية'],
-  ['lois', '⚖️', 'القوانين المرجعية'],
-  ['concours', '📝', 'مباراة CRMEF'],
-];
+// Source : les sections et les cartes du hub (déjà reliées à leur page).
+const HUB = fs.readFileSync(path.join(PUB, 'textes-officiels-eps-sport-scolaire-maroc.html'), 'utf8');
+const groups = [...HUB.matchAll(/<section class="tx-sec" id="([^"]+)">\s*<h2>([^<]+)<\/h2>([\s\S]*?)<\/section>/g)]
+  .map(([, id, h2, body]) => {
+    const [, icon, label] = h2.match(/^(\S+)\s+(.*)$/);
+    const list = [...body.matchAll(/<article class="tx-card"[^>]*>([\s\S]*?)<\/article>/g)].map(([, c]) => {
+      const t = c.match(/<h3 class="tx-(ar|fr)"[^>]*><a href="([^"]+)">([^<]*)<\/a><\/h3>/);
+      const sub = (c.match(/<p class="tx-fr">([^<]*)<\/p>/) || [])[1] || '';
+      const meta = [...c.matchAll(/<span>([^<]*)<\/span>/g)].map((m) => m[1]).join(' · ');
+      if (!t) throw new Error('Carte du hub illisible : ' + c.slice(0, 120));
+      return { ar: t[1] === 'ar', page: t[2], title: t[3], sub, meta };
+    });
+    return [id, icon, label, list];
+  })
+  .filter((g) => g[3].length);
+const docs = groups.flatMap((g) => g[3]);
 
-const docs = [];
-for (const f of fs.readdirSync(DATA).filter((x) => x.endsWith('.mjs')).sort()) {
-  docs.push((await import(pathToFileURL(path.join(DATA, f)).href)).default);
-}
-const known = new Set(CATS.map(([c]) => c));
-for (const d of docs) if (!known.has(d.cat)) throw new Error(`${d.slug} : catégorie inconnue ${d.cat}`);
-// Tri : le plus récent d'abord à l'intérieur d'une catégorie.
-docs.sort((a, b) => String(b.isoDate || '').localeCompare(String(a.isoDate || '')));
-
+// Titres et sous-titres viennent du hub : déjà échappés en HTML.
 const card = (d) => `          <article class="bto-card">
-            <span class="bto-kicker">${esc(d.kicker)}</span>
-            <h4>${esc(d.crumb)}</h4>
-            <p>${esc(d.desc)}</p>
-            <div class="bto-acts"><a class="bto-ex" href="${d.slug}.html">📖 اقرأ الشرح</a><a class="bto-pdf" href="${d.pdf}" target="_blank" rel="noopener">📥 PDF · ${d.pages} ص</a></div>
+            <span class="bto-kicker">${d.meta}</span>
+            <h4${d.ar ? ' dir="rtl" lang="ar"' : ''}><a href="${d.page}">${d.title}</a></h4>
+            <p>${d.sub}</p>
+            <div class="bto-acts"><a class="bto-ex" href="${d.page}">📥 Télécharger le PDF</a></div>
           </article>`;
 
 const CSS = `
-#textes-officiels-cartes{font-family:'Tajawal',system-ui,sans-serif}
+#textes-officiels-cartes h4[lang="ar"],#textes-officiels-cartes [dir="rtl"]{font-family:'Tajawal',system-ui,sans-serif}
+#textes-officiels-cartes h4 a{color:inherit;text-decoration:none}
+#textes-officiels-cartes h4 a:hover{text-decoration:underline}
 #textes-officiels-cartes .bto-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:.75rem;margin-bottom:1rem}
 #textes-officiels-cartes .bto-eyebrow{display:block;font-size:.75rem;font-weight:800;letter-spacing:.04em;color:#047857;margin-bottom:.25rem}
 #textes-officiels-cartes h2{font-size:1.6rem;font-weight:900;color:#0f172a;margin:0;line-height:1.35}
@@ -75,22 +74,21 @@ html[data-theme="dark"] #textes-officiels-cartes .bto-card p,html[data-theme="da
 html[data-theme="dark"] #textes-officiels-cartes .bto-pdf{background:#1f2937;color:#e2e8f0;border-color:#374151}
 `;
 
-const groups = CATS.map(([id, icon, label]) => [id, icon, label, docs.filter((d) => d.cat === id)]).filter((g) => g[3].length);
 const block = `${START}
     <style>${CSS}</style>
-    <section id="textes-officiels-cartes" dir="rtl" lang="ar" aria-labelledby="bto-title">
+    <section id="textes-officiels-cartes" aria-labelledby="bto-title">
       <div class="bto-head">
         <div>
-          <span class="bto-eyebrow">النصوص الرسمية · ${docs.length} وثيقة مشروحة</span>
-          <h2 id="bto-title">النصوص الرسمية للتربية البدنية والرياضة المدرسية مشروحة</h2>
-          <p class="bto-intro">لكل مذكرة أو مراسلة أو قانون صفحة خاصة: خلاصة، أهم المقتضيات، جداول، أسئلة شائعة، والنص الكامل PDF للتحميل.</p>
+          <span class="bto-eyebrow">Documents PDF · ${docs.length} documents</span>
+          <h2 id="bto-title">Tous les documents officiels et modèles EPS en PDF</h2>
+          <p class="bto-intro">Notes et circulaires du sport scolaire, législation scolaire, orientations pédagogiques de toutes les matières, cahiers et modèles ProfEPS. Chaque document a sa page : résumé, points clés, FAQ et PDF à télécharger.</p>
         </div>
-        <a class="bto-hub" href="textes-officiels-eps-sport-scolaire-maroc.html">كل النصوص الرسمية PDF ←</a>
+        <a class="bto-hub" href="textes-officiels-eps-sport-scolaire-maroc.html">Hub des documents officiels PDF →</a>
       </div>
-      <nav class="bto-chips" aria-label="فئات النصوص الرسمية">
+      <nav class="bto-chips" aria-label="Catégories de documents">
 ${groups.map(([id, icon, label, list]) => `        <a href="#bto-${id}">${icon} ${esc(label)} (${list.length})</a>`).join('\n')}
       </nav>
-${groups.map(([id, icon, label, list]) => `      <h3 id="bto-${id}">${icon} ${esc(label)} <small>${list.length} وثيقة</small></h3>
+${groups.map(([id, icon, label, list]) => `      <h3 id="bto-${id}">${icon} ${esc(label)} <small>${list.length} document${list.length > 1 ? 's' : ''}</small></h3>
       <div class="bto-grid">
 ${list.map(card).join('\n')}
       </div>`).join('\n')}
@@ -107,6 +105,6 @@ if (h.includes(START)) {
   if (!h.includes(anchor)) throw new Error('Ancre absente dans bibliotheque-numerique-eps.html');
   h = h.replace(anchor, `    ${out}${nl}${nl}${anchor}`);
 }
-for (const d of docs) if (!fs.existsSync(path.join(PUB, `${d.slug}.html`))) throw new Error(`Page absente : ${d.slug}`);
+for (const d of docs) if (!fs.existsSync(path.join(PUB, d.page))) throw new Error(`Page absente : ${d.page}`);
 fs.writeFileSync(PAGE, h);
-console.log(`✔ ${docs.length} cartes de textes officiels dans bibliotheque-numerique-eps.html (${groups.length} catégories)`);
+console.log(`✔ ${docs.length} cartes de documents dans bibliotheque-numerique-eps.html (${groups.length} catégories)`);

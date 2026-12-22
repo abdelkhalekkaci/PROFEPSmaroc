@@ -1,0 +1,78 @@
+export default {
+  slug: 'fiche-releve-vameval-luc-leger-pdf',
+  pdf: '/pdf/fiche-releve-vameval.pdf',
+  pdfLabel: 'Fiche VAMEVAL',
+  alsoPdf: ['/pdf/fiche-releve-luc-leger.pdf', 'Fiche Luc Léger'],
+  pages: 1,
+  title: 'Fiche de relevé VAMEVAL et Luc Léger PDF (32 élèves)',
+  desc: 'Fiches de relevé à imprimer pour le test VAMEVAL et le test Luc Léger (navette 20 m) : 32 élèves, palier, vitesse, VMA retenue. Mode d’emploi et conseils.',
+  keywords: 'fiche relevé vameval pdf, fiche luc léger pdf, feuille résultats test vma, fiche test navette 20m, vma eps maroc',
+  crumb: 'Fiches de relevé VAMEVAL et Luc Léger',
+  kicker: 'Modèle ProfEPS · Tests de VMA',
+  h1: 'Fiches de relevé du test VAMEVAL et du test Luc Léger',
+  ar: 'بطاقات تسجيل نتائج اختبار VAMEVAL واختبار لوك ليجي',
+  lead: 'Deux fiches d’une page, une par test, pour noter les résultats de toute une classe pendant le test de VMA : jusqu’à 32 élèves, avec le dernier palier, la vitesse et la VMA retenue.',
+  meta: [['Type', 'Fiche de relevé'], ['Tests', 'VAMEVAL, Luc Léger'], ['Capacité', '32 élèves par fiche']],
+  stats: [['2', 'fiches (une par test)'], ['32', 'lignes d’élèves'], ['5', 'colonnes de résultats']],
+  summaryH2: 'Ce que contiennent les deux fiches',
+  summary: [
+    'Les deux fiches ont la même structure. En haut : <strong>établissement</strong>, <strong>classe</strong>, <strong>date</strong>, <strong>surface ou piste</strong>, <strong>conditions</strong> (heure, météo) et <strong>enseignant</strong>. Noter les conditions n’est pas un détail : un test passé en plein soleil ou sur une surface glissante donne des résultats plus faibles, et il faut le savoir pour comparer deux tests dans l’année.',
+    'Le tableau compte <strong>32 lignes</strong> numérotées, de quoi accueillir une classe entière. Pour chaque élève : son nom, le <strong>dernier palier terminé</strong> (ou, pour le Luc Léger, le dernier palier et la navette), la <strong>vitesse</strong> correspondante en km/h, la <strong>VMA retenue</strong> et une colonne d’<strong>observations</strong> (arrêt pour douleur, test incomplet, élève dispensé…).',
+    'En bas de chaque fiche, deux rappels : la bande son est jouable en ligne sur ProfEPS, et le calculateur convertit les résultats en VMA et en allures d’entraînement.',
+  ],
+  points: [
+    ['1', 'VAMEVAL', 'Course autour d’une piste balisée, vitesse qui augmente à chaque palier : la VMA est la vitesse du dernier palier terminé.'],
+    ['2', 'Luc Léger', 'Allers-retours sur 20 m au rythme des bips : adapté aux petits espaces et aux gymnases.'],
+    ['3', 'Calculateur', 'Les résultats notés sur la fiche se convertissent en VMA et en allures avec le calculateur ProfEPS.'],
+  ],
+  sections: [
+    { id: 'tests', num: 'Les tests', toc: 'VAMEVAL ou Luc Léger ?', h2: 'VAMEVAL ou Luc Léger : quel test choisir ?', blocks: [
+      { type: 'table', head: ['', 'VAMEVAL', 'Luc Léger (navette 20 m)'], rows: [
+        ['Espace', 'Piste ou terrain balisé (plots réguliers autour d’un tracé).', 'Couloir de 20 m : cour, gymnase, petit terrain.'],
+        ['Déroulement', 'Course continue ; la vitesse augmente à chaque palier.', 'Allers-retours au signal sonore ; le rythme augmente à chaque palier.'],
+        ['Ce qu’on note', 'Le dernier palier entièrement terminé.', 'Le dernier palier et la navette atteints.'],
+        ['VMA', 'Lecture directe : la vitesse du dernier palier terminé.', 'Estimée à partir de la vitesse atteinte (calculateur).'],
+        ['Points forts', 'Proche de la course de durée, résultat simple à lire.', 'Peu d’espace, plusieurs élèves à la fois, sans piste.'],
+      ], caption: 'Les deux tests sont progressifs et maximaux : l’élève court jusqu’à ce qu’il ne puisse plus suivre le rythme.' },
+      { type: 'callout', tone: 'info', html: 'Les deux bandes son sont disponibles gratuitement sur la page <a href="/bande-son-vameval-luc-leger.html">bande son VAMEVAL et Luc Léger</a>, jouable sur un téléphone relié à une enceinte.' },
+    ] },
+    { id: 'utiliser', num: 'Mode d’emploi', toc: 'Utiliser la fiche', h2: 'Faire passer le test avec la fiche', blocks: [
+      { type: 'steps', items: [
+        ['Préparer', 'Imprimer une fiche par classe, remplir l’en-tête et la liste des élèves avant la séance.'],
+        ['Organiser', 'Faire courir un groupe pendant que l’autre observe : chaque observateur suit un coureur et lui annonce ses paliers.'],
+        ['Noter', 'À l’arrêt de chaque élève, inscrire le dernier palier terminé (et la navette pour le Luc Léger).'],
+        ['Convertir', 'Après la séance, reporter la vitesse et calculer la VMA retenue avec le calculateur.'],
+        ['Exploiter', 'Former des groupes de VMA et fixer les allures du cycle de course de durée.'],
+      ] },
+      { type: 'check', items: [
+        'Un échauffement progressif de 10 minutes avant le test.',
+        'Des élèves en tenue, chaussures lacées, hydratés.',
+        'Un arrêt immédiat en cas de douleur, de malaise ou d’essoufflement anormal, noté en observation.',
+        'Les élèves dispensés notés comme tels, sans résultat.',
+      ] },
+    ] },
+    { id: 'apres', num: 'Après le test', toc: 'Exploiter les résultats', h2: 'Exploiter les résultats en classe', blocks: [
+      { type: 'prose', html: '<p>La VMA notée sur la fiche sert de base à tout le cycle de course de durée : elle permet de calculer des allures individuelles (par exemple 70 %, 80 % ou 90 % de la VMA), de former des groupes de niveau homogènes et de construire le projet de course de chaque élève. Le <a href="/cycle-course-de-duree-eps-college-lycee-pdf.html">cycle course de durée en 10 séances</a> part justement de ce test à la première séance.</p><p>Gardez les fiches d’une année sur l’autre : refaire le test en fin de cycle ou l’année suivante montre la progression de chaque élève, à condition de le faire passer dans des conditions comparables (même test, même surface, même moment de la journée).</p>' },
+      { type: 'cards', items: [
+        ['🧮', 'Calculer les allures', 'Le <a href="/calculateur-vma.html">calculateur VMA</a> donne les vitesses et temps de passage pour chaque pourcentage de VMA.'],
+        ['👥', 'Former des groupes', 'Regrouper les élèves par tranche de VMA pour les courses à allure imposée.'],
+        ['📈', 'Suivre la progression', 'Comparer la fiche du début et celle de la fin du cycle.'],
+      ] },
+    ] },
+  ],
+  faq: [
+    ['Comment trouver la VMA avec le test VAMEVAL ?', 'La VMA correspond à la vitesse du dernier palier entièrement terminé. Notez ce palier sur la fiche, puis la vitesse correspondante.'],
+    ['Le test Luc Léger donne-t-il directement la VMA ?', 'Non : on note le dernier palier et la navette atteints, puis on estime la VMA à partir de la vitesse atteinte, avec le calculateur.'],
+    ['Combien d’élèves peut-on tester en même temps ?', 'Cela dépend de l’espace. En pratique, on fait courir la moitié de la classe pendant que l’autre moitié observe et note ; la fiche compte 32 lignes.'],
+    ['Pourquoi noter la surface et la météo ?', 'Pour comparer deux tests dans l’année : les résultats baissent sur une surface glissante, par forte chaleur ou par grand vent.'],
+    ['Les fiches sont-elles gratuites ?', 'Oui, les deux fiches se téléchargent gratuitement sur cette page, au format A4.'],
+  ],
+  related: [
+    ['bande-son-vameval-luc-leger.html', 'Bande son VAMEVAL et Luc Léger', 'Outil'],
+    ['calculateur-vma.html', 'Calculateur VMA et allures', 'Outil'],
+    ['article-test-vameval-vma.html', 'Le test VAMEVAL expliqué', 'Article'],
+    ['cycle-course-de-duree-eps-college-lycee-pdf.html', 'Cycle course de durée en 10 séances', 'Modèle ProfEPS'],
+    ['aps-course-duree-demi-fond-eps-maroc.html', 'Course de durée et demi-fond en EPS', 'APS'],
+    ['textes-officiels-eps-sport-scolaire-maroc.html', 'Tous les documents officiels PDF', 'Hub'],
+  ],
+};

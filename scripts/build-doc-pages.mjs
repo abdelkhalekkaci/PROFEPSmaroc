@@ -97,7 +97,7 @@ function build(d) {
         url, mainEntityOfPage: url, datePublished: TODAY, dateModified: TODAY,
         author: { '@type': 'Person', name: 'Abdelkhalek ELBOUDANI', url: `${SITE}/a-propos.html` },
         publisher: { '@id': `${SITE}/#organization` }, image: `${SITE}/images/og-profeps-banner.png`,
-        about: { '@type': 'Legislation', name: d.official, legislationDate: d.isoDate || undefined, inLanguage: 'ar', encoding: { '@type': 'MediaObject', contentUrl: SITE + d.pdf, encodingFormat: 'application/pdf' } },
+        about: { '@type': d.aboutType || 'Legislation', name: d.official, ...(d.aboutType ? {} : { legislationDate: d.isoDate || undefined }), inLanguage: 'ar', encoding: { '@type': 'MediaObject', contentUrl: SITE + d.pdf, encodingFormat: 'application/pdf' } },
       },
       { '@type': 'FAQPage', mainEntity: d.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: strip(a) } })) },
     ],
