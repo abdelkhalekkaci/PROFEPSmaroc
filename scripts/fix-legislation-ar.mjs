@@ -6,7 +6,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import FIXES from './legislation-ar/index.mjs';
+import FIXES_AR from './legislation-ar/index.mjs';
+import FIXES_FR from './legislation-fr/index.mjs';
+const FIXES = { ...FIXES_AR, ...FIXES_FR };
 
 const PUB = path.join(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), 'public');
 let errors = 0;
