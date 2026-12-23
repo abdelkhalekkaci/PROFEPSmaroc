@@ -10,7 +10,7 @@ import idara from './idara.mjs';
 import idmaj from './idmaj.mjs';
 import taqyim from './taqyim.mjs';
 import tawdif from './tawdif.mjs';
-import { tgr, ir, cnops } from './admin-pages.mjs';
+import { tgr, ir, cnops, fm6, irNote } from './admin-pages.mjs';
 import seo from './seo.mjs';
 const own = {
   'ar-jadwal-taawidat-ziyada-ojour-mada-59-statut-2024.html': tawidat,
@@ -24,7 +24,8 @@ const own = {
   'ar-tarqiya-rotba-daraja-ansaq-ihada-tartib-statut-2024.html': tarqiya,
   'ar-tawdif-tarsim-motadarribin-tarqiya-chahadat-master-statut-2024.html': tawdif,
   'ar-tgr-eservices-tafil-cnie-shahadat-ojra-maroc.html': tgr,
-  'ar-istirjaa-dariba-ir-asatida-maroc.html': ir,
+  'ar-istirjaa-dariba-ir-asatida-maroc.html': [...ir, ...irNote],
+  'ar-inkhirat-moassassat-mohammed-6-fm6-wataiq-imtiyazat.html': fm6,
   'ar-tasjil-taadodiya-cnops-mgen-wataiq-taawidat.html': cnops,
 };
 // Les corrections communes (simulateur, encadré PDF) ne concernent que les pages du statut 2024.
