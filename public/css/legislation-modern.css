@@ -1,0 +1,186 @@
+/* ProfEPS — style modernisé des articles « Législation » (FR & AR).
+   Chargé après le <style> de chaque page : même spécificité, donc ces règles l'emportent.
+   Propriétés logiques (inline-start/end) : le même fichier sert le français (LTR) et l'arabe (RTL). */
+:root:not([data-theme="dark"]) {
+  --lx-ink: #0f172a;
+  --lx-text: #334155;
+  --lx-muted: #64748b;
+  --lx-primary: #2434A8;
+  --lx-primary-soft: #eef1fd;
+  --lx-teal: #065E77;
+  --lx-teal-soft: #e8f4f7;
+  --lx-amber: #b45309;
+  --lx-amber-soft: #fff8eb;
+  --lx-surface: #ffffff;
+  --lx-paper: #f6f7fb;
+  --lx-line: #e3e7ef;
+  --lx-line-strong: #cfd6e3;
+  --lx-shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 4px 14px rgba(15, 23, 42, .05);
+  --lx-shadow-hover: 0 2px 4px rgba(15, 23, 42, .05), 0 10px 24px rgba(36, 52, 168, .10);
+  --lx-radius: 16px;
+  --lx-col: 1092px;            /* = 1140px (largeur standard du site, site.css) - 2 x 1.5rem de marge intérieure */
+}
+
+html:not([data-theme="dark"]) body { background: var(--lx-paper); }
+/* ---------- Hero ---------- */
+html:not([data-theme="dark"]) .article-hero {
+  background:
+    radial-gradient(900px 300px at 85% -10%, rgba(36, 52, 168, .10), transparent 70%),
+    radial-gradient(700px 260px at 10% 110%, rgba(6, 94, 119, .09), transparent 70%),
+    linear-gradient(180deg, #f3f5fd 0%, var(--lx-paper) 100%);
+  border-bottom: 1px solid var(--lx-line);
+}
+html:not([data-theme="dark"]) .article-title,
+html:not([data-theme="dark"]) .article-title-ar { text-wrap: balance; letter-spacing: -0.01em; }
+html:not([data-theme="dark"]) .article-title-ar { color: var(--lx-teal); }
+html:not([data-theme="dark"]) .section-badge {
+  background: var(--lx-surface); border: 1px solid var(--lx-line-strong); color: var(--lx-primary);
+  box-shadow: var(--lx-shadow);
+}
+html:not([data-theme="dark"]) .article-meta { gap: .5rem .6rem; }
+html:not([data-theme="dark"]) .article-meta > span {
+  display: inline-flex; align-items: center; gap: .35rem;
+  background: var(--lx-surface); border: 1px solid var(--lx-line); border-radius: 999px;
+  padding: .3rem .8rem; font-size: .82rem;
+}
+/* ---------- Colonne unique : tout aligné sur la même largeur ---------- */
+html:not([data-theme="dark"]) .article-container { padding-inline: 1.5rem; }
+html:not([data-theme="dark"]) .article-content > * { margin-inline: 0; max-width: 100%; }
+html:not([data-theme="dark"]) #peps-eeat-author-card,
+html:not([data-theme="dark"]) .pp26-promo-wrap,
+html:not([data-theme="dark"]) #peps-statut2024-aps-mesh {
+  width: min(calc(100% - 3rem), var(--lx-col)) !important;
+  max-width: var(--lx-col) !important;
+  margin-inline: auto !important;
+  box-sizing: border-box;
+}
+html:not([data-theme="dark"]) 
+html:not([data-theme="dark"]) .article-content { color: var(--lx-text); }
+html:not([data-theme="dark"]) .article-content p,
+html:not([data-theme="dark"]) .article-content li { text-wrap: pretty; }
+/* ---------- Titres ---------- */
+html:not([data-theme="dark"]) .article-content h2 {
+  position: relative;
+  color: var(--lx-ink);
+  font-size: clamp(1.22rem, 2.3vw, 1.45rem);
+  line-height: 1.35;
+  margin-top: 3rem;
+  padding: 0 0 .7rem;
+  padding-inline-start: 1rem;
+  border-bottom: 1px solid var(--lx-line);
+  scroll-margin-top: 90px;
+}
+html:not([data-theme="dark"]) .article-content h2::before {
+  content: ""; position: absolute; inset-inline-start: 0; top: .15em; bottom: .85rem;
+  width: 5px; border-radius: 4px;
+  background: linear-gradient(180deg, var(--lx-primary), var(--lx-teal));
+}
+html:not([data-theme="dark"]) .article-content h3 { color: var(--lx-primary); line-height: 1.4; scroll-margin-top: 90px; }
+html:not([data-theme="dark"]) .article-content strong { color: var(--lx-ink); }
+/* ---------- Sommaire ---------- */
+html:not([data-theme="dark"]) .toc-nav {
+  background: var(--lx-surface); border: 1px solid var(--lx-line); border-radius: var(--lx-radius);
+  box-shadow: var(--lx-shadow); padding: 1.25rem 1.4rem;
+}
+html:not([data-theme="dark"]) .toc-grid a {
+  background: var(--lx-paper); border: 1px solid var(--lx-line); border-radius: 10px;
+  transition: border-color .2s, background .2s, color .2s, transform .2s;
+}
+html:not([data-theme="dark"]) .toc-grid a:hover { background: var(--lx-primary-soft); border-color: var(--lx-primary); color: var(--lx-primary); transform: translateY(-1px); }
+/* ---------- Encadrés (accent sur le bord de début, FR à gauche / AR à droite) ---------- */
+html:not([data-theme="dark"]) .info-box,
+html:not([data-theme="dark"]) .success-box,
+html:not([data-theme="dark"]) .warning-box {
+  border: 1px solid var(--lx-line);
+  border-inline-start: 4px solid var(--lx-primary);
+  border-radius: var(--lx-radius);
+  padding: 1.2rem 1.4rem;
+  box-shadow: var(--lx-shadow);
+}
+html:not([data-theme="dark"]) .info-box { background: linear-gradient(90deg, var(--lx-primary-soft), var(--lx-surface) 70%); }
+html:not([data-theme="dark"])[dir="rtl"] .info-box, html:not([data-theme="dark"]) [dir="rtl"] .info-box,
+html:not([data-theme="dark"]) .info-box[dir="rtl"] { background: linear-gradient(270deg, var(--lx-primary-soft), var(--lx-surface) 70%); }
+html:not([data-theme="dark"]) .success-box { background: var(--lx-teal-soft); border-inline-start-color: var(--lx-teal); }
+html:not([data-theme="dark"]) .warning-box { background: var(--lx-amber-soft); border-color: #f6e2b8; border-inline-start-color: var(--lx-amber); }/* les pages AR déclaraient border-right en dur : on neutralise l'ancien bord pour garder un seul accent */
+html:not([data-theme="dark"]) .info-box,
+html:not([data-theme="dark"]) .success-box,
+html:not([data-theme="dark"]) .warning-box { border-inline-end-width: 1px; }
+/* ---------- Cartes ---------- */
+html:not([data-theme="dark"]) .step-card,
+html:not([data-theme="dark"]) .faq-item {
+  background: var(--lx-surface); border: 1px solid var(--lx-line); border-radius: var(--lx-radius);
+  box-shadow: var(--lx-shadow); padding: 1.3rem 1.45rem;
+  transition: box-shadow .2s, border-color .2s;
+}
+html:not([data-theme="dark"]) .step-card:hover,
+html:not([data-theme="dark"]) .faq-item:hover { box-shadow: var(--lx-shadow-hover); border-color: var(--lx-line-strong); }
+html:not([data-theme="dark"]) .faq-item h3 { color: var(--lx-ink) !important; }
+/* ---------- Résumé juridique arabe ---------- */
+html:not([data-theme="dark"]) .arabic-law-box {
+  background: linear-gradient(270deg, var(--lx-teal-soft), var(--lx-surface) 75%);
+  border: 1px solid var(--lx-line);
+  border-right: 4px solid var(--lx-teal);
+  border-radius: var(--lx-radius);
+  box-shadow: var(--lx-shadow);
+}
+html:not([data-theme="dark"]) .arabic-law-box h3 { color: var(--lx-teal) !important; }
+/* ---------- Tableaux ---------- */
+html:not([data-theme="dark"]) .table-container {
+  border: 1px solid var(--lx-line); border-radius: var(--lx-radius); box-shadow: var(--lx-shadow);
+  background: var(--lx-surface);
+}
+html:not([data-theme="dark"]) .table-container table { border: 0; box-shadow: none; border-radius: 0; }
+html:not([data-theme="dark"]) .table-container th {
+  background: var(--lx-primary-soft); color: var(--lx-primary);
+  font-size: .8rem; letter-spacing: .02em; border-bottom: 1px solid var(--lx-line-strong);
+}
+html:not([data-theme="dark"]) .table-container td { border-bottom: 1px solid var(--lx-line); color: #1e293b; }
+html:not([data-theme="dark"]) .table-container tr:nth-child(even) td { background: #fafbfe; }
+html:not([data-theme="dark"]) .table-container tr:last-child td { border-bottom: 0; }
+html:not([data-theme="dark"]) .table-container tbody tr:hover td { background: var(--lx-primary-soft); }
+/* ---------- Bibliothèque PDF,
+html:not([data-theme="dark"]) modèles,
+html:not([data-theme="dark"]) simulateur ---------- */
+html:not([data-theme="dark"]) .pdf-pack-box,
+html:not([data-theme="dark"]) .admin-templates-wrapper,
+html:not([data-theme="dark"]) .peps-sim-box {
+  background: var(--lx-surface) !important;
+  border: 1px solid var(--lx-line) !important;
+  border-top: 4px solid var(--lx-primary) !important;
+  border-radius: 18px; box-shadow: var(--lx-shadow);
+}
+html:not([data-theme="dark"]) .admin-templates-wrapper { border-top-color: var(--lx-ink) !important; }
+html:not([data-theme="dark"]) .pdf-card,
+html:not([data-theme="dark"]) .template-card { border: 1px solid var(--lx-line); border-radius: 12px; }
+html:not([data-theme="dark"]) .pdf-card:hover { border-color: var(--lx-primary); box-shadow: var(--lx-shadow-hover); }
+html:not([data-theme="dark"]) .btn-copy-tpl,
+html:not([data-theme="dark"]) .btn-print-tpl { border-radius: 10px; }
+html:not([data-theme="dark"]) .btn-copy-tpl:hover { background: #1c2a8c; }
+html:not([data-theme="dark"]) .peps-sim-tab-btn.active { box-shadow: 0 2px 8px rgba(36, 52, 168, .25); }
+html:not([data-theme="dark"]) .peps-field select:focus,
+html:not([data-theme="dark"]) .peps-field input:focus { box-shadow: 0 0 0 3px rgba(36, 52, 168, .12); }
+html:not([data-theme="dark"]) .peps-kpi-card { border-radius: 12px; border-color: var(--lx-line); background: var(--lx-paper); }
+/* ---------- Navigation du silo ---------- */
+html:not([data-theme="dark"]) .silo-legislation-nav {
+  background: var(--lx-surface) !important;
+  border: 1px solid var(--lx-line) !important;
+  border-radius: 18px !important;
+  box-shadow: var(--lx-shadow);
+}
+/* ---------- Mobile ---------- */
+html:not([data-theme="dark"]) @media (max-width: 640px) {
+  .article-container { padding-inline: 1rem; }
+  html:not([data-theme="dark"]) .article-content h2 { margin-top: 2.25rem; }
+  html:not([data-theme="dark"]) .info-box,
+html:not([data-theme="dark"]) .success-box,
+html:not([data-theme="dark"]) .warning-box,
+html:not([data-theme="dark"]) .step-card,
+html:not([data-theme="dark"]) .faq-item,
+html:not([data-theme="dark"]) .arabic-law-box { padding: 1rem 1.1rem; }
+  html:not([data-theme="dark"]) .article-meta > span { font-size: .78rem; }
+}
+@media (max-width: 640px) {
+  html:not([data-theme="dark"]) #peps-eeat-author-card,
+  html:not([data-theme="dark"]) .pp26-promo-wrap,
+  html:not([data-theme="dark"]) #peps-statut2024-aps-mesh { width: calc(100% - 2rem) !important; }
+}
