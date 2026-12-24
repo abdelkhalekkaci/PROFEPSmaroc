@@ -5458,3 +5458,43 @@ html[data-theme="dark"] .google-auto-placed:not(:has(ins[data-anchor-status]))::
   }
 }
 
+
+/* ==========================================================================
+   PEPS_MOBILE_OVERFLOW (2026-12-24): no sideways sliding on phones.
+   Grid/flex children keep their min-content width by default (min-width:auto),
+   wide tables had no scroll box, long <select> labels and file paths pushed
+   the layout past the screen. Tables now scroll inside their own box.
+   ========================================================================== */
+@media (max-width: 768px) {
+  [style*="display:grid"] > *, [style*="display: grid"] > *,
+  [style*="display:flex"] > *, [style*="display: flex"] > *,
+  .grid-2 > *, .reg2026-grid-layout > *, .eb-order-single-row > *,
+  .peps-ref-toolbar > *, .vdot-tbl-header > *, .vdot-tbl-actions > * {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .reg2026-grid-layout { grid-template-columns: minmax(0, 1fr) !important; }
+  .reg2026-grid-layout > * { width: 100% !important; max-width: 100% !important; margin-left: 0 !important; margin-right: 0 !important; }
+  body.flex > main, body.flex-col > main { width: 100%; min-width: 0; box-sizing: border-box; }
+  .table-wrap, .table-container, .table-responsive {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  table.table-custom, main.qa-content > table, .prose-editorial table, .article-content > table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  select { max-width: 100%; text-overflow: ellipsis; }
+  .peps-ref-toolbar label, .peps-ref-toolbar label > * { min-width: 0; max-width: 100%; }
+  .peps-ref-toolbar select { width: 100%; }
+  [style*="flex-wrap:wrap"] > a[style*="nowrap"], [style*="flex-wrap: wrap"] > a[style*="nowrap"] {
+    white-space: normal !important;
+    text-align: center;
+  }
+  code, kbd, samp { overflow-wrap: anywhere; word-break: break-word; }
+  h1, h2, h3, h4 { overflow-wrap: break-word; }
+}
