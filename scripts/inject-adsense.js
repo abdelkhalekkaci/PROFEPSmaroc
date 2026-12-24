@@ -14,21 +14,15 @@ const ADSENSE_SCRIPT = `    <!-- Google AdSense -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${PUBLISHER_ID}"
          data-overlays="collapsed-bottom" crossorigin="anonymous"></script>`;
 
-// Fichiers à ignorer (pas de contenu éditorial ou pages de vente eBook)
+// Fichiers à ignorer : techniques + pages sans pub (outils et pages eBook, voir adsense-no-ads-pages.cjs)
 const SKIP_FILES = [
     'google9e56188ccdfea7e9.html',
     '404.html',
-    'ebook.html',
-    'ebook-athletisme-performance.html',
-    'ebook-basketball-performance.html',
-    'ebook-football-performance.html',
-    'ebook-handball-performance.html',
-    'ebook-volleyball-performance.html',
-    'espace-membre-ebook.html',
+    ...require('./adsense-no-ads-pages.cjs'),
 ];
 
 const files = fs.readdirSync(dir).filter(f =>
-    f.endsWith('.html') && !SKIP_FILES.includes(f)
+    f.endsWith('.html') && !SKIP_FILES.includes(f) && !/^(ebook|pack)[\w-]*\.html$/.test(f)
 );
 
 let updated = 0, upgraded = 0, skipped = 0, alreadyDone = 0;
