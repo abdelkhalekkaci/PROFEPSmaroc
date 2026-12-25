@@ -127,6 +127,7 @@ const VALID_HTML_SLUGS = new Set([
   'comparatif-generateur-eps-gratuit-maroc',
   'concours',
   'concours-crmef-hub',
+  'annale-crmef-eps-didactique-octobre-2024',
   'concours-inspection-orientation-administration-maroc',
   'conseil-discipline-conseils-etablissement-incident-eps-maroc',
   'contact',

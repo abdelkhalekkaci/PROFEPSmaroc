@@ -78,6 +78,22 @@ for (const file of fs.readdirSync(PUB).filter(f => /^qcm-.*\.html$/.test(f)).sor
   }
 }
 
+// real exam questions retyped in data/annales/*.json (source of truth: the annale file)
+const ANN = path.join(ROOT, 'data/annales');
+for (const f of fs.readdirSync(ANN).filter(f => f.endsWith('.json')).sort()) {
+  const a = JSON.parse(fs.readFileSync(path.join(ANN, f), 'utf8'));
+  const subject = /physique et sportive/i.test(a.specialite) ? 'eps' : a.specialite;
+  const module = /didactique/i.test(a.epreuve) ? 'didactique' : /spécialité/i.test(a.epreuve) ? 'specialite' : 'tronc_commun';
+  for (const x of a.questions) all.push({
+    id: `annale-${a.id}-${String(x.n).padStart(2, '0')}`,
+    bank: `annale-${a.id}`, page: `${a.slug}.html`, module, subject, lang: 'fr', theme: '', reference: '',
+    text: x.text, options: Object.entries(x.options).map(([id, text]) => ({ id, text })), answers: [x.answer],
+    explanation: x.explanation, difficulty: null, axis: null,
+    source: { type: 'annale', session: a.session, annale: a.id, number: x.n, sessionLabel: a.sessionLabel, confidence: x.confidence }
+  });
+  report.push(`data/annales/${f}: ${a.questions.length}`);
+}
+
 // checks
 const problems = all.filter(q => !q.text || q.options.length < 2 || !q.answers.length || q.answers.some(a => !q.options.find(o => o.id === a)));
 const seen = new Map(); let dups = 0;

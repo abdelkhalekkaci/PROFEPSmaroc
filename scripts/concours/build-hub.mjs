@@ -16,6 +16,9 @@ const FILE = path.join(ROOT, 'public/concours-crmef-hub.html');
 const { sessions, next: NEXT } = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/concours/sessions.json'), 'utf8'));
 const { metiers } = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/concours/metiers.json'), 'utf8'));
 const S = sessions.find(s => s.id === 'crmef-2026-11');
+const ANNALES = fs.readdirSync(path.join(ROOT, 'data/annales')).filter(f => f.endsWith('.json'))
+  .map(f => JSON.parse(fs.readFileSync(path.join(ROOT, 'data/annales', f), 'utf8')))
+  .sort((a, b) => b.session.localeCompare(a.session));
 
 // Evergreen page: no year in the content; only the title targets the upcoming session (data/concours/sessions.json "next").
 const TITLE = `Concours Taalim ${NEXT.year} : sujets corrigés, calendrier et préparation`;
@@ -74,6 +77,16 @@ html[data-theme="dark"] .chub-fig b{color:#8ea0ff}
 .chub-m .lk{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:auto;padding-top:.3rem}
 .chub-m .lk a{font:700 .76rem system-ui,sans-serif;color:var(--c1);text-decoration:none;border:1px solid var(--line);border-radius:.55rem;padding:.25rem .5rem}
 html[data-theme="dark"] .chub-m .lk a{color:#8ea0ff}
+.chub-an{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:.75rem;margin-top:1rem}
+.chub-a{display:flex;flex-direction:column;gap:.4rem;padding:1rem;border:1px solid var(--line);border-left:4px solid var(--c1);border-radius:1rem;background:var(--card)}
+.chub-a .k{font:800 .72rem system-ui,sans-serif;color:var(--c2);text-transform:uppercase;letter-spacing:.03em}
+.chub-a h3{margin:0;font-size:.98rem;font-weight:900;color:var(--ink);line-height:1.35}
+.chub-a h3 a{color:inherit;text-decoration:none}
+.chub-a p{margin:0;font-size:.82rem;color:var(--mut);line-height:1.5}
+.chub-a .lk{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:auto;padding-top:.35rem}
+.chub-a .lk a{font:700 .78rem system-ui,sans-serif;text-decoration:none;border-radius:.6rem;padding:.38rem .65rem;border:1px solid var(--line);color:var(--c1)}
+.chub-a .lk a.dl{background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;border:0}
+html[data-theme="dark"] .chub-a .lk a:not(.dl){color:#8ea0ff}
 .chub-m--planned{border-style:dashed}
 .chub-m--planned .soon{font:800 .7rem system-ui,sans-serif;color:#92400e;background:#fef3c7;border-radius:999px;padding:.18rem .55rem;align-self:flex-start}
 </style>`;
@@ -96,6 +109,7 @@ ${CSS}
     </div>
     <div class="chub-actions">
       <a class="chub-btn chub-btn--main" href="${esc(S.portal)}" target="_blank" rel="noopener noreferrer">🌐 Portail officiel wolouj.men.gov.ma ↗</a>
+      <a class="chub-btn" href="#sujets-corriges">📝 Sujets corrigés</a>
       <a class="chub-btn" href="#calendrier">📅 Calendrier</a>
       <a class="chub-btn" href="#preparer-par-metier">🧭 Préparer par métier</a>
       <a class="chub-btn" href="#specialites-section">🎯 QCM par spécialité</a>
@@ -121,7 +135,21 @@ function topHtml() {
       ${m.status === 'planned' ? '<span class="soon">Guide en préparation</span>' : `<div class="lk">${links}</div>`}
     </article>`;
   }).join('\n');
+  const annales = ANNALES.map(a => `    <article class="chub-a">
+      <span class="k">${esc(a.sessionLabel)} · ${esc(a.specialite)}</span>
+      <h3><a href="/${a.slug}.html">${esc(a.h1)}</a></h3>
+      <p>${esc(a.epreuve)} (${esc(a.duree)}, coefficient ${a.coefficient}) : ${a.questions.length} questions retapées, corrigé expliqué et QCM en ligne.</p>
+      <div class="lk"><a class="dl" href="/pdf/annales/${a.id}.pdf" download>📥 PDF</a><a href="/${a.slug}.html">Faire le QCM en ligne →</a></div>
+    </article>`).join('\n');
   return `<!-- HUB_CONCOURS_TOP -->
+    <section id="sujets-corriges" class="chub chub-card" aria-label="Sujets des concours corrigés">
+      <h2 class="chub-h2">📝 Sujets des sessions passées, corrigés par ProfEPS</h2>
+      <p class="chub-sub">Les sujets réels des concours, retapés proprement en PDF gratuit, avec notre corrigé expliqué question par question. Nouveaux sujets ajoutés régulièrement : CRMEF par spécialité, examen professionnel, inspection.</p>
+      <div class="chub-an">
+${annales}
+      </div>
+    </section>
+
     <section id="calendrier" class="chub chub-card" aria-label="Calendrier officiel du concours Taalim">
       <span id="calendrier-taalim-2026" aria-hidden="true"></span>
       <h2 class="chub-h2">📅 Calendrier officiel du concours</h2>
