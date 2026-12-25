@@ -323,6 +323,8 @@ const VALID_HTML_SLUGS = new Set([
   'feuille-de-match-handball-pdf',
   'feuille-de-match-volleyball-pdf',
   'feuilles-de-match-frmss-sport-scolaire-pdf',
+  'connexion',
+  'mon-espace',
   'modele-fiche-de-seance-eps-pdf',
   'cahiers-eps-maroc-pdf',
   'ar-dars-tashri-madrasi-najjari-ens-fes',

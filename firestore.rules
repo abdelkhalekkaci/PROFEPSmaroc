@@ -237,5 +237,35 @@ service cloud.firestore {
 
       allow delete: if isValidId(orderId) && isAdmin();
     }
+
+    // 8. Member space (2026-12-25): each signed-in user reads and writes only their own documents.
+    //    users/{uid}: profile, favorites, qcm. users/{uid}/classes/{classId}: one class list.
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isValidUserDoc(d) {
+      return d.keys().hasOnly(['profile', 'favorites', 'qcm', 'createdAtIso', 'updatedAtIso']) &&
+        (!('profile' in d) || (d.profile is map && d.profile.keys().size() <= 20)) &&
+        (!('favorites' in d) || (d.favorites is list && d.favorites.size() <= 300)) &&
+        (!('qcm' in d) || (d.qcm is map && d.qcm.keys().size() <= 200));
+    }
+
+    function isValidClass(d) {
+      return d.keys().hasOnly(['name', 'niveau', 'annee', 'etablissement', 'students', 'createdAtIso', 'updatedAtIso']) &&
+        d.name is string && d.name.size() >= 1 && d.name.size() <= 80 &&
+        (!('students' in d) || (d.students is list && d.students.size() <= 80));
+    }
+
+    match /users/{uid} {
+      allow get, delete: if isValidId(uid) && isOwner(uid);
+      allow list: if false;
+      allow create, update: if isValidId(uid) && isOwner(uid) && isValidUserDoc(incoming());
+
+      match /classes/{classId} {
+        allow get, list, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid) && isValidId(classId) && isValidClass(incoming());
+      }
+    }
   }
 }

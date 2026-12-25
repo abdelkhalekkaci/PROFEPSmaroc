@@ -7,6 +7,8 @@ module.exports = [
   'generateur.html',
   'calculateur-vma.html',
   'calculateur-note-eps-maroc.html',
+  'connexion.html',
+  'mon-espace.html',
   'ebook.html',
   'ebooks.html',
   'ebook-allure-juste.html',
