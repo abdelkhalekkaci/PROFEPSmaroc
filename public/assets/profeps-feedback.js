@@ -606,7 +606,7 @@
           '</div>' +
           '<p class="peps-fb-body">' + escapeHtml(item.comment) + '</p>' +
           '<div class="peps-fb-card-foot">' +
-            '<button type="button" class="peps-report-btn" data-report-type="testimonial" data-report-id="' + escapeHtml(item.id) + '">Signaler</button>' +
+            '<button type="button" class="peps-report-btn" data-report-type="testimonial" data-report-id="' + escapeHtml(item.id) + '">Signaler</button>' + adminDelBtnHtml('testimonial', item.id) +
           '</div>' +
         '</article>';
     }
@@ -881,7 +881,7 @@
                 '</div>' +
                 '<p class="peps-fb-body">' + escapeHtml(item.comment) + '</p>' +
                 '<div class="peps-fb-card-foot">' +
-                  '<button type="button" class="peps-report-btn" data-report-type="comment" data-report-id="' + escapeHtml(item.id) + '">' + labels.reportBtn + '</button>' +
+                  '<button type="button" class="peps-report-btn" data-report-type="comment" data-report-id="' + escapeHtml(item.id) + '">' + labels.reportBtn + '</button>' + adminDelBtnHtml('comment', item.id) +
                 '</div>' +
               '</article>';
           }
@@ -1349,6 +1349,33 @@
     }
   }
 
+  // Moderation mode: open any page with comments or reviews at  …/page.html#moderation
+  function adminDelBtnHtml(type, id) {
+    if (!getAdminPassword()) return '';
+    return ' <button type="button" class="peps-admin-del-btn" data-del-type="' + type + '" data-del-id="' + escapeHtml(id) + '">Supprimer</button>';
+  }
+
+  function reloadWithoutModerationHash() {
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (_e) {}
+    location.reload();
+  }
+
+  function mountModerationMode() {
+    if (/^#moderation$/i.test(location.hash) && !getAdminPassword()) {
+      handleAdminToggle(reloadWithoutModerationHash);
+      return;
+    }
+    if (!getAdminPassword() || document.getElementById('pepsModBar')) return;
+    var bar = document.createElement('div');
+    bar.id = 'pepsModBar';
+    bar.setAttribute('role', 'status');
+    bar.style.cssText = 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:10050;display:flex;gap:.6rem;align-items:center;' +
+      'background:#7f1d1d;color:#fff;padding:.55rem .9rem;border-radius:999px;font:600 .85rem/1.2 system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:calc(100vw - 24px)';
+    bar.innerHTML = '<span>Mode modération actif</span><button type="button" style="background:#fff;color:#7f1d1d;border:0;border-radius:999px;padding:.3rem .7rem;font:inherit;cursor:pointer">Quitter</button>';
+    bar.querySelector('button').addEventListener('click', function () { setAdminPassword(''); reloadWithoutModerationHash(); });
+    document.body.appendChild(bar);
+  }
+
   function handleAdminToggle(reloadCallback) {
     var existingPass = getAdminPassword();
     if (existingPass) {
@@ -1404,6 +1431,10 @@
     else if (BLOG_ARTICLE_SLUGS.has(curSlug)) {
       mountArticleComments(curSlug);
     }
+
+    // Moderation mode (#moderation in the address)
+    mountModerationMode();
+    window.addEventListener('hashchange', mountModerationMode);
 
     // 3. Wire 1st Document Generation / Download Rating Popup across all pages
     wireFirstDownloadAndGenerationListeners();
