@@ -331,7 +331,7 @@ const newTopGridHtml = `<!-- ACCÈS RAPIDE AUX 13 PÔLES SPORTS & APS (MAILLAGE 
                 </div>
                 <a href="generateur.html" class="btn-primary-action" style="padding:0.6rem 1.1rem;font-size:0.84rem;">⚡ Générer un Cycle ou une Fiche Word/PDF →</a>
             </div>
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0.85rem;">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:0.85rem;">
                 <!-- 1. Saut en Longueur & Triple Saut -->
                 <div style="background:#f8fafc;border:1px solid #cbd5e1;border-top:4px solid #b45309;border-radius:12px;padding:0.95rem;">
                     <div style="font-weight:900;font-size:0.96rem;color:#0f172a;margin-bottom:0.4rem;">🦘 1. Saut en Longueur &amp; Triple Saut</div>
@@ -479,7 +479,7 @@ const jumpsThrowsHubSection = `
                 <p style="margin:0;color:#475569;font-size:0.9rem;line-height:1.6;">Retrouvez ci-dessous le comparatif didactique, biomécanique et réglementaire complet des trois grandes épreuves de concours athlétiques enseignées au Collège et au Lycée au Maroc, avec accès direct aux studios A4 interactifs, calculateurs et grilles d'évaluation sommative (/20).</p>
             </div>
 
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.15rem;margin-bottom:1.5rem;">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:1.15rem;margin-bottom:1.5rem;">
                 <!-- Card 1: Saut en Longueur & Triple Saut -->
                 <div style="background:#fffbeb;border:1px solid #fde68a;border-left:5px solid #b45309;border-radius:14px;padding:1.2rem;">
                     <h3 style="margin:0 0 0.5rem 0;font-size:1.08rem;font-weight:900;color:#92400e;">🦘 1. Saut en Longueur &amp; Triple Saut (RT 29 &amp; RT 30)</h3>
@@ -849,7 +849,7 @@ const newAtdCompleteHtml = `<!-- 4. ATD SAUT EN LONGUEUR & TRIPLE SAUT -->
     </div>
 
     <!-- 7. ATD COURSES, GYMNASTIQUE, FOOTBALL, RUGBY & RAQUETTES -->
-    <div id="atd-athletisme-gym" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;">
+    <div id="atd-athletisme-gym" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:1rem;">
       <div style="padding:1.25rem;background:var(--sky);border:1px solid var(--stone);border-radius:12px;">
         <h3 style="margin:0 0 0.5rem 0;font-size:1.05rem;font-weight:800;color:#0d9488;">🏃 7. ATD Course de Durée &amp; Demi-Fond</h3>
         <p style="margin:0 0 0.5rem 0;font-size:0.85rem;color:#334155;"><strong>Logique interne :</strong> Gérer ses ressources bioénergétiques aérobies sur un effort prolongé ou fractionné (600m, 800m, 1000m) en régulant son allure autour de 85 % à 105 % de sa VMA.</p>

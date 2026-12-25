@@ -52,7 +52,7 @@ HUB_RULES_AND_QA_BLOCK = """<!-- PROFEPS_PRE_DEC2026_RULES_QA_MESH_START -->
     <span style="display:inline-block;font-size:0.74rem;font-weight:800;text-transform:uppercase;color:#1d4ed8;background:#eff6ff;padding:0.2rem 0.65rem;border-radius:6px;border:1px solid #bfdbfe;margin-bottom:0.35rem;">⚖️ Règlements Fédéraux 2026 &amp; Ressources Didactiques EPS</span>
     <h2 style="margin:0;font-size:1.18rem;font-weight:800;color:var(--text, #0f172a);">Répertoire des Règlements Officiels, Cycles &amp; Réponses OP 2007/2009</h2>
   </div>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem;font-size:0.84rem;">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:1rem;font-size:0.84rem;">
     <div style="background:var(--surface-alt, #f8fafc);padding:1rem;border-radius:12px;border:1px solid var(--border, #e2e8f0);">
       <strong style="display:block;color:var(--text, #0f172a);margin-bottom:0.5rem;">🏟️ Règlements Officiels &amp; Nouveautés 2026</strong>
       <div style="display:flex;flex-wrap:wrap;gap:0.35rem;">

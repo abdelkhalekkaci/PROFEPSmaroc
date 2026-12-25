@@ -146,7 +146,7 @@ OP_COMPLETE_DIRECTORY_HTML = """<!-- PROFEPS_OP_COMPLETE_MESH_START -->
     </div>
     <a href="orientations-pedagogiques-toutes-matieres.html" style="padding:0.45rem 0.9rem;background:#2434A8;color:#ffffff;border-radius:10px;font-size:0.8rem;font-weight:800;text-decoration:none;">Voir le Portail des 35 OP →</a>
   </div>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0.9rem;font-size:0.82rem;">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:0.9rem;font-size:0.82rem;">
     <div style="background:#f8fafc;padding:0.9rem;border-radius:12px;border:1px solid #e2e8f0;">
       <strong style="display:block;color:#0f172a;margin-bottom:0.45rem;font-size:0.86rem;">🔬 Pôle Sciences, SVT, Maths &amp; Tech</strong>
       <div style="display:flex;flex-wrap:wrap;gap:0.35rem;">
@@ -203,7 +203,7 @@ OP_COMPLETE_DIRECTORY_HTML = """<!-- PROFEPS_OP_COMPLETE_MESH_START -->
 # 4. Complete Statut 2024 & Législation Scolaire Mesh Block (injected across legislation pages, CRMEF hubs, blog, etc.)
 STATUT_2024_AND_APS_MESH_HTML = """<!-- PROFEPS_STATUT2024_APS_SCOREBOARDS_MESH_START -->
 <section id="peps-statut2024-aps-mesh" aria-label="Dossiers Officiels Statut Unifié 2024, 13 Studios APS & Tables de Marque EPS" style="max-width:1140px;margin:2rem auto;padding:1.5rem;background:#ffffff;border:1px solid #cbd5e1;border-top:4px solid #0B7A99;border-radius:16px;box-shadow:0 4px 14px rgba(15,23,42,0.04);">
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:1.15rem;">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:1.15rem;">
     <div style="background:#f8fafc;padding:1rem;border-radius:12px;border:1px solid #e2e8f0;" dir="rtl">
       <strong style="display:block;color:#0f172a;margin-bottom:0.5rem;font-size:0.92rem;">⚖️ موسوعة النظام الأساسي الجديد 2024 (المرسوم 2.24.140 - الجريدة الرسمية 7277)</strong>
       <div style="display:flex;flex-wrap:wrap;gap:0.35rem;font-size:0.8rem;">

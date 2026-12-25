@@ -442,7 +442,7 @@ def build_silo_course_haies(navbar_html, footer_html, head_styles):
         background: #f8fafc;
         border-bottom: 1px solid #e2e8f0;
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(180px,100%), 1fr));
         gap: 0.75rem;
       }}
       .meta-field {{

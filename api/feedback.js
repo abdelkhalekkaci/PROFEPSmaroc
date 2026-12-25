@@ -19,8 +19,12 @@ const FIRESTORE_BASE_URL = `https://firestore.googleapis.com/v1/projects/${fireb
 const FIRESTORE_API_KEY = firebaseConfig.apiKey;
 
 // Verified SHA-256 hash matching isServerModAuthorized() in firestore.rules
-const SERVER_MOD_KEY_HASH = '7e8b1a9f2d4c6e0a3b5f8d2c1e9a7b4d6f0c2e8a1b3d5f7e9c0a2b4d6e8f1a3c';
-const ADMIN_PASSWORD = process.env.ADMIN_MODERATION_PASSWORD || 'ProfEPS2026!';
+// Moderation secrets live only in the Cloudflare Pages environment (never in this public repository):
+//   ADMIN_MODERATION_PASSWORD  password typed by the admin to hide a review or comment
+//   SERVER_MOD_KEY_HASH        64-hex value that firestore.rules (isServerModAuthorized) accepts for server-side hiding
+// Read at request time; if either is missing, admin moderation is disabled.
+const getServerModKeyHash = () => String((process.env && process.env.SERVER_MOD_KEY_HASH) || '').trim();
+const getAdminPassword = () => String((process.env && process.env.ADMIN_MODERATION_PASSWORD) || '');
 
 // In-memory rate-limiting & report deduplication (uses salted SHA-256 IP hashes only — Law 09-08)
 const submissionRateMap = new Map();
@@ -446,7 +450,12 @@ module.exports = async function feedbackHandler(req, res) {
       // 4. ACTION: ADMIN DELETE / HIDE (Protected by Admin Password)
       if (action === 'admin_delete') {
         const password = String(body.adminPassword || '');
-        if (password !== ADMIN_PASSWORD) {
+        const adminPassword = getAdminPassword();
+        const serverModKeyHash = getServerModKeyHash();
+        if (!adminPassword || !/^[a-f0-9]{64}$/.test(serverModKeyHash)) {
+          return res.status(503).json({ success: false, error: 'Modération administrateur non configurée.' });
+        }
+        if (password !== adminPassword) {
           return res.status(403).json({
             success: false,
             error: 'Mot de passe administrateur incorrect.'
@@ -464,7 +473,7 @@ module.exports = async function feedbackHandler(req, res) {
         const fullData = {
           ...existing,
           status: 'hidden',
-          modKeyHash: SERVER_MOD_KEY_HASH
+          modKeyHash: serverModKeyHash
         };
         delete fullData.id;
 

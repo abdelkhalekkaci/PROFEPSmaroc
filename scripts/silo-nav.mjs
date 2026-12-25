@@ -44,7 +44,7 @@ html[data-theme="dark"] .silo-aps-chip__ico{background:#1e293b}
 html[data-theme="dark"] .silo-aps-chip.is-active{color:#fff!important}
 html[data-theme="dark"] .silo-aps-nav__hub{color:#a5b4fc!important;border-color:#4338ca}
 /* Renvois du volet grilles */
-.silo-grilles-liens{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.8rem;margin:0 0 1.4rem}
+.silo-grilles-liens{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:.8rem;margin:0 0 1.4rem}
 .silo-grilles-liens a{display:block;padding:1rem 1.1rem;border-radius:14px;background:#fff;border:1px solid #e2e8f0;border-left:5px solid #3347D6;text-decoration:none!important;color:#0f172a!important;box-shadow:0 4px 12px rgba(15,23,42,.05)}
 .silo-grilles-liens a+a{border-left-color:#065E77}
 .silo-grilles-liens strong{display:block;font-size:1rem;margin-bottom:.25rem}

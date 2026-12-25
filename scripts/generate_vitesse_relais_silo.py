@@ -704,7 +704,7 @@ def create_vitesse_relais_silo_page():
         }}
         .two-col-grid {{
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(min(300px,100%), 1fr));
             gap: 1.15rem;
             margin: 1rem 0;
         }}
@@ -717,7 +717,7 @@ def create_vitesse_relais_silo_page():
         }}
         .articles-cards-grid {{
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(min(310px,100%), 1fr));
             gap: 1.15rem;
             margin-top: 1.25rem;
         }}
@@ -2210,7 +2210,7 @@ def update_hub_silos_blog_index_sitemap():
       </div>
       <a href="hub-aps-sports-eps-maroc.html" style="font-size:0.84rem;font-weight:800;color:#006233;text-decoration:underline;">Ouvrir le Portail de Toutes les APS →</a>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:0.75rem;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(175px,100%),1fr));gap:0.75rem;">
       <a href="aps-course-vitesse-relais-eps-maroc.html" style="display:flex;flex-direction:column;justify-content:space-between;padding:0.9rem;background:#ffffff;border:2px solid #dc2626;border-radius:12px;text-decoration:none;">
         <span style="font-size:0.71rem;font-weight:800;color:#dc2626;margin-bottom:0.25rem;">⚡ Nouveau · Vitesse &amp; Relais</span>
         <strong style="font-size:0.83rem;color:#0f172a;line-height:1.35;">ATD Sprint/Relais, 24 Cycles &amp; 240 Fiches + Barèmes 60m/80m/100m (/20) →</strong>

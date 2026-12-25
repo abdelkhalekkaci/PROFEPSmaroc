@@ -312,7 +312,7 @@ const CSS = `
 .tx-sec{margin:2.25rem 0 0}
 .tx-sec>h2{font-size:1.3rem;font-weight:900;color:#0f172a;margin:0 0 .35rem}
 .tx-sec>p{color:#475569;font-size:.92rem;margin:0 0 1rem}
-.tx-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:.9rem}
+.tx-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:.9rem}
 .tx-card{display:flex;flex-direction:column;gap:.5rem;padding:1rem 1.1rem;background:#fff;border:1px solid #e2e8f0;border-radius:14px}
 .tx-ar{font-family:'Tajawal',system-ui,sans-serif;font-weight:800;font-size:.98rem;line-height:1.55;color:#0f172a;margin:0}
 .tx-fr{font-size:.86rem;color:#475569;margin:0;line-height:1.5}
@@ -327,7 +327,7 @@ const CSS = `
 .tx-ex-fr{font-family:inherit}
 .tx-card h3.tx-fr a{color:inherit;text-decoration:none}
 .tx-card h3.tx-fr a:hover{text-decoration:underline}
-.tx-more{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.7rem}
+.tx-more{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:.7rem}
 .tx-more a{display:block;padding:.8rem 1rem;border:1px solid #e2e8f0;border-radius:12px;background:#fff;text-decoration:none;color:#0f172a;font-weight:700;font-size:.9rem}
 .tx-more a span{display:block;font-size:.76rem;font-weight:600;color:#64748b;margin-top:.2rem}
 html[data-theme="dark"] .tx-ex{background:#064e3b;color:#d1fae5;border-color:#065f46}
@@ -420,7 +420,7 @@ for (const [href] of RELATED) if (!fs.existsSync(path.join(PUB, href))) throw ne
 const related = `<!-- PROFEPS_RELATED_MESH_START -->
   <aside class="peps-related-mesh" style="max-width:1024px;margin:2rem auto;padding:1.25rem 1.5rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:18px;">
     <h2 style="font-size:0.95rem;font-weight:800;color:#0f172a;margin:0 0 0.85rem 0;">🔗 Guides associés</h2>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0.65rem;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:0.65rem;">
 ${RELATED.map(([h, l]) => `        <a href="${h}" ${linkStyle}>${esc(l)}</a>`).join('\n')}
     </div>
   </aside>

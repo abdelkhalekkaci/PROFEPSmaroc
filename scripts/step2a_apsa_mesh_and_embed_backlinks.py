@@ -323,7 +323,7 @@ def build_apsa_pillar_block(cluster: dict, current_file: str) -> str:
       </div>
       <a href="evaluation-eps.html" style="padding:0.45rem 0.9rem;background:#ffffff;border:1px solid #cbd5e1;border-radius:10px;font-size:0.76rem;font-weight:800;color:#0f172a;text-decoration:none;">📊 Barèmes &amp; Grilles /20 →</a>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:0.75rem;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(265px,100%),1fr));gap:0.75rem;">
       {cards_joined}
     </div>
   </section>
@@ -410,7 +410,7 @@ def build_calculator_embed_box(fname: str, title: str, desc: str) -> str:
     <p style="font-size:0.82rem;color:#475569;margin:0 0 1rem 0;line-height:1.5;">
       Vous êtes formateur au CRMEF, enseignant d'EPS, étudiant en Licence d'Éducation (LE-EPS) ou responsable d'un club sportif ? Vous pouvez intégrer gratuitement cet outil interactif sur votre site web ou le citer dans votre recherche action.
     </p>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1rem;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:1rem;">
       <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:0.9rem;">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.45rem;">
           <strong style="font-size:0.78rem;color:#0f172a;">💻 Code d'intégration HTML (Widget Blog / Site d'établissement)</strong>

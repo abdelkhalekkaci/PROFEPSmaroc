@@ -705,7 +705,7 @@ def create_gymnastique_silo_page():
         }}
         .two-col-grid {{
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(min(300px,100%), 1fr));
             gap: 1.15rem;
             margin: 1rem 0;
         }}
@@ -718,7 +718,7 @@ def create_gymnastique_silo_page():
         }}
         .articles-cards-grid {{
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(min(310px,100%), 1fr));
             gap: 1.15rem;
             margin-top: 1.25rem;
         }}
@@ -2290,7 +2290,7 @@ def update_hub_silos_blog_index_sitemap():
       </div>
       <a href="hub-aps-sports-eps-maroc.html" style="font-size:0.84rem;font-weight:800;color:#006233;text-decoration:underline;">Ouvrir le Portail de Toutes les APS →</a>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0.8rem;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:0.8rem;">
       <a href="aps-gymnastique-sol-eps-maroc.html" style="display:flex;flex-direction:column;justify-content:space-between;padding:0.95rem;background:#ffffff;border:2px solid #7c3aed;border-radius:12px;text-decoration:none;">
         <span style="font-size:0.72rem;font-weight:800;color:#7c3aed;margin-bottom:0.25rem;">🤸 Nouveau · Studio Gymnastique au Sol (1AC → 2Bac)</span>
         <strong style="font-size:0.85rem;color:#0f172a;line-height:1.35;">ATD Gym, Code A/B/C/D, 24 Cycles &amp; 240 Fiches + Grilles Jury D+E (/20) en Word &amp; PDF →</strong>

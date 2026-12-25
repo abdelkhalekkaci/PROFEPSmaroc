@@ -88,7 +88,7 @@ const urgencyMeshHtml = `
     </div>
   </div>
 
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0.5rem;font-size:0.78rem;font-weight:700;">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:0.5rem;font-size:0.78rem;font-weight:700;">
     <a href="qcm-sciences-education-crmef.html" style="padding:0.5rem 0.75rem;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;color:#0f172a;text-decoration:none;">📘 QCM Sciences de l'Éducation (علوم التربية)</a>
     <a href="qcm-concours-crmef.html" style="padding:0.5rem 0.75rem;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;color:#0f172a;text-decoration:none;">🎯 Simulateur QCM Général CRMEF</a>
     <a href="qcm-didactique-eps-maroc.html" style="padding:0.5rem 0.75rem;background:#fff8f8;border:1px solid #f5c2c7;border-radius:8px;color:#991b1b;text-decoration:none;">🏃 QCM Didactique EPS (OP 2007/2009)</a>

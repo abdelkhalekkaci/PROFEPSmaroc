@@ -57,7 +57,7 @@ const CSS = `
 #textes-officiels-cartes .bto-chips a{padding:.35rem .75rem;border-radius:999px;border:1px solid #cbd5e1;background:#fff;color:#1e293b;font-size:.82rem;font-weight:700;text-decoration:none}
 #textes-officiels-cartes h3{font-size:1.1rem;font-weight:900;color:#0f172a;margin:1.6rem 0 .75rem;display:flex;align-items:center;gap:.5rem}
 #textes-officiels-cartes h3 small{font-size:.75rem;font-weight:700;color:#64748b}
-#textes-officiels-cartes .bto-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.85rem}
+#textes-officiels-cartes .bto-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:.85rem}
 #textes-officiels-cartes .bto-card{display:flex;flex-direction:column;gap:.45rem;padding:1rem 1.05rem;background:#fff;border:1px solid #e2e8f0;border-top:3px solid #10b981;border-radius:14px;transition:box-shadow .15s,transform .15s}
 #textes-officiels-cartes .bto-card:hover{box-shadow:0 8px 22px rgba(15,23,42,.08);transform:translateY(-2px)}
 #textes-officiels-cartes .bto-kicker{font-size:.72rem;font-weight:700;color:#64748b}

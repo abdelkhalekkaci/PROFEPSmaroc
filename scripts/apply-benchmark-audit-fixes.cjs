@@ -210,7 +210,7 @@ function buildCompleteAtdMatricesHtml() {
     </div>
 
     <!-- 4. ATD ATHLÉTISME & GYMNASTIQUE -->
-    <div id="atd-athletisme-gym" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;">
+    <div id="atd-athletisme-gym" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:1rem;">
       <div style="padding:1.25rem;background:#fff8f8;border:1px solid #fecaca;border-radius:12px;">
         <h3 style="margin:0 0 0.5rem 0;font-size:1.05rem;font-weight:800;color:#991b1b;">🏃 4. ATD Course de Durée &amp; Athlétisme</h3>
         <p style="margin:0 0 0.5rem 0;font-size:0.85rem;color:#334155;"><strong>Logique interne :</strong> Activités psychomotrices en milieu stable et codifié visant la production d'une performance maximale mesurable (temps, distance, hauteur).</p>

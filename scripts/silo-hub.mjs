@@ -34,7 +34,7 @@ function entree(d) {
             <h2 style="margin:0 0 .6rem;font-size:1.45rem;font-weight:900;color:#0f172a">${esc(d.h2Entree)}</h2>
             ${d.definition.map((p) => `<p style="margin:.5rem 0;color:#334155;line-height:1.65">${p}</p>`).join('\n            ')}
             <h3 style="margin:1.2rem 0 .5rem;font-size:1.05rem;font-weight:800;color:#0f172a">Par où commencer ?</h3>
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.75rem">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:.75rem">
               ${d.cards.map(card).join('\n              ')}
             </div>
             <h3 style="margin:1.4rem 0 .5rem;font-size:1.05rem;font-weight:800;color:#0f172a">Le barème d’un cycle de ${esc(d.sportLower)} (sur 20)</h3>
@@ -53,7 +53,7 @@ function match(d) {
               <div style="background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:1.4rem 1.5rem">
                 <h2 style="margin:0 0 .5rem;font-size:1.3rem;font-weight:900;color:#0f172a">${esc(d.h2Match)}</h2>
                 <p style="margin:.3rem 0 .9rem;color:#334155;line-height:1.6">${d.matchText}</p>
-                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.75rem">
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:.75rem">
                   ${d.matchCards.map(card).join('\n                  ')}
                 </div>
               </div>

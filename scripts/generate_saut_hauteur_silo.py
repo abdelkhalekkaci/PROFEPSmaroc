@@ -663,7 +663,7 @@ def create_saut_hauteur_silo_page():
         }}
         .calc-controls-grid {{
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(min(210px,100%), 1fr));
             gap: 1rem;
             padding: 1.25rem 1.5rem;
             background: #eff6ff;
@@ -689,7 +689,7 @@ def create_saut_hauteur_silo_page():
         }}
         .calc-kpi-strip {{
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(min(165px,100%), 1fr));
             gap: 0.75rem;
             padding: 1.1rem 1.5rem;
             background: #f8fafc;
@@ -749,7 +749,7 @@ def create_saut_hauteur_silo_page():
         }}
         .two-col-grid {{
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(min(300px,100%), 1fr));
             gap: 1rem;
             margin: 1rem 0;
         }}
@@ -792,7 +792,7 @@ def create_saut_hauteur_silo_page():
         /* RELATED ARTICLES CARDS */
         .articles-cards-grid {{
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(min(290px,100%), 1fr));
             gap: 1.1rem;
             margin-top: 1rem;
         }}
@@ -1121,7 +1121,7 @@ def create_saut_hauteur_silo_page():
                 <div style="padding:1.15rem 1.5rem;background:#f8fafc;border-bottom:1px solid var(--border);">
                     <h3 style="margin:0 0 0.6rem;font-size:0.98rem;font-weight:900;color:#991b1b;">⚖️ Simulateur Officiel de Départage des Ex Aequo (World Athletics RT 26.8 — Spécial QCM CRMEF &amp; Jury EPS)</h3>
                     <p style="font-size:0.82rem;color:#334155;margin-bottom:0.75rem;">Deux athlètes A et B terminent le concours avec exactement la <strong>même meilleure hauteur franchie</strong> (ex. 1,60 m) et échouent 3 fois (`XXX`) à la barre supérieure. Choisissez comment chacun a franchi cette dernière hauteur et leur nombre d'échecs antérieurs pour voir le verdict officiel RT 26.8 :</p>
-                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0.85rem;align-items:end;">
+                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:0.85rem;align-items:end;">
                         <div class="calc-input-group">
                             <label for="tieAthA_last">Athlète A — Dernière hauteur franchie au :</label>
                             <select id="tieAthA_last" onchange="updateHauteurCalculator()">

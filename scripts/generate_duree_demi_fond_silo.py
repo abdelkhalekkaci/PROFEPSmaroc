@@ -682,7 +682,7 @@ def create_duree_demi_fond_silo_page():
         /* IN-PAGE CALCULATOR STUDIO (VOLET 2) */
         .calc-controls-grid {{
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(min(210px,100%), 1fr));
             gap: 1rem;
             padding: 1.25rem 1.5rem;
             background: #f8fafc;
@@ -712,7 +712,7 @@ def create_duree_demi_fond_silo_page():
         }}
         .calc-kpi-strip {{
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(min(175px,100%), 1fr));
             gap: 0.85rem;
             padding: 1.25rem 1.5rem;
             background: #ffffff;
@@ -771,7 +771,7 @@ def create_duree_demi_fond_silo_page():
         }}
         .two-col-grid {{
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(min(300px,100%), 1fr));
             gap: 1.15rem;
             margin: 1rem 0;
         }}
@@ -784,7 +784,7 @@ def create_duree_demi_fond_silo_page():
         }}
         .articles-cards-grid {{
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(min(310px,100%), 1fr));
             gap: 1.15rem;
             margin-top: 1.25rem;
         }}

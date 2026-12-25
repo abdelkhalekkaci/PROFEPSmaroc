@@ -215,7 +215,7 @@ def build_arabic_pillar_html(filename, fr_counterpart, title, meta_desc, badge, 
         .faq-item {{ background: var(--bg-primary); border-radius: var(--radius-lg); padding: 1.35rem 1.5rem; margin: 1rem 0; border: 1px solid var(--border); box-shadow: var(--shadow-sm); }}
         .toc-nav {{ background: #ffffff; border: 1px solid var(--border); border-radius: 16px; padding: 1.25rem 1.5rem; margin: 1.5rem 0 2rem; box-shadow: var(--shadow-sm); }}
         .toc-nav h3 {{ margin: 0 0 0.75rem 0 !important; font-size: 1.05rem !important; color: #0f172a !important; }}
-        .toc-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.5rem; }}
+        .toc-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px,100%), 1fr)); gap: 0.5rem; }}
         .toc-grid a {{ display: block; padding: 0.55rem 0.8rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 0.88rem; font-weight: 700; color: #1e293b; transition: all 0.2s; }}
         .toc-grid a:hover {{ border-color: var(--primary); color: var(--primary); background: #fff8f8; }}
     </style>
@@ -258,7 +258,7 @@ def build_arabic_pillar_html(filename, fr_counterpart, title, meta_desc, badge, 
 
             <div style="margin:2.25rem 0;padding:1.5rem;background:linear-gradient(135deg,#fff1f2 0%,#f0fdf4 100%);border:2px solid #991b1b;border-radius:16px;">
                 <h3 style="margin-top:0;color:#0f172a;font-size:1.2rem;">🇲🇦 الدلائل المرجعية باللغة العربية على منصة ProfEPS المغرب</h3>
-                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0.75rem;margin-top:1rem;">
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:0.75rem;margin-top:1rem;">
                     <a href="ar-orientations-pedagogiques-eps-maroc.html" style="padding:0.75rem;background:#ffffff;border:1px solid #cbd5e1;border-radius:10px;font-weight:800;font-size:0.88rem;color:#0f172a;">📘 التوجيهات التربوية 2007 و 2009 بالمغرب ←</a>
                     <a href="ar-fiches-seance-cycles-eps-maroc.html" style="padding:0.75rem;background:#ffffff;border:1px solid #cbd5e1;border-radius:10px;font-weight:800;font-size:0.88rem;color:#0f172a;">📄 جذاذات وتخطيط حصص التربية البدنية PDF/Word ←</a>
                     <a href="ar-concours-crmef-eps-maroc.html" style="padding:0.75rem;background:#ffffff;border:1px solid #cbd5e1;border-radius:10px;font-weight:800;font-size:0.88rem;color:#0f172a;">🎓 الاستعداد لمباراة التعليم تخصص التربية البدنية CRMEF ←</a>
@@ -832,7 +832,7 @@ def update_blog_and_sitemap():
         ar_hub_block = '''
     <div dir="rtl" style="margin-top:1rem;padding:1rem 1.25rem;background:#ffffff;border:1px solid #cbd5e1;border-right:5px solid #006233;border-radius:12px;text-align:right;">
       <div style="font-size:0.82rem;font-weight:800;color:#006233;margin-bottom:0.5rem;">🇲🇦 البوابة العربية المرجعية لمادة التربية البدنية والرياضية بالمغرب (فهرسة مباشرة بالعربية) :</div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0.65rem;">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:0.65rem;">
         <a href="ar-orientations-pedagogiques-eps-maroc.html" style="padding:0.55rem 0.75rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:0.84rem;font-weight:800;color:#0f172a;text-decoration:none;">📘 التوجيهات التربوية 2007 و 2009 بالمغرب ←</a>
         <a href="ar-fiches-seance-cycles-eps-maroc.html" style="padding:0.55rem 0.75rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:0.84rem;font-weight:800;color:#0f172a;text-decoration:none;">📄 جذاذات وتخطيط حصص التربية البدنية PDF/Word ←</a>
         <a href="ar-concours-crmef-eps-maroc.html" style="padding:0.55rem 0.75rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:0.84rem;font-weight:800;color:#0f172a;text-decoration:none;">🎓 الاستعداد لمباراة التعليم تخصص التربية البدنية CRMEF ←</a>

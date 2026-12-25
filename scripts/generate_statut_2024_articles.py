@@ -891,7 +891,7 @@ def build_shared_context_sections(current_article: dict) -> str:
         <div class="sim-grid-2" style="gap:0.75rem;">
             {nav_html}
         </div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0.75rem;margin-top:1rem;padding-top:1rem;border-top:1px solid #cbd5e1;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:0.75rem;margin-top:1rem;padding-top:1rem;border-top:1px solid #cbd5e1;">
             <a href="ar-orientations-pedagogiques-eps-maroc.html" style="padding:0.75rem;background:#ffffff;border:1px solid #cbd5e1;border-radius:10px;font-weight:800;font-size:0.88rem;color:#0f172a;">📘 التوجيهات التربوية 2007 و 2009 بالمغرب ←</a>
             <a href="ar-fiches-seance-cycles-eps-maroc.html" style="padding:0.75rem;background:#ffffff;border:1px solid #cbd5e1;border-radius:10px;font-weight:800;font-size:0.88rem;color:#0f172a;">📄 جذاذات وتخطيط حصص التربية البدنية PDF/Word ←</a>
             <a href="ar-concours-crmef-eps-maroc.html" style="padding:0.75rem;background:#ffffff;border:1px solid #cbd5e1;border-radius:10px;font-weight:800;font-size:0.88rem;color:#0f172a;">🎓 الاستعداد لمباراة التعليم تخصص التربية البدنية CRMEF ←</a>
@@ -1138,7 +1138,7 @@ def render_full_article_html(article: dict) -> str:
         .faq-item {{ background: var(--bg-primary); border-radius: var(--radius-lg); padding: 1.35rem 1.5rem; margin: 1rem 0; border: 1px solid var(--border); box-shadow: var(--shadow-sm); }}
         .toc-nav {{ background: #ffffff; border: 1px solid var(--border); border-radius: 16px; padding: 1.25rem 1.5rem; margin: 1.5rem 0 2rem; box-shadow: var(--shadow-sm); }}
         .toc-nav h3 {{ margin: 0 0 0.75rem 0 !important; font-size: 1.05rem !important; color: #0f172a !important; }}
-        .toc-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.5rem; }}
+        .toc-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px,100%), 1fr)); gap: 0.5rem; }}
         .toc-grid a {{ display: block; padding: 0.55rem 0.8rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 0.88rem; font-weight: 700; color: #1e293b; transition: all 0.2s; }}
         .toc-grid a:hover {{ border-color: var(--primary); color: var(--primary); background: #fff8f8; }}
 
@@ -1149,8 +1149,8 @@ def render_full_article_html(article: dict) -> str:
         .peps-sim-tab-btn {{ padding: 0.65rem 1.1rem; border-radius: 10px; font-family: var(--font-sans); font-size: 0.88rem; font-weight: 800; cursor: pointer; border: 1px solid var(--border); background: #f8fafc; color: #334155; transition: all 0.2s; }}
         .peps-sim-tab-btn.active {{ background: var(--primary); color: #ffffff; border-color: var(--primary); box-shadow: 0 2px 8px rgba(153,27,27,0.25); }}
         .peps-sim-tab-btn:hover:not(.active) {{ border-color: var(--primary); color: var(--primary); background: #fff8f8; }}
-        .sim-grid-2 {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.15rem; }}
-        .sim-grid-3 {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem; }}
+        .sim-grid-2 {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px,100%), 1fr)); gap: 1.15rem; }}
+        .sim-grid-3 {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px,100%), 1fr)); gap: 0.75rem; }}
         .peps-field {{ margin-bottom: 0.9rem; }}
         .peps-field label {{ display: block; font-size: 0.84rem; font-weight: 800; color: #0f172a; margin-bottom: 0.35rem; }}
         .peps-field select, .peps-field input {{ width: 100%; padding: 0.6rem 0.85rem; border-radius: 10px; border: 1px solid var(--border); background: #ffffff; color: #0f172a; font-family: var(--font-sans); font-size: 0.9rem; font-weight: 700; outline: none; }}

@@ -663,7 +663,7 @@ def create_lancer_poids_silo_page():
         }}
         .calc-controls-grid {{
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(min(210px,100%), 1fr));
             gap: 1rem;
             padding: 1.25rem 1.5rem;
             background: #fef2f2;
@@ -689,7 +689,7 @@ def create_lancer_poids_silo_page():
         }}
         .calc-kpi-strip {{
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(min(165px,100%), 1fr));
             gap: 0.75rem;
             padding: 1.1rem 1.5rem;
             background: #f8fafc;
@@ -749,7 +749,7 @@ def create_lancer_poids_silo_page():
         }}
         .two-col-grid {{
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(min(300px,100%), 1fr));
             gap: 1rem;
             margin: 1rem 0;
         }}
@@ -792,7 +792,7 @@ def create_lancer_poids_silo_page():
         /* RELATED ARTICLES CARDS */
         .articles-cards-grid {{
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(min(290px,100%), 1fr));
             gap: 1.1rem;
             margin-top: 1rem;
         }}

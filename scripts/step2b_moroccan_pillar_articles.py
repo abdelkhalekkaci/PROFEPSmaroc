@@ -208,11 +208,11 @@ def build_article_html(filename, title, meta_desc, badge, h1, ref_label, read_ti
         .table-container th {{ background: #f1f5f9; color: #0f172a; padding: 0.85rem 1rem; text-align: left; font-size: 0.88rem; font-weight: 800; border-bottom: 2px solid var(--border); }}
         .table-container td {{ padding: 0.85rem 1rem; border-bottom: 1px solid var(--border-light); font-size: 0.88rem; color: #1e293b; vertical-align: top; }}
         .table-container tr:nth-child(even) td {{ background: #f8fafc; }}
-        .signals-grid {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 1.15rem; margin: 1.5rem 0; }}
+        .signals-grid {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(min(275px,100%), 1fr)); gap: 1.15rem; margin: 1.5rem 0; }}
         .faq-item {{ background: var(--bg-primary); border-radius: var(--radius-lg); padding: 1.35rem 1.5rem; margin: 1rem 0; border: 1px solid var(--border); box-shadow: var(--shadow-sm); }}
         .toc-nav {{ background: #ffffff; border: 1px solid var(--border); border-radius: 16px; padding: 1.25rem 1.5rem; margin: 1.5rem 0 2rem; box-shadow: var(--shadow-sm); }}
         .toc-nav h3 {{ margin: 0 0 0.75rem 0 !important; font-size: 1rem !important; color: #0f172a !important; }}
-        .toc-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.5rem; }}
+        .toc-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px,100%), 1fr)); gap: 0.5rem; }}
         .toc-grid a {{ display: block; padding: 0.5rem 0.75rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 0.84rem; font-weight: 700; color: #1e293b; transition: all 0.2s; }}
         .toc-grid a:hover {{ border-color: var(--primary); color: var(--primary); background: #fff8f8; }}
     </style>
@@ -1066,7 +1066,7 @@ def inject_pillar_links_in_core_pages():
       </div>
       <a href="blog.html" style="font-size:0.82rem;font-weight:800;color:#991b1b;text-decoration:underline;">Voir les 117 dossiers du Blog →</a>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0.85rem;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:0.85rem;">
       <a href="article-baremes-bac-sport-maroc-officiels-libres.html" style="display:flex;flex-direction:column;justify-content:space-between;padding:1rem;background:#ffffff;border:1px solid #cbd5e1;border-radius:12px;text-decoration:none;">
         <span style="font-size:0.72rem;font-weight:800;color:#991b1b;margin-bottom:0.3rem;">🏅 Examen Bac &amp; Bac Libre</span>
         <strong style="font-size:0.88rem;color:#0f172a;line-height:1.35;">Barèmes du Bac Sport au Maroc (Officiels &amp; Libres) : Vitesse, Demi-Fond, Poids, Longueur &amp; Gym (OP 2007) →</strong>

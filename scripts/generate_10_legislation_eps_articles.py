@@ -196,7 +196,7 @@ def build_cross_links_silo(current_filename):
                     </div>
                     <a href="blog.html" style="font-size:0.84rem;font-weight:800;color:#991b1b;text-decoration:underline;">Filtrer « Législation &amp; Textes Officiels » sur le Blog →</a>
                 </div>
-                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:0.8rem;">
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(265px,100%),1fr));gap:0.8rem;">
                     {"".join(cards)}
                 </div>
             </div>
@@ -399,13 +399,13 @@ def build_bilingual_legislation_article(
         .faq-item {{ background: var(--bg-primary); border-radius: var(--radius-lg); padding: 1.35rem 1.5rem; margin: 1rem 0; border: 1px solid var(--border); box-shadow: var(--shadow-sm); }}
         .toc-nav {{ background: #ffffff; border: 1px solid var(--border); border-radius: 16px; padding: 1.25rem 1.5rem; margin: 1.25rem 0 2rem; box-shadow: var(--shadow-sm); }}
         .toc-nav h3 {{ margin: 0 0 0.75rem 0 !important; font-size: 1rem !important; color: #0f172a !important; }}
-        .toc-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.5rem; }}
+        .toc-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px,100%), 1fr)); gap: 0.5rem; }}
         .toc-grid a {{ display: block; padding: 0.5rem 0.75rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 0.84rem; font-weight: 700; color: #1e293b; transition: all 0.2s; }}
         .toc-grid a:hover {{ border-color: var(--primary); color: var(--primary); background: #fff8f8; }}
 
         /* Pack PDF Box */
         .pdf-pack-box {{ background: linear-gradient(135deg, #fff1f2 0%, #ffffff 50%, #f0fdf4 100%); border: 2px solid #991b1b; border-radius: 16px; padding: 1.5rem; margin: 1.75rem 0; box-shadow: var(--shadow-md); }}
-        .pdf-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.85rem; }}
+        .pdf-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px,100%), 1fr)); gap: 0.85rem; }}
         .pdf-card {{ display: flex; flex-direction: column; justify-content: space-between; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 1rem; transition: all 0.2s; }}
         .pdf-card:hover {{ border-color: #991b1b; transform: translateY(-2px); box-shadow: 0 6px 16px rgba(153,27,27,0.12); }}
         .pdf-card-top {{ display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; margin-bottom: 0.5rem; }}
@@ -2838,7 +2838,7 @@ def update_bibliotheque_numerique():
                 <a href="blog.html" style="padding:0.5rem 1rem;background:#006233;color:#ffffff;border-radius:8px;font-size:0.84rem;font-weight:800;text-decoration:none;">Voir les 10 Dossiers Législation EPS →</a>
             </div>
             <p style="font-size:0.94rem;color:#334155;margin-bottom:1.25rem;">Téléchargez gratuitement les <strong>4 ouvrages et textes officiels marocains en PDF</strong> (Ministère de l'Éducation Nationale, Module FADEEP, Cours ENS Fès et Décret n° 2.10.628 de la Loi 30-09 au Bulletin Officiel n° 5997) et accédez à nos <strong>10 guides bilingues FR/AR</strong> contenant 20 modèles de rapports et documents administratifs prêts à copier et imprimer :</p>
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-bottom:1.25rem;">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:1rem;margin-bottom:1.25rem;">
                 <a href="/pdf/legislation/guide-legislation-scolaire-ethique-profession-men-maroc.pdf" download style="display:flex;flex-direction:column;justify-content:space-between;padding:1.1rem;background:#ffffff;border:1px solid #cbd5e1;border-left:5px solid #991b1b;border-radius:12px;text-decoration:none;">
                     <div>
                         <span style="font-size:0.74rem;font-weight:800;color:#991b1b;">📕 Guide Officiel MENPS · 99 Pages</span>
@@ -2920,7 +2920,7 @@ def update_index_html():
       </div>
       <a href="blog.html" style="font-size:0.84rem;font-weight:800;color:#991b1b;text-decoration:underline;">Voir les 127 dossiers du Blog →</a>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0.8rem;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:0.8rem;">
       <a href="accident-scolaire-eps-maroc-rapport-procedure.html" style="display:flex;flex-direction:column;justify-content:space-between;padding:0.95rem;background:#ffffff;border:1px solid #cbd5e1;border-radius:12px;text-decoration:none;">
         <span style="font-size:0.72rem;font-weight:800;color:#991b1b;margin-bottom:0.25rem;">⚖️ Dahir 1942 &amp; FADEEP (p. 25-27)</span>
         <strong style="font-size:0.86rem;color:#0f172a;line-height:1.35;">Accident Scolaire &amp; de Service en EPS : Procédure, Délais &amp; Modèle de Rapport + Croquis (FR/AR) →</strong>

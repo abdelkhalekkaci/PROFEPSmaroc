@@ -299,7 +299,7 @@ for (const t of TOOLS) {
   const related = `<!-- PROFEPS_RELATED_MESH_START -->
   <aside class="peps-related-mesh" style="max-width:1024px;margin:2rem auto;padding:1.25rem 1.5rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:18px;">
     <h2 style="font-size:0.95rem;font-weight:800;color:#0f172a;margin:0 0 0.85rem 0;">🔗 Outils et guides associés</h2>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0.65rem;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:0.65rem;">
 ${t.related.map(([href, label]) => `        <a href="${href}" ${linkStyle}>${esc(label)}</a>`).join('\n')}
     </div>
   </aside>
