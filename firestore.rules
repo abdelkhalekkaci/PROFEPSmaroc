@@ -252,9 +252,10 @@ service cloud.firestore {
     }
 
     function isValidClass(d) {
-      return d.keys().hasOnly(['name', 'niveau', 'annee', 'etablissement', 'students', 'createdAtIso', 'updatedAtIso']) &&
+      return d.keys().hasOnly(['name', 'niveau', 'annee', 'etablissement', 'students', 'massar', 'createdAtIso', 'updatedAtIso']) &&
         d.name is string && d.name.size() >= 1 && d.name.size() <= 80 &&
-        (!('students' in d) || (d.students is list && d.students.size() <= 80));
+        (!('students' in d) || (d.students is list && d.students.size() <= 80)) &&
+        (!('massar' in d) || (d.massar is map && d.massar.file is string && d.massar.file.size() < 900000));
     }
 
     match /users/{uid} {

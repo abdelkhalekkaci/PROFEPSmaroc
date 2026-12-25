@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PUB = path.join(ROOT, 'public');
 const TEMPLATE = path.join(PUB, 'article-competition-scolaire.html');
-const V = '2026122501';
+const V = '2026122502';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -152,7 +152,16 @@ const MAIN_ESPACE = `
 
       <section data-esp-pane="classes" hidden aria-labelledby="espClassesTitle">
         <h2 class="esp-h2" id="espClassesTitle">Mes classes</h2>
-        <p class="esp-muted" style="margin:0 0 1rem">Créez une classe, puis importez la liste des élèves exportée de Massar (Excel .xls / .xlsx) ou un fichier CSV. Seuls le code Massar, le nom, le prénom et le sexe sont gardés.</p>
+        <p class="esp-muted" style="margin:0 0 1rem">Importez vos classes depuis Massar ou créez-les à la main. Vos listes restent privées : vous seul y avez accès. Dans le <a href="/calculateur-note-eps-maroc.html">calculateur de note</a>, choisissez « Mes classes enregistrées » pour noter une classe, puis exportez les notes dans votre fichier Massar.</p>
+        <div class="esp-card esp-massar-imp" id="espMassarImport">
+          <div>
+            <strong>📥 Importer mes classes depuis Massar</strong>
+            <p class="esp-muted" style="margin:.25rem 0 0">Dans Massar, exportez le fichier de notes de chaque classe (export_notesCC_….xlsx), puis choisissez un ou plusieurs fichiers : une classe est créée par fichier, et le fichier est gardé pour l’export des notes vers Massar.</p>
+          </div>
+          <span class="esp-btn esp-file">📥 Importer Excel Massar<input type="file" id="fileMassarMulti" multiple accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv" aria-label="Importer mes classes depuis des fichiers Massar"></span>
+          <p class="esp-msg" id="espMassarMsg" role="status" style="grid-column:1/-1;margin:0"></p>
+        </div>
+        <p class="esp-muted" style="margin:0 0 .5rem;font-weight:700">Ou créez une classe à la main :</p>
         <form class="esp-card esp-newclass" id="espClassNew" autocomplete="off">
           <label class="esp-field"><span>Nom de la classe</span><input name="name" placeholder="Ex. : TC Sciences 3" maxlength="80" required></label>
           <label class="esp-field"><span>Niveau</span><select name="niveau">${NIV.map((n) => `<option>${n}</option>`).join('')}</select></label>
@@ -167,6 +176,7 @@ const MAIN_ESPACE = `
             <h3 class="esp-h3" style="margin:0">Liste de la classe</h3>
             <button type="button" class="esp-btn esp-btn--ghost" id="btnCloseClass">← Toutes mes classes</button>
           </div>
+          <div class="esp-massar-info" id="espMassarInfo" hidden></div>
           <form id="formClassMeta" class="esp-meta" onsubmit="return false">
             <label class="esp-field"><span>Nom</span><input name="name" maxlength="80"></label>
             <label class="esp-field"><span>Niveau</span><select name="niveau">${NIV.map((n) => `<option>${n}</option>`).join('')}</select></label>
@@ -293,7 +303,7 @@ for (const p of PAGES) {
   let top = body.slice(0, navEnd).replace(/\s*<section class="article-hero">[\s\S]*?<\/section>/, '').replace(/<body class="([^"]*)"/, (m, c) => `<body class="${c.trim()} tpl-espace" data-peps-page="${p.page}"`);
   let foot = body.slice(footStart)
     .replace(/\s*<!-- Supabase SDK -->\s*<script>\s*\/\/ Add favorite button[\s\S]*?<\/script>/, '')
-    .replace(/<\/body>/, () => `  <script src="/assets/profeps-espace.js?v=${V}" defer></script>\n</body>`);
+    .replace(/<\/body>/, () => `  <script src="/assets/profeps-massar.js?v=${V}" defer></script>\n  <script src="/assets/profeps-espace.js?v=${V}" defer></script>\n</body>`);
   top = top.replace(/data-current-file="article-competition-scolaire\.html"/g, `data-current-file="${p.slug}.html"`);
   foot = foot.replace(/data-current-file="article-competition-scolaire\.html"/g, `data-current-file="${p.slug}.html"`);
   const html = head + top + p.main.trim() + '\n' + foot;

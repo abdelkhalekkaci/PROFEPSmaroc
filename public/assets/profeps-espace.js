@@ -227,7 +227,7 @@
     box.innerHTML = state.classes.map(function (c) {
       var st = c.students || [];
       var g = st.filter(function (s) { return s.s === 'G'; }).length, fi = st.filter(function (s) { return s.s === 'F'; }).length;
-      return '<article class="esp-class"><div class="esp-class-top"><span class="esp-badge">' + esc(c.niveau || '—') + '</span><span class="esp-muted">' + esc(c.annee || '') + '</span></div>' +
+      return '<article class="esp-class"><div class="esp-class-top"><span><span class="esp-badge">' + esc(c.niveau || '—') + '</span>' + (c.massar ? ' <span class="esp-badge esp-badge--massar" title="Fichier Massar lié">Massar</span>' : '') + '</span><span class="esp-muted">' + esc(c.annee || '') + '</span></div>' +
         '<h3>' + esc(c.name) + '</h3><p class="esp-muted">' + esc(c.etablissement || '') + '</p>' +
         '<p class="esp-class-n"><strong>' + st.length + '</strong> élève' + (st.length > 1 ? 's' : '') + (g || fi ? ' · ' + g + ' G / ' + fi + ' F' : '') + '</p>' +
         '<div class="esp-row"><button type="button" class="esp-btn" data-class-open="' + esc(c.id) + '">Ouvrir la liste</button>' +
@@ -241,9 +241,11 @@
     state.cur.students = state.cur.students || [];
     $('#espClassList').hidden = true;
     $('#espClassNew').hidden = true;
+    $('#espMassarImport').hidden = true;
     $('#espClassEdit').hidden = false;
     var f = $('#formClassMeta');
     f.name.value = c.name || ''; f.niveau.value = c.niveau || ''; f.annee.value = c.annee || ''; f.etablissement.value = c.etablissement || '';
+    renderMassarInfo();
     renderStudents();
     $('#espClassEdit').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
@@ -252,6 +254,82 @@
     var e = $('#espClassEdit'); if (e) e.hidden = true;
     var l = $('#espClassList'); if (l) l.hidden = false;
     var n = $('#espClassNew'); if (n) n.hidden = false;
+    var mi = $('#espMassarImport'); if (mi) mi.hidden = false;
+  }
+  function renderMassarInfo() {
+    var box = $('#espMassarInfo'), mz = state.cur && state.cur.massar;
+    if (!box) return;
+    if (!mz) { box.hidden = true; box.innerHTML = ''; return; }
+    box.hidden = false;
+    box.innerHTML = '<div><strong>📑 Fichier Massar lié</strong> : ' + esc(mz.fname || 'export Massar') + (mz.session ? ' · <span lang="ar" dir="rtl">' + esc(mz.session) + '</span>' : '') +
+      ' · ' + ((mz.devoirs || []).length) + ' devoir(s)<br><span class="esp-muted">Pour remplir les notes : <a href="/calculateur-note-eps-maroc.html">calculateur de note</a> › « Mes classes enregistrées » › Grille complétée › Export Massar.</span></div>' +
+      '<button type="button" class="esp-btn esp-btn--ghost" data-massar-dl>⬇ Fichier Massar d’origine</button>';
+  }
+  /** Massar notes export -> class body (students + kept original file). */
+  function massarToClass(info, bytes, fname) {
+    var b64 = window.PEPSMassar.toB64(bytes);
+    var body = {
+      name: (info.meta.classe || fname.replace(/\.[^.]+$/, '')).slice(0, 80),
+      niveau: info.meta.niveauCode || 'Autre',
+      annee: (info.meta.annee || '').slice(0, 12),
+      etablissement: (info.meta.etablissement || prof().etablissement || '').slice(0, 120),
+      students: info.students.slice(0, MAX_STUDENTS).map(function (s) { return { m: s.m.slice(0, 20), n: s.n.slice(0, 80), p: '', s: '', r: s.row, id: String(s.id || '').slice(0, 20) }; }),
+    };
+    if (b64.length < 800000) {
+      body.massar = { file: b64, fname: fname.slice(0, 120), sheetPath: info.sheetPath, devoirs: info.devoirs, session: (info.meta.session || '').slice(0, 40), matiere: (info.meta.matiere || '').slice(0, 60), niveau: (info.meta.niveau || '').slice(0, 120), importedAtIso: new Date().toISOString() };
+    }
+    return body;
+  }
+  function importMassarFiles(files) {
+    var msg = $('#espMassarMsg');
+    var say = function (t, ok) { msg.textContent = t; msg.className = 'esp-msg' + (ok ? ' is-ok' : ' is-err'); };
+    files = Array.prototype.slice.call(files || []);
+    if (!files.length) return;
+    say('Lecture de ' + files.length + ' fichier(s)…', true);
+    var created = 0, updated = 0, failed = [];
+    var chain = Promise.resolve();
+    files.forEach(function (file) {
+      chain = chain.then(function () {
+        if (file.size > 5 * 1024 * 1024) { failed.push(file.name); return; }
+        return file.arrayBuffer().then(function (buf) {
+          var bytes = new Uint8Array(buf);
+          var isX = /\.xlsx$/i.test(file.name);
+          return (isX ? window.PEPSMassar.parse(bytes) : Promise.resolve(null)).then(function (info) {
+            var body;
+            if (info) body = massarToClass(info, bytes, file.name);
+            else {
+              return (/\.(csv|txt)$/i.test(file.name) ? file.text().then(parseCsv) : loadXlsx().then(function (X) {
+                var wb = X.read(bytes, { type: 'array' });
+                return X.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: false, defval: '' });
+              })).then(function (rows) {
+                var list = rowsToStudents(rows);
+                if (!list.length) { failed.push(file.name); return; }
+                return saveImported({ name: file.name.replace(/\.[^.]+$/, '').slice(0, 80), niveau: 'Autre', annee: defaultYear(), etablissement: prof().etablissement || '', students: list.slice(0, MAX_STUDENTS) });
+              });
+            }
+            return saveImported(body);
+          });
+        }).catch(function () { failed.push(file.name); });
+      });
+    });
+    function saveImported(body) {
+      var same = state.classes.find(function (c) { return c.name === body.name && (c.annee || '') === (body.annee || ''); });
+      if (same) {
+        var sexByCode = {};
+        (same.students || []).forEach(function (s) { if (s.m && s.s) sexByCode[s.m] = s.s; });
+        body.students.forEach(function (s) { if (!s.s && sexByCode[s.m]) s.s = sexByCode[s.m]; });
+      } else if (state.classes.length >= 30) { failed.push(body.name + ' (30 classes maximum)'); return; }
+      return api().then(function (a) { return a.saveClass(same ? same.id : null, body); }).then(function (id) {
+        var rec = Object.assign({}, same || {}, body, { id: id, updatedAtIso: new Date().toISOString() });
+        if (same) { state.classes[state.classes.indexOf(same)] = rec; updated++; } else { state.classes.unshift(rec); created++; }
+      });
+    }
+    chain.then(function () {
+      renderClasses(); renderStats();
+      var t = (created ? created + ' classe(s) créée(s)' : '') + (created && updated ? ', ' : '') + (updated ? updated + ' mise(s) à jour' : '');
+      if (failed.length) t += (t ? '. ' : '') + 'Non importé(s) : ' + failed.join(', ');
+      say(t || 'Aucune classe importée.', !failed.length && (created || updated));
+    }).catch(function (er) { say(errMsg(er)); });
   }
   function renderStudents() {
     var st = state.cur.students;
@@ -259,7 +337,7 @@
     $('#espStudents').innerHTML = st.length ? st.map(function (s, i) {
       return '<tr><td>' + (i + 1) + '</td>' +
         '<td><input aria-label="Code Massar" data-i="' + i + '" data-k="m" value="' + esc(s.m) + '" maxlength="20"></td>' +
-        '<td><input aria-label="Nom" data-i="' + i + '" data-k="n" value="' + esc(s.n) + '" maxlength="60"></td>' +
+        '<td><input aria-label="Nom" data-i="' + i + '" data-k="n" value="' + esc(s.n) + '" maxlength="80"></td>' +
         '<td><input aria-label="Prénom" data-i="' + i + '" data-k="p" value="' + esc(s.p) + '" maxlength="60"></td>' +
         '<td><select aria-label="Sexe" data-i="' + i + '" data-k="s"><option value=""></option><option value="G"' + (s.s === 'G' ? ' selected' : '') + '>G</option><option value="F"' + (s.s === 'F' ? ' selected' : '') + '>F</option></select></td>' +
         '<td><button type="button" class="esp-x" data-stu-del="' + i + '" aria-label="Retirer l’élève">✕</button></td></tr>';
@@ -337,6 +415,26 @@
     if (!file) return;
     if (file.size > 5 * 1024 * 1024) return setClassMsg('Fichier trop lourd (5 Mo maximum).');
     setClassMsg('Lecture du fichier…', true);
+    if (/\.xlsx$/i.test(file.name) && window.PEPSMassar) {
+      file.arrayBuffer().then(function (buf) {
+        var bytes = new Uint8Array(buf);
+        return window.PEPSMassar.parse(bytes).then(function (info) {
+          if (!info) return importGeneric(file);
+          var body = massarToClass(info, bytes, file.name);
+          var sexByCode = {};
+          state.cur.students.forEach(function (s) { if (s.m && s.s) sexByCode[s.m] = s.s; });
+          body.students.forEach(function (s) { if (sexByCode[s.m]) s.s = sexByCode[s.m]; });
+          state.cur.students = body.students;
+          if (body.massar) { state.cur.massar = body.massar; state.cur.massarNew = true; }
+          renderMassarInfo(); renderStudents();
+          setClassMsg('Fichier Massar reconnu : ' + body.students.length + ' élèves. Indiquez le sexe (G/F) si besoin, puis enregistrez.', true);
+        });
+      }).catch(function () { setClassMsg('Impossible de lire ce fichier.'); });
+      return;
+    }
+    importGeneric(file);
+  }
+  function importGeneric(file) {
     var isCsv = /\.(csv|txt)$/i.test(file.name);
     var p = isCsv
       ? file.text().then(parseCsv)
@@ -485,15 +583,24 @@
       var ins = $$('#espStudents input[data-k="n"]'); if (ins.length) ins[ins.length - 1].focus();
     });
     $('#fileImport').addEventListener('change', function (e) { importFile(e.target.files[0]); e.target.value = ''; });
+    $('#fileMassarMulti').addEventListener('change', function (e) { importMassarFiles(e.target.files); e.target.value = ''; });
+    $('#espMassarInfo').addEventListener('click', function (e) {
+      if (!e.target.closest('[data-massar-dl]') || !state.cur || !state.cur.massar) return;
+      window.PEPSMassar.download(window.PEPSMassar.fromB64(state.cur.massar.file), state.cur.massar.fname || 'export_massar.xlsx');
+    });
     $('#btnExportCsv').addEventListener('click', exportCsv);
     $('#btnCloseClass').addEventListener('click', function () { closeClass(); renderClasses(); });
     $('#btnSaveClass').addEventListener('click', function () {
       var f = $('#formClassMeta'), c = state.cur;
       c.name = f.name.value.trim().slice(0, 80) || c.name; c.niveau = f.niveau.value; c.annee = f.annee.value.trim().slice(0, 12); c.etablissement = f.etablissement.value.trim().slice(0, 120);
       c.students = c.students.filter(function (s) { return (s.n || s.p || s.m); }).map(function (s) {
-        return { m: String(s.m || '').trim().slice(0, 20), n: String(s.n || '').trim().slice(0, 60), p: String(s.p || '').trim().slice(0, 60), s: s.s === 'G' || s.s === 'F' ? s.s : '' };
+        var o = { m: String(s.m || '').trim().slice(0, 20), n: String(s.n || '').trim().slice(0, 80), p: String(s.p || '').trim().slice(0, 60), s: s.s === 'G' || s.s === 'F' ? s.s : '' };
+        if (s.r) o.r = +s.r;
+        if (s.id) o.id = String(s.id).slice(0, 20);
+        return o;
       }).slice(0, MAX_STUDENTS);
       var body = { name: c.name, niveau: c.niveau, annee: c.annee, etablissement: c.etablissement, students: c.students };
+      if (c.massarNew && c.massar) { body.massar = c.massar; c.massarNew = false; }
       setClassMsg('Enregistrement…', true);
       api().then(function (a) { return a.saveClass(c.id, body); }).then(function () {
         var i = state.classes.findIndex(function (x) { return x.id === c.id; });

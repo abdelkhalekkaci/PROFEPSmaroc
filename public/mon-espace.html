@@ -363,7 +363,7 @@
   <link rel="stylesheet" href="/assets/site.css?v=2026122501">
   <script src="profeps-communaute.js" defer></script>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="stylesheet" href="/assets/profeps-espace.css?v=2026122501">
+  <link rel="stylesheet" href="/assets/profeps-espace.css?v=2026122502">
 </head>
 <body class="tpl-article tpl-espace" data-peps-page="espace">
 <!-- PROFEPS_UNIFIED_NAVBAR_START -->
@@ -874,7 +874,16 @@
 
       <section data-esp-pane="classes" hidden aria-labelledby="espClassesTitle">
         <h2 class="esp-h2" id="espClassesTitle">Mes classes</h2>
-        <p class="esp-muted" style="margin:0 0 1rem">Créez une classe, puis importez la liste des élèves exportée de Massar (Excel .xls / .xlsx) ou un fichier CSV. Seuls le code Massar, le nom, le prénom et le sexe sont gardés.</p>
+        <p class="esp-muted" style="margin:0 0 1rem">Importez vos classes depuis Massar ou créez-les à la main. Vos listes restent privées : vous seul y avez accès. Dans le <a href="/calculateur-note-eps-maroc.html">calculateur de note</a>, choisissez « Mes classes enregistrées » pour noter une classe, puis exportez les notes dans votre fichier Massar.</p>
+        <div class="esp-card esp-massar-imp" id="espMassarImport">
+          <div>
+            <strong>📥 Importer mes classes depuis Massar</strong>
+            <p class="esp-muted" style="margin:.25rem 0 0">Dans Massar, exportez le fichier de notes de chaque classe (export_notesCC_….xlsx), puis choisissez un ou plusieurs fichiers : une classe est créée par fichier, et le fichier est gardé pour l’export des notes vers Massar.</p>
+          </div>
+          <span class="esp-btn esp-file">📥 Importer Excel Massar<input type="file" id="fileMassarMulti" multiple accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv" aria-label="Importer mes classes depuis des fichiers Massar"></span>
+          <p class="esp-msg" id="espMassarMsg" role="status" style="grid-column:1/-1;margin:0"></p>
+        </div>
+        <p class="esp-muted" style="margin:0 0 .5rem;font-weight:700">Ou créez une classe à la main :</p>
         <form class="esp-card esp-newclass" id="espClassNew" autocomplete="off">
           <label class="esp-field"><span>Nom de la classe</span><input name="name" placeholder="Ex. : TC Sciences 3" maxlength="80" required></label>
           <label class="esp-field"><span>Niveau</span><select name="niveau"><option>1AC</option><option>2AC</option><option>3AC</option><option>TC</option><option>1Bac</option><option>2Bac</option><option>Primaire</option><option>Autre</option></select></label>
@@ -889,6 +898,7 @@
             <h3 class="esp-h3" style="margin:0">Liste de la classe</h3>
             <button type="button" class="esp-btn esp-btn--ghost" id="btnCloseClass">← Toutes mes classes</button>
           </div>
+          <div class="esp-massar-info" id="espMassarInfo" hidden></div>
           <form id="formClassMeta" class="esp-meta" onsubmit="return false">
             <label class="esp-field"><span>Nom</span><input name="name" maxlength="80"></label>
             <label class="esp-field"><span>Niveau</span><select name="niveau"><option>1AC</option><option>2AC</option><option>3AC</option><option>TC</option><option>1Bac</option><option>2Bac</option><option>Primaire</option><option>Autre</option></select></label>
@@ -1195,7 +1205,8 @@
   <script src="/assets/profeps-feedback.js?v=20261205" defer></script>
   <!-- PROFEPS_FEEDBACK_SCRIPT_END -->
   <script src="/assets/profeps-account.js?v=2026122501" defer></script><!-- PEPS_ACCOUNT_JS -->
-  <script src="/assets/profeps-espace.js?v=2026122501" defer></script>
+  <script src="/assets/profeps-massar.js?v=2026122502" defer></script>
+  <script src="/assets/profeps-espace.js?v=2026122502" defer></script>
 </body>
 </html>
 
