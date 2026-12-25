@@ -13,12 +13,13 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const FILE = path.join(ROOT, 'public/concours-crmef-hub.html');
-const { sessions } = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/concours/sessions.json'), 'utf8'));
+const { sessions, next: NEXT } = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/concours/sessions.json'), 'utf8'));
 const { metiers } = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/concours/metiers.json'), 'utf8'));
 const S = sessions.find(s => s.id === 'crmef-2026-11');
 
-const TITLE = 'Concours Taalim 2026 : résultats, calendrier et préparation';
-const DESC = 'Concours CRMEF novembre 2026 : 15 590 places, écrit le 28/11, oraux du 14 au 23/12, résultats définitifs dès le 29/12. Wolouj, tawsif et 2 900 QCM corrigés.';
+// Evergreen page: no year in the content; only the title targets the upcoming session (data/concours/sessions.json "next").
+const TITLE = `Concours Taalim ${NEXT.year} : sujets corrigés, calendrier et préparation`;
+const DESC = 'Préparer le concours Taalim (CRMEF) et les concours du ministère : sujets corrigés en PDF, calendrier officiel, fiches de description des épreuves et 3 000 QCM corrigés.';
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const MONTHS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -60,6 +61,9 @@ html[data-theme="dark"] .chub-fig b{color:#8ea0ff}
 .chub-tl li[data-st="now"]{border-color:var(--c1);box-shadow:0 0 0 2px rgba(51,71,214,.15)}
 .chub-tl li[data-st="now"] .s{background:var(--c1);color:#fff}
 .chub-tl li[data-st="next"] .s{background:#ecfdf5;color:#065f46}
+.chub-next{margin:.9rem 0 .2rem;padding:.8rem .9rem;border-radius:.85rem;background:linear-gradient(135deg,rgba(51,71,214,.08),rgba(6,94,119,.08));border:1px solid var(--line)}
+.chub-next b{color:var(--ink);font-size:.92rem}.chub-next p{margin:.3rem 0 0;font-size:.82rem;color:var(--mut);line-height:1.5}
+.chub-h3{font-size:.98rem;font-weight:900;color:var(--ink);margin:1rem 0 0}
 .chub-note{font-size:.76rem;color:var(--mut);margin:.9rem 0 0}
 .chub-note a{color:inherit}
 .chub-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:.75rem;margin-top:1rem}
@@ -81,9 +85,9 @@ ${CSS}
   <div class="chub-wrap">
     <div class="chub-hero-row">
       <div>
-        <p class="chub-kicker"><span lang="ar" dir="rtl">مباراة التعليم 2026</span> · CRMEF · Inspection · Examen pro · Administration</p>
-        <h1 class="chub-h1">Concours Taalim 2026 : résultats, calendrier et préparation</h1>
-        <p class="chub-lead">Le calendrier officiel de la session de novembre 2026, puis tout pour préparer les concours du ministère de l'Éducation : guides par métier, sujets, fiches de description des épreuves et 2 900 QCM corrigés.</p>
+        <p class="chub-kicker"><span lang="ar" dir="rtl">مباراة التعليم</span> · CRMEF · Inspection · Examen pro · Administration</p>
+        <h1 class="chub-h1">Concours Taalim et CRMEF : sujets corrigés, calendrier et préparation</h1>
+        <p class="chub-lead">Tout pour préparer les concours du ministère de l'Éducation, d'une session à l'autre : guides par métier, sujets des sessions passées avec nos corrigés, fiches de description des épreuves, 3 000 QCM corrigés et le calendrier officiel.</p>
       </div>
       <div class="chub-search">
         <input type="text" id="specialty-search" placeholder="Rechercher une spécialité (EPS, Maths, SVT...)" oninput="filterSpecialties()" aria-label="Rechercher une spécialité">
@@ -92,7 +96,7 @@ ${CSS}
     </div>
     <div class="chub-actions">
       <a class="chub-btn chub-btn--main" href="${esc(S.portal)}" target="_blank" rel="noopener noreferrer">🌐 Portail officiel wolouj.men.gov.ma ↗</a>
-      <a class="chub-btn" href="#calendrier-taalim-2026">📅 Calendrier 2026</a>
+      <a class="chub-btn" href="#calendrier">📅 Calendrier</a>
       <a class="chub-btn" href="#preparer-par-metier">🧭 Préparer par métier</a>
       <a class="chub-btn" href="#specialites-section">🎯 QCM par spécialité</a>
       <a class="chub-btn" href="/ar-crmef-2026-dalil-murashah-shafawi.html" lang="ar" dir="rtl">🎤 دليل الاختبارات الشفوية</a>
@@ -118,8 +122,11 @@ function topHtml() {
     </article>`;
   }).join('\n');
   return `<!-- HUB_CONCOURS_TOP -->
-    <section id="calendrier-taalim-2026" class="chub chub-card" aria-label="Calendrier officiel du concours Taalim, session novembre 2026">
-      <h2 class="chub-h2">📅 Calendrier officiel : concours CRMEF, session novembre 2026</h2>
+    <section id="calendrier" class="chub chub-card" aria-label="Calendrier officiel du concours Taalim">
+      <span id="calendrier-taalim-2026" aria-hidden="true"></span>
+      <h2 class="chub-h2">📅 Calendrier officiel du concours</h2>
+      <div class="chub-next"><b>Prochaine session (${NEXT.year}) : annonce attendue</b><p>${esc(NEXT.pattern)}</p></div>
+      <h3 class="chub-h3">Dernière session : novembre 2026</h3>
       <p class="chub-sub" lang="ar" dir="rtl">${esc(S.labelAr)}</p>
       <div class="chub-figs">
         <div class="chub-fig"><b>${fmtN(S.places)}</b><span>places ouvertes</span></div>
@@ -131,7 +138,7 @@ function topHtml() {
 ${steps}
       </ol>
       <p class="chub-note">Répartition des places : ${esc(S.placesDetail)}. Les listes (présélection, convoqués à l'oral, admis) sont publiées par chaque académie régionale (AREF) et sur <a href="${esc(S.portal)}" target="_blank" rel="noopener">wolouj.men.gov.ma</a>.<br>Sources : ${src}.</p>
-      <script>(function(){var t=new Date(),p=function(n){return n<10?'0'+n:n},d=t.getFullYear()+'-'+p(t.getMonth()+1)+'-'+p(t.getDate()),L={done:'Terminé',now:'En cours',next:'À venir'};document.querySelectorAll('#calendrier-taalim-2026 li[data-start]').forEach(function(li){var s=li.dataset.end<d?'done':li.dataset.start<=d?'now':'next';li.dataset.st=s;li.querySelector('.s').textContent=L[s];});})();</script>
+      <script>(function(){var t=new Date(),p=function(n){return n<10?'0'+n:n},d=t.getFullYear()+'-'+p(t.getMonth()+1)+'-'+p(t.getDate()),L={done:'Terminé',now:'En cours',next:'À venir'};document.querySelectorAll('#calendrier li[data-start]').forEach(function(li){var s=li.dataset.end<d?'done':li.dataset.start<=d?'now':'next';li.dataset.st=s;li.querySelector('.s').textContent=L[s];});})();</script>
     </section>
 
     <section id="preparer-par-metier" class="chub chub-card" aria-label="Préparer les concours du ministère par métier">
@@ -176,6 +183,7 @@ h = h.replace(/(<script type="application\/ld\+json">)(\{"@context":"https:\/\/s
   const j = JSON.parse(json);
   const step = id => S.steps.find(x => x.id === id);
   for (const q of j.mainEntity) {
+    q.name = q.name.replace(/\s*20\d\d(?:\s*\/\s*20\d\d)?/g, ''); // evergreen FAQ names
     if (/s'inscrire/.test(q.name)) q.acceptedAnswer.text = `L'inscription se fait uniquement en ligne sur wolouj.men.gov.ma. Pour la session de novembre 2026 (${fmtN(S.places)} places, âge maximum 40 ans), elle était ouverte du ${fd(step('inscription').start)} au ${fd(step('inscription').end)} ; l'écrit a eu lieu le ${fd(step('ecrit').start)}, les épreuves pratiques d'EPS du ${fd(step('pratique-eps').start)} au ${fd(step('pratique-eps').end)} et les oraux du ${fd(step('oral').start)} au ${fd(step('oral').end)}.`;
     if (/résultats/.test(q.name)) q.acceptedAnswer.text = `Chaque académie régionale (AREF) publie ses listes, aussi relayées sur wolouj.men.gov.ma. Session novembre 2026 : résultats de l'écrit le ${fd(step('resultats-ecrit').start)}, résultats définitifs à partir du ${fd(step('resultats').start)}, inscription au CRMEF du ${fd(step('inscription-crmef').start)} au ${fd(step('inscription-crmef').end)} et début de la formation le ${fd(step('formation').start)}.`;
   }
