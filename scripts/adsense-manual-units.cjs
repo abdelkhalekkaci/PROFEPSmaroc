@@ -27,7 +27,7 @@ const CLIENT = 'ca-pub-8253776880916865';
 const NO_ADS = new Set(require('./adsense-no-ads-pages.cjs'));
 
 // Interactive tools / hubs / quizzes: Auto ads only, no manual block in the middle of the UI.
-const TOOL_RX = /^(index|404|contact|cgu|mentions-legales|politique-confidentialite|a-propos|chronometre|convertisseur|bande-son|minuteur|recherche|qcm|calculateur|widget|tables?-|feuille|tirage|test-|hub|bibliotheque|ressources|textes-officiels|generateur|ebook|pack|espace-membre|google)/i;
+const TOOL_RX = /^(index|404|contact|cgu|mentions-legales|politique-confidentialite|a-propos|chronometre|convertisseur|bande-son|minuteur|recherche|qcm|calculateur|widget|tables?-|feuille(?!s-de-match-frmss)|tirage|test-|hub|bibliotheque|ressources|textes-officiels|generateur|ebook|pack|espace-membre|google)/i;
 
 const UNITS = {
   intro: { slot: '7384172436', name: 'ProfEPS_Article_Intro_Display', attrs: 'data-ad-format="auto" data-full-width-responsive="true"', style: 'display:block' },

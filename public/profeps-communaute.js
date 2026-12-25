@@ -124,14 +124,26 @@
 
     var href = dlLink.getAttribute('href');
     if (!href) return;
+    // Pages with several PDFs can point the bar to their download section instead of the first file:
+    // <h2 id="telecharger" data-peps-dl-target="Voir les 4 PDF">
+    var target = document.querySelector('[data-peps-dl-target][id]');
+    var label = 'Document prêt à télécharger (PDF)';
+    var btn = 'Télécharger PDF';
+    var dlAttr = ' download';
+    if (target) {
+      href = '#' + target.id;
+      label = 'Documents prêts à télécharger (PDF)';
+      btn = target.getAttribute('data-peps-dl-target') || 'Voir les PDF';
+      dlAttr = '';
+    }
     var bar = document.createElement('div');
     bar.className = 'atlas-mobile-dl-bar has-dl';
     bar.innerHTML =
       '<div style="font-size:0.8rem;font-weight:700;color:var(--ink);line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' +
-        'Document prêt à télécharger (PDF)' +
+        escapeHtml(label) +
       '</div>' +
-      '<a href="' + escapeHtml(href) + '" download class="btn-atlas-download" style="min-height:36px;padding:0.4rem 0.9rem;font-size:0.82rem;flex-shrink:0;">' +
-        'Télécharger PDF' +
+      '<a href="' + escapeHtml(href) + '"' + dlAttr + ' class="btn-atlas-download" style="min-height:36px;padding:0.4rem 0.9rem;font-size:0.82rem;flex-shrink:0;">' +
+        escapeHtml(btn) +
       '</a>';
     document.body.appendChild(bar);
 

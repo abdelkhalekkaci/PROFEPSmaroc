@@ -101,6 +101,10 @@ const CAHIERS = [
   ['/assets/aistudio/Cahier_ASS_Classique_610ffa2c.pdf', 'cahier-ass-eps-maroc-pdf.html', 'Cahier d’A.S.S (association sportive scolaire)', 'Bureau, budget, séances et tournois · 8 éditions', '2026', false],
 ];
 const TERRAIN = [
+  ['/pdf/feuilles-match-frmss/feuille-de-match-frmss-football.pdf', 'feuilles-de-match-frmss-sport-scolaire-pdf.html', 'Feuille de match FRMSS football (كرة القدم)', '18 joueurs, changements, tirs au but, équipe d’arbitrage', '2026', false],
+  ['/pdf/feuilles-match-frmss/feuille-de-match-frmss-basketball.pdf', 'feuilles-de-match-frmss-sport-scolaire-pdf.html', 'Feuille de match FRMSS basketball (كرة السلة)', 'Marque courante 1-120, fautes, temps morts', '2026', false],
+  ['/pdf/feuilles-match-frmss/feuille-de-match-frmss-handball.pdf', 'feuilles-de-match-frmss-sport-scolaire-pdf.html', 'Feuille de match FRMSS handball (كرة اليد)', 'Buts, exclusions 2 min, jets de 7 m, rapport des arbitres', '2026', false],
+  ['/pdf/feuilles-match-frmss/feuille-de-match-frmss-volleyball.pdf', 'feuilles-de-match-frmss-sport-scolaire-pdf.html', 'Feuille de match FRMSS volleyball (الكرة الطائرة)', '5 sets, rotation I-VI, libéro, résultats par set', '2026', false],
   ['/pdf/modeles/guide-projet-pedagogique-eps-projet-ass-profeps.pdf', 'guide-projet-pedagogique-eps-ass-pdf.html', 'Guide du projet pédagogique EPS et du projet d’ASS', 'Méthode en 8 étapes, 10 fiches outils, bibliographie des textes officiels', '2026', false],
   ['/pdf/fiche-releve-vameval.pdf', 'fiche-releve-vameval-luc-leger-pdf.html', 'Fiches de relevé VAMEVAL et Luc Léger', 'Deux fiches de 32 élèves pour les tests de VMA', '2026', false],
 ];
