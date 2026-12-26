@@ -2,8 +2,7 @@
  * annales-maillage.mjs — wires every annale page of data/annales/*.json into the site. Idempotent.
  *  - functions/_middleware.js VALID_HTML_SLUGS (after 'concours-crmef-hub')
  *  - public/sitemap.xml (after the hub entry)
- *  - a link box on the EPS QCM pages and the Arabic CRMEF EPS guide (marker ANNALE_LINK:<id>),
- *    for annales whose specialite is EPS
+ *  - one link box listing all EPS annales on the EPS QCM pages and the Arabic CRMEF EPS guide (marker ANNALES_BOX)
  *   node scripts/concours/annales-maillage.mjs
  */
 import fs from 'node:fs';
@@ -37,14 +36,27 @@ for (const a of annales) {
   edit('public/sitemap.xml', (s) => s.includes(`/${page}<`) ? s
     : s.replace(/(<url>\s*<loc>https:\/\/profeps\.ma\/concours-crmef-hub\.html<\/loc>[\s\S]*?<\/url>)/, (m) =>
       `${m}\n  <url>\n    <loc>https://profeps.ma/${page}</loc>\n    <lastmod>${a.dateModified || a.datePublished}</lastmod>\n    <changefreq>yearly</changefreq>\n    <priority>0.8</priority>\n  </url>`));
-
-  if (!/physique et sportive/i.test(a.specialite)) continue;
-  const mk = `ANNALE_LINK:${a.id}`;
-  const style = 'margin:1.5rem 0;padding:1rem 1.15rem;background:#eef2ff;border:1px solid #c7d2fe;border-left:5px solid #3347D6;border-radius:12px;font-size:.95rem;line-height:1.6;color:#1e293b;';
-  const fr = `<!-- ${mk} --><div style="${style}"><strong>📝 Sujet réel corrigé :</strong> entraînez-vous sur le <a href="/${page}" style="color:#3347D6;font-weight:700;">${a.h1.replace(/ : .*/, '')} (${a.epreuve.toLowerCase()})</a>, retapé en PDF ${a.questions.length ? `avec notre corrigé expliqué et un QCM en ligne de ${a.questions.length} questions` : "avec un plan détaillé, le barème et des exemples de rédaction"}.</div>\n`;
-  const ar = `<!-- ${mk} --><div dir="rtl" lang="ar" style="${style.replace('border-left', 'border-right')}"><strong>📝 موضوع حقيقي مصحح :</strong> تدرب على <a href="/${page}" style="color:#3347D6;font-weight:700;">موضوع ديداكتيك التربية البدنية لمباراة التعليم (${arSession(a.sessionLabel)})</a> ${a.questions.length ? "مع التصحيح المفسر لكل سؤال" : "مع تصميم مفصل وسلم التنقيط"} وملف PDF مجاني.</div>\n`;
-  edit('public/qcm-didactique-eps-maroc.html', (s) => insertBefore(s, mk, /<!-- GUIDE MÉTHODOLOGIQUE & SYNTHÈSE DIDACTIQUE/, fr));
-  edit('public/qcm-specialite-eps-maroc.html', (s) => insertBefore(s, mk, /<section[^>]*>\s*<h2[^>]*>📘 Synthèse Scientifique/, fr));
-  edit('public/ar-concours-crmef-eps-maroc.html', (s) => insertBefore(s, mk, /<h2 id="descriptif-officiel">/, ar));
 }
+
+// One link box per page listing every EPS annale (marker ANNALES_BOX, rebuilt on each run; replaces the old
+// one-box-per-annale ANNALE_LINK:<id> boxes, which are removed).
+const key = (a) => (a.session.match(/\d{4}(?:-\d{2})?/) || ["0"])[0];
+const eps = annales.filter((a) => /physique et sportive/i.test(a.specialite)).sort((x, y) => key(y).localeCompare(key(x)));
+const style = "margin:1.5rem 0;padding:1rem 1.15rem;background:#eef2ff;border:1px solid #c7d2fe;border-left:5px solid #3347D6;border-radius:12px;font-size:.95rem;line-height:1.6;color:#1e293b;";
+const kind = (a) => (a.module ? a.module === "didactique" : /didactique/i.test(a.epreuve)) ? "didactique" : "spécialité";
+const kindAr = (a) => kind(a) === "didactique" ? "ديداكتيك" : "مادة التخصص";
+const conc = (a) => /^crmef/.test(a.id) ? "CRMEF" : "concours de l’enseignement";
+const concAr = (a) => /^crmef/.test(a.id) ? "مباراة المراكز الجهوية" : "مباراة التعليم";
+const item = (a) => `<li><a href="/${a.slug}.html" style="color:#3347D6;font-weight:700;">${a.sessionLabel.replace(/^Session /, "")}</a> · ${conc(a)}, ${kind(a)}${a.questions.length ? ` (${a.questions.length} QCM)` : " (rédaction)"}</li>`;
+const itemAr = (a) => `<li><a href="/${a.slug}.html" style="color:#3347D6;font-weight:700;">${arSession(a.sessionLabel)}</a> · ${concAr(a)}، ${kindAr(a)}</li>`;
+const ul = "margin:.5rem 0 0;padding-inline-start:1.2rem;columns:2 16rem;column-gap:1.5rem";
+const fr = `<!-- ANNALES_BOX --><div style="${style}"><strong>📝 Sujets réels corrigés :</strong> entraînez-vous sur les vrais sujets EPS des concours, retapés en PDF avec un corrigé expliqué. <a href="/concours-crmef-hub.html#sujets-corriges" style="color:#3347D6;font-weight:700;">Tous les sujets →</a><ul style="${ul}">${eps.map(item).join("")}</ul></div><!-- /ANNALES_BOX -->\n`;
+const ar = `<!-- ANNALES_BOX --><div dir="rtl" lang="ar" style="${style.replace("border-left", "border-right")}"><strong>📝 مواضيع حقيقية مصححة :</strong> تدرب على مواضيع التربية البدنية الحقيقية للمباريات مع تصحيح مفسر وملف PDF مجاني.<ul style="${ul}">${eps.map(itemAr).join("")}</ul></div><!-- /ANNALES_BOX -->\n`;
+const place = (anchorRe, html) => (src) => {
+  let s = src.replace(/<!-- ANNALE_LINK:[^>]*-->.*\r?\n/g, "").replace(/<!-- ANNALES_BOX -->[\s\S]*?<!-- \/ANNALES_BOX -->\r?\n?/, "");
+  return eps.length ? insertBefore(s, "\u0000", anchorRe, html) : s;
+};
+edit("public/qcm-didactique-eps-maroc.html", place(/<!-- GUIDE MÉTHODOLOGIQUE & SYNTHÈSE DIDACTIQUE/, fr));
+edit("public/qcm-specialite-eps-maroc.html", place(/<section[^>]*>\s*<h2[^>]*>📘 Synthèse Scientifique/, fr));
+edit("public/ar-concours-crmef-eps-maroc.html", place(/<h2 id="descriptif-officiel">/, ar));
 console.log(log.join('\n'));

@@ -38,11 +38,13 @@ const CONF = {
   officielle: ['Réponse officielle (CNEE)', 'an-c-sure'],
 };
 const counts = Object.fromEntries(Object.keys(CONF).map((k) => [k, Q.filter((q) => q.confidence === k).length]));
+const EP = A.epreuve.replace(/^épreuve\s+/i, '').replace(/^matière/i, 'la matière').replace(/^./, (c) => c.toLowerCase());
+const EP_PHRASE = /^(de |d’|d')/.test(EP) ? `sujet ${EP}` : `sujet de ${EP}`;
 const SHORT = A.concoursCourt || 'concours CRMEF';
 const partial = /pas disponibles/.test(A.transcription.note || '');
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const typo = (s) => esc(s).replace(/'/g, '’');
+const typo = (s) => esc(s).replace(/'/g, '’').replace(/ ([:;?!])/g, '\u00a0$1');
 
 const FAQ = [
   [`Où télécharger ce sujet EPS du ${SHORT} (${A.sessionLabel.toLowerCase()}) en PDF ?`,
@@ -84,7 +86,7 @@ const CONTENT = `
         <a href="concours-crmef-hub.html" class="back-link">← Hub préparation aux concours</a>
 
         <div class="article-content">
-            <p>Voici le <strong>sujet de ${typo(A.epreuve.toLowerCase())}</strong> en <strong>${typo(A.specialite)}</strong> du <strong>${typo(A.concours)}</strong> (${typo(A.sessionLabel.toLowerCase())}). ${ESSAY ? `C’est un <strong>sujet de rédaction</strong> : nous l’avons retapé et nous proposons un corrigé complet, avec le <strong>barème</strong>, un <strong>plan détaillé</strong> et des <strong>exemples de rédaction</strong>. Le tout est aussi disponible en <strong>PDF</strong>.` : `Nous l’avons retapé proprement et nous l’avons corrigé question par question. Vous pouvez le <strong>télécharger en PDF</strong> ou le faire <strong>en ligne</strong>, avec votre score et l’explication de chaque réponse.`}</p>
+            <p>Voici le <strong>${typo(EP_PHRASE)}</strong> en <strong>${typo(A.specialite)}</strong> du <strong>${typo(A.concours)}</strong> (${typo(A.sessionLabel.toLowerCase())}). ${ESSAY ? `C’est un <strong>sujet de rédaction</strong> : nous l’avons retapé et nous proposons un corrigé complet, avec le <strong>barème</strong>, un <strong>plan détaillé</strong> et des <strong>exemples de rédaction</strong>. Le tout est aussi disponible en <strong>PDF</strong>.` : `Nous l’avons retapé proprement et nous l’avons corrigé question par question. Vous pouvez le <strong>télécharger en PDF</strong> ou le faire <strong>en ligne</strong>, avec votre score et l’explication de chaque réponse.`}</p>
 
             <div class="an-dlbox">
                 <div>
@@ -123,8 +125,8 @@ const CONTENT = `
             </div>
             <p><button type="button" class="an-reset" id="an-reset">↺ Recommencer le QCM</button></p>`}
 
-            ${A.redaction ? `<h2 id="redaction">${esc(A.redaction.titre)}</h2>
-            <div class="info-box"><h4>📝 Sujet</h4><p><strong>${typo(A.redaction.sujet)}</strong></p></div>
+            ${A.redaction ? `<h2 id="redaction">${typo(A.redaction.titre)}</h2>
+            <div class="info-box"><h4>📝 Sujet</h4>${A.redaction.sujet.split(/\n+/).map((p, i) => i ? `<p>${typo(p)}</p>` : `<p><strong>${typo(p)}</strong></p>`).join('')}</div>
             <p>${typo(A.redaction.note)}</p>
             <div class="an-plan">${A.redaction.plan.map(([t, p, items]) => `<div class="an-pl"><p class="an-pl-h"><strong>${typo(t)}</strong> <span class="an-conf an-c-sure">${typo(p)}</span></p><ul>${items.map((i) => `<li>${typo(i)}</li>`).join('')}</ul></div>`).join('')}</div>
             ${(A.redaction.extraits || []).map(([t, txt]) => `<h3>${typo(t)}</h3>

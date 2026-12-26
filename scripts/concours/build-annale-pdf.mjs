@@ -34,7 +34,7 @@ const cHtml = A.questions.map(q => {
   <div class="ct">${esc(q.text)} <em>${esc(q.options[q.answer])}</em></div><p>${esc(q.explanation)}</p></div>`;
 }).join('');
 const R = A.redaction;
-const rSujet = R ? `<h2>${esc(R.titre)}</h2><div class="rs">${esc(R.sujet)}</div>` : '';
+const rSujet = R ? `<h2>${esc(R.titre)}</h2><div class="rs">${R.sujet.split(/\n+/).map((p, i) => i ? `<p style="font-weight:400;margin:5px 0 0">${esc(p)}</p>` : esc(p)).join('')}</div>` : '';
 const rCorr = R ? `<h2>${esc(R.titre)} : éléments de correction</h2><p class="note">${esc(R.note)}</p>${R.plan.map(([t, pts, items]) => `<div class="c"><div class="ch"><span class="ans">${esc(t)}</span><span class="cf" style="color:#065f46;background:#d1fae5">${esc(pts)}</span></div><ul>${items.map(i => `<li>${esc(i)}</li>`).join('')}</ul></div>`).join('')}${(R.extraits || []).map(([t, txt]) => `<div class="ex"><b>${esc(t)}</b>${txt.split(/\n+/).map(p => `<p>${esc(p)}</p>`).join('')}</div>`).join('')}${R.conseils ? `<p class="note"><b>Conseils ProfEPS :</b> ${esc(R.conseils)}</p>` : ''}` : '';
 
 const html = `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><style>
@@ -58,7 +58,7 @@ h2{font-size:12.5pt;color:#3347D6;border-bottom:2px solid #3347D6;padding-bottom
 <div class="cover"><h1>${esc(A.concours)}</h1>
 <div class="ar">${esc(A.concoursAr)}</div>
 <div><b>${esc(A.epreuve)}</b> · ${esc(A.specialite)} · ${esc(A.sessionLabel)}</div>
-<div class="meta"><div>Durée<b>${esc(A.duree)}</b></div><div>Coefficient<b>${A.coefficient}</b></div><div>${A.questions.length ? 'Questions retranscrites' : 'Sujet'}<b>${esc(A.transcription.questions)}</b></div><div>Organisme<b>CNEE</b></div></div>
+<div class="meta"><div>Durée<b>${esc(A.duree)}</b></div><div>Coefficient<b>${A.coefficient}</b></div><div>${A.questions.length ? 'Questions retranscrites' : 'Sujet'}<b>${esc(A.transcription.questions)}</b></div><div>Organisme<b>${/CNEEO|orientation/i.test(A.organisme) ? 'CNEEO' : 'CNEE'}</b></div></div>
 <p class="note"><b>Consignes :</b> ${esc(A.format)}</p>
 <p class="note">${esc(A.transcription.note)}</p></div>
 ${A.questions.length ? `<h2>Sujet</h2>${qHtml}` : ''}${rSujet}
