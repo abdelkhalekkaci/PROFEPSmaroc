@@ -162,6 +162,7 @@ const VALID_HTML_SLUGS = new Set([
   'ebook-basketball-performance',
   'ebook-football-performance',
   'ebook-preparation-physique-prevention-blessures',
+  'ebook-echauffement',
   'ebook-handball-performance',
   'ebook-volleyball-performance',
   'ebooks',
