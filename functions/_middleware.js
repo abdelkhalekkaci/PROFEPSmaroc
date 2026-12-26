@@ -127,6 +127,7 @@ const VALID_HTML_SLUGS = new Set([
   'comparatif-generateur-eps-gratuit-maroc',
   'concours',
   'concours-crmef-hub',
+  'annale-concours-enseignement-eps-specialite-novembre-2019',
   'annale-concours-enseignement-eps-didactique-decembre-2021',
   'annale-concours-enseignement-eps-specialite-decembre-2021',
   'annale-concours-enseignement-eps-didactique-novembre-2022',
