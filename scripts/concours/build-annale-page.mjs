@@ -34,18 +34,20 @@ const CONF = {
   sure: ['Réponse sûre', 'an-c-sure'],
   probable: ['Réponse probable', 'an-c-prob'],
   discutee: ['Réponse discutée', 'an-c-disc'],
+  officielle: ['Réponse officielle (CNEE)', 'an-c-sure'],
 };
 const counts = Object.fromEntries(Object.keys(CONF).map((k) => [k, Q.filter((q) => q.confidence === k).length]));
 const SHORT = A.concoursCourt || 'concours CRMEF';
-const partial = A.transcription && /Q1 à Q\d+/.test(A.transcription.questions || '');
+const partial = /pas disponibles/.test(A.transcription.note || '');
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const typo = (s) => esc(s).replace(/'/g, '’');
 
 const FAQ = [
-  [`Où télécharger le sujet de ${A.epreuve.toLowerCase()} EPS du ${SHORT} (${A.sessionLabel.toLowerCase()}) ?`,
+  [`Où télécharger ce sujet EPS du ${SHORT} (${A.sessionLabel.toLowerCase()}) en PDF ?`,
     `Sur cette page : le sujet est retapé dans un PDF gratuit, suivi du corrigé ProfEPS question par question. Le fichier est libre de diffusion mais ne peut pas être vendu.`],
-  ['Ce corrigé est-il officiel ?',
+  A.corrige.officiel ? ['Ce corrigé est-il officiel ?',
+    'Oui pour les réponses : elles reprennent les éléments de réponse officiels publiés par le CNEE pour cette session. Les explications de chaque réponse sont rédigées par ProfEPS.'] : ['Ce corrigé est-il officiel ?',
     `Non. Le ministère et le CNEE ne publient pas de corrigé pour cette épreuve. Les réponses sont proposées par ProfEPS, avec un niveau de certitude pour chaque question : ${counts.sure} réponses sûres, ${counts.probable} probables et ${counts.discutee} discutées.`],
   ['Comment se déroule cette épreuve ?',
     `${A.epreuve} : ${A.duree}, coefficient ${A.coefficient}. ${A.format}`],
@@ -117,6 +119,12 @@ const CONTENT = `
             <div class="an-quiz">${qHtml}
             </div>
             <p><button type="button" class="an-reset" id="an-reset">↺ Recommencer le QCM</button></p>
+
+            ${A.redaction ? `<h2 id="redaction">${esc(A.redaction.titre)}</h2>
+            <div class="info-box"><h4>📝 Sujet</h4><p><strong>${typo(A.redaction.sujet)}</strong></p></div>
+            <p>${typo(A.redaction.note)}</p>
+            <div class="an-plan">${A.redaction.plan.map(([t, p, items]) => `<div class="an-pl"><p class="an-pl-h"><strong>${typo(t)}</strong> <span class="an-conf an-c-sure">${typo(p)}</span></p><ul>${items.map((i) => `<li>${typo(i)}</li>`).join('')}</ul></div>`).join('')}</div>
+            ${A.redaction.conseils ? `<div class="success-box"><h4>💡 Conseils ProfEPS pour rédiger</h4><p>${typo(A.redaction.conseils)}</p></div>` : ''}` : ''}
 
             <h2 id="grille">Grille des réponses</h2>
             <p>La grille complète, pour corriger une copie faite sur papier. Cliquez sur un numéro pour revoir la question.</p>
@@ -198,6 +206,12 @@ const CSS = `<style id="annale-css">
 .article-content .an-sol p{margin:.45rem 0 0;font-size:.92rem}
 .an-conf{display:inline-block;margin-left:.4rem;padding:.1rem .55rem;border-radius:999px;font-size:.75rem;font-weight:800}
 .an-c-sure{background:#dcfce7;color:#166534}.an-c-prob{background:#fef9c3;color:#854d0e}.an-c-disc{background:#ffedd5;color:#9a3412}
+.an-plan{display:flex;flex-direction:column;gap:.7rem;margin:1rem 0}
+.an-pl{border:1px solid #e2e8f0;border-left:4px solid #3347D6;border-radius:12px;padding:.8rem 1rem;background:#fff}
+.article-content .an-pl-h{margin:0 0 .35rem}
+.article-content .an-pl ul{margin:0;padding-left:1.1rem}
+.article-content .an-pl li{font-size:.92rem;margin:.15rem 0}
+html[data-theme=dark] .an-pl{background:#0f172a;border-color:#1e293b}
 .an-reset{font:inherit;font-weight:700;background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:.5rem 1rem;cursor:pointer;color:#0f172a}
 .an-key{display:grid;grid-template-columns:repeat(auto-fill,minmax(3.4rem,1fr));gap:.4rem;margin:1rem 0 2rem}
 .an-key a{display:flex;flex-direction:column;align-items:center;padding:.35rem 0;border:1px solid #e2e8f0;border-radius:8px;text-decoration:none!important;color:#0f172a;background:#fff}
