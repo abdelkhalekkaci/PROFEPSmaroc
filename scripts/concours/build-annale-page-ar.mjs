@@ -1,0 +1,324 @@
+/**
+ * build-annale-page-ar.mjs — Arabic (RTL) version of build-annale-page.mjs, for annales whose JSON has lang: "ar"
+ * (examen professionnel / امتحان الكفاءة المهنية: the subjects are written and answered in Arabic).
+ * Same template (article-competition-scolaire.html), same PDF, same QCM widget; every visible string is Arabic.
+ * Called by build-annale-page.mjs when A.lang === "ar" (or directly: node build-annale-page-ar.mjs <id>).
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+const PUB = path.join(ROOT, 'public');
+const TEMPLATE = path.join(PUB, 'article-competition-scolaire.html');
+
+const ID = process.argv[2];
+if (!ID) throw new Error('usage: node scripts/concours/build-annale-page-ar.mjs <annale-id>');
+const A = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'annales', `${ID}.json`), 'utf8'));
+for (const k of ['slug', 'pageTitle', 'h1', 'description', 'datePublished', 'questions']) if (!A[k]) throw new Error(`annale: missing ${k}`);
+
+const SLUG = A.slug;
+const URL = `https://profeps.ma/${SLUG}.html`;
+const PDF = `/pdf/annales/${ID}.pdf`;
+if (!fs.existsSync(path.join(PUB, PDF))) throw new Error(`PDF missing: run build-annale-pdf.mjs ${ID} first`);
+const PDF_KB = Math.round(fs.statSync(path.join(PUB, PDF)).size / 1024);
+const Q = A.questions;
+const NQ = Q.length;
+const ESSAY = NQ === 0;
+const MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'ماي', 'يونيو', 'يوليوز', 'غشت', 'شتنبر', 'أكتوبر', 'نونبر', 'دجنبر'];
+const [yy, mm, dd] = A.datePublished.split('-').map(Number);
+const DATE_AR = `${dd} ${MONTHS[mm - 1]} ${yy}`;
+const CONF = {
+  sure: ['إجابة مؤكدة', 'an-c-sure'],
+  probable: ['إجابة مرجحة', 'an-c-prob'],
+  discutee: ['إجابة خلافية', 'an-c-disc'],
+  officielle: ['إجابة رسمية', 'an-c-sure'],
+};
+const counts = Object.fromEntries(Object.keys(CONF).map((k) => [k, Q.filter((q) => q.confidence === k).length]));
+const partial = /غير متوفر|pas disponibles/.test(A.transcription.note || '');
+const SER = A.serieLabel || 'امتحان الكفاءة المهنية';
+
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const typo = esc;
+
+const FAQ = [
+  [`أين أجد موضوع ${A.epreuve} (${A.sessionLabel}) بصيغة PDF؟`,
+    `في هذه الصفحة: أعدنا رقن الموضوع في ملف PDF مجاني متبوع بتصحيح ProfEPS ${ESSAY ? '(التصميم وسلم التنقيط والنماذج)' : 'سؤالا بسؤال'}. الملف حر التداول ولا يجوز بيعه.`],
+  A.corrige.officiel && ESSAY ? ['هل هذا التصحيح رسمي؟',
+    'جزئيا: توزيع النقط والأفكار الكبرى المنتظرة مأخوذة من عناصر الإجابة الرسمية. أما التصميم المفصل والأمثلة ونماذج التحرير فمن إعداد ProfEPS.']
+    : A.corrige.officiel ? ['هل هذا التصحيح رسمي؟', 'نعم بالنسبة للإجابات: فهي مأخوذة من عناصر الإجابة الرسمية لهذه الدورة، أما الشروح فمن إعداد ProfEPS.']
+    : ['هل هذا التصحيح رسمي؟', ESSAY
+      ? 'لا. لم تنشر عناصر إجابة رسمية لهذا الموضوع. التصحيح المقترح من إعداد ProfEPS، مبني على الإطار المرجعي والتوجيهات التربوية الرسمية لمادة التربية البدنية والرياضية.'
+      : `لا. لم تنشر عناصر إجابة رسمية لهذا الاختبار. الإجابات من اقتراح ProfEPS مع درجة يقين لكل سؤال: ${counts.sure} مؤكدة و${counts.probable} مرجحة و${counts.discutee} خلافية.`],
+  ['كيف يجرى هذا الاختبار؟', `${A.epreuve}: ${A.duree}${A.coefficient ? `، المعامل ${A.coefficient}` : ''}. ${A.format}`],
+  ...(partial ? [['لماذا الموضوع غير كامل؟', A.transcription.note]] : []),
+  ['كيف أتدرب بهذا الموضوع؟', ESSAY
+    ? `عالج الموضوع في ظروف حقيقية (${A.duree}) دون النظر إلى التصحيح، ثم قارن ورقتك بسلم التنقيط: لكل جزء نقطه، والمقدمة بلا تحديد للمفاهيم ولا إشكالية تكلف كثيرا. استثمر بعد ذلك أمثلة هذه الصفحة لإغناء حججك.`
+    : 'أجب عن الأسئلة في هذه الصفحة في ظروف حقيقية، سجل نتيجتك، ثم اقرأ شرح كل إجابة.'],
+];
+
+const qHtml = Q.map((q) => {
+  const [cl, cc] = CONF[q.confidence] || CONF.probable;
+  return `
+                <div class="an-q" id="q${q.n}" data-answer="${q.answer}">
+                    <p class="an-q-t"><span class="an-q-n">${q.n}</span> ${typo(q.text)}</p>
+                    <ol class="an-opts">${Object.entries(q.options).map(([k, v]) => `
+                        <li><button type="button" class="an-opt" data-k="${k}"><b>${k}</b> ${typo(v)}</button></li>`).join('')}
+                    </ol>
+                    <details class="an-sol">
+                        <summary>عرض الإجابة والشرح</summary>
+                        <p><strong>الإجابة ${q.answer}</strong> <span class="an-conf ${cc}">${cl}</span></p>
+                        <p>${typo(q.explanation)}</p>
+                    </details>
+                </div>`;
+}).join('');
+const keyGrid = Q.map((q) => `<a href="#q${q.n}"><span>${q.n}</span><b>${q.answer}</b></a>`).join('');
+const bilan = (A.bilan || []).map(([t, d]) => `<tr><td><strong>${typo(t)}</strong></td><td>${typo(d)}</td></tr>`).join('');
+const R = A.redaction;
+
+const CONTENT = `
+        <a href="concours-crmef-hub.html#examen-professionnel" class="back-link">→ مركز التحضير: المباريات والامتحانات المهنية</a>
+
+        <div class="article-content">
+            <p>إليكم <strong>موضوع ${typo(A.epreuve)}</strong> في <strong>${typo(A.specialite)}</strong> ضمن <strong>${typo(A.concours)}</strong> (${typo(A.sessionLabel)}). ${ESSAY ? 'أعدنا رقنه ونقترح له تصحيحا كاملا: <strong>سلم التنقيط</strong> و<strong>تصميما مفصلا</strong> و<strong>نماذج للتحرير</strong>، مع ملف <strong>PDF</strong> مجاني.' : 'أعدنا رقنه وصححناه سؤالا بسؤال: يمكنكم <strong>تحميله بصيغة PDF</strong> أو الإجابة عنه <strong>مباشرة</strong> مع النتيجة وشرح كل إجابة.'}</p>
+
+            <div class="an-dlbox">
+                <div>
+                    <p class="an-dl-k">📄 PDF مجاني · ${PDF_KB} ك.ب</p>
+                    <p class="an-dl-t">الموضوع + تصحيح ProfEPS (${ESSAY ? 'تحرير' : NQ + ' سؤالا'})</p>
+                    ${A.concoursFr ? `<p class="an-dl-s" lang="fr" dir="ltr">${esc(A.concoursFr)}</p>` : ''}
+                </div>
+                <a class="an-dl" href="${PDF}" download>📥 تحميل PDF</a>
+            </div>
+
+            <h2 id="fiche">بطاقة الاختبار</h2>
+            <div class="table-container">
+                <table>
+                    <tbody>
+                        <tr><th scope="row">الامتحان</th><td>${typo(A.concours)}</td></tr>
+                        <tr><th scope="row">الدورة</th><td>${typo(A.sessionLabel)}</td></tr>
+                        <tr><th scope="row">الاختبار</th><td>${typo(A.epreuve)}</td></tr>
+                        <tr><th scope="row">المادة</th><td>${typo(A.specialite)}</td></tr>
+                        <tr><th scope="row">المدة والمعامل</th><td>${typo(A.duree)}${A.coefficient ? `، المعامل ${A.coefficient}` : ''}</td></tr>
+                        <tr><th scope="row">طبيعة الاختبار</th><td>${typo(A.format)}</td></tr>
+                        <tr><th scope="row">الجهة المنظمة</th><td>${typo(A.organisme)}</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="info-box">
+                <h4>🔎 شفافية حول هذه الوثيقة</h4>
+                <p>${typo(A.transcription.note)}</p>
+                <p>${typo(A.corrige.note)}</p>
+            </div>
+
+            ${ESSAY ? '' : `<h2 id="qcm">أجب عن الأسئلة مباشرة (${NQ} سؤالا)</h2>
+            <p>انقر على اقتراح: تظهر الإجابة الصحيحة باللون الأخضر، ثم افتح «عرض الإجابة» لقراءة الشرح.</p>
+            <div class="an-score" id="an-score" aria-live="polite">النتيجة: <b>0</b> / 0 من ${NQ}</div>
+            <div class="an-quiz">${qHtml}
+            </div>
+            <p><button type="button" class="an-reset" id="an-reset">↺ إعادة الأسئلة</button></p>`}
+
+            ${R ? `<h2 id="redaction">${typo(R.titre)}</h2>
+            <div class="info-box"><h4>📝 الموضوع</h4>${R.sujet.split(/\n+/).map((p, i) => i ? `<p>${typo(p)}</p>` : `<p><strong>${typo(p)}</strong></p>`).join('')}</div>
+            <p>${typo(R.note)}</p>
+            <div class="an-plan">${R.plan.map(([t, p, items]) => `<div class="an-pl"><p class="an-pl-h"><strong>${typo(t)}</strong> <span class="an-conf an-c-sure">${typo(p)}</span></p><ul>${items.map((i) => `<li>${typo(i)}</li>`).join('')}</ul></div>`).join('')}</div>
+            ${(R.extraits || []).map(([t, txt]) => `<h3>${typo(t)}</h3>
+            <div class="an-ex">${txt.split(/\n+/).map((p) => `<p>${typo(p)}</p>`).join('')}</div>`).join('\n            ')}
+            ${R.conseils ? `<div class="success-box"><h4>💡 نصائح ProfEPS للتحرير</h4><p>${typo(R.conseils)}</p></div>` : ''}` : ''}
+
+            ${ESSAY ? '' : `<h2 id="grille">شبكة الإجابات</h2>
+            <p>الشبكة الكاملة لتصحيح ورقة أنجزت على الورق. انقر على رقم للعودة إلى السؤال.</p>
+            <div class="an-key">${keyGrid}</div>`}
+
+            ${bilan ? `<h2 id="retenir">ما ينبغي تذكره من هذا الموضوع</h2>
+            <p>يعبئ هذا الموضوع مفاهيم مفتاحية ينبغي مراجعتها بالأولوية للدورات المقبلة:</p>
+            <div class="table-container">
+                <table>
+                    <thead><tr><th>المحور</th><th>المفاهيم والانتظارات</th></tr></thead>
+                    <tbody>${bilan}</tbody>
+                </table>
+            </div>` : ''}
+
+            <div class="success-box">
+                <h4>✅ واصل التحضير</h4>
+                <p>اطلع على <a href="ar-manhajiyat-wadia-mihaniya-oloum-tarbiya-2026.html">منهجية معالجة الوضعية المهنية</a>، وتدرب بـ<a href="pack-examen-professionnel-2026.html">الحزمة الكاملة لامتحان الكفاءة المهنية</a>، وراجع <a href="concours-crmef-hub.html#examen-professionnel">باقي المواضيع المصححة</a>.</p>
+            </div>
+
+            <h2 id="faq">أسئلة شائعة</h2>
+            <div class="faq-section">${FAQ.map(([q, a]) => `
+                <div class="faq-item">
+                    <h4>${esc(q)}</h4>
+                    <p>${esc(a)}</p>
+                </div>`).join('')}
+            </div>
+
+            <div class="read-also">
+                <h4>📌 اقرأ أيضا</h4>
+                <p>👈 <a href="concours-crmef-hub.html">مركز التحضير للمباريات: مواضيع مصححة، يومية وتحضير</a></p>
+                <p>👈 <a href="article-examen-pro.html" lang="fr" dir="ltr">Examen professionnel EPS : sujets et préparation</a></p>
+                <p>👈 <a href="textes-officiels-eps-sport-scolaire-maroc.html">النصوص الرسمية للتربية البدنية والرياضة المدرسية</a></p>
+            </div>
+        </div>
+        <div class="share-section">
+            <p><strong>شارك هذا الموضوع المصحح</strong></p>
+            <div class="share-buttons">
+                <a href="#" class="share-btn facebook">📘 Facebook</a>
+                <a href="#" class="share-btn whatsapp">💬 WhatsApp</a>
+            </div>
+        </div>
+    </article>`;
+
+const HERO = `<section class="article-hero">
+        <span class="section-badge">📝 موضوع مصحح · ${typo(SER)}</span>
+        <h1 class="article-title">${typo(A.h1)}</h1>
+        <div class="article-meta">
+            <span>📅 ${DATE_AR}</span>
+            <span>${ESSAY ? '✍️ تحرير مصحح (تصميم + سلم تنقيط)' : `❓ ${NQ} سؤالا مصححا`}</span>
+            <span>📥 PDF مجاني</span>
+        </div>
+    </section>`;
+
+// Same widget CSS as the French builder, with RTL-safe (logical) properties and an Arabic font stack.
+const CSS = `<style id="annale-css">
+html[dir=rtl] body,html[dir=rtl] .article-content,html[dir=rtl] .article-hero{font-family:'Cairo','Tajawal','Segoe UI',Tahoma,system-ui,sans-serif}
+html[dir=rtl] .article-content{line-height:1.9}
+html[dir=rtl] .article-content ul,html[dir=rtl] .article-content ol{padding-left:0;padding-right:1.3rem}
+html[dir=rtl] .info-box,html[dir=rtl] .success-box,html[dir=rtl] .read-also{border-left:none!important;border-right-width:4px;border-right-style:solid}
+.an-dlbox{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin:1.5rem 0;padding:1.1rem 1.25rem;border-radius:16px;background:linear-gradient(135deg,#eef2ff,#ecfeff);border:1px solid #c7d2fe}
+.an-dlbox>div{flex:1 1 240px;min-width:0}
+.article-content .an-dlbox p{margin:0}
+.an-dl-k{font-size:.85rem;font-weight:800;color:#3347D6}
+.an-dl-t{font-weight:800;font-size:1.05rem;color:#0f172a}
+.an-dl-s{font-size:.82rem;color:#475569;margin-top:.25rem!important;text-align:left}
+.an-dl{flex:0 0 auto;display:inline-block;background:linear-gradient(135deg,#3347D6,#065E77);color:#fff!important;font-weight:800;padding:.8rem 1.3rem;border-radius:12px;text-decoration:none!important}
+.an-score{position:sticky;top:70px;z-index:5;margin:1rem 0;padding:.6rem 1rem;border-radius:12px;background:#0f172a;color:#fff;font-weight:700;font-size:.95rem;text-align:center}
+.an-score b{color:#86efac}
+.an-quiz{display:flex;flex-direction:column;gap:1rem}
+.an-q{border:1px solid #e2e8f0;border-radius:14px;padding:1rem 1.1rem;background:#fff;scroll-margin-top:130px}
+.article-content .an-q-t{margin:0 0 .6rem;font-weight:700;color:#0f172a}
+.an-q-n{display:inline-flex;align-items:center;justify-content:center;min-width:1.9rem;height:1.9rem;margin-inline-end:.35rem;border-radius:999px;background:#3347D6;color:#fff;font-size:.85rem}
+.article-content ol.an-opts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.4rem}
+.article-content ol.an-opts li{margin:0}
+.an-opt{width:100%;text-align:start;font:inherit;font-size:.95rem;line-height:1.6;color:#1e293b;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:.55rem .75rem;cursor:pointer}
+.an-opt b{display:inline-block;min-width:1.3rem;color:#3347D6}
+.an-opt:hover:not([disabled]){border-color:#3347D6;background:#eef2ff}
+.an-opt[disabled]{cursor:default}
+.an-opt.ok{background:#dcfce7;border-color:#16a34a;color:#14532d}
+.an-opt.ko{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+.an-sol{margin-top:.6rem}
+.an-sol summary{cursor:pointer;font-weight:700;color:#065E77;font-size:.92rem}
+.article-content .an-sol p{margin:.45rem 0 0;font-size:.94rem}
+.an-conf{display:inline-block;margin-inline-start:.4rem;padding:.1rem .55rem;border-radius:999px;font-size:.78rem;font-weight:800;white-space:nowrap}
+.an-c-sure{background:#dcfce7;color:#166534}.an-c-prob{background:#fef9c3;color:#854d0e}.an-c-disc{background:#ffedd5;color:#9a3412}
+.an-plan{display:flex;flex-direction:column;gap:.7rem;margin:1rem 0}
+.an-pl{border:1px solid #e2e8f0;border-inline-start:4px solid #3347D6;border-radius:12px;padding:.8rem 1rem;background:#fff}
+.article-content .an-pl-h{margin:0 0 .35rem}
+.article-content .an-pl ul{margin:0;padding:0;padding-inline-start:1.1rem}
+.article-content .an-pl li{font-size:.95rem;margin:.15rem 0}
+html[data-theme=dark] .an-pl{background:#0f172a;border-color:#1e293b}
+.an-ex{border:1px dashed #94a3b8;border-radius:12px;padding:.8rem 1rem;background:#f8fafc;margin:.6rem 0 1rem}
+.article-content .an-ex p{margin:.4rem 0;font-size:.97rem}
+html[data-theme=dark] .an-ex{background:#0f172a;border-color:#334155}
+.an-reset{font:inherit;font-weight:700;background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:.5rem 1rem;cursor:pointer;color:#0f172a}
+.an-key{display:grid;grid-template-columns:repeat(auto-fill,minmax(3.4rem,1fr));gap:.4rem;margin:1rem 0 2rem}
+.an-key a{display:flex;flex-direction:column;align-items:center;padding:.35rem 0;border:1px solid #e2e8f0;border-radius:8px;text-decoration:none!important;color:#0f172a;background:#fff}
+.an-key span{font-size:.72rem;color:#64748b}.an-key b{font-size:1rem;color:#3347D6}
+html[data-theme=dark] .an-dlbox{background:linear-gradient(135deg,#1e1b4b,#083344);border-color:#312e81}
+html[data-theme=dark] .an-dl-t,html[data-theme=dark] .article-content .an-q-t,html[data-theme=dark] .an-reset,html[data-theme=dark] .an-key a{color:#f1f5f9}
+html[data-theme=dark] .an-dl-s{color:#cbd5e1}
+html[data-theme=dark] .an-q,html[data-theme=dark] .an-key a,html[data-theme=dark] .an-reset{background:#0f172a;border-color:#1e293b}
+html[data-theme=dark] .an-opt{background:#1e293b;border-color:#334155;color:#e2e8f0}
+html[data-theme=dark] .an-opt.ok{background:#14532d;border-color:#22c55e;color:#dcfce7}
+html[data-theme=dark] .an-opt.ko{background:#7f1d1d;border-color:#ef4444;color:#fee2e2}
+html[data-theme=dark] .an-sol summary{color:#67e8f9}
+html[data-theme=dark] .an-score{background:#1e293b}
+</style>`;
+
+const JS = `<script id="annale-js">
+(function(){
+  var qs=document.querySelectorAll('.an-q'),box=document.getElementById('an-score');if(!qs.length||!box)return;
+  var total=qs.length;
+  function score(){var a=0,g=0;qs.forEach(function(q){if(q.dataset.done){a++;if(q.dataset.done==='ok')g++;}});
+    box.innerHTML='النتيجة: <b>'+g+'</b> / '+a+' من '+total+(a===total?' · '+Math.round(g*100/total)+' %':'');}
+  qs.forEach(function(q){
+    q.querySelectorAll('.an-opt').forEach(function(b){b.addEventListener('click',function(){
+      if(q.dataset.done)return;var ans=q.dataset.answer;
+      q.querySelectorAll('.an-opt').forEach(function(o){o.disabled=true;if(o.dataset.k===ans)o.classList.add('ok');});
+      if(b.dataset.k!==ans)b.classList.add('ko');
+      q.dataset.done=b.dataset.k===ans?'ok':'ko';q.querySelector('.an-sol').open=true;score();
+    });});
+  });
+  var r=document.getElementById('an-reset');if(r)r.addEventListener('click',function(){
+    qs.forEach(function(q){delete q.dataset.done;q.querySelector('.an-sol').open=false;
+      q.querySelectorAll('.an-opt').forEach(function(o){o.disabled=false;o.classList.remove('ok','ko');});});
+    score();document.getElementById('qcm').scrollIntoView({behavior:'instant',block:'start'});
+  });
+  score();
+})();
+</script>`;
+
+const ldArticle = {
+  '@context': 'https://schema.org', '@type': 'Article', headline: A.h1, description: A.description, inLanguage: 'ar-MA',
+  datePublished: A.datePublished, dateModified: A.dateModified || A.datePublished, mainEntityOfPage: URL,
+  image: 'https://profeps.ma/images/prof_eps.png',
+  author: { '@type': 'Person', name: 'Abdelkhalek ELBOUDANI', url: 'https://profeps.ma/a-propos.html' },
+  publisher: { '@type': 'Organization', name: 'ProfEPS Maroc', logo: { '@type': 'ImageObject', url: 'https://profeps.ma/images/prof_eps.png' } },
+  about: { '@type': 'Thing', name: `${A.concours}: ${A.epreuve} (${A.specialite})` },
+  hasPart: [{ '@type': 'DigitalDocument', name: `${A.h1} (PDF)`, encodingFormat: 'application/pdf', inLanguage: 'ar', url: `https://profeps.ma${PDF}`, isAccessibleForFree: true }],
+};
+const ldFaq = { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: 'ar', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
+const ldCrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+  { '@type': 'ListItem', position: 1, name: 'الرئيسية ProfEPS', item: 'https://profeps.ma/' },
+  { '@type': 'ListItem', position: 2, name: 'مركز التحضير للمباريات', item: 'https://profeps.ma/concours-crmef-hub.html' },
+  { '@type': 'ListItem', position: 3, name: A.h1, item: URL },
+] };
+const ld = (o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`;
+
+let h = fs.readFileSync(TEMPLATE, 'utf8');
+const must = (re, label) => { if (!re.test(h)) throw new Error(`template: ${label} not found`); };
+const sub = (re, val, label) => { must(re, label); h = h.replace(re, () => val); };
+
+h = h.replace(/<!-- PEPS_AD:(intro|mid|end) -->[\s\S]*?<!-- \/PEPS_AD:\1 -->\r?\n?/g, '')
+  .replace(/\s*<style id="peps-ad-css">[\s\S]*?<\/style>/, '')
+  .replace(/<!-- KATEX_AUTO:[\s\S]*?<!-- \/KATEX_AUTO -->\r?\n?/g, '');
+
+const TITLE = A.pageTitle, DESC = A.description;
+sub(/<html lang="fr" dir="ltr">/, '<html lang="ar" dir="rtl">', 'html tag');
+sub(/<meta property="og:locale" content="[^"]*">/, '<meta property="og:locale" content="ar_MA">', 'og:locale');
+sub(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(DESC)}">`, 'description');
+sub(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${esc(TITLE)}">`, 'og:title');
+sub(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${esc(DESC)}">`, 'og:description');
+sub(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${URL}">`, 'og:url');
+sub(/<meta name="twitter:title" content="[^"]*">/, `<meta name="twitter:title" content="${esc(TITLE)}">`, 'twitter:title');
+sub(/<meta name="twitter:description" content="[^"]*">/, `<meta name="twitter:description" content="${esc(DESC)}">`, 'twitter:description');
+sub(/<title>[^<]*<\/title>/, `<title>${esc(TITLE)}</title>`, 'title');
+sub(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${URL}">`, 'canonical');
+sub(/<link rel="alternate" hreflang="fr-MA" href="[^"]*">/, `<link rel="alternate" hreflang="ar-MA" href="${URL}">`, 'hreflang ar');
+sub(/<link rel="alternate" hreflang="x-default" href="[^"]*">/, `<link rel="alternate" hreflang="x-default" href="${URL}">`, 'hreflang x');
+sub(/<script type="application\/ld\+json">\{"@context": ?"https:\/\/schema.org", ?"@type": ?"Article"[\s\S]*?<\/script>/, ld(ldArticle), 'ld Article');
+sub(/<script type="application\/ld\+json">\{"@context": ?"https:\/\/schema.org", ?"@type": ?"FAQPage"[\s\S]*?<\/script>/, ld(ldFaq), 'ld FAQ');
+sub(/<script type="application\/ld\+json">\{"@context": ?"https:\/\/schema.org", ?"@type": ?"BreadcrumbList"[\s\S]*?<\/script>/, ld(ldCrumb), 'ld Breadcrumb');
+const leftovers = (h.match(/application\/ld\+json/g) || []).length;
+if (leftovers !== 3) throw new Error(`unexpected JSON-LD count: ${leftovers}`);
+
+sub(/<section class="article-hero">[\s\S]*?<\/section>/, HERO, 'hero');
+sub(/<article class="article-container">[\s\S]*?<\/article>/, `<article class="article-container">${CONTENT}`, 'article body');
+h = h.replace(/\s*<section class="peps-deep-enrichment"[\s\S]*?<\/section>/, '');
+h = h.replace(/(<aside class="peps-related-mesh")([\s\S]*?)(<div style="display:grid[^>]*>)[\s\S]*?(<\/div>\s*<\/aside>)/, (m, a, mid, g, b) => {
+  const st = 'display:block;padding:0.75rem 1rem;background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;color:#0f172a;font-weight:700;font-size:0.85rem;text-decoration:none;';
+  const links = [
+    ['concours-crmef-hub.html#examen-professionnel', 'مواضيع امتحان الكفاءة المهنية المصححة'],
+    ['pack-examen-professionnel-2026.html', 'الحزمة الكاملة لامتحان الكفاءة المهنية'],
+    ['ar-manhajiyat-wadia-mihaniya-oloum-tarbiya-2026.html', 'منهجية معالجة الوضعية المهنية'],
+    ['textes-officiels-eps-sport-scolaire-maroc.html', 'النصوص الرسمية للتربية البدنية'],
+  ];
+  return `${a} dir="rtl"${mid}${g}\n` + links.map(([u, t]) => `        <a href="${u}" style="${st}">${t}</a>`).join('\n') + '\n    ' + b;
+});
+h = h.replace(/data-current-file="article-competition-scolaire\.html"/g, `data-current-file="${SLUG}.html"`);
+h = h.replace(/<\/head>/i, () => `${CSS}\n</head>`);
+if (!ESSAY) h = h.replace(/<\/body>/i, () => `${JS}\n</body>`);
+
+fs.writeFileSync(path.join(PUB, `${SLUG}.html`), h);
+const text = h.slice(h.indexOf('<div class="article-content">'), h.indexOf('<div class="share-section">')).replace(/<[^>]+>/g, ' ');
+console.log(`written ${SLUG}.html (ar) — ${NQ} questions, article words: ${text.split(/\s+/).filter(Boolean).length}`);

@@ -18,6 +18,7 @@ const TEMPLATE = path.join(PUB, 'article-competition-scolaire.html');
 const ID = process.argv[2];
 if (!ID) throw new Error('usage: node scripts/concours/build-annale-page.mjs <annale-id>');
 const A = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'annales', `${ID}.json`), 'utf8'));
+if (A.lang === 'ar') { await import('./build-annale-page-ar.mjs'); process.exit(0); } // Arabic (RTL) annales
 for (const k of ['slug', 'pageTitle', 'h1', 'description', 'datePublished', 'questions']) if (!A[k]) throw new Error(`annale: missing ${k}`);
 
 const SLUG = A.slug;
@@ -40,19 +41,23 @@ const CONF = {
 const counts = Object.fromEntries(Object.keys(CONF).map((k) => [k, Q.filter((q) => q.confidence === k).length]));
 const EP = A.epreuve.replace(/^épreuve\s+/i, '').replace(/^matière/i, 'la matière').replace(/^./, (c) => c.toLowerCase());
 const EP_PHRASE = /^(de |d’|d')/.test(EP) ? `sujet ${EP}` : `sujet de ${EP}`;
-const SHORT = A.concoursCourt || 'concours CRMEF';
+const PRO = A.serie === 'examen-pro'; // examen professionnel (promotion), not recruitment
+const SHORT = A.concoursCourt || (PRO ? 'examen professionnel' : 'concours CRMEF');
+const HUB = PRO ? 'concours-crmef-hub.html#examen-professionnel' : 'concours-crmef-hub.html';
 const partial = /pas disponibles/.test(A.transcription.note || '');
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const typo = (s) => esc(s).replace(/'/g, '’').replace(/ ([:;?!])/g, '\u00a0$1');
 
+const ORG = /CNEEO|orientation/i.test(A.organisme) ? 'CNEEO' : 'CNEE';
 const FAQ = [
-  [`Où télécharger ce sujet EPS du ${SHORT} (${A.sessionLabel.toLowerCase()}) en PDF ?`,
+  [`Où télécharger ce sujet EPS ${/^[aeéiou]/i.test(SHORT) ? "de l’" : "du "}${SHORT} (${A.sessionLabel.toLowerCase()}) en PDF ?`,
     `Sur cette page : le sujet est retapé dans un PDF gratuit, suivi du corrigé ProfEPS question par question. Le fichier est libre de diffusion mais ne peut pas être vendu.`.replace("question par question", ESSAY ? "(plan, barème et exemples)" : "question par question")],
   A.corrige.officiel && ESSAY ? ['Ce corrigé est-il officiel ?',
-    'En partie : le barème (la répartition des points) et les grandes idées attendues viennent des éléments de réponse officiels publiés par le CNEE. Le plan détaillé, les exemples et les extraits de rédaction sont écrits par ProfEPS.'] : A.corrige.officiel ? ['Ce corrigé est-il officiel ?',
-    'Oui pour les réponses : elles reprennent les éléments de réponse officiels publiés par le CNEE pour cette session. Les explications de chaque réponse sont rédigées par ProfEPS.'] : ['Ce corrigé est-il officiel ?',
-    `Non. Le ministère et le CNEE ne publient pas de corrigé pour cette épreuve. Les réponses sont proposées par ProfEPS, avec un niveau de certitude pour chaque question : ${counts.sure} réponses sûres, ${counts.probable} probables et ${counts.discutee} discutées.`],
+    `En partie : le barème (la répartition des points) et les grandes idées attendues viennent des éléments de réponse officiels publiés par le ${ORG}. Le plan détaillé, les exemples et les extraits de rédaction sont écrits par ProfEPS.`] : A.corrige.officiel ? ['Ce corrigé est-il officiel ?',
+    `Oui pour les réponses : elles reprennent les éléments de réponse officiels publiés par le ${ORG} pour cette session. Les explications de chaque réponse sont rédigées par ProfEPS.`] : ESSAY ? ['Ce corrigé est-il officiel ?',
+    'Non. Aucun élément de réponse officiel n’a été publié pour ce sujet. Le plan, la répartition des points (quand le sujet ne la donne pas) et les exemples de rédaction sont proposés par ProfEPS, à partir des orientations pédagogiques et de la didactique de l’EPS.'] : ['Ce corrigé est-il officiel ?',
+    `Non. Le ministère et le ${ORG} n’ont pas publié de corrigé pour cette épreuve. Les réponses sont proposées par ProfEPS, avec un niveau de certitude pour chaque question : ${counts.sure} réponses sûres, ${counts.probable} probables et ${counts.discutee} discutées.`],
   ['Comment se déroule cette épreuve ?',
     `${A.epreuve} : ${A.duree}, coefficient ${A.coefficient}. ${A.format}`],
   ...(partial ? [['Pourquoi le sujet n’a-t-il que ' + NQ + ' questions ?', A.transcription.note.replace(/'/g, '’')]] : []),
@@ -83,10 +88,10 @@ const keyGrid = Q.map((q) => `<a href="#q${q.n}"><span>${q.n}</span><b>${q.answe
 const bilan = (A.bilan || []).map(([t, d]) => `<tr><td><strong>${typo(t)}</strong></td><td>${typo(d)}</td></tr>`).join('');
 
 const CONTENT = `
-        <a href="concours-crmef-hub.html" class="back-link">← Hub préparation aux concours</a>
+        <a href="${HUB}" class="back-link">← Hub préparation aux ${PRO ? 'concours et examens professionnels' : 'concours'}</a>
 
         <div class="article-content">
-            <p>Voici le <strong>${typo(EP_PHRASE)}</strong> en <strong>${typo(A.specialite)}</strong> du <strong>${typo(A.concours)}</strong> (${typo(A.sessionLabel.toLowerCase())}). ${ESSAY ? `C’est un <strong>sujet de rédaction</strong> : nous l’avons retapé et nous proposons un corrigé complet, avec le <strong>barème</strong>, un <strong>plan détaillé</strong> et des <strong>exemples de rédaction</strong>. Le tout est aussi disponible en <strong>PDF</strong>.` : `Nous l’avons retapé proprement et nous l’avons corrigé question par question. Vous pouvez le <strong>télécharger en PDF</strong> ou le faire <strong>en ligne</strong>, avec votre score et l’explication de chaque réponse.`}</p>
+            <p>Voici le <strong>${typo(EP_PHRASE)}</strong> en <strong>${typo(A.specialite)}</strong> ${/^[aeéiouÉ]/i.test(A.concours) ? "de l’" : "du "}<strong>${typo(A.concours.replace(/^./, (c) => /^[aeéiouÉ]/i.test(A.concours) ? c.toLowerCase() : c))}</strong> (${typo(A.sessionLabel.toLowerCase())}). ${ESSAY ? `C’est un <strong>sujet de rédaction</strong> : nous l’avons retapé et nous proposons un corrigé complet, avec le <strong>barème</strong>, un <strong>plan détaillé</strong> et des <strong>exemples de rédaction</strong>. Le tout est aussi disponible en <strong>PDF</strong>.` : `Nous l’avons retapé proprement et nous l’avons corrigé question par question. Vous pouvez le <strong>télécharger en PDF</strong> ou le faire <strong>en ligne</strong>, avec votre score et l’explication de chaque réponse.`}</p>
 
             <div class="an-dlbox">
                 <div>
@@ -101,7 +106,7 @@ const CONTENT = `
             <div class="table-container">
                 <table>
                     <tbody>
-                        <tr><th scope="row">Concours</th><td>${typo(A.concours)}</td></tr>
+                        <tr><th scope="row">${PRO ? 'Examen' : 'Concours'}</th><td>${typo(A.concours)}</td></tr>
                         <tr><th scope="row">Session</th><td>${typo(A.sessionLabel)}</td></tr>
                         <tr><th scope="row">Épreuve</th><td>${typo(A.epreuve)} <span lang="ar" dir="rtl">(${esc(A.epreuveAr)})</span></td></tr>
                         <tr><th scope="row">Spécialité</th><td>${typo(A.specialite)}</td></tr>
@@ -148,7 +153,7 @@ const CONTENT = `
 
             <div class="success-box">
                 <h4>✅ Continuer la préparation</h4>
-                <p>Entraînez-vous avec les <a href="qcm-didactique-eps-maroc.html">QCM de didactique de l’EPS</a> et les <a href="qcm-specialite-eps-maroc.html">QCM de spécialité EPS</a>, consultez le <a href="concours-crmef-hub.html#calendrier">calendrier du concours</a> et préparez l’oral avec le <a href="ar-concours-crmef-eps-maroc.html">guide du concours CRMEF EPS</a>.</p>
+                ${PRO ? `<p>Traitez les <a href="concours-crmef-hub.html#examen-professionnel">autres sujets corrigés de l’examen professionnel</a>, révisez avec les <a href="qcm-didactique-eps-maroc.html">QCM de didactique de l’EPS</a>, lisez notre <a href="article-examen-pro.html">guide de l’examen professionnel EPS</a> et préparez la partie sciences de l’éducation avec la <a href="pack-examen-professionnel-2026.html">préparation complète à l’examen professionnel</a>.</p>` : `<p>Entraînez-vous avec les <a href="qcm-didactique-eps-maroc.html">QCM de didactique de l’EPS</a> et les <a href="qcm-specialite-eps-maroc.html">QCM de spécialité EPS</a>, consultez le <a href="concours-crmef-hub.html#calendrier">calendrier du concours</a> et préparez l’oral avec le <a href="ar-concours-crmef-eps-maroc.html">guide du concours CRMEF EPS</a>.</p>`}
             </div>
 
             <h2 id="faq">Questions fréquentes</h2>
@@ -162,7 +167,7 @@ const CONTENT = `
             <div class="read-also">
                 <h4>📌 À lire aussi</h4>
                 <p>👉 <a href="concours-crmef-hub.html">Concours Taalim et CRMEF : sujets corrigés, calendrier et préparation</a></p>
-                <p>👉 <a href="concours.html">Concours EPS au Maroc : épreuves et conseils</a></p>
+                ${PRO ? '<p>👉 <a href="article-examen-pro.html">Examen professionnel EPS : sujets et préparation</a></p>' : '<p>👉 <a href="concours.html">Concours EPS au Maroc : épreuves et conseils</a></p>'}
                 <p>👉 <a href="textes-officiels-eps-sport-scolaire-maroc.html">Textes officiels de l’EPS et du sport scolaire</a></p>
             </div>
         </div>
@@ -176,7 +181,7 @@ const CONTENT = `
     </article>`;
 
 const HERO = `<section class="article-hero">
-        <span class="section-badge">📝 Sujet corrigé · ${/crmef/i.test(SHORT) ? 'Concours CRMEF' : 'Concours de l’enseignement'}</span>
+        <span class="section-badge">📝 Sujet corrigé · ${PRO ? 'Examen professionnel' : /crmef/i.test(SHORT) ? 'Concours CRMEF' : 'Concours de l’enseignement'}</span>
         <h1 class="article-title">${typo(A.h1)}</h1>
         <div class="article-meta">
             <span>📅 ${DATE_FR}</span>
@@ -273,7 +278,7 @@ const ldArticle = {
 const ldFaq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
 const ldCrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
   { '@type': 'ListItem', position: 1, name: 'Accueil ProfEPS Maroc', item: 'https://profeps.ma/' },
-  { '@type': 'ListItem', position: 2, name: 'Concours Taalim et CRMEF', item: 'https://profeps.ma/concours-crmef-hub.html' },
+  { '@type': 'ListItem', position: 2, name: PRO ? 'Examens professionnels' : 'Concours Taalim et CRMEF', item: `https://profeps.ma/${HUB}` },
   { '@type': 'ListItem', position: 3, name: A.h1, item: URL },
 ] };
 const ld = (o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`;
@@ -310,10 +315,17 @@ h = h.replace(/\s*<section class="peps-deep-enrichment"[\s\S]*?<\/section>/, '')
 h = h.replace(/(<aside class="peps-related-mesh"[\s\S]*?<div style="display:grid[^>]*>)[\s\S]*?(<\/div>\s*<\/aside>)/, (m, a, b) => {
   const st = 'display:block;padding:0.75rem 1rem;background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;color:#0f172a;font-weight:700;font-size:0.85rem;text-decoration:none;';
   const links = [
+    ...(PRO ? [
+    ['concours-crmef-hub.html#examen-professionnel', 'Sujets corrigés de l’examen professionnel'],
+    ['article-examen-pro.html', 'Guide de l’examen professionnel EPS'],
+    ['qcm-didactique-eps-maroc.html', 'QCM didactique de l’EPS'],
+    ['pack-examen-professionnel-2026.html', 'Préparation complète à l’examen professionnel'],
+    ] : [
     ['concours-crmef-hub.html', 'Hub concours Taalim et CRMEF'],
     ['qcm-didactique-eps-maroc.html', 'QCM didactique de l’EPS'],
     ['qcm-specialite-eps-maroc.html', 'QCM spécialité EPS'],
     ['ar-concours-crmef-eps-maroc.html', 'Guide du concours CRMEF EPS'],
+    ]),
   ];
   return a + '\n' + links.map(([u, t]) => `        <a href="${u}" style="${st}">${t}</a>`).join('\n') + '\n    ' + b;
 });

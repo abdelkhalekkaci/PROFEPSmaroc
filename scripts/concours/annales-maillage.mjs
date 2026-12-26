@@ -41,7 +41,7 @@ for (const a of annales) {
 // One link box per page listing every EPS annale (marker ANNALES_BOX, rebuilt on each run; replaces the old
 // one-box-per-annale ANNALE_LINK:<id> boxes, which are removed).
 const key = (a) => (a.session.match(/\d{4}(?:-\d{2})?/) || ["0"])[0];
-const eps = annales.filter((a) => /physique et sportive/i.test(a.specialite)).sort((x, y) => key(y).localeCompare(key(x)));
+const eps = annales.filter((a) => a.serie !== "examen-pro" && /physique et sportive/i.test(a.specialite)).sort((x, y) => key(y).localeCompare(key(x)));
 const style = "margin:1.5rem 0;padding:1rem 1.15rem;background:#eef2ff;border:1px solid #c7d2fe;border-left:5px solid #3347D6;border-radius:12px;font-size:.95rem;line-height:1.6;color:#1e293b;";
 const kind = (a) => (a.module ? a.module === "didactique" : /didactique/i.test(a.epreuve)) ? "didactique" : "spécialité";
 const kindAr = (a) => kind(a) === "didactique" ? "ديداكتيك" : "مادة التخصص";
@@ -59,4 +59,18 @@ const place = (anchorRe, html) => (src) => {
 edit("public/qcm-didactique-eps-maroc.html", place(/<!-- GUIDE MÉTHODOLOGIQUE & SYNTHÈSE DIDACTIQUE/, fr));
 edit("public/qcm-specialite-eps-maroc.html", place(/<section[^>]*>\s*<h2[^>]*>📘 Synthèse Scientifique/, fr));
 edit("public/ar-concours-crmef-eps-maroc.html", place(/<h2 id="descriptif-officiel">/, ar));
+// Examen professionnel box (marker EXAMPRO_BOX) on the French examen pro guide and the Arabic examen pro pack.
+const pro = annales.filter((a) => a.serie === "examen-pro").sort((x, y) => key(y).localeCompare(key(x)));
+const cyc = (a) => /qualifiant/i.test(a.concours) ? "lycée qualifiant" : "collège";
+const cycAr = (a) => /qualifiant/i.test(a.concours) ? "الثانوي التأهيلي" : "الثانوي الإعدادي";
+const itemP = (a) => `<li><a href="/${a.slug}.html" style="color:#3347D6;font-weight:700;">${a.sessionLabel.replace(/^Session /, "")}</a> · ${cyc(a)}${a.questions.length ? ` (${a.questions.length} QCM)` : ""}</li>`;
+const itemPAr = (a) => `<li><a href="/${a.slug}.html" style="color:#3347D6;font-weight:700;">${arSession(a.sessionLabel)}</a> · ${cycAr(a)}</li>`;
+const frP = `<!-- EXAMPRO_BOX --><div style="${style}"><strong>📝 Sujets réels corrigés de l’examen professionnel :</strong> les sujets de didactique de l’EPS des sessions passées, retapés en PDF gratuit avec un plan corrigé et le barème. <a href="/concours-crmef-hub.html#examen-professionnel" style="color:#3347D6;font-weight:700;">Tous les sujets →</a><ul style="${ul}">${pro.map(itemP).join("")}</ul></div><!-- /EXAMPRO_BOX -->\n`;
+const arP = `<!-- EXAMPRO_BOX --><div dir="rtl" lang="ar" style="${style.replace("border-left", "border-right")}"><strong>📝 مواضيع امتحان الكفاءة المهنية مصححة :</strong> مواضيع ديداكتيك التربية البدنية للدورات السابقة مع تصميم مصحح وسلم التنقيط وملف PDF مجاني. <a href="/concours-crmef-hub.html#examen-professionnel" style="color:#3347D6;font-weight:700;">كل المواضيع ←</a><ul style="${ul}">${pro.map(itemPAr).join("")}</ul></div><!-- /EXAMPRO_BOX -->\n`;
+const placeP = (anchorRe, html) => (src) => {
+  const s = src.replace(/<!-- EXAMPRO_BOX -->[\s\S]*?<!-- \/EXAMPRO_BOX -->\r?\n?/, "");
+  return pro.length ? insertBefore(s, "\u0000", anchorRe, html) : s;
+};
+edit("public/article-examen-pro.html", placeP(/<h2>Quels sont les conseils stratégiques pour réussir l'examen professionnel EPS \?<\/h2>/, frP));
+edit("public/pack-examen-professionnel-2026.html", placeP(/<section class="pk-section" id="faq">/, arP));
 console.log(log.join('\n'));

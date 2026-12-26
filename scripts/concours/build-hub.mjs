@@ -109,7 +109,7 @@ ${CSS}
     </div>
     <div class="chub-actions">
       <a class="chub-btn chub-btn--main" href="${esc(S.portal)}" target="_blank" rel="noopener noreferrer">🌐 Portail officiel wolouj.men.gov.ma ↗</a>
-      <a class="chub-btn" href="#sujets-corriges">📝 Sujets corrigés</a>
+      <a class="chub-btn" href="#sujets-corriges">📝 Sujets corrigés</a><a class="chub-btn" href="#examen-professionnel">🎓 Examen professionnel</a>
       <a class="chub-btn" href="#calendrier">📅 Calendrier</a>
       <a class="chub-btn" href="#preparer-par-metier">🧭 Préparer par métier</a>
       <a class="chub-btn" href="#specialites-section">🎯 QCM par spécialité</a>
@@ -135,12 +135,16 @@ function topHtml() {
       ${m.status === 'planned' ? '<span class="soon">Guide en préparation</span>' : `<div class="lk">${links}</div>`}
     </article>`;
   }).join('\n');
-  const annales = ANNALES.map(a => `    <article class="chub-a">
+  const card = a => `    <article class="chub-a">
       <span class="k">${esc(a.sessionLabel)} · ${esc(a.specialite)}</span>
       <h3><a href="/${a.slug}.html">${esc(a.h1)}</a></h3>
-      <p>${esc(a.epreuve)} (${esc(a.duree)}, coefficient ${a.coefficient}) : ${a.questions.length ? `${a.questions.length} questions retapées, corrigé expliqué et QCM en ligne.` : "sujet de rédaction, plan corrigé, barème et exemples."}</p>
+      <p>${esc(a.epreuve)} (${esc(a.duree)}${a.coefficient ? `, coefficient ${a.coefficient}` : ''}) : ${a.questions.length ? `${a.questions.length} questions retapées, corrigé expliqué et QCM en ligne.` : "sujet de rédaction, plan corrigé, barème et exemples."}</p>
       <div class="lk"><a class="dl" href="/pdf/annales/${a.id}.pdf" download>📥 PDF</a><a href="/${a.slug}.html">${a.questions.length ? "Faire le QCM en ligne" : "Voir le corrigé"} →</a></div>
-    </article>`).join('\n');
+    </article>`;
+  const yr = a => (a.session.match(/\d{4}(?:-\d{2})?/) || ['0'])[0];
+  const byDate = (x, y) => yr(y).localeCompare(yr(x));
+  const annales = ANNALES.filter(a => a.serie !== 'examen-pro').map(card).join('\n');
+  const pro = ANNALES.filter(a => a.serie === 'examen-pro').sort(byDate).map(card).join('\n');
   return `<!-- HUB_CONCOURS_TOP -->
     <section id="sujets-corriges" class="chub chub-card" aria-label="Sujets des concours corrigés">
       <h2 class="chub-h2">📝 Sujets des sessions passées, corrigés par ProfEPS</h2>
@@ -149,7 +153,16 @@ function topHtml() {
 ${annales}
       </div>
     </section>
-
+${pro ? `
+    <section id="examen-professionnel" class="chub chub-card" aria-label="Sujets corrigés de l’examen professionnel EPS">
+      <h2 class="chub-h2">🎓 Examen professionnel EPS : sujets corrigés</h2>
+      <p class="chub-sub">Les sujets de l’examen d’aptitude professionnelle (accès au 1er grade, collège et lycée qualifiant), avec les éléments de réponse officiels quand ils existent, un plan corrigé et des exemples de rédaction.</p>
+      <p class="chub-sub" lang="ar" dir="rtl">مواضيع امتحان الكفاءة المهنية لأساتذة التربية البدنية والرياضية مصححة</p>
+      <div class="chub-an">
+${pro}
+      </div>
+    </section>
+` : ''}
     <section id="calendrier" class="chub chub-card" aria-label="Calendrier officiel du concours Taalim">
       <span id="calendrier-taalim-2026" aria-hidden="true"></span>
       <h2 class="chub-h2">📅 Calendrier officiel du concours</h2>
