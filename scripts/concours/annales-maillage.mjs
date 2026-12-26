@@ -61,8 +61,8 @@ edit("public/qcm-specialite-eps-maroc.html", place(/<section[^>]*>\s*<h2[^>]*>�
 edit("public/ar-concours-crmef-eps-maroc.html", place(/<h2 id="descriptif-officiel">/, ar));
 // Examen professionnel box (marker EXAMPRO_BOX) on the French examen pro guide and the Arabic examen pro pack.
 const pro = annales.filter((a) => a.serie === "examen-pro").sort((x, y) => key(y).localeCompare(key(x)));
-const cyc = (a) => /qualifiant/i.test(a.concours) ? "lycée qualifiant" : "collège";
-const cycAr = (a) => /qualifiant/i.test(a.concours) ? "الثانوي التأهيلي" : "الثانوي الإعدادي";
+const cyc = (a) => /qualifiant|التأهيلي/i.test(a.concours) ? "lycée qualifiant" : "collège";
+const cycAr = (a) => /qualifiant|التأهيلي/i.test(a.concours) ? "الثانوي التأهيلي" : "الثانوي الإعدادي";
 const itemP = (a) => `<li><a href="/${a.slug}.html" style="color:#3347D6;font-weight:700;">${a.sessionLabel.replace(/^Session /, "")}</a> · ${cyc(a)}${a.questions.length ? ` (${a.questions.length} QCM)` : ""}</li>`;
 const itemPAr = (a) => `<li><a href="/${a.slug}.html" style="color:#3347D6;font-weight:700;">${arSession(a.sessionLabel)}</a> · ${cycAr(a)}</li>`;
 const frP = `<!-- EXAMPRO_BOX --><div style="${style}"><strong>📝 Sujets réels corrigés de l’examen professionnel :</strong> les sujets de didactique de l’EPS des sessions passées, retapés en PDF gratuit avec un plan corrigé et le barème. <a href="/concours-crmef-hub.html#examen-professionnel" style="color:#3347D6;font-weight:700;">Tous les sujets →</a><ul style="${ul}">${pro.map(itemP).join("")}</ul></div><!-- /EXAMPRO_BOX -->\n`;

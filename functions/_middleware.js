@@ -127,6 +127,7 @@ const VALID_HTML_SLUGS = new Set([
   'comparatif-generateur-eps-gratuit-maroc',
   'concours',
   'concours-crmef-hub',
+  'annale-examen-professionnel-sciences-education-qualifiant-2023',
   'annale-examen-professionnel-eps-qualifiant-2025',
   'annale-examen-professionnel-eps-qualifiant-2024',
   'annale-examen-professionnel-eps-college-2024',
