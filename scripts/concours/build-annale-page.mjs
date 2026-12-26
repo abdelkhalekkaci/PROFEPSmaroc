@@ -36,13 +36,14 @@ const CONF = {
   discutee: ['Réponse discutée', 'an-c-disc'],
 };
 const counts = Object.fromEntries(Object.keys(CONF).map((k) => [k, Q.filter((q) => q.confidence === k).length]));
+const SHORT = A.concoursCourt || 'concours CRMEF';
 const partial = A.transcription && /Q1 à Q\d+/.test(A.transcription.questions || '');
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const typo = (s) => esc(s).replace(/'/g, '’');
 
 const FAQ = [
-  [`Où télécharger le sujet de ${A.epreuve.toLowerCase()} EPS du concours CRMEF (${A.sessionLabel.toLowerCase()}) ?`,
+  [`Où télécharger le sujet de ${A.epreuve.toLowerCase()} EPS du ${SHORT} (${A.sessionLabel.toLowerCase()}) ?`,
     `Sur cette page : le sujet est retapé dans un PDF gratuit, suivi du corrigé ProfEPS question par question. Le fichier est libre de diffusion mais ne peut pas être vendu.`],
   ['Ce corrigé est-il officiel ?',
     `Non. Le ministère et le CNEE ne publient pas de corrigé pour cette épreuve. Les réponses sont proposées par ProfEPS, avec un niveau de certitude pour chaque question : ${counts.sure} réponses sûres, ${counts.probable} probables et ${counts.discutee} discutées.`],
@@ -160,7 +161,7 @@ const CONTENT = `
     </article>`;
 
 const HERO = `<section class="article-hero">
-        <span class="section-badge">📝 Sujet corrigé · Concours CRMEF</span>
+        <span class="section-badge">📝 Sujet corrigé · ${/crmef/i.test(SHORT) ? 'Concours CRMEF' : 'Concours de l’enseignement'}</span>
         <h1 class="article-title">${typo(A.h1)}</h1>
         <div class="article-meta">
             <span>📅 ${DATE_FR}</span>

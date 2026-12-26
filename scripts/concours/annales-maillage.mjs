@@ -25,6 +25,8 @@ const insertBefore = (src, marker, anchorRe, html) => {
   return src.slice(0, m.index) + html + src.slice(m.index);
 };
 
+const MO_AR = { janvier: 'يناير', février: 'فبراير', mars: 'مارس', avril: 'أبريل', mai: 'ماي', juin: 'يونيو', juillet: 'يوليوز', août: 'غشت', septembre: 'شتنبر', octobre: 'أكتوبر', novembre: 'نونبر', décembre: 'دجنبر' };
+const arSession = (l) => l.replace('Session ', '').replace(/[a-zéû]+/, (m) => MO_AR[m] || m);
 const annales = fs.readdirSync(path.join(ROOT, 'data/annales')).filter((f) => f.endsWith('.json'))
   .map((f) => JSON.parse(fs.readFileSync(path.join(ROOT, 'data/annales', f), 'utf8')));
 
@@ -40,7 +42,7 @@ for (const a of annales) {
   const mk = `ANNALE_LINK:${a.id}`;
   const style = 'margin:1.5rem 0;padding:1rem 1.15rem;background:#eef2ff;border:1px solid #c7d2fe;border-left:5px solid #3347D6;border-radius:12px;font-size:.95rem;line-height:1.6;color:#1e293b;';
   const fr = `<!-- ${mk} --><div style="${style}"><strong>📝 Sujet réel corrigé :</strong> entraînez-vous sur le <a href="/${page}" style="color:#3347D6;font-weight:700;">${a.h1.replace(/ : .*/, '')} (${a.epreuve.toLowerCase()})</a>, retapé en PDF avec notre corrigé expliqué et un QCM en ligne de ${a.questions.length} questions.</div>\n`;
-  const ar = `<!-- ${mk} --><div dir="rtl" lang="ar" style="${style.replace('border-left', 'border-right')}"><strong>📝 موضوع حقيقي مصحح :</strong> تدرب على <a href="/${page}" style="color:#3347D6;font-weight:700;">موضوع ديداكتيك التربية البدنية لمباراة التعليم (${a.sessionLabel.replace('Session ', '').replace('octobre', 'أكتوبر')})</a> مع التصحيح المفسر لكل سؤال وملف PDF مجاني.</div>\n`;
+  const ar = `<!-- ${mk} --><div dir="rtl" lang="ar" style="${style.replace('border-left', 'border-right')}"><strong>📝 موضوع حقيقي مصحح :</strong> تدرب على <a href="/${page}" style="color:#3347D6;font-weight:700;">موضوع ديداكتيك التربية البدنية لمباراة التعليم (${arSession(a.sessionLabel)})</a> مع التصحيح المفسر لكل سؤال وملف PDF مجاني.</div>\n`;
   edit('public/qcm-didactique-eps-maroc.html', (s) => insertBefore(s, mk, /<!-- GUIDE MÉTHODOLOGIQUE & SYNTHÈSE DIDACTIQUE/, fr));
   edit('public/qcm-specialite-eps-maroc.html', (s) => insertBefore(s, mk, /<section[^>]*>\s*<h2[^>]*>📘 Synthèse Scientifique/, fr));
   edit('public/ar-concours-crmef-eps-maroc.html', (s) => insertBefore(s, mk, /<h2 id="descriptif-officiel">/, ar));

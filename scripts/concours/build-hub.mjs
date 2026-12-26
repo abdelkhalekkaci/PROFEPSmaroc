@@ -18,7 +18,7 @@ const { metiers } = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/concours/me
 const S = sessions.find(s => s.id === 'crmef-2026-11');
 const ANNALES = fs.readdirSync(path.join(ROOT, 'data/annales')).filter(f => f.endsWith('.json'))
   .map(f => JSON.parse(fs.readFileSync(path.join(ROOT, 'data/annales', f), 'utf8')))
-  .sort((a, b) => b.session.localeCompare(a.session));
+  .sort((a, b) => b.session.replace(/^\D+/, '').localeCompare(a.session.replace(/^\D+/, '')));
 
 // Evergreen page: no year in the content; only the title targets the upcoming session (data/concours/sessions.json "next").
 const TITLE = `Concours Taalim ${NEXT.year} : sujets corrigés, calendrier et préparation`;
