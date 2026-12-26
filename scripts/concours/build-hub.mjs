@@ -138,8 +138,8 @@ function topHtml() {
   const annales = ANNALES.map(a => `    <article class="chub-a">
       <span class="k">${esc(a.sessionLabel)} · ${esc(a.specialite)}</span>
       <h3><a href="/${a.slug}.html">${esc(a.h1)}</a></h3>
-      <p>${esc(a.epreuve)} (${esc(a.duree)}, coefficient ${a.coefficient}) : ${a.questions.length} questions retapées, corrigé expliqué et QCM en ligne.</p>
-      <div class="lk"><a class="dl" href="/pdf/annales/${a.id}.pdf" download>📥 PDF</a><a href="/${a.slug}.html">Faire le QCM en ligne →</a></div>
+      <p>${esc(a.epreuve)} (${esc(a.duree)}, coefficient ${a.coefficient}) : ${a.questions.length ? `${a.questions.length} questions retapées, corrigé expliqué et QCM en ligne.` : "sujet de rédaction, plan corrigé, barème et exemples."}</p>
+      <div class="lk"><a class="dl" href="/pdf/annales/${a.id}.pdf" download>📥 PDF</a><a href="/${a.slug}.html">${a.questions.length ? "Faire le QCM en ligne" : "Voir le corrigé"} →</a></div>
     </article>`).join('\n');
   return `<!-- HUB_CONCOURS_TOP -->
     <section id="sujets-corriges" class="chub chub-card" aria-label="Sujets des concours corrigés">

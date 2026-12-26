@@ -112,7 +112,7 @@ const TERRAIN = [
 // Sujets de concours retapés et corrigés (data/annales/*.json, PDF de scripts/concours/build-annale-pdf.mjs)
 const ANNALES = fs.readdirSync(path.join(ROOT, 'data', 'annales')).filter((f) => f.endsWith('.json')).map((f) => {
   const a = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'annales', f), 'utf8'));
-  return [`/pdf/annales/${a.id}.pdf`, `${a.slug}.html`, a.h1, `Sujet retapé + corrigé ProfEPS expliqué · ${a.questions.length} questions`, a.sessionLabel.replace(/^Session /, ''), false];
+  return [`/pdf/annales/${a.id}.pdf`, `${a.slug}.html`, a.h1, `Sujet retapé + corrigé ProfEPS expliqué · ${a.questions.length ? a.questions.length + " questions" : "rédaction"}`, a.sessionLabel.replace(/^Session /, ''), false];
 }).sort((x, y) => y[1].localeCompare(x[1]));
 
 // ---------------------------------------------------------------------------

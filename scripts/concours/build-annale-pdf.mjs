@@ -35,7 +35,7 @@ const cHtml = A.questions.map(q => {
 }).join('');
 const R = A.redaction;
 const rSujet = R ? `<h2>${esc(R.titre)}</h2><div class="rs">${esc(R.sujet)}</div>` : '';
-const rCorr = R ? `<h2>${esc(R.titre)} : éléments de correction</h2><p class="note">${esc(R.note)}</p>${R.plan.map(([t, pts, items]) => `<div class="c"><div class="ch"><span class="ans">${esc(t)}</span><span class="cf" style="color:#065f46;background:#d1fae5">${esc(pts)}</span></div><ul>${items.map(i => `<li>${esc(i)}</li>`).join('')}</ul></div>`).join('')}${R.conseils ? `<p class="note"><b>Conseils ProfEPS :</b> ${esc(R.conseils)}</p>` : ''}` : '';
+const rCorr = R ? `<h2>${esc(R.titre)} : éléments de correction</h2><p class="note">${esc(R.note)}</p>${R.plan.map(([t, pts, items]) => `<div class="c"><div class="ch"><span class="ans">${esc(t)}</span><span class="cf" style="color:#065f46;background:#d1fae5">${esc(pts)}</span></div><ul>${items.map(i => `<li>${esc(i)}</li>`).join('')}</ul></div>`).join('')}${(R.extraits || []).map(([t, txt]) => `<div class="ex"><b>${esc(t)}</b>${txt.split(/\n+/).map(p => `<p>${esc(p)}</p>`).join('')}</div>`).join('')}${R.conseils ? `<p class="note"><b>Conseils ProfEPS :</b> ${esc(R.conseils)}</p>` : ''}` : '';
 
 const html = `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><style>
 @page{size:A4;margin:22mm 14mm 18mm}
@@ -50,20 +50,21 @@ h2{font-size:12.5pt;color:#3347D6;border-bottom:2px solid #3347D6;padding-bottom
 .o{display:flex;gap:8px;padding:3px 8px;border-top:1px solid #e2e8f0;font-size:9.8pt}.ok{font-weight:800;width:14px;flex:none}
 .keys{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-bottom:10px}.kc{border:1px solid #cbd5e1;border-radius:5px;text-align:center;font-size:9pt;padding:2px}.kc span{display:block;font-weight:800;color:#3347D6;font-size:11pt}
 .c{border-left:3px solid #3347D6;padding:4px 0 4px 9px;margin:0 0 8px;page-break-inside:avoid}.ch{display:flex;gap:8px;align-items:center}.ans{font-weight:800;color:#3347D6}
-.cf{font-size:7.8pt;font-weight:700;border-radius:20px;padding:1px 7px}.ct{font-size:9.5pt;color:#334155;margin:3px 0}.ct em{font-style:normal;font-weight:700;color:#0f172a}.c p{margin:2px 0 0;font-size:9.6pt}
+.cf{white-space:nowrap;flex:none;font-size:7.8pt;font-weight:700;border-radius:20px;padding:1px 7px}.ct{font-size:9.5pt;color:#334155;margin:3px 0}.ct em{font-style:normal;font-weight:700;color:#0f172a}.c p{margin:2px 0 0;font-size:9.6pt}
+.ex{border:1px dashed #94a3b8;border-radius:6px;padding:6px 10px;margin:0 0 8px;background:#f8fafc;page-break-inside:avoid}.ex b{color:#065E77}.ex p{margin:3px 0 0;font-size:9.6pt}
 .brk{page-break-before:always}
 .rs{border:1px solid #cbd5e1;border-left:4px solid #3347D6;border-radius:6px;padding:8px 10px;font-weight:700;background:#f8fafc}.c ul{margin:3px 0 0;padding-left:18px;font-size:9.6pt}
 </style></head><body>
 <div class="cover"><h1>${esc(A.concours)}</h1>
 <div class="ar">${esc(A.concoursAr)}</div>
 <div><b>${esc(A.epreuve)}</b> · ${esc(A.specialite)} · ${esc(A.sessionLabel)}</div>
-<div class="meta"><div>Durée<b>${esc(A.duree)}</b></div><div>Coefficient<b>${A.coefficient}</b></div><div>Questions retranscrites<b>${esc(A.transcription.questions)}</b></div><div>Organisme<b>CNEE</b></div></div>
+<div class="meta"><div>Durée<b>${esc(A.duree)}</b></div><div>Coefficient<b>${A.coefficient}</b></div><div>${A.questions.length ? 'Questions retranscrites' : 'Sujet'}<b>${esc(A.transcription.questions)}</b></div><div>Organisme<b>CNEE</b></div></div>
 <p class="note"><b>Consignes :</b> ${esc(A.format)}</p>
 <p class="note">${esc(A.transcription.note)}</p></div>
-<h2>Sujet</h2>${qHtml}${rSujet}
-<div class="brk"></div><h2>${A.corrige.officiel ? 'Corrigé : réponses officielles, explications ProfEPS' : 'Corrigé ProfEPS'}</h2>
+${A.questions.length ? `<h2>Sujet</h2>${qHtml}` : ''}${rSujet}
+<div class="brk"></div><h2>${A.questions.length ? (A.corrige.officiel ? 'Corrigé : réponses officielles, explications ProfEPS' : 'Corrigé ProfEPS') : (A.corrige.officiel ? 'Corrigé : barème officiel, plan et exemples ProfEPS' : 'Corrigé ProfEPS')}</h2>
 <p class="note">${esc(A.corrige.note)}</p>
-<div class="keys">${keyGrid}</div>${cHtml}${rCorr}
+${A.questions.length ? `<div class="keys">${keyGrid}</div>` : ''}${cHtml}${rCorr}
 </body></html>`;
 
 const head = `<div style="width:100%;font:8pt 'Segoe UI',Arial,sans-serif;padding:0 14mm;display:flex;align-items:center;gap:6px;color:#0f172a">

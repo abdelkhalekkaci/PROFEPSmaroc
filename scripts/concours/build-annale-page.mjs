@@ -27,6 +27,7 @@ if (!fs.existsSync(path.join(PUB, PDF))) throw new Error(`PDF missing: run build
 const PDF_KB = Math.round(fs.statSync(path.join(PUB, PDF)).size / 1024);
 const Q = A.questions;
 const NQ = Q.length;
+const ESSAY = NQ === 0; // sujet de rédaction seul (pas de QCM)
 const MONTHS = ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'];
 const [yy, mm, dd] = A.datePublished.split('-').map(Number);
 const DATE_FR = `${dd} ${MONTHS[mm - 1]} ${yy}`;
@@ -45,14 +46,16 @@ const typo = (s) => esc(s).replace(/'/g, '’');
 
 const FAQ = [
   [`Où télécharger ce sujet EPS du ${SHORT} (${A.sessionLabel.toLowerCase()}) en PDF ?`,
-    `Sur cette page : le sujet est retapé dans un PDF gratuit, suivi du corrigé ProfEPS question par question. Le fichier est libre de diffusion mais ne peut pas être vendu.`],
-  A.corrige.officiel ? ['Ce corrigé est-il officiel ?',
+    `Sur cette page : le sujet est retapé dans un PDF gratuit, suivi du corrigé ProfEPS question par question. Le fichier est libre de diffusion mais ne peut pas être vendu.`.replace("question par question", ESSAY ? "(plan, barème et exemples)" : "question par question")],
+  A.corrige.officiel && ESSAY ? ['Ce corrigé est-il officiel ?',
+    'En partie : le barème (la répartition des points) et les grandes idées attendues viennent des éléments de réponse officiels publiés par le CNEE. Le plan détaillé, les exemples et les extraits de rédaction sont écrits par ProfEPS.'] : A.corrige.officiel ? ['Ce corrigé est-il officiel ?',
     'Oui pour les réponses : elles reprennent les éléments de réponse officiels publiés par le CNEE pour cette session. Les explications de chaque réponse sont rédigées par ProfEPS.'] : ['Ce corrigé est-il officiel ?',
     `Non. Le ministère et le CNEE ne publient pas de corrigé pour cette épreuve. Les réponses sont proposées par ProfEPS, avec un niveau de certitude pour chaque question : ${counts.sure} réponses sûres, ${counts.probable} probables et ${counts.discutee} discutées.`],
   ['Comment se déroule cette épreuve ?',
     `${A.epreuve} : ${A.duree}, coefficient ${A.coefficient}. ${A.format}`],
   ...(partial ? [['Pourquoi le sujet n’a-t-il que ' + NQ + ' questions ?', A.transcription.note.replace(/'/g, '’')]] : []),
-  ['Comment s’entraîner avec ce sujet ?',
+  ESSAY ? ['Comment s’entraîner avec ce sujet ?',
+    `Traitez le sujet en conditions réelles (${A.duree}), sans regarder le corrigé. Comparez ensuite votre copie au barème : chaque partie a ses points, et une introduction sans définitions ni problématique coûte cher. Reprenez enfin les exemples de cette page pour enrichir vos propres arguments.`] : ['Comment s’entraîner avec ce sujet ?',
     'Faites le QCM en ligne de cette page en conditions réelles (2 minutes par question), notez votre score, puis lisez l’explication de chaque réponse. Complétez avec les QCM de didactique de l’EPS du site, classés par thème.'],
 ];
 
@@ -81,12 +84,12 @@ const CONTENT = `
         <a href="concours-crmef-hub.html" class="back-link">← Hub préparation aux concours</a>
 
         <div class="article-content">
-            <p>Voici le <strong>sujet de ${typo(A.epreuve.toLowerCase())}</strong> en <strong>${typo(A.specialite)}</strong> du <strong>${typo(A.concours)}</strong> (${typo(A.sessionLabel.toLowerCase())}). Nous l’avons retapé proprement et nous l’avons corrigé question par question. Vous pouvez le <strong>télécharger en PDF</strong> ou le faire <strong>en ligne</strong>, avec votre score et l’explication de chaque réponse.</p>
+            <p>Voici le <strong>sujet de ${typo(A.epreuve.toLowerCase())}</strong> en <strong>${typo(A.specialite)}</strong> du <strong>${typo(A.concours)}</strong> (${typo(A.sessionLabel.toLowerCase())}). ${ESSAY ? `C’est un <strong>sujet de rédaction</strong> : nous l’avons retapé et nous proposons un corrigé complet, avec le <strong>barème</strong>, un <strong>plan détaillé</strong> et des <strong>exemples de rédaction</strong>. Le tout est aussi disponible en <strong>PDF</strong>.` : `Nous l’avons retapé proprement et nous l’avons corrigé question par question. Vous pouvez le <strong>télécharger en PDF</strong> ou le faire <strong>en ligne</strong>, avec votre score et l’explication de chaque réponse.`}</p>
 
             <div class="an-dlbox">
                 <div>
                     <p class="an-dl-k">📄 PDF gratuit · ${PDF_KB} Ko</p>
-                    <p class="an-dl-t">Sujet + corrigé ProfEPS (${NQ} questions)</p>
+                    <p class="an-dl-t">Sujet + corrigé ProfEPS (${ESSAY ? 'rédaction' : NQ + ' questions'})</p>
                     <p class="an-dl-s" lang="ar" dir="rtl">${esc(A.concoursAr)}</p>
                 </div>
                 <a class="an-dl" href="${PDF}" download>📥 Télécharger le PDF</a>
@@ -113,28 +116,30 @@ const CONTENT = `
                 <p>${typo(A.corrige.note)}</p>
             </div>
 
-            <h2 id="qcm" data-peps-dl-target="Faire le QCM">Faire le sujet en ligne (${NQ} questions)</h2>
+            ${ESSAY ? '' : `<h2 id="qcm" data-peps-dl-target="Faire le QCM">Faire le sujet en ligne (${NQ} questions)</h2>
             <p>Cliquez sur une proposition : la bonne réponse s’affiche en vert. Ouvrez ensuite « Voir la réponse » pour lire l’explication. Comptez <strong>2 minutes par question</strong>, comme le jour de l’épreuve.</p>
             <div class="an-score" id="an-score" aria-live="polite">Score : <b>0</b> / <span>0</span> question répondue sur ${NQ}</div>
             <div class="an-quiz">${qHtml}
             </div>
-            <p><button type="button" class="an-reset" id="an-reset">↺ Recommencer le QCM</button></p>
+            <p><button type="button" class="an-reset" id="an-reset">↺ Recommencer le QCM</button></p>`}
 
             ${A.redaction ? `<h2 id="redaction">${esc(A.redaction.titre)}</h2>
             <div class="info-box"><h4>📝 Sujet</h4><p><strong>${typo(A.redaction.sujet)}</strong></p></div>
             <p>${typo(A.redaction.note)}</p>
             <div class="an-plan">${A.redaction.plan.map(([t, p, items]) => `<div class="an-pl"><p class="an-pl-h"><strong>${typo(t)}</strong> <span class="an-conf an-c-sure">${typo(p)}</span></p><ul>${items.map((i) => `<li>${typo(i)}</li>`).join('')}</ul></div>`).join('')}</div>
+            ${(A.redaction.extraits || []).map(([t, txt]) => `<h3>${typo(t)}</h3>
+            <div class="an-ex">${txt.split(/\n+/).map((p) => `<p>${typo(p)}</p>`).join('')}</div>`).join('\n            ')}
             ${A.redaction.conseils ? `<div class="success-box"><h4>💡 Conseils ProfEPS pour rédiger</h4><p>${typo(A.redaction.conseils)}</p></div>` : ''}` : ''}
 
-            <h2 id="grille">Grille des réponses</h2>
+            ${ESSAY ? '' : `<h2 id="grille">Grille des réponses</h2>
             <p>La grille complète, pour corriger une copie faite sur papier. Cliquez sur un numéro pour revoir la question.</p>
-            <div class="an-key">${keyGrid}</div>
+            <div class="an-key">${keyGrid}</div>`}
 
             ${bilan ? `<h2 id="retenir">Ce qu’il faut retenir de ce sujet</h2>
-            <p>Les questions se regroupent en quelques grands thèmes. Ce sont ceux qu’il faut réviser en priorité pour les prochaines sessions :</p>
+            <p>${ESSAY ? 'Ce sujet mobilise quelques notions clés.' : 'Les questions se regroupent en quelques grands thèmes.'} Ce sont ceux qu’il faut réviser en priorité pour les prochaines sessions :</p>
             <div class="table-container">
                 <table>
-                    <thead><tr><th>Thème</th><th>Questions et notions</th></tr></thead>
+                    <thead><tr><th>Thème</th><th>${ESSAY ? 'Notions et attentes' : 'Questions et notions'}</th></tr></thead>
                     <tbody>${bilan}</tbody>
                 </table>
             </div>` : ''}
@@ -173,7 +178,7 @@ const HERO = `<section class="article-hero">
         <h1 class="article-title">${typo(A.h1)}</h1>
         <div class="article-meta">
             <span>📅 ${DATE_FR}</span>
-            <span>❓ ${NQ} questions corrigées</span>
+            <span>${ESSAY ? '✍️ Rédaction corrigée (plan + barème)' : `❓ ${NQ} questions corrigées`}</span>
             <span>📥 PDF gratuit</span>
         </div>
     </section>`;
@@ -212,6 +217,9 @@ const CSS = `<style id="annale-css">
 .article-content .an-pl ul{margin:0;padding-left:1.1rem}
 .article-content .an-pl li{font-size:.92rem;margin:.15rem 0}
 html[data-theme=dark] .an-pl{background:#0f172a;border-color:#1e293b}
+.an-ex{border:1px dashed #94a3b8;border-radius:12px;padding:.8rem 1rem;background:#f8fafc;margin:.6rem 0 1rem}
+.article-content .an-ex p{margin:.4rem 0;font-size:.95rem}
+html[data-theme=dark] .an-ex{background:#0f172a;border-color:#334155}
 .an-reset{font:inherit;font-weight:700;background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:.5rem 1rem;cursor:pointer;color:#0f172a}
 .an-key{display:grid;grid-template-columns:repeat(auto-fill,minmax(3.4rem,1fr));gap:.4rem;margin:1rem 0 2rem}
 .an-key a{display:flex;flex-direction:column;align-items:center;padding:.35rem 0;border:1px solid #e2e8f0;border-radius:8px;text-decoration:none!important;color:#0f172a;background:#fff}
@@ -309,7 +317,7 @@ h = h.replace(/(<aside class="peps-related-mesh"[\s\S]*?<div style="display:grid
 });
 h = h.replace(/data-current-file="article-competition-scolaire\.html"/g, `data-current-file="${SLUG}.html"`);
 h = h.replace(/<\/head>/i, () => `${CSS}\n</head>`);
-h = h.replace(/<\/body>/i, () => `${JS}\n</body>`);
+if (!ESSAY) h = h.replace(/<\/body>/i, () => `${JS}\n</body>`);
 
 fs.writeFileSync(path.join(PUB, `${SLUG}.html`), h);
 const text = h.slice(h.indexOf('<div class="article-content">'), h.indexOf('<div class="share-section">')).replace(/<[^>]+>/g, ' ');
