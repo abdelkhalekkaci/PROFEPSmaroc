@@ -140,13 +140,13 @@ function topHtml() {
       <span class="k">${esc(a.sessionLabel)} · ${esc(a.specialite)}</span>
       <h3><a href="/${a.slug}.html">${esc(a.h1)}</a></h3>
       <p>${esc(a.epreuve)} (${esc(a.duree)}) : ${a.questions.length ? `${a.questions.length} سؤالا معاد رقنها مع تصحيح مشروح واختبار تفاعلي.` : 'موضوع تحرير مع تصميم مصحح وسلم تنقيط ونماذج.'}</p>
-      <div class="lk"><a class="dl" href="/pdf/annales/${a.id}.pdf" download>📥 PDF</a><a href="/${a.slug}.html">${a.questions.length ? 'الاختبار التفاعلي' : 'التصحيح'} ←</a></div>
+      <div class="lk"><a class="dl" href="/${a.slug}.html#telecharger">📥 PDF</a><a href="/${a.slug}.html">${a.questions.length ? 'الاختبار التفاعلي' : 'التصحيح'} ←</a></div>
     </article>`;
   const card = a => AR(a) ? cardAr(a) : `    <article class="chub-a">
       <span class="k">${esc(a.sessionLabel)} · ${esc(a.specialite)}</span>
       <h3><a href="/${a.slug}.html">${esc(a.h1)}</a></h3>
       <p>${esc(a.epreuve)} (${esc(a.duree)}${a.coefficient ? `, coefficient ${a.coefficient}` : ''}) : ${a.questions.length ? `${a.questions.length} questions retapées, corrigé expliqué et QCM en ligne.` : "sujet de rédaction, plan corrigé, barème et exemples."}</p>
-      <div class="lk"><a class="dl" href="/pdf/annales/${a.id}.pdf" download>📥 PDF</a><a href="/${a.slug}.html">${a.questions.length ? "Faire le QCM en ligne" : "Voir le corrigé"} →</a></div>
+      <div class="lk"><a class="dl" href="/${a.slug}.html#telecharger">📥 PDF</a><a href="/${a.slug}.html">${a.questions.length ? "Faire le QCM en ligne" : "Voir le corrigé"} →</a></div>
     </article>`;
   const yr = a => (a.session.match(/\d{4}(?:-\d{2})?/) || ['0'])[0];
   const byDate = (x, y) => yr(y).localeCompare(yr(x));

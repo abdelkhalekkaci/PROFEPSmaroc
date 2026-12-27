@@ -100,7 +100,7 @@ const CONTENT = `
         <div class="article-content">
             <p>Voici le <strong>${typo(EP_PHRASE)}</strong> en <strong>${typo(A.specialite)}</strong> ${/^[aeéiouÉ]/i.test(A.concours) ? "de l’" : "du "}<strong>${typo(A.concours.replace(/^./, (c) => /^[aeéiouÉ]/i.test(A.concours) ? c.toLowerCase() : c))}</strong> (${typo(A.sessionLabel.toLowerCase())}). ${ESSAY ? `C’est un <strong>sujet de rédaction</strong> : nous l’avons retapé et nous proposons un corrigé complet, avec le <strong>barème</strong>, un <strong>plan détaillé</strong> et des <strong>exemples de rédaction</strong>. Le tout est aussi disponible en <strong>PDF</strong>.` : `Nous l’avons retapé proprement et nous l’avons corrigé question par question. Vous pouvez le <strong>télécharger en PDF</strong> ou le faire <strong>en ligne</strong>, avec votre score et l’explication de chaque réponse.`}</p>
 
-            <div class="an-dlbox">
+            <div class="an-dlbox" id="telecharger">
                 <div>
                     <p class="an-dl-k">📄 PDF gratuit · ${PDF_KB} Ko</p>
                     <p class="an-dl-t">Sujet + corrigé ProfEPS (${ESSAY ? 'rédaction' : NQ + ' questions'})</p>
@@ -199,7 +199,7 @@ const HERO = `<section class="article-hero">
     </section>`;
 
 const CSS = `<style id="annale-css">
-.an-dlbox{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin:1.5rem 0;padding:1.1rem 1.25rem;border-radius:16px;background:linear-gradient(135deg,#eef2ff,#ecfeff);border:1px solid #c7d2fe}
+.an-dlbox{scroll-margin-top:90px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin:1.5rem 0;padding:1.1rem 1.25rem;border-radius:16px;background:linear-gradient(135deg,#eef2ff,#ecfeff);border:1px solid #c7d2fe}
 .an-dlbox>div{flex:1 1 240px;min-width:0}
 .article-content .an-dlbox p{margin:0}
 .an-dl-k{font-size:.8rem;font-weight:800;color:#3347D6;text-transform:uppercase;letter-spacing:.03em}

@@ -110,7 +110,7 @@ const CONTENT = `
         <div class="article-content">
             <p>إليكم <strong>موضوع ${typo(A.epreuve)}</strong> في <strong>${typo(A.specialite)}</strong> ضمن <strong>${typo(A.concours)}</strong> (${typo(A.sessionLabel)}). ${ESSAY ? 'أعدنا رقنه ونقترح له تصحيحا كاملا: <strong>سلم التنقيط</strong> و<strong>تصميما مفصلا</strong> و<strong>نماذج للتحرير</strong>، مع ملف <strong>PDF</strong> مجاني.' : 'أعدنا رقنه وصححناه سؤالا بسؤال: يمكنكم <strong>تحميله بصيغة PDF</strong> أو الإجابة عنه <strong>مباشرة</strong> مع النتيجة وشرح كل إجابة.'}</p>
 
-            <div class="an-dlbox">
+            <div class="an-dlbox" id="telecharger">
                 <div>
                     <p class="an-dl-k">📄 PDF مجاني · ${PDF_KB} ك.ب</p>
                     <p class="an-dl-t">الموضوع + تصحيح ProfEPS (${ESSAY ? 'تحرير' : NQ + ' سؤالا'})</p>
@@ -214,7 +214,7 @@ html[dir=rtl] body,html[dir=rtl] .article-content,html[dir=rtl] .article-hero{fo
 html[dir=rtl] .article-content{line-height:1.9}
 html[dir=rtl] .article-content ul,html[dir=rtl] .article-content ol{padding-left:0;padding-right:1.3rem}
 html[dir=rtl] .info-box,html[dir=rtl] .success-box,html[dir=rtl] .read-also{border-left:none!important;border-right-width:4px;border-right-style:solid}
-.an-dlbox{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin:1.5rem 0;padding:1.1rem 1.25rem;border-radius:16px;background:linear-gradient(135deg,#eef2ff,#ecfeff);border:1px solid #c7d2fe}
+.an-dlbox{scroll-margin-top:90px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin:1.5rem 0;padding:1.1rem 1.25rem;border-radius:16px;background:linear-gradient(135deg,#eef2ff,#ecfeff);border:1px solid #c7d2fe}
 .an-dlbox>div{flex:1 1 240px;min-width:0}
 .article-content .an-dlbox p{margin:0}
 .an-dl-k{font-size:.85rem;font-weight:800;color:#3347D6}
