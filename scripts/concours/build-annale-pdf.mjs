@@ -68,7 +68,7 @@ ${AR ? `html[dir=rtl] .c{border-left:0;border-right:3px solid #3347D6;padding:4p
 <div class="meta"><div>${T.duree}<b>${esc(A.duree)}</b></div><div>${T.coef}<b>${A.coefficient || '—'}</b></div><div>${A.questions.length ? T.qr : T.suj}<b>${esc(A.transcription.questions)}</b></div><div>${T.org}<b>${AR ? esc(A.organismeCourt || 'وزارة التربية الوطنية') : A.organismeCourt ? esc(A.organismeCourt) : /CNEEO|orientation/i.test(A.organisme) ? 'CNEEO' : /CNEE|évaluation/i.test(A.organisme) ? 'CNEE' : 'Ministère'}</b></div></div>
 <p class="note"><b>${T.cons}</b> ${esc(A.format)}</p>
 <p class="note">${esc(A.transcription.note)}</p></div>
-${A.questions.length ? `<h2>${T.sujet}</h2>${qHtml}` : ''}${rSujet}
+${A.questions.length ? `<h2>${T.sujet}</h2>${A.support ? `<div class="rs">${A.support.split(/\n+/).map((p, i) => i ? `<p style="font-weight:400;margin:5px 0 0">${esc(p)}</p>` : esc(p)).join('')}</div>` : ''}${qHtml}` : ''}${rSujet}
 <div class="brk"></div><h2>${A.questions.length ? (A.corrige.officiel ? T.cOffQ : T.cQ) : (A.corrige.officiel ? T.cOffE : T.cE)}</h2>
 <p class="note">${esc(A.corrige.note)}</p>
 ${A.questions.length ? `<div class="keys">${keyGrid}</div>` : ''}${cHtml}${rCorr}

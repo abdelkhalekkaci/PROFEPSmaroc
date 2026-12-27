@@ -36,7 +36,35 @@ const CONF = {
 };
 const counts = Object.fromEntries(Object.keys(CONF).map((k) => [k, Q.filter((q) => q.confidence === k).length]));
 const partial = /غير متوفر|pas disponibles/.test(A.transcription.note || '');
-const SER = A.serieLabel || 'امتحان الكفاءة المهنية';
+// Per-career links (serie): hub anchor, label, "continue" sentence, read-also and related-mesh links.
+const META = {
+  'examen-pro': {
+    hub: 'concours-crmef-hub.html#examen-professionnel', label: 'امتحان الكفاءة المهنية',
+    cont: 'اطلع على <a href="ar-manhajiyat-wadia-mihaniya-oloum-tarbiya-2026.html">منهجية معالجة الوضعية المهنية</a>، وتدرب بـ<a href="pack-examen-professionnel-2026.html">الحزمة الكاملة لامتحان الكفاءة المهنية</a>، وراجع <a href="concours-crmef-hub.html#examen-professionnel">باقي المواضيع المصححة</a>.',
+    read: ['article-examen-pro.html', 'Examen professionnel EPS : sujets et préparation', 'fr'],
+    mesh: [['concours-crmef-hub.html#examen-professionnel', 'مواضيع امتحان الكفاءة المهنية المصححة'], ['pack-examen-professionnel-2026.html', 'الحزمة الكاملة لامتحان الكفاءة المهنية'], ['ar-manhajiyat-wadia-mihaniya-oloum-tarbiya-2026.html', 'منهجية معالجة الوضعية المهنية'], ['textes-officiels-eps-sport-scolaire-maroc.html', 'النصوص الرسمية للتربية البدنية']],
+  },
+  'administration': {
+    hub: 'concours-crmef-hub.html#administration-educative', label: 'مباراة أطر الإدارة التربوية',
+    cont: 'اقرأ <a href="article-concours-administration-educative.html">دليل مباراة الإدارة التربوية</a>، وتدرب بـ<a href="concours-inspection-orientation-administration-maroc.html">أسئلة التفتيش والتوجيه والإدارة</a>، وراجع <a href="concours-crmef-hub.html#administration-educative">باقي المواضيع المصححة</a>.',
+    read: ['article-concours-administration-educative.html', 'Concours de l’administration éducative : épreuves et préparation', 'fr'],
+    mesh: [['concours-crmef-hub.html#administration-educative', 'مواضيع الإدارة التربوية المصححة'], ['article-concours-administration-educative.html', 'دليل مباراة الإدارة التربوية'], ['concours-inspection-orientation-administration-maroc.html', 'أسئلة التفتيش والتوجيه والإدارة'], ['ar-manhajiyat-wadia-mihaniya-oloum-tarbiya-2026.html', 'منهجية معالجة الوضعية المهنية']],
+  },
+  'inspection': {
+    hub: 'concours-crmef-hub.html#inspection', label: 'مباراة مركز تكوين مفتشي التعليم',
+    cont: 'اقرأ <a href="article-concours-inspection-primaire.html">دليل مباراة التفتيش</a>، وتدرب بـ<a href="concours-inspection-orientation-administration-maroc.html">أسئلة التفتيش والتوجيه والإدارة</a>، وراجع <a href="concours-crmef-hub.html#inspection">باقي المواضيع المصححة</a>.',
+    read: ['article-concours-inspection-primaire.html', 'Concours de l’inspection : épreuves et préparation', 'fr'],
+    mesh: [['concours-crmef-hub.html#inspection', 'مواضيع مباراة التفتيش المصححة'], ['article-concours-inspection-primaire.html', 'دليل مباراة التفتيش'], ['concours-inspection-orientation-administration-maroc.html', 'أسئلة التفتيش والتوجيه والإدارة'], ['ar-manhajiyat-wadia-mihaniya-oloum-tarbiya-2026.html', 'منهجية معالجة الوضعية المهنية']],
+  },
+  'orientation': {
+    hub: 'concours-crmef-hub.html#orientation-planification', label: 'مباراة مركز التوجيه والتخطيط التربوي',
+    cont: 'اقرأ <a href="article-concours-orientation-planification.html">دليل مباراة التوجيه والتخطيط</a>، وتدرب بـ<a href="concours-inspection-orientation-administration-maroc.html">أسئلة التفتيش والتوجيه والإدارة</a>، وراجع <a href="concours-crmef-hub.html#orientation-planification">باقي المواضيع المصححة</a>.',
+    read: ['article-concours-orientation-planification.html', 'Concours orientation et planification : épreuves et préparation', 'fr'],
+    mesh: [['concours-crmef-hub.html#orientation-planification', 'مواضيع التوجيه والتخطيط المصححة'], ['article-concours-orientation-planification.html', 'دليل مباراة التوجيه والتخطيط'], ['concours-inspection-orientation-administration-maroc.html', 'أسئلة التفتيش والتوجيه والإدارة'], ['ar-manhajiyat-wadia-mihaniya-oloum-tarbiya-2026.html', 'منهجية معالجة الوضعية المهنية']],
+  },
+};
+const M = META[A.serie] || META['examen-pro'];
+const SER = A.serieLabel || M.label;
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const typo = esc;
@@ -77,7 +105,7 @@ const bilan = (A.bilan || []).map(([t, d]) => `<tr><td><strong>${typo(t)}</stron
 const R = A.redaction;
 
 const CONTENT = `
-        <a href="concours-crmef-hub.html#examen-professionnel" class="back-link">→ مركز التحضير: المباريات والامتحانات المهنية</a>
+        <a href="${M.hub}" class="back-link">→ مركز التحضير: مواضيع ${M.label} المصححة</a>
 
         <div class="article-content">
             <p>إليكم <strong>موضوع ${typo(A.epreuve)}</strong> في <strong>${typo(A.specialite)}</strong> ضمن <strong>${typo(A.concours)}</strong> (${typo(A.sessionLabel)}). ${ESSAY ? 'أعدنا رقنه ونقترح له تصحيحا كاملا: <strong>سلم التنقيط</strong> و<strong>تصميما مفصلا</strong> و<strong>نماذج للتحرير</strong>، مع ملف <strong>PDF</strong> مجاني.' : 'أعدنا رقنه وصححناه سؤالا بسؤال: يمكنكم <strong>تحميله بصيغة PDF</strong> أو الإجابة عنه <strong>مباشرة</strong> مع النتيجة وشرح كل إجابة.'}</p>
@@ -114,6 +142,7 @@ const CONTENT = `
 
             ${ESSAY ? '' : `<h2 id="qcm">أجب عن الأسئلة مباشرة (${NQ} سؤالا)</h2>
             <p>انقر على اقتراح: تظهر الإجابة الصحيحة باللون الأخضر، ثم افتح «عرض الإجابة» لقراءة الشرح.</p>
+            ${A.support ? `<div class="info-box"><h4>📄 نص الانطلاق</h4>${A.support.split(/\n+/).map((p, i) => i ? `<p>${typo(p)}</p>` : `<p><strong>${typo(p)}</strong></p>`).join('')}</div>` : ''}
             <div class="an-score" id="an-score" aria-live="polite">النتيجة: <b>0</b> / 0 من ${NQ}</div>
             <div class="an-quiz">${qHtml}
             </div>
@@ -142,7 +171,7 @@ const CONTENT = `
 
             <div class="success-box">
                 <h4>✅ واصل التحضير</h4>
-                <p>اطلع على <a href="ar-manhajiyat-wadia-mihaniya-oloum-tarbiya-2026.html">منهجية معالجة الوضعية المهنية</a>، وتدرب بـ<a href="pack-examen-professionnel-2026.html">الحزمة الكاملة لامتحان الكفاءة المهنية</a>، وراجع <a href="concours-crmef-hub.html#examen-professionnel">باقي المواضيع المصححة</a>.</p>
+                <p>${M.cont}</p>
             </div>
 
             <h2 id="faq">أسئلة شائعة</h2>
@@ -156,7 +185,7 @@ const CONTENT = `
             <div class="read-also">
                 <h4>📌 اقرأ أيضا</h4>
                 <p>👈 <a href="concours-crmef-hub.html">مركز التحضير للمباريات: مواضيع مصححة، يومية وتحضير</a></p>
-                <p>👈 <a href="article-examen-pro.html" lang="fr" dir="ltr">Examen professionnel EPS : sujets et préparation</a></p>
+                <p>👈 <a href="${M.read[0]}" lang="fr" dir="ltr">${M.read[1]}</a></p>
                 <p>👈 <a href="textes-officiels-eps-sport-scolaire-maroc.html">النصوص الرسمية للتربية البدنية والرياضة المدرسية</a></p>
             </div>
         </div>
@@ -270,7 +299,7 @@ const ldArticle = {
 const ldFaq = { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: 'ar', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
 const ldCrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
   { '@type': 'ListItem', position: 1, name: 'الرئيسية ProfEPS', item: 'https://profeps.ma/' },
-  { '@type': 'ListItem', position: 2, name: 'مركز التحضير للمباريات', item: 'https://profeps.ma/concours-crmef-hub.html' },
+  { '@type': 'ListItem', position: 2, name: 'مركز التحضير للمباريات', item: `https://profeps.ma/${M.hub}` },
   { '@type': 'ListItem', position: 3, name: A.h1, item: URL },
 ] };
 const ld = (o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`;
@@ -307,12 +336,7 @@ sub(/<article class="article-container">[\s\S]*?<\/article>/, `<article class="a
 h = h.replace(/\s*<section class="peps-deep-enrichment"[\s\S]*?<\/section>/, '');
 h = h.replace(/(<aside class="peps-related-mesh")([\s\S]*?)(<div style="display:grid[^>]*>)[\s\S]*?(<\/div>\s*<\/aside>)/, (m, a, mid, g, b) => {
   const st = 'display:block;padding:0.75rem 1rem;background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;color:#0f172a;font-weight:700;font-size:0.85rem;text-decoration:none;';
-  const links = [
-    ['concours-crmef-hub.html#examen-professionnel', 'مواضيع امتحان الكفاءة المهنية المصححة'],
-    ['pack-examen-professionnel-2026.html', 'الحزمة الكاملة لامتحان الكفاءة المهنية'],
-    ['ar-manhajiyat-wadia-mihaniya-oloum-tarbiya-2026.html', 'منهجية معالجة الوضعية المهنية'],
-    ['textes-officiels-eps-sport-scolaire-maroc.html', 'النصوص الرسمية للتربية البدنية'],
-  ];
+  const links = M.mesh;
   return `${a} dir="rtl"${mid}${g}\n` + links.map(([u, t]) => `        <a href="${u}" style="${st}">${t}</a>`).join('\n') + '\n    ' + b;
 });
 h = h.replace(/data-current-file="article-competition-scolaire\.html"/g, `data-current-file="${SLUG}.html"`);

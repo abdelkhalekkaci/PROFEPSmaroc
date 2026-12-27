@@ -73,4 +73,25 @@ const placeP = (anchorRe, html) => (src) => {
 };
 edit("public/article-examen-pro.html", placeP(/<h2>Quels sont les conseils stratégiques pour réussir l'examen professionnel EPS \?<\/h2>/, frP));
 edit("public/pack-examen-professionnel-2026.html", placeP(/<section class="pk-section" id="faq">/, arP));
+// Other careers (marker CAREER_BOX): one box per guide page, listing that career's annales (Arabic or French).
+const CAREER = {
+  administration: ['l’administration éducative', 'concours-crmef-hub.html#administration-educative', [['public/article-concours-administration-educative.html', /<h2>4\. Conseils pour réussir/]]],
+  inspection: ['l’inspection (CFIE)', 'concours-crmef-hub.html#inspection', [['public/article-concours-inspection-primaire.html', /<h2>4\. Conseils pour réussir/]]],
+  orientation: ['l’orientation et la planification (COPE)', 'concours-crmef-hub.html#orientation-planification', [['public/article-concours-orientation-planification.html', /<h2>4\. Conseils pour réussir/]]],
+};
+const itemC = (a) => `<li><a href="/${a.slug}.html" style="color:#3347D6;font-weight:700;"${a.lang === 'ar' ? ' lang="ar" dir="rtl"' : ''}>${a.h1}</a>${a.questions.length ? ` (${a.questions.length} QCM)` : ' (rédaction)'}</li>`;
+const allCareer = annales.filter((a) => CAREER[a.serie]);
+const boxC = (list, label, hub) => `<!-- CAREER_BOX --><div style="${style}"><strong>📝 Sujets réels corrigés du concours de ${label} :</strong> les vrais sujets des sessions passées, retapés en PDF gratuit avec un corrigé ProfEPS. <a href="/${hub}" style="color:#3347D6;font-weight:700;">Tous les sujets →</a><ul style="margin:.5rem 0 0;padding-inline-start:1.2rem">${list.map(itemC).join('')}</ul></div><!-- /CAREER_BOX -->\n`;
+for (const [k, [label, hub, pages]] of Object.entries(CAREER)) {
+  const list = allCareer.filter((a) => a.serie === k).sort((x, y) => key(y).localeCompare(key(x)));
+  for (const [file, re] of pages) edit(file, (src) => {
+    const t = src.replace(/<!-- CAREER_BOX -->[\s\S]*?<!-- \/CAREER_BOX -->\r?\n?/, '');
+    return list.length ? insertBefore(t, '\u0000', re, boxC(list, label, hub)) : t;
+  });
+}
+// The 300-QCM career page lists every career annale.
+edit('public/concours-inspection-orientation-administration-maroc.html', (src) => {
+  const t = src.replace(/<!-- CAREER_BOX -->[\s\S]*?<!-- \/CAREER_BOX -->\r?\n?/, '');
+  return allCareer.length ? insertBefore(t, '\u0000', /<h2[^>]*>📚 Référentiel Juridique/, boxC(allCareer.sort((x, y) => key(y).localeCompare(key(x))), 'l’inspection, de l’orientation et de l’administration', 'concours-crmef-hub.html#inspection')) : t;
+});
 console.log(log.join('\n'));

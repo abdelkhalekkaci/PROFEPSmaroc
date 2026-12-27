@@ -109,7 +109,7 @@ ${CSS}
     </div>
     <div class="chub-actions">
       <a class="chub-btn chub-btn--main" href="${esc(S.portal)}" target="_blank" rel="noopener noreferrer">🌐 Portail officiel wolouj.men.gov.ma ↗</a>
-      <a class="chub-btn" href="#sujets-corriges">📝 Sujets corrigés</a><a class="chub-btn" href="#examen-professionnel">🎓 Examen professionnel</a>
+      <a class="chub-btn" href="#sujets-corriges">📝 Sujets corrigés</a><a class="chub-btn" href="#examen-professionnel">🎓 Examen professionnel</a>${ANNALES.some(a => a.serie === 'administration') ? '<a class="chub-btn" href="#administration-educative">🏫 Administration</a>' : ''}${ANNALES.some(a => a.serie === 'inspection') ? '<a class="chub-btn" href="#inspection">🔎 Inspection</a>' : ''}${ANNALES.some(a => a.serie === 'orientation') ? '<a class="chub-btn" href="#orientation-planification">🧭 Orientation</a>' : ''}
       <a class="chub-btn" href="#calendrier">📅 Calendrier</a>
       <a class="chub-btn" href="#preparer-par-metier">🧭 Préparer par métier</a>
       <a class="chub-btn" href="#specialites-section">🎯 QCM par spécialité</a>
@@ -135,7 +135,14 @@ function topHtml() {
       ${m.status === 'planned' ? '<span class="soon">Guide en préparation</span>' : `<div class="lk">${links}</div>`}
     </article>`;
   }).join('\n');
-  const card = a => `    <article class="chub-a">
+  const AR = a => a.lang === 'ar';
+  const cardAr = a => `    <article class="chub-a" lang="ar" dir="rtl">
+      <span class="k">${esc(a.sessionLabel)} · ${esc(a.specialite)}</span>
+      <h3><a href="/${a.slug}.html">${esc(a.h1)}</a></h3>
+      <p>${esc(a.epreuve)} (${esc(a.duree)}) : ${a.questions.length ? `${a.questions.length} سؤالا معاد رقنها مع تصحيح مشروح واختبار تفاعلي.` : 'موضوع تحرير مع تصميم مصحح وسلم تنقيط ونماذج.'}</p>
+      <div class="lk"><a class="dl" href="/pdf/annales/${a.id}.pdf" download>📥 PDF</a><a href="/${a.slug}.html">${a.questions.length ? 'الاختبار التفاعلي' : 'التصحيح'} ←</a></div>
+    </article>`;
+  const card = a => AR(a) ? cardAr(a) : `    <article class="chub-a">
       <span class="k">${esc(a.sessionLabel)} · ${esc(a.specialite)}</span>
       <h3><a href="/${a.slug}.html">${esc(a.h1)}</a></h3>
       <p>${esc(a.epreuve)} (${esc(a.duree)}${a.coefficient ? `, coefficient ${a.coefficient}` : ''}) : ${a.questions.length ? `${a.questions.length} questions retapées, corrigé expliqué et QCM en ligne.` : "sujet de rédaction, plan corrigé, barème et exemples."}</p>
@@ -143,7 +150,26 @@ function topHtml() {
     </article>`;
   const yr = a => (a.session.match(/\d{4}(?:-\d{2})?/) || ['0'])[0];
   const byDate = (x, y) => yr(y).localeCompare(yr(x));
-  const annales = ANNALES.filter(a => a.serie !== 'examen-pro').map(card).join('\n');
+  const SERIES = {
+    'administration': ['administration-educative', '🏫 Administration éducative : sujets corrigés', 'Les sujets du concours d’accès au cycle de formation des cadres de l’administration éducative (CRMEF) : sciences de l’éducation, étude de cas liée au milieu scolaire, nouveautés du système éducatif.', 'مواضيع مباراة ولوج مسلك تكوين أطر الإدارة التربوية مصححة'],
+    'inspection': ['inspection', '🔎 Inspection pédagogique : sujets corrigés', 'Les sujets du concours d’accès au Centre de formation des inspecteurs de l’enseignement (CFIE) : sujet général sur les questions d’éducation et de formation, commun à toutes les filières, et épreuves de spécialité.', 'مواضيع مباراة الدخول إلى مركز تكوين مفتشي التعليم مصححة'],
+    'orientation': ['orientation-planification', '🧭 Orientation et planification : sujets corrigés', 'Les sujets du concours d’accès au Centre d’orientation et de planification de l’éducation (COPE) : politiques publiques éducatives, champ socio-économique, psychologie, tests psychotechniques.', 'مواضيع مباراة الولوج إلى مركز التوجيه والتخطيط التربوي مصححة'],
+  };
+  const KNOWN = ['examen-pro', ...Object.keys(SERIES)];
+  const annales = ANNALES.filter(a => !KNOWN.includes(a.serie)).map(card).join('\n');
+  const seriesHtml = Object.entries(SERIES).map(([k, [id, h2, sub, subAr]]) => {
+    const list = ANNALES.filter(a => a.serie === k).sort(byDate).map(card).join('\n');
+    return list ? `
+    <section id="${id}" class="chub chub-card" aria-label="${esc(h2.replace(/^\S+ /, ''))}">
+      <h2 class="chub-h2">${h2}</h2>
+      <p class="chub-sub">${sub}</p>
+      <p class="chub-sub" lang="ar" dir="rtl">${subAr}</p>
+      <div class="chub-an">
+${list}
+      </div>
+    </section>
+` : '';
+  }).join('');
   const pro = ANNALES.filter(a => a.serie === 'examen-pro').sort(byDate).map(card).join('\n');
   return `<!-- HUB_CONCOURS_TOP -->
     <section id="sujets-corriges" class="chub chub-card" aria-label="Sujets des concours corrigés">
@@ -162,7 +188,7 @@ ${pro ? `
 ${pro}
       </div>
     </section>
-` : ''}
+` : ''}${seriesHtml}
     <section id="calendrier" class="chub chub-card" aria-label="Calendrier officiel du concours Taalim">
       <span id="calendrier-taalim-2026" aria-hidden="true"></span>
       <h2 class="chub-h2">📅 Calendrier officiel du concours</h2>
