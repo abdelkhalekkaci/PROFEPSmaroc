@@ -214,7 +214,7 @@
       // note EPS Maroc (optionnelle)
       var g = ($('hdNiv') || {}).value || '2BAC', sex = ($('hdSexe') || {}).value || 'G', r = ($('hdRythme') || {}).value || '3';
       var best = { '1AC': { G: 8.60, F: 9.70 }, '2AC': { G: 8.30, F: 9.40 }, '3AC': { G: 9.70, F: 11.10 }, 'TC': { G: 9.50, F: 10.90 }, '1BAC': { G: 9.25, F: 10.65 }, '2BAC': { G: 9.00, F: 10.40 } }[g][sex];
-      var B = { '1AC': [6, 8], '2AC': [6, 7], '3AC': [6, 6], 'TC': [6, 6], '1BAC': [6, 7], '2BAC': [7, 7] }[g];
+      var B = { '1AC': [6, 8], '2AC': [6, 7], '3AC': [6, 6], 'TC': [6, 6], '1BAC': [7, 6], '2BAC': [7, 7] }[g]; // 1re Bac athlé : performance 7 + processus 6
       var pr = Math.max(0.25, 1 - Math.max(0, th - best) / 2.8), np = Math.min(B[0], Math.round(B[0] * pr * 2) / 2);
       var dr = d <= 1.10 ? 1 : d <= 1.35 ? 0.85 : d <= 1.65 ? 0.68 : d <= 2.00 ? 0.5 : 0.32, rf = (r === '3' || r === '4') ? 1 : (r === '5' ? 0.8 : 0.45);
       var nt = Math.min(B[1], Math.round(B[1] * (dr * 0.65 + rf * 0.35) * 2) / 2);

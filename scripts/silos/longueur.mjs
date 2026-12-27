@@ -15,6 +15,7 @@ export default {
     'Cette page sert de porte d’entrée : elle présente l’analyse didactique (ATD), le studio de cycles et de fiches, le calculateur d’élan et l’évaluation, et renvoie vers le règlement et les barèmes du bac.',
   ],
   collectif: false,
+  athle: true,
   bareme: BAREME_ATHLE('saut en longueur et en triple saut'),
   cards: [
     ...cartesCommunes('saut en longueur'),

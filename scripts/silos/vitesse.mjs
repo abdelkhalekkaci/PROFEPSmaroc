@@ -15,6 +15,7 @@ export default {
     'Cette page sert de porte d’entrée : elle présente l’analyse didactique (ATD), le studio de cycles et de fiches, l’organisation de la classe et l’évaluation, et renvoie vers les règlements de la vitesse, du relais et des haies.',
   ],
   collectif: false,
+  athle: true,
   bareme: BAREME_ATHLE('course de vitesse et en relais'),
   cards: [
     ...cartesCommunes('la course de vitesse'),

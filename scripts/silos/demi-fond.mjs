@@ -17,6 +17,7 @@ export default {
     'Cette page sert de porte d’entrée : elle présente l’analyse didactique (ATD), le studio de cycles, les calculateurs de VMA et d’allures et l’évaluation, et renvoie vers le dossier course de durée, les tests VMA et le règlement.',
   ],
   collectif: false,
+  athle: true,
   bareme: BAREME_ATHLE('demi-fond et en course de durée'),
   cards: [
     ['article-course-duree-eps.html', '📝', 'Course de durée : cycle et barème', 'Le guide de la course de durée au collège et au lycée : contrat d’allure, situations et barème /20.', 'Lire le guide'],

@@ -15,6 +15,7 @@ export default {
     'Cette page sert de porte d’entrée : elle présente l’analyse didactique (ATD), le studio de cycles et de fiches, le calculateur balistique, la sécurité et l’évaluation, et renvoie vers les règlements des lancers et les barèmes du bac.',
   ],
   collectif: false,
+  athle: true,
   bareme: BAREME_ATHLE('lancer du poids'),
   cards: [
     ...cartesCommunes('lancer du poids'),

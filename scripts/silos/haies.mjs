@@ -15,6 +15,7 @@ export default {
     'Cette page sert de porte d’entrée : elle présente l’analyse didactique (ATD), le studio de cycles et de fiches, le calculateur d’indice d’obstacle et l’évaluation, et renvoie vers le règlement et la course de vitesse.',
   ],
   collectif: false,
+  athle: true,
   bareme: BAREME_ATHLE('course de haies'),
   cards: [
     ...cartesCommunes('la course de haies'),
