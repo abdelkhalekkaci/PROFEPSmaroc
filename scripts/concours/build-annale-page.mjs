@@ -47,9 +47,11 @@ const SHORT = A.concoursCourt || (PRO ? 'examen professionnel' : 'concours CRMEF
 const CAREERS = {
   administration: { hub: 'concours-crmef-hub.html#administration-educative', badge: 'Administration éducative', crumb: 'Concours de l’administration éducative', guide: ['article-concours-administration-educative.html', 'Concours de l’administration éducative : épreuves et préparation'], what: 'du concours de l’administration éducative' },
   inspection: { hub: 'concours-crmef-hub.html#inspection', badge: 'Inspection', crumb: 'Concours de l’inspection', guide: ['article-concours-inspection-primaire.html', 'Concours de l’inspection : épreuves et préparation'], what: 'du concours de l’inspection' },
+  agregation: { hub: 'concours-crmef-hub.html#agregation', badge: 'Agrégation', crumb: 'Concours de l’agrégation', guide: ['concours-crmef-hub.html#agregation', 'Concours de l’agrégation : tous les sujets corrigés'], what: 'du concours de l’agrégation' },
   orientation: { hub: 'concours-crmef-hub.html#orientation-planification', badge: 'Orientation et planification', crumb: 'Concours orientation et planification', guide: ['article-concours-orientation-planification.html', 'Concours orientation et planification : épreuves et préparation'], what: 'du concours orientation et planification' },
 };
 const CAR = CAREERS[A.serie];
+const AGR = A.serie === 'agregation';
 const HUB = CAR ? CAR.hub : PRO ? 'concours-crmef-hub.html#examen-professionnel' : 'concours-crmef-hub.html';
 const partial = /pas disponibles/.test(A.transcription.note || '');
 
@@ -70,7 +72,7 @@ const FAQ = [
   ...(partial ? [['Pourquoi le sujet n’a-t-il que ' + NQ + ' questions ?', A.transcription.note.replace(/'/g, '’')]] : []),
   ESSAY ? ['Comment s’entraîner avec ce sujet ?',
     `Traitez le sujet en conditions réelles (${A.duree}), sans regarder le corrigé. Comparez ensuite votre copie au barème : chaque partie a ses points, et une introduction sans définitions ni problématique coûte cher. Reprenez enfin les exemples de cette page pour enrichir vos propres arguments.`] : ['Comment s’entraîner avec ce sujet ?',
-    'Faites le QCM en ligne de cette page en conditions réelles (2 minutes par question), notez votre score, puis lisez l’explication de chaque réponse. ' + (CAR ? 'Complétez avec les QCM inspection, orientation et administration du site.' : 'Complétez avec les QCM de didactique de l’EPS du site, classés par thème.')],
+    'Faites le QCM en ligne de cette page en conditions réelles (2 minutes par question), notez votre score, puis lisez l’explication de chaque réponse. ' + (AGR ? 'Complétez avec les autres sujets corrigés de l’agrégation.' : CAR ? 'Complétez avec les QCM inspection, orientation et administration du site.' : 'Complétez avec les QCM de didactique de l’EPS du site, classés par thème.')],
 ];
 
 // ---------------------------------------------------------------------------
@@ -161,7 +163,7 @@ const CONTENT = `
 
             <div class="success-box">
                 <h4>✅ Continuer la préparation</h4>
-                ${CAR ? `<p>Traitez les <a href="${CAR.hub}">autres sujets corrigés ${CAR.what}</a>, entraînez-vous avec les <a href="concours-inspection-orientation-administration-maroc.html">QCM inspection, orientation et administration</a> et lisez notre <a href="${CAR.guide[0]}">guide du concours</a>.</p>` : PRO ? `<p>Traitez les <a href="concours-crmef-hub.html#examen-professionnel">autres sujets corrigés de l’examen professionnel</a>, révisez avec les <a href="qcm-didactique-eps-maroc.html">QCM de didactique de l’EPS</a>, lisez notre <a href="article-examen-pro.html">guide de l’examen professionnel EPS</a> et préparez la partie sciences de l’éducation avec la <a href="pack-examen-professionnel-2026.html">préparation complète à l’examen professionnel</a>.</p>` : `<p>Entraînez-vous avec les <a href="qcm-didactique-eps-maroc.html">QCM de didactique de l’EPS</a> et les <a href="qcm-specialite-eps-maroc.html">QCM de spécialité EPS</a>, consultez le <a href="concours-crmef-hub.html#calendrier">calendrier du concours</a> et préparez l’oral avec le <a href="ar-concours-crmef-eps-maroc.html">guide du concours CRMEF EPS</a>.</p>`}
+                ${AGR ? `<p>Traitez les <a href="${CAR.hub}">autres sujets corrigés ${CAR.what}</a> et parcourez <a href="concours-crmef-hub.html">tous les sujets corrigés des concours de l’éducation</a>.</p>` : CAR ? `<p>Traitez les <a href="${CAR.hub}">autres sujets corrigés ${CAR.what}</a>, entraînez-vous avec les <a href="concours-inspection-orientation-administration-maroc.html">QCM inspection, orientation et administration</a> et lisez notre <a href="${CAR.guide[0]}">guide du concours</a>.</p>` : PRO ? `<p>Traitez les <a href="concours-crmef-hub.html#examen-professionnel">autres sujets corrigés de l’examen professionnel</a>, révisez avec les <a href="qcm-didactique-eps-maroc.html">QCM de didactique de l’EPS</a>, lisez notre <a href="article-examen-pro.html">guide de l’examen professionnel EPS</a> et préparez la partie sciences de l’éducation avec la <a href="pack-examen-professionnel-2026.html">préparation complète à l’examen professionnel</a>.</p>` : `<p>Entraînez-vous avec les <a href="qcm-didactique-eps-maroc.html">QCM de didactique de l’EPS</a> et les <a href="qcm-specialite-eps-maroc.html">QCM de spécialité EPS</a>, consultez le <a href="concours-crmef-hub.html#calendrier">calendrier du concours</a> et préparez l’oral avec le <a href="ar-concours-crmef-eps-maroc.html">guide du concours CRMEF EPS</a>.</p>`}
             </div>
 
             <h2 id="faq">Questions fréquentes</h2>
@@ -176,7 +178,7 @@ const CONTENT = `
                 <h4>📌 À lire aussi</h4>
                 <p>👉 <a href="concours-crmef-hub.html">Concours Taalim et CRMEF : sujets corrigés, calendrier et préparation</a></p>
                 ${CAR ? `<p>👉 <a href="${CAR.guide[0]}">${CAR.guide[1]}</a></p>` : PRO ? '<p>👉 <a href="article-examen-pro.html">Examen professionnel EPS : sujets et préparation</a></p>' : '<p>👉 <a href="concours.html">Concours EPS au Maroc : épreuves et conseils</a></p>'}
-                ${CAR ? '<p>👉 <a href="concours-inspection-orientation-administration-maroc.html">300 QCM corrigés : inspection, orientation et administration</a></p>' : '<p>👉 <a href="textes-officiels-eps-sport-scolaire-maroc.html">Textes officiels de l’EPS et du sport scolaire</a></p>'}
+                ${AGR ? '<p>👉 <a href="concours-crmef-hub.html">Tous les sujets corrigés des concours de l’éducation</a></p>' : CAR ? '<p>👉 <a href="concours-inspection-orientation-administration-maroc.html">300 QCM corrigés : inspection, orientation et administration</a></p>' : '<p>👉 <a href="textes-officiels-eps-sport-scolaire-maroc.html">Textes officiels de l’EPS et du sport scolaire</a></p>'}
             </div>
         </div>
         <div class="share-section">
@@ -325,8 +327,8 @@ h = h.replace(/(<aside class="peps-related-mesh"[\s\S]*?<div style="display:grid
   const links = [
     ...(CAR ? [
     [CAR.hub, 'Sujets corrigés : ' + CAR.badge.toLowerCase()],
-    [CAR.guide[0], CAR.guide[1].split(' : ')[0]],
-    ['concours-inspection-orientation-administration-maroc.html', 'QCM inspection, orientation, administration'],
+    ...(AGR ? [] : [[CAR.guide[0], CAR.guide[1].split(' : ')[0]],
+    ['concours-inspection-orientation-administration-maroc.html', 'QCM inspection, orientation, administration']]),
     ['concours-crmef-hub.html', 'Hub préparation aux concours'],
     ] : PRO ? [
     ['concours-crmef-hub.html#examen-professionnel', 'Sujets corrigés de l’examen professionnel'],

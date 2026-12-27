@@ -56,6 +56,12 @@ const META = {
     read: ['article-concours-inspection-primaire.html', 'Concours de l’inspection : épreuves et préparation', 'fr'],
     mesh: [['concours-crmef-hub.html#inspection', 'مواضيع مباراة التفتيش المصححة'], ['article-concours-inspection-primaire.html', 'دليل مباراة التفتيش'], ['concours-inspection-orientation-administration-maroc.html', 'أسئلة التفتيش والتوجيه والإدارة'], ['ar-manhajiyat-wadia-mihaniya-oloum-tarbiya-2026.html', 'منهجية معالجة الوضعية المهنية']],
   },
+  'agregation': {
+    hub: 'concours-crmef-hub.html#agregation', label: 'مباراة ولوج سلك تحضير التبريز',
+    cont: 'راجع <a href="concours-crmef-hub.html#agregation">باقي مواضيع مباراة التبريز المصححة</a>، وتصفح <a href="concours-crmef-hub.html">كل مواضيع المباريات المصححة</a>.',
+    read: ['concours-crmef-hub.html#agregation', 'Concours de l’agrégation : tous les sujets corrigés', 'fr'],
+    mesh: [['concours-crmef-hub.html#agregation', 'مواضيع مباراة التبريز المصححة'], ['concours-crmef-hub.html', 'كل مواضيع المباريات المصححة']],
+  },
   'orientation': {
     hub: 'concours-crmef-hub.html#orientation-planification', label: 'مباراة مركز التوجيه والتخطيط التربوي',
     cont: 'اقرأ <a href="article-concours-orientation-planification.html">دليل مباراة التوجيه والتخطيط</a>، وتدرب بـ<a href="concours-inspection-orientation-administration-maroc.html">أسئلة التفتيش والتوجيه والإدارة</a>، وراجع <a href="concours-crmef-hub.html#orientation-planification">باقي المواضيع المصححة</a>.',
