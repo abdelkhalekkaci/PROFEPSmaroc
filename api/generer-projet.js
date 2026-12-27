@@ -11,6 +11,7 @@
 
 const { OTI, OTC, VOCABULAIRE_APS, getSituationReference, getGroupeAPS, FALLBACKS, OBJECTIFS_CYCLE } = require('./data/references.js');
 const { getSituations } = require('./data/situations_fiches.js');
+const CD = require('./data/course-duree.js');
 
 module.exports = async (req, res) => {
     res.setHeader('Access-Control-Allow-Origin', '*');
@@ -87,6 +88,10 @@ module.exports = async (req, res) => {
         }
         objectifs = objectifs.slice(0, nb);
 
+        const cdCtx = aps === 'Course de durée' ? { levelKey: nivEleves, nb, niveau, oti, otc, sitRef, groupeAPS, nomProf, etablissement, anneeScolaire, isCollege } : null;
+        const cdPlan = cdCtx ? CD.planSeances(nb) : null;
+        if (cdCtx) objectifs = CD.objectifsCycle(nivEleves, nb);
+
         // Palette Modern Atlas (remplace l'ancien vert #006233 sans toucher au format)
         const COLOR_PRIMARY = '#3347D6';       // Majorelle
         const COLOR_PRIMARY_DEEP = '#2434A8';  // Majorelle Deep
@@ -112,7 +117,7 @@ module.exports = async (req, res) => {
         }
 
         // Corps HTML de la Page 1 (Projet de Cycle)
-        const projetPageBody = `
+        const projetPageBody = cdCtx ? CD.projetHtml(cdCtx) : `
 <p class="main-title" style="font-size:16pt;font-weight:bold;text-align:center;color:${COLOR_PRIMARY};margin:8px 0 4px 0;">📊 PROJET PÉDAGOGIQUE DE CYCLE</p>
 <p class="sub-title" style="font-size:11pt;text-align:center;color:${COLOR_SECONDARY};margin:0 0 12px 0;font-weight:bold;">${aps} - ${niveau} - Niveau élèves: ${nivTxt}</p>
 
@@ -228,6 +233,14 @@ Document conforme aux Orientations Pédagogiques ${isCollege ? '2009 (Collège)'
 
         for (let seanceNum = 1; seanceNum <= nb; seanceNum++) {
             const objectifSeance = objectifs[seanceNum - 1];
+
+            // Course de durée : fiches S3 à S11 du cycle ProfEPS (S1, S2, S12 = tests communs)
+            const cdFiche = cdCtx && CD.ficheHtml(cdCtx, cdPlan[seanceNum - 1], seanceNum);
+            if (cdFiche) {
+                pages.push({ id: `seance-${seanceNum}`, pageNumber: seanceNum + 1, shortLabel: `S${seanceNum}`, title: `Page ${seanceNum + 1} — Fiche de Séance ${seanceNum}/${nb}`, sheetHtml: cdFiche });
+                fichesWordHtml += `\n<br clear="all" style="mso-special-character:line-break;page-break-before:always">\n` + cdFiche;
+                continue;
+            }
             const situationsRef = getSituations(aps, objectifSeance, seanceNum);
             const isTest = situationsRef && (situationsRef.isTestObservation || situationsRef.isTestBilan);
 
