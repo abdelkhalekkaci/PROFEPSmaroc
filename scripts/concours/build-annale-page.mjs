@@ -63,7 +63,7 @@ const FAQ = [
   A.corrige.officiel && ESSAY ? ['Ce corrigé est-il officiel ?',
     `En partie : le barème (la répartition des points) et les grandes idées attendues viennent des éléments de réponse officiels publiés par le ${ORG}. Le plan détaillé, les exemples et les extraits de rédaction sont écrits par ProfEPS.`] : A.corrige.officiel ? ['Ce corrigé est-il officiel ?',
     `Oui pour les réponses : elles reprennent les éléments de réponse officiels publiés par le ${ORG} pour cette session. Les explications de chaque réponse sont rédigées par ProfEPS.`] : ESSAY ? ['Ce corrigé est-il officiel ?',
-    'Non. Aucun élément de réponse officiel n’a été publié pour ce sujet. Le plan, la répartition des points (quand le sujet ne la donne pas) et les exemples de rédaction sont proposés par ProfEPS, à partir des orientations pédagogiques et de la didactique de l’EPS.'] : ['Ce corrigé est-il officiel ?',
+    'Non. Aucun élément de réponse officiel n’a été publié pour ce sujet. Le plan, la répartition des points (quand le sujet ne la donne pas) et les exemples de rédaction sont proposés par ProfEPS, à partir des orientations pédagogiques et de la didactique ' + (/eps/i.test(A.id) ? 'de l’EPS.' : 'de la discipline.')] : ['Ce corrigé est-il officiel ?',
     `Non. Le ministère et le ${ORG} n’ont pas publié de corrigé pour cette épreuve. Les réponses sont proposées par ProfEPS, avec un niveau de certitude pour chaque question : ${counts.sure} réponses sûres, ${counts.probable} probables et ${counts.discutee} discutées.`],
   ['Comment se déroule cette épreuve ?',
     `${A.epreuve} : ${A.duree}, coefficient ${A.coefficient}. ${A.format}`],
