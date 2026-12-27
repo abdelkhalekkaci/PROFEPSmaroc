@@ -41,7 +41,7 @@ for (const a of annales) {
 // One link box per page listing every EPS annale (marker ANNALES_BOX, rebuilt on each run; replaces the old
 // one-box-per-annale ANNALE_LINK:<id> boxes, which are removed).
 const key = (a) => (a.session.match(/\d{4}(?:-\d{2})?/) || ["0"])[0];
-const eps = annales.filter((a) => a.serie !== "examen-pro" && /physique et sportive/i.test(a.specialite)).sort((x, y) => key(y).localeCompare(key(x)));
+const eps = annales.filter((a) => !["examen-pro", "administration", "inspection", "orientation"].includes(a.serie) && /physique et sportive/i.test(a.specialite)).sort((x, y) => key(y).localeCompare(key(x)));
 const style = "margin:1.5rem 0;padding:1rem 1.15rem;background:#eef2ff;border:1px solid #c7d2fe;border-left:5px solid #3347D6;border-radius:12px;font-size:.95rem;line-height:1.6;color:#1e293b;";
 const kind = (a) => (a.module ? a.module === "didactique" : /didactique/i.test(a.epreuve)) ? "didactique" : "spécialité";
 const kindAr = (a) => kind(a) === "didactique" ? "ديداكتيك" : "مادة التخصص";

@@ -23,10 +23,10 @@ const logo = 'data:image/svg+xml;base64,' + fs.readFileSync(path.join(ROOT, 'pub
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const AR = A.lang === 'ar'; // Arabic (RTL) annale: examen professionnel
 const T = AR ? { sure: 'إجابة مؤكدة', probable: 'إجابة مرجحة', discutee: 'إجابة خلافية', officielle: 'إجابة رسمية', rep: 'الإجابة', corrEl: ': عناصر التصحيح', tips: 'نصائح ProfEPS:', duree: 'المدة', coef: 'المعامل', qr: 'الأسئلة', suj: 'الموضوع', org: 'الجهة', cons: 'التعليمات:', sujet: 'الموضوع',
-  cOffQ: 'التصحيح: إجابات رسمية وشروح ProfEPS', cQ: 'تصحيح ProfEPS', cOffE: 'التصحيح: سلم التنقيط الرسمي وتصميم ونماذج ProfEPS', cE: 'تصحيح ProfEPS: التصميم وسلم التنقيط والنماذج',
+  cOffQ: 'التصحيح: إجابات رسمية وشروح ProfEPS', cQ: 'تصحيح ProfEPS', cOffE: 'التصحيح: عناصر الإجابة الرسمية وتصميم ونماذج ProfEPS', cE: 'تصحيح ProfEPS: التصميم وسلم التنقيط والنماذج',
   head: '· مواضيع امتحانات التربية والتكوين مصححة', foot: 'رقن الموضوع وتصحيحه:', free: '· مجاني، لا يجوز بيعه', page: 'صفحة' }
   : { sure: 'Réponse sûre', probable: 'Réponse probable', discutee: 'Réponse discutée', officielle: 'Réponse officielle (CNEE)', rep: 'Réponse', corrEl: ' : éléments de correction', tips: 'Conseils ProfEPS :', duree: 'Durée', coef: 'Coefficient', qr: 'Questions retranscrites', suj: 'Sujet', org: 'Organisme', cons: 'Consignes :', sujet: 'Sujet',
-  cOffQ: 'Corrigé : réponses officielles, explications ProfEPS', cQ: 'Corrigé ProfEPS', cOffE: 'Corrigé : barème officiel, plan et exemples ProfEPS', cE: 'Corrigé ProfEPS',
+  cOffQ: 'Corrigé : réponses officielles, explications ProfEPS', cQ: 'Corrigé ProfEPS', cOffE: 'Corrigé : éléments de réponse officiels, plan et exemples ProfEPS', cE: 'Corrigé ProfEPS',
   head: A.serie === 'examen-pro' ? "· Annales des examens professionnels de l'éducation, corrigées" : "· Annales des concours de l'éducation, corrigées", foot: 'Retranscription et corrigé :', free: '· Gratuit, ne peut pas être vendu', page: 'Page' };
 const CONF = { sure: [T.sure, '#065f46', '#d1fae5'], probable: [T.probable, '#1e3a8a', '#dbeafe'], discutee: [T.discutee, '#92400e', '#fef3c7'], officielle: [T.officielle, '#065f46', '#d1fae5'] };
 
