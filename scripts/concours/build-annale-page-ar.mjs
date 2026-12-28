@@ -56,6 +56,12 @@ const META = {
     read: ['article-concours-inspection-primaire.html', 'Concours de l’inspection : épreuves et préparation', 'fr'],
     mesh: [['concours-crmef-hub.html#inspection', 'مواضيع مباراة التفتيش المصححة'], ['article-concours-inspection-primaire.html', 'دليل مباراة التفتيش'], ['concours-inspection-orientation-administration-maroc.html', 'أسئلة التفتيش والتوجيه والإدارة'], ['ar-manhajiyat-wadia-mihaniya-oloum-tarbiya-2026.html', 'منهجية معالجة الوضعية المهنية']],
   },
+  'sortie': {
+    hub: 'concours-crmef-hub.html#sortie-administration', label: 'امتحانات التصديق والتخرج لسلك أطر الإدارة التربوية',
+    cont: 'راجع <a href="concours-crmef-hub.html#sortie-administration">باقي امتحانات التصديق والتخرج المصححة</a>، واقرأ <a href="article-concours-administration-educative.html">دليل الإدارة التربوية</a>، وتدرب بـ<a href="concours-inspection-orientation-administration-maroc.html">أسئلة التفتيش والتوجيه والإدارة</a>.',
+    read: ['article-concours-administration-educative.html', 'Concours de l’administration éducative : épreuves et préparation', 'fr'],
+    mesh: [['concours-crmef-hub.html#sortie-administration', 'امتحانات التصديق والتخرج المصححة'], ['concours-crmef-hub.html#administration-educative', 'مواضيع مباراة الإدارة التربوية المصححة'], ['article-concours-administration-educative.html', 'دليل مباراة الإدارة التربوية'], ['ar-manhajiyat-wadia-mihaniya-oloum-tarbiya-2026.html', 'منهجية معالجة الوضعية المهنية']],
+  },
   'agregation': {
     hub: 'concours-crmef-hub.html#agregation', label: 'مباراة ولوج سلك تحضير التبريز',
     cont: 'راجع <a href="concours-crmef-hub.html#agregation">باقي مواضيع مباراة التبريز المصححة</a>، وتصفح <a href="concours-crmef-hub.html">كل مواضيع المباريات المصححة</a>.',
@@ -82,7 +88,7 @@ const FAQ = [
     'جزئيا: توزيع النقط والأفكار الكبرى المنتظرة مأخوذة من عناصر الإجابة الرسمية. أما التصميم المفصل والأمثلة ونماذج التحرير فمن إعداد ProfEPS.']
     : A.corrige.officiel ? ['هل هذا التصحيح رسمي؟', 'نعم بالنسبة للإجابات: فهي مأخوذة من عناصر الإجابة الرسمية لهذه الدورة، أما الشروح فمن إعداد ProfEPS.']
     : ['هل هذا التصحيح رسمي؟', ESSAY
-      ? 'لا. لم تنشر عناصر إجابة رسمية لهذا الموضوع. التصحيح المقترح من إعداد ProfEPS، مبني على الإطار المرجعي والتوجيهات التربوية الرسمية ' + (/eps/i.test(A.id) ? 'لمادة التربية البدنية والرياضية.' : 'للمادة.')
+      ? 'لا. لم تنشر عناصر إجابة رسمية لهذا الموضوع. التصحيح المقترح من إعداد ProfEPS، مبني على الإطار المرجعي والتوجيهات التربوية الرسمية ' + (/eps/i.test(A.id) ? 'لمادة التربية البدنية والرياضية.' : A.serie === 'sortie' ? 'للمجزوءة.' : 'للمادة.')
       : `لا. لم تنشر عناصر إجابة رسمية لهذا الاختبار. الإجابات من اقتراح ProfEPS مع درجة يقين لكل سؤال: ${counts.sure} مؤكدة و${counts.probable} مرجحة و${counts.discutee} خلافية.`],
   ['كيف يجرى هذا الاختبار؟', `${A.epreuve}: ${A.duree}${A.coefficient ? `، المعامل ${A.coefficient}` : ''}. ${A.format}`],
   ...(partial ? [['لماذا الموضوع غير كامل؟', A.transcription.note]] : []),
@@ -305,7 +311,7 @@ const ldArticle = {
 const ldFaq = { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: 'ar', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
 const ldCrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
   { '@type': 'ListItem', position: 1, name: 'الرئيسية ProfEPS', item: 'https://profeps.ma/' },
-  { '@type': 'ListItem', position: 2, name: 'مركز التحضير للمباريات', item: `https://profeps.ma/${M.hub}` },
+  { '@type': 'ListItem', position: 2, name: META[A.serie] ? M.label : 'مركز التحضير للمباريات', item: `https://profeps.ma/${M.hub}` },
   { '@type': 'ListItem', position: 3, name: A.h1, item: URL },
 ] };
 const ld = (o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`;
