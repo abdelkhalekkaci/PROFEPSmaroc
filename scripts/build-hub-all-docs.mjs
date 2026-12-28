@@ -139,7 +139,7 @@ ${docs.map(card).join('\n')}
     </section>`;
 
 const NEW_SECTIONS = [
-  ['sujets-concours', '📝 Sujets de concours corrigés', 'Sujets des concours de l’éducation (CRMEF, examen professionnel…) retapés par ProfEPS, avec un corrigé expliqué question par question. Tous les sujets et le calendrier : <a href="concours-crmef-hub.html">hub concours Taalim et CRMEF</a>.', ANNALES],
+  ['sujets-concours', '📝 Sujets de concours corrigés', 'Sujets des concours de l’éducation (CRMEF, examen professionnel…) retapés par ProfEPS, avec un corrigé expliqué question par question. Tous les sujets, classés par type d’examen : <a href="concours-crmef-hub.html">hub concours Taalim et CRMEF</a>.', ANNALES],
   ['legislation', '🏛️ Législation scolaire et textes du ministère', 'Statuts, lois, notes ministérielles et guides de législation scolaire utiles à tout enseignant, chacun expliqué sur sa page.', LEGISLATION],
   ['op-toutes-matieres', '📘 Orientations pédagogiques de toutes les matières', 'Les orientations pédagogiques officielles du collège (2009), du lycée (2007) et du primaire, matière par matière. Voir aussi la page <a href="orientations-pedagogiques-toutes-matieres.html">Orientations pédagogiques, toutes matières</a>.', opDocs()],
   ['cahiers', '📒 Cahiers d’EPS', 'Les trois cahiers du professeur d’EPS, chacun en 8 éditions. Présentation d’ensemble : <a href="cahiers-eps-maroc-pdf.html">Cahiers d’EPS</a>.', CAHIERS],

@@ -1,7 +1,7 @@
 /**
  * build-hub.mjs — writes the content of concours-crmef-hub.html (between the navbar and the end ad / footer).
  * Documents are grouped by type of exam (TYPES), then by paper (groups): past papers from data/annales/*.json,
- * official documents (docs), guides. Calendar from data/concours/sessions.json.
+ * official documents (docs), guides. Next session year and age limit from data/concours/sessions.json.
  * The paid pack promo and the ebook strip already in the page are kept as they are.
  * Every PDF link opens the document page (#telecharger), never the file. Fails if a paper has no group or a page is missing.
  * Idempotent.  node scripts/concours/build-hub.mjs
@@ -21,14 +21,11 @@ const ANNALES = fs.readdirSync(path.join(ROOT, 'data/annales')).filter(f => f.en
   .sort((a, b) => date(b).localeCompare(date(a)) || a.id.localeCompare(b.id));
 
 // Evergreen page: no year in the content; only the title targets the upcoming session (sessions.json "next").
-const TITLE = `Concours Taalim ${NEXT.year} : sujets corrigés, calendrier et préparation`;
-const DESC = `Concours Taalim (CRMEF), examen professionnel, inspection, administration, orientation, agrégation : ${ANNALES.length} sujets corrigés en PDF classés par type d’examen.`;
+const TITLE = `Concours Taalim ${NEXT.year} (CRMEF) : sujets corrigés en PDF`;
+const DESC = `Préparez le concours Taalim (CRMEF) : ${ANNALES.length} sujets corrigés en PDF, descriptif officiel des épreuves et QCM. Inspection, administration, examen pro.`;
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const MONTHS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
-const fd = iso => { const [y, m, d] = iso.split('-').map(Number); return `${d === 1 ? '1er' : d} ${MONTHS[m - 1]} ${y}`; };
-const range = st => st.start === st.end ? (st.from ? `à partir du ${fd(st.start)}` : fd(st.start)) : `du ${fd(st.start)} au ${fd(st.end)}`;
-const fmtN = n => n.toLocaleString('fr-FR').replace(/[\u202f\u00a0]/g, ' ');
 const plural = (n, w) => `${n} ${w}${n > 1 ? 's' : ''}`;
 
 const has = (...w) => a => w.some(x => a.id.includes(x));
@@ -109,11 +106,10 @@ const QCM = [ // [slug, label, search words]
   ['anglais', 'Anglais', 'english اللغة الإنجليزية'], ['education-islamique', 'Éducation islamique', 'التربية الإسلامية'], ['economie-gestion', 'Économie et gestion', 'eco الاقتصاد التدبير'],
 ];
 
-const step = id => S.steps.find(x => x.id === id);
 const FAQ = [
-  ['Comment s’inscrire au concours Taalim (CRMEF) ?', `L’inscription se fait uniquement en ligne sur wolouj.men.gov.ma. Pour la session de novembre 2026 (${fmtN(S.places)} places, âge maximum ${S.ageMax} ans), elle était ouverte ${range(step('inscription'))}. L’écrit a eu lieu le ${fd(step('ecrit').start)}, les épreuves pratiques d’EPS ${range(step('pratique-eps'))} et les oraux ${range(step('oral'))}.`],
-  ['Où trouver le tawsif (التوصيف) du concours en PDF ?', 'Le tawsif, ou cadre de référence, fixe les domaines de chaque épreuve et leur poids. Les cadres de l’EPS et des sciences de l’éducation sont dans la section « Concours CRMEF » de cette page, avec une explication et le PDF officiel. Ceux des autres matières sont publiés sur men.gov.ma.'],
-  ['Où consulter les résultats du concours ?', `Chaque académie régionale (AREF) publie ses listes, relayées sur wolouj.men.gov.ma. Pour la session de novembre 2026 : résultats de l’écrit le ${fd(step('resultats-ecrit').start)}, résultats définitifs ${range(step('resultats'))}, inscription au CRMEF ${range(step('inscription-crmef'))}, début de la formation le ${fd(step('formation').start)}.`],
+  ['Comment s’inscrire au concours Taalim (CRMEF) ?', `L’inscription se fait uniquement en ligne, sur le portail officiel wolouj.men.gov.ma, pendant la période fixée par l’annonce du ministère. Vérifiez les conditions dans cette annonce : à la dernière session, l’âge maximum était de ${S.ageMax} ans.`],
+  ['Où trouver le descriptif (tawsif, التوصيف) du concours Taalim en PDF ?', 'Le tawsif, ou cadre de référence, fixe les domaines de chaque épreuve et leur poids. Les cadres de l’EPS et des sciences de l’éducation sont dans la section « Concours CRMEF » de cette page, avec une explication et le PDF officiel. Ceux des autres matières sont publiés sur men.gov.ma.'],
+  ['Où consulter les résultats du concours Taalim ?', 'Chaque académie régionale (AREF) publie ses listes : présélection, admissibles à l’oral, puis admis. Elles sont relayées sur wolouj.men.gov.ma.'],
   ['Les corrigés sont-ils officiels ?', 'Non, sauf mention contraire. Les corrigés sont rédigés par ProfEPS et peuvent contenir des erreurs. Quand les éléments de réponse officiels existent, la page du sujet le précise.'],
   ['ما هي التوجيهات التربوية المعتمدة في مباراة التعليم تخصص التربية البدنية؟', 'التوجيهات التربوية لسنة 2009 بالنسبة للثانوي الإعدادي، والتوجيهات التربوية لسنة 2007 بالنسبة للثانوي التأهيلي، إضافة إلى الإطار المرجعي الرسمي لكل اختبار.', 1],
 ];
@@ -228,30 +224,14 @@ const orphan = ANNALES.filter(a => !known.has(a.serie));
 if (orphan.length) throw new Error(`Série inconnue : ${orphan.map(a => a.id).join(', ')}`);
 for (const t of TYPES) t.list = ANNALES.filter(a => a.serie === t.serie);
 
-function calendarHtml() {
-  return `    <section class="chub-sec" id="calendrier">
-      <h2>Calendrier du concours CRMEF</h2>
-      <p><strong>Session ${NEXT.year} : pas encore annoncée.</strong> ${esc(NEXT.pattern)}</p>
-      <h3>Session de novembre 2026</h3>
-      <p>${fmtN(S.places)} places, âge maximum ${S.ageMax} ans. ${esc(S.placesDetail)}.</p>
-      <table>
-        <thead><tr><th scope="col">Étape</th><th scope="col">Date</th></tr></thead>
-        <tbody>
-${S.steps.map(x => `          <tr><td>${esc(x.label)}</td><td>${esc(range(x))}</td></tr>`).join('\n')}
-        </tbody>
-      </table>
-      <p>Portail officiel : <a href="${esc(S.portal)}" target="_blank" rel="noopener">wolouj.men.gov.ma</a>. Sources : ${S.sources.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>`).join(', ')}.</p>
-    </section>`;
-}
-
 function contentHtml(ebook, pack) {
   return `<!-- HUB_CONCOURS_HERO -->
 ${CSS}
 <main class="chub">
   <header class="chub-hero">
     <div class="chub-wrap">
-      <h1>Concours Taalim et CRMEF : sujets corrigés par type d’examen</h1>
-      <p class="lead">${ANNALES.length} sujets des concours et examens du ministère de l’Éducation nationale, retapés en PDF et corrigés, avec les textes officiels à connaître et le calendrier.</p>
+      <h1>Concours Taalim (CRMEF)&nbsp;: sujets corrigés en PDF par type d’examen</h1>
+      <p class="lead">Préparez le concours Taalim et les autres concours du ministère de l’Éducation nationale au Maroc avec ${ANNALES.length} sujets retapés en PDF et corrigés, le descriptif officiel des épreuves (التوصيف) et des QCM par matière.</p>
       <div class="chub-search">
         <label for="chub-q">Chercher un sujet</label>
         <input type="search" id="chub-q" placeholder="Matière, année ou épreuve" autocomplete="off">
@@ -261,7 +241,7 @@ ${CSS}
         <ul class="chub-index">
 ${TYPES.map(t => `          <li><a href="#${t.id}"><b>${esc(t.nav)}</b><span>${esc(t.who)}</span><span>${plural(t.list.length, 'sujet')}</span></a></li>`).join('\n')}
         </ul>
-        <ul class="chub-links"><li><a href="#calendrier">Calendrier</a></li><li><a href="#specialites-section">QCM par spécialité</a></li><li><a href="#tronc-commun">Documents communs</a></li><li><a href="#questions">Questions fréquentes</a></li></ul>
+        <ul class="chub-links"><li><a href="#specialites-section">QCM par spécialité</a></li><li><a href="#tronc-commun">Documents communs</a></li><li><a href="#questions">Questions fréquentes</a></li></ul>
       </nav>
     </div>
   </header>
@@ -287,8 +267,6 @@ ${QCM.map(([s, l, k]) => `          <tr data-k="${k}"><th scope="row">${l}</th><
       <ul class="chub-links"><li><a href="${page('qcm-150-questions-crmef-eps.html')}">150 QCM pour le concours EPS</a></li><li><a href="${page('qcm-concours-crmef.html')}">Simulateur QCM général</a></li></ul>
 ${ebook}
     </section>
-
-${calendarHtml()}
 
     <section class="chub-sec" id="questions">
       <h2>Questions fréquentes</h2>
@@ -338,7 +316,7 @@ for (const k of ['description', 'og:description', 'twitter:description']) h = h.
 // 3. structured data: same questions as the visible FAQ; the page is a collection, not a course
 const ld = o => `<script type="application/ld+json">${JSON.stringify(o)}</script>`;
 h = h.replace(/<script type="application\/ld\+json">\{"@context":"https:\/\/schema.org","@type":"FAQPage"[\s\S]*?<\/script>/, () => ld({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })) }));
-h = h.replace(/<script type="application\/ld\+json">\{"@context": "https:\/\/schema.org", "@type": "Course"[\s\S]*?<\/script>/, () => ld({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: TITLE, description: DESC, url: 'https://profeps.ma/concours-crmef-hub.html', author: { '@type': 'Person', name: 'Abdelkhalek ELBOUDANI', '@id': 'https://profeps.ma/a-propos.html#author', url: 'https://profeps.ma/a-propos.html' } }));
+h = h.replace(/<script type="application\/ld\+json">\{"@context": ?"https:\/\/schema.org", ?"@type": ?"(?:Course|CollectionPage)"[\s\S]*?<\/script>/, () => ld({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: TITLE, description: DESC, url: 'https://profeps.ma/concours-crmef-hub.html', author: { '@type': 'Person', name: 'Abdelkhalek ELBOUDANI', '@id': 'https://profeps.ma/a-propos.html#author', url: 'https://profeps.ma/a-propos.html' } }));
 
 // 4. old specialty filter, replaced by the search above
 h = h.replace(/\s*<!-- =+ LOGIQUE JS INTERACTIVE[\s\S]*?<\/script>/, '');

@@ -196,7 +196,7 @@ const CONTENT = `
 
             <div class="read-also">
                 <h4>📌 اقرأ أيضا</h4>
-                <p>👈 <a href="concours-crmef-hub.html">مركز التحضير للمباريات: مواضيع مصححة، يومية وتحضير</a></p>
+                <p>👈 <a href="concours-crmef-hub.html">مركز التحضير للمباريات: مواضيع مصححة وتحضير</a></p>
                 <p>👈 <a href="${M.read[0]}" lang="fr" dir="ltr">${M.read[1]}</a></p>
                 <p>👈 <a href="textes-officiels-eps-sport-scolaire-maroc.html">النصوص الرسمية للتربية البدنية والرياضة المدرسية</a></p>
             </div>
