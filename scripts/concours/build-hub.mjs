@@ -1,266 +1,347 @@
 /**
- * build-hub.mjs — rebuilds the top of concours-crmef-hub.html (the "préparation" pillar)
- * from data/concours/sessions.json and data/concours/metiers.json:
- *   1. hero (title, official portal, quick links) — keeps the #specialty-search box used by filterSpecialties()
- *   2. session timeline with live status (done / today / upcoming), key figures and sources
- *   3. "Préparer par métier" grid (all Ministry of Education careers)
- * Also refreshes <title>, meta/OG/Twitter descriptions and swaps the old tawdif portal for wolouj.
- * Idempotent (markers HUB_CONCOURS_HERO / HUB_CONCOURS_TOP).  node scripts/concours/build-hub.mjs
+ * build-hub.mjs — writes the content of concours-crmef-hub.html (between the navbar and the end ad / footer).
+ * Documents are grouped by type of exam (TYPES), then by paper (groups): past papers from data/annales/*.json,
+ * official documents (docs), guides. Calendar from data/concours/sessions.json.
+ * The paid pack promo and the ebook strip already in the page are kept as they are.
+ * Every PDF link opens the document page (#telecharger), never the file. Fails if a paper has no group or a page is missing.
+ * Idempotent.  node scripts/concours/build-hub.mjs
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
-const FILE = path.join(ROOT, 'public/concours-crmef-hub.html');
+const PUB = path.join(ROOT, 'public');
+const FILE = path.join(PUB, 'concours-crmef-hub.html');
 const { sessions, next: NEXT } = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/concours/sessions.json'), 'utf8'));
-const { metiers } = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/concours/metiers.json'), 'utf8'));
 const S = sessions.find(s => s.id === 'crmef-2026-11');
+const date = a => (a.session.match(/\d{4}(?:-\d{2})?/) || ['0'])[0];
 const ANNALES = fs.readdirSync(path.join(ROOT, 'data/annales')).filter(f => f.endsWith('.json'))
   .map(f => JSON.parse(fs.readFileSync(path.join(ROOT, 'data/annales', f), 'utf8')))
-  .sort((a, b) => b.session.replace(/^\D+/, '').localeCompare(a.session.replace(/^\D+/, '')));
+  .sort((a, b) => date(b).localeCompare(date(a)) || a.id.localeCompare(b.id));
 
-// Evergreen page: no year in the content; only the title targets the upcoming session (data/concours/sessions.json "next").
+// Evergreen page: no year in the content; only the title targets the upcoming session (sessions.json "next").
 const TITLE = `Concours Taalim ${NEXT.year} : sujets corrigés, calendrier et préparation`;
-const DESC = 'Préparer le concours Taalim (CRMEF) et les concours du ministère : sujets corrigés en PDF, calendrier officiel, fiches de description des épreuves et 3 000 QCM corrigés.';
+const DESC = `Concours Taalim (CRMEF), examen professionnel, inspection, administration, orientation, agrégation : ${ANNALES.length} sujets corrigés en PDF classés par type d’examen.`;
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const MONTHS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
 const fd = iso => { const [y, m, d] = iso.split('-').map(Number); return `${d === 1 ? '1er' : d} ${MONTHS[m - 1]} ${y}`; };
-const range = st => st.start === st.end ? (st.from ? `à partir du ${fd(st.start)}` : fd(st.start)) : `${fd(st.start)} → ${fd(st.end)}`;
-const fmtN = n => n.toLocaleString('fr-FR').replace(/\u202f|\u00a0/g, ' ');
+const range = st => st.start === st.end ? (st.from ? `à partir du ${fd(st.start)}` : fd(st.start)) : `du ${fd(st.start)} au ${fd(st.end)}`;
+const fmtN = n => n.toLocaleString('fr-FR').replace(/[\u202f\u00a0]/g, ' ');
+const plural = (n, w) => `${n} ${w}${n > 1 ? 's' : ''}`;
+
+const has = (...w) => a => w.some(x => a.id.includes(x));
+const D = { // [page, title, note, arabic title?]
+  specialite: ['ar-crmef-2026-itar-marjii-takhassus-eps', 'Cadre de référence, épreuve de spécialité EPS', 'Session 2026, coefficient 20, 4 heures'],
+  didactique: ['ar-crmef-2026-itar-marjii-didactique-eps', 'Cadre de référence, épreuve de didactique EPS', 'Session 2026, coefficient 12, 2 heures'],
+  sciencesEdu: ['ar-crmef-2026-itar-marjii-ulum-tarbiya', 'Cadre de référence, sciences de l’éducation', 'Session 2026, coefficient 8, 2 heures'],
+  oral: ['ar-crmef-2026-wasf-ikhtibarat-shafawiya-eps', 'Description des épreuves orales, EPS', 'Session 2026, 57 axes officiels'],
+  candidat: ['ar-crmef-2026-dalil-murashah-shafawi', 'Guide du candidat à l’oral', 'Déroulement et test professionnel (الرائز المهني)'],
+  raiz: ['ar-raiz-mihani-amthila-wadaiyat', 'Exemples de situations du test professionnel', 'الرائز المهني'],
+  programmes: ['ar-crmef-baramij-rasmiya-mubarat-eps-2024', 'Programmes officiels du concours EPS', 'Décision d’août 2024, barèmes des épreuves pratiques'],
+  statut: ['ar-marsoum-2-24-140-nidam-assassi-modakhal-2024', 'Décret 2.24.140, statut des fonctionnaires du ministère', 'Bulletin officiel 7277, 2024'],
+  etablissements: ['ar-marsoum-2-02-376-nidam-assassi-moassassat-taalim', 'Décret 2.02.376, statut des établissements scolaires', 'Conseils, missions, organisation'],
+  pei: ['ar-modakira-014-24-machrouaa-moassassa-mondamij-pei', 'Note 014-24, projet d’établissement intégré', 'Avec ses deux annexes'],
+  fadeep: ['ar-mojazoat-tashri-madrasi-fadeep', 'Module de législation scolaire et d’organisation administrative', 'Support de formation FADEEP'],
+  charte: ['ar-modakira-46-2004-mithaq-hossn-solouk-mowadaf', 'Note 46-2004, charte de bonne conduite du fonctionnaire', 'Déontologie'],
+  ppa: ['ar-modakira-106-19-machrouaa-chakhsi-lilmotallim-tawjih', 'Note 106-19, projet personnel de l’apprenant', 'Orientation scolaire'],
+  inclusive: ['ar-qarar-047-19-modakira-0531-19-tarbiya-damija-maroc', 'Arrêté 047-19 et note 0531-19, éducation inclusive', '2019'],
+  loicadre: ['loi-cadre-51-17-systeme-education-formation-maroc', 'Loi-cadre 51.17', 'Version française, 59 articles'],
+  vision: ['vision-strategique-reforme-2015-2030-maroc', 'Vision stratégique 2015-2030', 'Conseil supérieur de l’éducation'],
+  feuille: ['feuille-de-route-2022-2026-menps-maroc', 'Feuille de route 2022-2026', 'Ministère de l’Éducation nationale'],
+  guideLeg: ['ar-dalil-tachriie-madrassi-akhlaqiyat-mihna-maroc', 'Guide de législation scolaire et d’éthique professionnelle', 'Ministère de l’Éducation nationale'],
+  najjari: ['ar-dars-tashri-madrasi-najjari-ens-fes', 'Cours de législation scolaire', 'ENS de Fès, 17 chapitres'],
+  resume: ['ar-olom-tarbiya-ossara-osboua-akhir-crmef-2026', 'Résumé de sciences de l’éducation', 'Révision de dernière semaine'],
+  op: ['orientations-pedagogiques-toutes-matieres', 'Orientations pédagogiques, toutes matières', 'Primaire, collège 2009, lycée 2007'],
+};
+const DISCIPLINES = [['anglais', 'Anglais'], ['arabe', 'Arabe'], ['education-islamique', 'Éducation islamique'], ['francais', 'Français'], ['sciences-sociales', 'Histoire-géographie'], ['informatique', 'Informatique'], ['maths', 'Mathématiques'], ['philosophie', 'Philosophie'], ['physique-chimie', 'Physique-chimie'], ['svt', 'SVT']];
+
+// groups: first matching test wins.
+const TYPES = [
+  { id: 'sujets-corriges', serie: undefined, nav: 'Concours CRMEF (enseignant)', ar: 'مباراة ولوج المراكز الجهوية لمهن التربية والتكوين',
+    who: 'Licenciés qui veulent devenir enseignants',
+    text: `<p>Le concours comprend un écrit, puis un oral pour les candidats admissibles. Pour l’EPS, les cadres de référence de la session 2026 fixent trois épreuves écrites : la spécialité (coefficient 20, 4 heures), la didactique (coefficient 12, 2 heures) et les sciences de l’éducation (coefficient 8, 2 heures). Les candidats en EPS passent aussi des épreuves pratiques.</p>
+      <p>Les sujets corrigés de ce concours portent pour l’instant sur l’EPS. Pour les autres matières, entraînez-vous avec les <a href="#specialites-section">QCM par spécialité</a>.</p>`,
+    groups: [['Épreuve de spécialité EPS', has('specialite')], ['Épreuve de didactique EPS', has('didactique')]], open: true,
+    docs: ['specialite', 'didactique', 'sciencesEdu', 'oral', 'candidat', 'raiz', 'programmes'],
+    guides: [['concours.html', 'Préparer le concours EPS'], ['ar-concours-crmef-eps-maroc.html', 'دليل مباراة التربية البدنية', 1], ['article-orientation-prof-eps.html', 'Devenir professeur d’EPS']] },
+  { id: 'examen-professionnel', serie: 'examen-pro', nav: 'Examen professionnel', ar: 'امتحان الكفاءة المهنية',
+    who: 'Enseignants en poste qui visent le grade supérieur',
+    text: `<p>L’épreuve de didactique dure 3 heures. Elle part le plus souvent d’une situation de terrain : une fiche de séance à analyser, un rapport de visite ou une étude de cas dans une activité physique. Choisissez d’abord votre cycle, collège ou lycée qualifiant, car les sujets diffèrent.</p>`,
+    groups: [['Didactique EPS, collège', has('eps-college')], ['Didactique EPS, lycée qualifiant', a => /^kafaa.*eps-qualifiant/.test(a.id)], ['Sciences de l’éducation', has('sciences-education')], ['Concours professionnel', has('concours-pro')]],
+    docs: ['statut', 'op', 'resume'],
+    guides: [['article-examen-pro.html', 'Guide de l’examen professionnel EPS'], ['article-concours-examen-professionnel-crmef-primaire.html', 'Examen professionnel du primaire'], ['ar-manhajiyat-wadia-mihaniya-oloum-tarbiya-2026.html', 'منهجية الوضعية المهنية وعلوم التربية', 1]] },
+  { id: 'inspection', serie: 'inspection', nav: 'Inspection (CFIE)', ar: 'مباراة مركز تكوين مفتشي التعليم',
+    who: 'Enseignants qui veulent devenir inspecteurs',
+    text: `<p>Dans les sessions de 2015 à 2023, un candidat du secondaire qualifiant passe les connaissances de sa discipline (3 heures, coefficient 3) et la pédagogie ou la didactique de cette discipline (2 heures, coefficient 2). Le sujet général sur les questions d’éducation (2 heures, coefficient 1) est commun à toutes les filières.</p>`,
+    groups: [['Sujet général, commun à toutes les filières', has('sujet-general')], ['Enseignement primaire', has('primaire')], ['Secondaire collégial', has('college')], ['Éducation physique et sportive', has('-eps-')], ...DISCIPLINES.map(([k, l]) => [`Secondaire qualifiant : ${l}`, has(`qualifiant-${k}`)])],
+    docs: ['op', 'loicadre', 'vision', 'statut', 'inclusive'],
+    guides: [['article-concours-inspection-primaire.html', 'Guide du concours d’inspection'], ['concours-inspection-orientation-administration-maroc.html', '300 QCM inspection, orientation et administration']] },
+  { id: 'administration-educative', serie: 'administration', nav: 'Administration éducative', ar: 'مباراة مسلك أطر الإدارة التربوية',
+    who: 'Enseignants qui visent la direction d’un établissement',
+    text: `<p>De 2014 à 2020, l’écrit tient en un seul sujet de 4 heures, bâti sur une situation d’établissement. Les sujets de 2022 et de 2025 séparent les épreuves : situation professionnelle et nouveautés du système éducatif en 2022, sciences de l’éducation et étude de cas en 2025.</p>`,
+    groups: [['Sessions 2022 et 2025, épreuves séparées', has('admin-2022', 'admin-2025')], ['Sessions 2014 à 2020, écrit unique', a => date(a) < '2021' && !a.id.includes('premier-grade')], ['Examen d’accès au 1er grade', has('premier-grade')]],
+    docs: ['etablissements', 'pei', 'statut', 'fadeep', 'charte'],
+    guides: [['article-concours-administration-educative.html', 'Guide du concours d’administration'], ['concours-inspection-orientation-administration-maroc.html', '300 QCM inspection, orientation et administration']] },
+  { id: 'orientation-planification', serie: 'orientation', nav: 'Orientation et planification (COPE)', ar: 'مباراة مركز التوجيه والتخطيط التربوي',
+    who: 'Futurs conseillers en orientation ou en planification',
+    text: `<p>Les sujets se répartissent en quatre domaines. La psychologie concerne surtout la filière orientation et le domaine socio-économique la filière planification. Les politiques publiques et les tests psychotechniques reviennent dans les deux. Vérifiez la filière indiquée sur chaque sujet avant de vous entraîner.</p>`,
+    groups: [['Politiques publiques éducatives', has('politiques-publiques')], ['Psychologie de l’éducation', has('psychologie', 'situation-educative')], ['Domaine socio-économique', has('socio-economique')], ['Tests psychotechniques', has('psychotechnique')]],
+    docs: ['ppa', 'loicadre', 'vision', 'feuille'],
+    guides: [['article-concours-orientation-planification.html', 'Guide du concours COPE'], ['concours-inspection-orientation-administration-maroc.html', '300 QCM inspection, orientation et administration']] },
+  { id: 'agregation', serie: 'agregation', nav: 'Agrégation', ar: 'مباراة ولوج سلك تحضير التبريز',
+    who: 'Candidats au cycle de préparation à l’agrégation',
+    text: `<p>Trois sujets de 4 heures, un par discipline : mathématiques, sciences physiques, économie et gestion. Il n’y a pas encore de sujet d’EPS dans cette série.</p>`,
+    groups: [['Épreuves écrites', () => true]], docs: [], guides: [] },
+  { id: 'sortie-administration', serie: 'sortie', nav: 'Examens de sortie du CRMEF', ar: 'امتحانات التخرج والتصديق على المجزوءات',
+    who: 'Stagiaires en fin de formation',
+    text: `<p>Ces sujets viennent du cycle de l’administration éducative. L’examen de fin de formation est un écrit de 4 heures sur une situation d’établissement. La validation des modules se fait par des épreuves de 2 heures, propres à chaque centre régional. Les stagiaires en EPS trouveront leur examen dans le guide de sortie.</p>`,
+    groups: [['Examen de fin de formation', has('fin-formation')], ['Validation des modules', () => true]],
+    docs: ['etablissements', 'pei', 'fadeep', 'inclusive'],
+    guides: [['article-examen-sortie-crmef-eps.html', 'Examen de sortie EPS : mémoire et stage'], ['article-inspection-pedagogique-titularisation-eps-maroc.html', 'Inspection et titularisation']] },
+];
+const COMMON = ['resume', 'loicadre', 'feuille', 'vision', 'guideLeg', 'najjari'];
+const QCM = [ // [slug, label, search words]
+  ['eps', 'Éducation physique et sportive', 'eps sport التربية البدنية'], ['primaire', 'Enseignement primaire', 'primaire التعليم الابتدائي'], ['maths', 'Mathématiques', 'maths الرياضيات'],
+  ['physique-chimie', 'Physique-chimie', 'pc الفيزياء الكيمياء'], ['svt', 'Sciences de la vie et de la Terre', 'svt علوم الحياة والأرض'], ['francais', 'Français', 'اللغة الفرنسية'], ['arabe', 'Arabe', 'اللغة العربية'],
+  ['histoire-geographie', 'Histoire-géographie', 'hg الاجتماعيات التاريخ الجغرافيا'], ['philosophie', 'Philosophie', 'philo الفلسفة'], ['informatique', 'Informatique', 'info المعلوميات'],
+  ['anglais', 'Anglais', 'english اللغة الإنجليزية'], ['education-islamique', 'Éducation islamique', 'التربية الإسلامية'], ['economie-gestion', 'Économie et gestion', 'eco الاقتصاد التدبير'],
+];
+
+const step = id => S.steps.find(x => x.id === id);
+const FAQ = [
+  ['Comment s’inscrire au concours Taalim (CRMEF) ?', `L’inscription se fait uniquement en ligne sur wolouj.men.gov.ma. Pour la session de novembre 2026 (${fmtN(S.places)} places, âge maximum ${S.ageMax} ans), elle était ouverte ${range(step('inscription'))}. L’écrit a eu lieu le ${fd(step('ecrit').start)}, les épreuves pratiques d’EPS ${range(step('pratique-eps'))} et les oraux ${range(step('oral'))}.`],
+  ['Où trouver le tawsif (التوصيف) du concours en PDF ?', 'Le tawsif, ou cadre de référence, fixe les domaines de chaque épreuve et leur poids. Les cadres de l’EPS et des sciences de l’éducation sont dans la section « Concours CRMEF » de cette page, avec une explication et le PDF officiel. Ceux des autres matières sont publiés sur men.gov.ma.'],
+  ['Où consulter les résultats du concours ?', `Chaque académie régionale (AREF) publie ses listes, relayées sur wolouj.men.gov.ma. Pour la session de novembre 2026 : résultats de l’écrit le ${fd(step('resultats-ecrit').start)}, résultats définitifs ${range(step('resultats'))}, inscription au CRMEF ${range(step('inscription-crmef'))}, début de la formation le ${fd(step('formation').start)}.`],
+  ['Les corrigés sont-ils officiels ?', 'Non, sauf mention contraire. Les corrigés sont rédigés par ProfEPS et peuvent contenir des erreurs. Quand les éléments de réponse officiels existent, la page du sujet le précise.'],
+  ['ما هي التوجيهات التربوية المعتمدة في مباراة التعليم تخصص التربية البدنية؟', 'التوجيهات التربوية لسنة 2009 بالنسبة للثانوي الإعدادي، والتوجيهات التربوية لسنة 2007 بالنسبة للثانوي التأهيلي، إضافة إلى الإطار المرجعي الرسمي لكل اختبار.', 1],
+];
 
 const CSS = `<style id="chub-css">
-.chub{--c1:#3347D6;--c2:#065E77;--ink:#0f172a;--mut:#475569;--line:#dbe3ef;--card:#fff;--soft:#f5f8ff}
-html[data-theme="dark"] .chub{--ink:#e2e8f0;--mut:#94a3b8;--line:#334155;--card:#0f172a;--soft:#111c33}
-.chub-hero{background:linear-gradient(135deg,rgba(51,71,214,.07),rgba(6,94,119,.07));border-bottom:1px solid var(--line);padding:1.6rem 0 1.2rem}
-.chub-wrap{max-width:80rem;margin:0 auto;padding:0 1rem}
-.chub-hero-row{display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-end;justify-content:space-between}
-.chub-kicker{font:700 .78rem/1.3 system-ui,sans-serif;color:var(--c2);margin:0 0 .35rem}
-.chub-h1{font-weight:900;font-size:clamp(1.45rem,4.2vw,2.1rem);line-height:1.15;color:var(--ink);margin:0;letter-spacing:-.01em}
-.chub-lead{color:var(--mut);font-size:.92rem;margin:.45rem 0 0;max-width:46rem}
-.chub-search{position:relative;width:min(100%,20rem)}
-.chub-search input{width:100%;box-sizing:border-box;padding:.62rem .9rem .62rem 2.2rem;border-radius:.8rem;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 .82rem system-ui,sans-serif}
-.chub-search span{position:absolute;left:.75rem;top:.55rem;opacity:.55}
-.chub-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
-.chub-btn{display:inline-flex;align-items:center;gap:.35rem;padding:.48rem .8rem;border-radius:.7rem;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 .8rem system-ui,sans-serif;text-decoration:none}
-.chub-btn:hover{border-color:var(--c1)}
-.chub-btn--main{background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;border:0}
-.chub-card{background:var(--card);border:1px solid var(--line);border-radius:1.1rem;padding:1.2rem;box-shadow:0 4px 18px -8px rgba(15,23,42,.12)}
-.chub-h2{font-weight:900;font-size:1.15rem;color:var(--ink);margin:0}
-.chub-sub{color:var(--mut);font-size:.85rem;margin:.3rem 0 0}
-.chub-figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:.6rem;margin:1rem 0}
-.chub-fig{background:var(--soft);border:1px solid var(--line);border-radius:.8rem;padding:.7rem .8rem}
-.chub-fig b{display:block;font-size:1.2rem;color:var(--c1)}
-html[data-theme="dark"] .chub-fig b{color:#8ea0ff}
-.chub-fig span{font-size:.76rem;color:var(--mut)}
-.chub-tl{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
-.chub-tl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.2rem .8rem;align-items:center;padding:.6rem .75rem;border:1px solid var(--line);border-radius:.75rem;background:var(--card)}
-.chub-tl .t{font-weight:800;font-size:.86rem;color:var(--ink)}
-.chub-tl .d{font-size:.78rem;color:var(--mut);grid-column:1}
-.chub-tl .s{grid-row:1/span 2;grid-column:2;font:800 .7rem system-ui,sans-serif;padding:.22rem .55rem;border-radius:999px;white-space:nowrap}
-.chub-tl li[data-st="done"]{opacity:.72}
-.chub-tl li[data-st="done"] .s{background:#e2e8f0;color:#334155}
-.chub-tl li[data-st="now"]{border-color:var(--c1);box-shadow:0 0 0 2px rgba(51,71,214,.15)}
-.chub-tl li[data-st="now"] .s{background:var(--c1);color:#fff}
-.chub-tl li[data-st="next"] .s{background:#ecfdf5;color:#065f46}
-.chub-next{margin:.9rem 0 .2rem;padding:.8rem .9rem;border-radius:.85rem;background:linear-gradient(135deg,rgba(51,71,214,.08),rgba(6,94,119,.08));border:1px solid var(--line)}
-.chub-next b{color:var(--ink);font-size:.92rem}.chub-next p{margin:.3rem 0 0;font-size:.82rem;color:var(--mut);line-height:1.5}
-.chub-h3{font-size:.98rem;font-weight:900;color:var(--ink);margin:1rem 0 0}
-.chub-note{font-size:.76rem;color:var(--mut);margin:.9rem 0 0}
-.chub-note a{color:inherit}
-.chub-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:.75rem;margin-top:1rem}
-.chub-m{display:flex;flex-direction:column;gap:.45rem;padding:1rem;border:1px solid var(--line);border-radius:1rem;background:var(--card)}
-.chub-m h3{margin:0;font-size:.98rem;font-weight:900;color:var(--ink)}
-.chub-m .ar{font-size:.8rem;color:var(--c2);font-weight:700}
-.chub-m p{margin:0;font-size:.82rem;color:var(--mut);line-height:1.5}
-.chub-m .lk{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:auto;padding-top:.3rem}
-.chub-m .lk a{font:700 .76rem system-ui,sans-serif;color:var(--c1);text-decoration:none;border:1px solid var(--line);border-radius:.55rem;padding:.25rem .5rem}
-html[data-theme="dark"] .chub-m .lk a{color:#8ea0ff}
-.chub-an{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:.75rem;margin-top:1rem}
-.chub-a{display:flex;flex-direction:column;gap:.4rem;padding:1rem;border:1px solid var(--line);border-left:4px solid var(--c1);border-radius:1rem;background:var(--card)}
-.chub-a .k{font:800 .72rem system-ui,sans-serif;color:var(--c2);text-transform:uppercase;letter-spacing:.03em}
-.chub-a h3{margin:0;font-size:.98rem;font-weight:900;color:var(--ink);line-height:1.35}
-.chub-a h3 a{color:inherit;text-decoration:none}
-.chub-a p{margin:0;font-size:.82rem;color:var(--mut);line-height:1.5}
-.chub-a .lk{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:auto;padding-top:.35rem}
-.chub-a .lk a{font:700 .78rem system-ui,sans-serif;text-decoration:none;border-radius:.6rem;padding:.38rem .65rem;border:1px solid var(--line);color:var(--c1)}
-.chub-a .lk a.dl{background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;border:0}
-html[data-theme="dark"] .chub-a .lk a:not(.dl){color:#8ea0ff}
-.chub-m--planned{border-style:dashed}
-.chub-m--planned .soon{font:800 .7rem system-ui,sans-serif;color:#92400e;background:#fef3c7;border-radius:999px;padding:.18rem .55rem;align-self:flex-start}
+.chub{color:var(--ink);font-family:var(--font-sans);font-size:1rem;line-height:1.6}
+.chub *{box-sizing:border-box}
+.chub-wrap{max-width:70rem;margin:0 auto;padding:0 1.25rem}
+.chub [lang="ar"]{font-family:var(--font-ar)}
+.chub a{color:var(--primary)}
+html[data-theme="dark"] .chub a{color:#A9B6FF}
+.chub a:focus-visible,.chub summary:focus-visible,.chub input:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.chub h1,.chub h2,.chub h3{font-family:var(--font-display);color:var(--ink);line-height:1.2;margin:0;text-wrap:balance}
+.chub h1{font-size:clamp(1.75rem,5vw,2.75rem);font-weight:800;max-width:22ch}
+.chub h2{font-size:clamp(1.375rem,3.5vw,1.75rem);font-weight:700}
+.chub h3{font-size:1.125rem;font-weight:700}
+.chub p{margin:.75rem 0 0;max-width:68ch}
+.chub-hero{padding:2.5rem 0 2rem}
+.chub-hero .lead{font-size:1.125rem;color:var(--slate)}
+.chub-search{margin:1.5rem 0 0;max-width:36rem}
+.chub-search label{display:block;font-weight:600;margin-bottom:.375rem}
+.chub-search input{width:100%;min-height:3rem;padding:.5rem 1rem;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--slate);border-radius:var(--radius-sm)}
+.chub-status{min-height:1.6rem;color:var(--slate)}
+.chub-index{list-style:none;margin:1rem 0 0;padding:0;border-top:1px solid var(--border)}
+.chub-index li{border-bottom:1px solid var(--border)}
+.chub-index a{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr) 5rem;gap:.125rem 1.5rem;align-items:baseline;padding:.875rem .5rem;text-decoration:none}
+.chub-index a:hover{background:var(--primary-soft)}
+.chub-index b{font-weight:700}
+.chub-index span{color:var(--slate)}.chub-index span:last-child{text-align:right}
+.chub-links{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;margin:1rem 0 0;padding:0;list-style:none}
+.chub-links a{display:inline-block;padding:.5rem 0;font-weight:600}
+.chub-sec{padding:3rem 0 0;scroll-margin-top:5rem}
+.chub-sec .ar{color:var(--slate);margin-top:.25rem;width:fit-content}
+.chub-sec h3{margin-top:2rem}
+.chub-group{border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface);margin-top:.75rem}
+.chub-group summary{display:flex;align-items:center;gap:.75rem;min-height:3.25rem;padding:.625rem 1rem;cursor:pointer;list-style:none;font-weight:700}
+.chub-group summary::-webkit-details-marker{display:none}
+.chub-group summary::after{content:"";flex:none;width:.5rem;height:.5rem;border:solid var(--slate);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.chub-group[open] summary::after{transform:rotate(-135deg)}
+.chub-group summary span{margin-left:auto;font-weight:400;color:var(--slate);text-align:right}
+.chub-list{list-style:none;margin:0;padding:0 1rem}
+.chub-list li{display:grid;grid-template-columns:8.5rem minmax(0,1fr) auto;gap:.125rem 1rem;align-items:baseline;padding:.75rem 0;border-top:1px solid var(--border)}
+.chub-list .when,.chub-list .info{color:var(--slate);font-size:.9375rem}
+.chub-list .what{font-weight:600}
+.chub-list .what[lang="ar"]{text-align:right}
+.chub-list .info{grid-column:2}
+.chub-list .pdf{grid-row:1/span 2;grid-column:3;align-self:center;padding:.5rem .875rem;border:1px solid var(--border-strong);border-radius:var(--radius-sm);font-weight:600;text-decoration:none}
+.chub-list .pdf:hover{border-color:var(--primary)}
+.chub-list--docs{padding:0;margin-top:.75rem;border-bottom:1px solid var(--border)}
+.chub-list--docs li{grid-template-columns:minmax(0,1fr) auto}
+.chub-list--docs .info{grid-column:1}.chub-list--docs .pdf{grid-column:2}
+.chub table{width:100%;border-collapse:collapse;margin-top:1rem}
+.chub th,.chub td{text-align:left;padding:.75rem 1rem .75rem 0;border-bottom:1px solid var(--border);vertical-align:baseline}
+.chub thead th{color:var(--slate);font-weight:600}
+.chub td a{display:inline-block;padding:.375rem 0;font-weight:600;white-space:nowrap}
+.chub-faq{margin-top:1.5rem}.chub-faq p{margin-top:.375rem}
+.chub [hidden]{display:none!important}
+@media (max-width:40rem){
+.chub-hero{padding-top:1.5rem}
+.chub th,.chub td{padding-right:.5rem;overflow-wrap:anywhere}
+.chub-index a{grid-template-columns:minmax(0,1fr) auto}
+.chub-index span:nth-child(2){grid-row:2;grid-column:1/-1}
+.chub-list li{grid-template-columns:minmax(0,1fr) auto}
+.chub-list:not(.chub-list--docs) :is(.when,.what,.info){grid-column:1}
+.chub-list:not(.chub-list--docs) .pdf{grid-row:1/span 3;grid-column:2}
+}
 </style>`;
 
-function heroHtml() {
-  return `<!-- HUB_CONCOURS_HERO -->
-${CSS}
-<section class="chub chub-hero">
-  <div class="chub-wrap">
-    <div class="chub-hero-row">
-      <div>
-        <p class="chub-kicker"><span lang="ar" dir="rtl">مباراة التعليم</span> · CRMEF · Inspection · Examen pro · Administration</p>
-        <h1 class="chub-h1">Concours Taalim et CRMEF : sujets corrigés, calendrier et préparation</h1>
-        <p class="chub-lead">Tout pour préparer les concours du ministère de l'Éducation, d'une session à l'autre : guides par métier, sujets des sessions passées avec nos corrigés, fiches de description des épreuves, 3 000 QCM corrigés et le calendrier officiel.</p>
-      </div>
-      <div class="chub-search">
-        <input type="text" id="specialty-search" placeholder="Rechercher une spécialité (EPS, Maths, SVT...)" oninput="filterSpecialties()" aria-label="Rechercher une spécialité">
-        <span aria-hidden="true">🔍</span>
-      </div>
-    </div>
-    <div class="chub-actions">
-      <a class="chub-btn chub-btn--main" href="${esc(S.portal)}" target="_blank" rel="noopener noreferrer">🌐 Portail officiel wolouj.men.gov.ma ↗</a>
-      <a class="chub-btn" href="#sujets-corriges">📝 Sujets corrigés</a><a class="chub-btn" href="#examen-professionnel">🎓 Examen professionnel</a>${ANNALES.some(a => a.serie === 'administration') ? '<a class="chub-btn" href="#administration-educative">🏫 Administration</a>' : ''}${ANNALES.some(a => a.serie === 'inspection') ? '<a class="chub-btn" href="#inspection">🔎 Inspection</a>' : ''}${ANNALES.some(a => a.serie === 'orientation') ? '<a class="chub-btn" href="#orientation-planification">🧭 Orientation</a>' : ''}${ANNALES.some(a => a.serie === 'agregation') ? '<a class="chub-btn" href="#agregation">🎓 Agrégation</a>' : ''}${ANNALES.some(a => a.serie === 'sortie') ? '<a class="chub-btn" href="#sortie-administration">🎓 Sortie CRMEF</a>' : ''}
-      <a class="chub-btn" href="#calendrier">📅 Calendrier</a>
-      <a class="chub-btn" href="#preparer-par-metier">🧭 Préparer par métier</a>
-      <a class="chub-btn" href="#specialites-section">🎯 QCM par spécialité</a>
-      <a class="chub-btn" href="/ar-crmef-2026-dalil-murashah-shafawi.html" lang="ar" dir="rtl">🎤 دليل الاختبارات الشفوية</a>
-      <a class="chub-btn" href="/pack-examen-professionnel-2026.html" lang="ar" dir="rtl">📘 حزمة الكفاءة المهنية 2026</a>
-    </div>
-  </div>
-</section>
-<!-- /HUB_CONCOURS_HERO -->`;
+const page = f => { if (!fs.existsSync(path.join(PUB, f))) throw new Error(`Page absente : ${f}`); return `/${f}`; };
+const row = a => {
+  const ar = a.lang === 'ar';
+  const n = a.questions.length;
+  const month = date(a).split('-');
+  const when = month[1] ? `${MONTHS[month[1] - 1]} ${month[0]}` : month[0];
+  const url = page(`${a.slug}.html`);
+  return `          <li data-k="${esc(`${a.id.replace(/-/g, ' ')} ${a.specialite}${a.id.includes('sciences-sociales') ? ' histoire geographie' : ''}`)}"><span class="when">${when}</span><a class="what" href="${url}"${ar ? ' lang="ar" dir="rtl"' : ''}>${esc(a.h1)}</a><span class="info">${n ? `${plural(n, 'question')}, à faire en ligne` : 'Sujet rédigé, avec plan corrigé'}${ar ? ', en arabe' : ''}</span><a class="pdf" href="${url}#telecharger" aria-label="${esc(`PDF : ${a.h1}`)}">PDF</a></li>`;
+};
+const docs = keys => `<ul class="chub-list chub-list--docs">
+${keys.map(k => { const [slug, title, note] = D[k]; const url = page(`${slug}.html`); return `          <li><a class="what" href="${url}">${esc(title)}</a><span class="info">${esc(note)}</span>${fs.readFileSync(path.join(PUB, `${slug}.html`), 'utf8').includes('.pdf') ? `<a class="pdf" href="${url}" aria-label="${esc(`PDF : ${title}`)}">PDF</a>` : ''}</li>`; }).join('\n')}
+        </ul>`;
+
+function typeHtml(t) {
+  const left = new Set(t.list);
+  const groups = t.groups.map(([label, test], i) => {
+    const list = [...left].filter(test);
+    list.forEach(a => left.delete(a));
+    if (!list.length) throw new Error(`Groupe vide : ${t.id} / ${label}`);
+    const years = [...new Set(list.map(a => date(a).slice(0, 4)))].sort();
+    return `      <details class="chub-group"${t.open || t.groups.length === 1 ? ' open' : ''}>
+        <summary>${esc(label)} <span>${plural(list.length, 'sujet')}, ${years.length > 1 ? `${years[0]} à ${years.at(-1)}` : years[0]}</span></summary>
+        <ul class="chub-list">
+${list.map(row).join('\n')}
+        </ul>
+      </details>`;
+  }).join('\n');
+  if (left.size) throw new Error(`Sujets sans groupe (${t.id}) : ${[...left].map(a => a.id).join(', ')}`);
+  return `    <section class="chub-sec" id="${t.id}">
+      <h2>${esc(t.nav)}</h2>
+      <p class="ar" lang="ar" dir="rtl">${t.ar}</p>
+      ${t.text}
+      <h3>Sujets corrigés</h3>
+${groups}
+${t.docs.length ? `      <h3>Textes officiels et documents</h3>
+        ${docs(t.docs)}
+` : ''}${t.guides.length ? `      <h3>Guides et entraînement</h3>
+      <ul class="chub-links">${t.guides.map(([h, l, ar]) => `<li><a href="${page(h)}"${ar ? ' lang="ar" dir="rtl"' : ''}>${esc(l)}</a></li>`).join('')}</ul>
+` : ''}    </section>`;
 }
 
-function topHtml() {
-  const today = new Date().toISOString().slice(0, 10);
-  const st = x => (x.end < today ? 'done' : x.start <= today ? 'now' : 'next');
-  const lab = { done: 'Terminé', now: 'En cours', next: 'À venir' };
-  const steps = S.steps.map(x => `      <li data-start="${x.start}" data-end="${x.end}" data-st="${st(x)}"><span class="t">${esc(x.label)}</span><span class="d">${esc(range(x))}</span><span class="s">${lab[st(x)]}</span></li>`).join('\n');
-  const src = S.sources.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>`).join(' · ');
-  const cards = metiers.map(m => {
-    const links = m.links.map(l => `<a href="${esc(l.href)}">${esc(l.label)} →</a>`).join('');
-    return `    <article class="chub-m${m.status === 'planned' ? ' chub-m--planned' : ''}" id="metier-${m.id}">
-      <h3>${m.icon} ${esc(m.title)}</h3><span class="ar" lang="ar" dir="rtl">${esc(m.titleAr)}</span>
-      <p>${esc(m.desc)}</p>
-      ${m.status === 'planned' ? '<span class="soon">Guide en préparation</span>' : `<div class="lk">${links}</div>`}
-    </article>`;
-  }).join('\n');
-  const AR = a => a.lang === 'ar';
-  const cardAr = a => `    <article class="chub-a" lang="ar" dir="rtl">
-      <span class="k">${esc(a.sessionLabel)} · ${esc(a.specialite)}</span>
-      <h3><a href="/${a.slug}.html">${esc(a.h1)}</a></h3>
-      <p>${esc(a.epreuve)} (${esc(a.duree)}) : ${a.questions.length ? `${a.questions.length} سؤالا معاد رقنها مع تصحيح مشروح واختبار تفاعلي.` : 'موضوع تحرير مع تصميم مصحح وسلم تنقيط ونماذج.'}</p>
-      <div class="lk"><a class="dl" href="/${a.slug}.html#telecharger">📥 PDF</a><a href="/${a.slug}.html">${a.questions.length ? 'الاختبار التفاعلي' : 'التصحيح'} ←</a></div>
-    </article>`;
-  const card = a => AR(a) ? cardAr(a) : `    <article class="chub-a">
-      <span class="k">${esc(a.sessionLabel)} · ${esc(a.specialite)}</span>
-      <h3><a href="/${a.slug}.html">${esc(a.h1)}</a></h3>
-      <p>${esc(a.epreuve)} (${esc(a.duree)}${a.coefficient ? `, coefficient ${a.coefficient}` : ''}) : ${a.questions.length ? `${a.questions.length} questions retapées, corrigé expliqué et QCM en ligne.` : "sujet de rédaction, plan corrigé, barème et exemples."}</p>
-      <div class="lk"><a class="dl" href="/${a.slug}.html#telecharger">📥 PDF</a><a href="/${a.slug}.html">${a.questions.length ? "Faire le QCM en ligne" : "Voir le corrigé"} →</a></div>
-    </article>`;
-  const yr = a => (a.session.match(/\d{4}(?:-\d{2})?/) || ['0'])[0];
-  const byDate = (x, y) => yr(y).localeCompare(yr(x));
-  const SERIES = {
-    'administration': ['administration-educative', '🏫 Administration éducative : sujets corrigés', 'Les sujets du concours d’accès au cycle de formation des cadres de l’administration éducative (CRMEF) : sciences de l’éducation, étude de cas liée au milieu scolaire, nouveautés du système éducatif.', 'مواضيع مباراة ولوج مسلك تكوين أطر الإدارة التربوية مصححة'],
-    'inspection': ['inspection', '🔎 Inspection pédagogique : sujets corrigés', 'Les sujets du concours d’accès au Centre de formation des inspecteurs de l’enseignement (CFIE) : sujet général sur les questions d’éducation et de formation, commun à toutes les filières, et épreuves de spécialité.', 'مواضيع مباراة الدخول إلى مركز تكوين مفتشي التعليم مصححة'],
-    'sortie': ['sortie-administration', '🎓 Sortie du cycle de l’administration éducative : examens corrigés', 'Les examens de validation des modules et de fin de formation du cycle des cadres de l’administration éducative (CRMEF) : législation, gestion de l’établissement, pilotage, évaluation institutionnelle.', 'امتحانات التصديق على المجزوءات والتخرج لسلك تكوين أطر الإدارة التربوية مصححة'],
-    'agregation': ['agregation', '🎓 Agrégation : sujets corrigés', 'Les sujets du concours d’accès au cycle de préparation à l’agrégation (CRMEF) : mathématiques, sciences physiques, économie et gestion.', 'مواضيع مباراة ولوج سلك تحضير التبريز مصححة'],
-    'orientation': ['orientation-planification', '🧭 Orientation et planification : sujets corrigés', 'Les sujets du concours d’accès au Centre d’orientation et de planification de l’éducation (COPE) : politiques publiques éducatives, champ socio-économique, psychologie, tests psychotechniques.', 'مواضيع مباراة الولوج إلى مركز التوجيه والتخطيط التربوي مصححة'],
-  };
-  const KNOWN = ['examen-pro', ...Object.keys(SERIES)];
-  const annales = ANNALES.filter(a => !KNOWN.includes(a.serie)).map(card).join('\n');
-  const seriesHtml = Object.entries(SERIES).map(([k, [id, h2, sub, subAr]]) => {
-    const list = ANNALES.filter(a => a.serie === k).sort(byDate).map(card).join('\n');
-    return list ? `
-    <section id="${id}" class="chub chub-card" aria-label="${esc(h2.replace(/^\S+ /, ''))}">
-      <h2 class="chub-h2">${h2}</h2>
-      <p class="chub-sub">${sub}</p>
-      <p class="chub-sub" lang="ar" dir="rtl">${subAr}</p>
-      <div class="chub-an">
-${list}
+const known = new Set(TYPES.map(t => t.serie));
+const orphan = ANNALES.filter(a => !known.has(a.serie));
+if (orphan.length) throw new Error(`Série inconnue : ${orphan.map(a => a.id).join(', ')}`);
+for (const t of TYPES) t.list = ANNALES.filter(a => a.serie === t.serie);
+
+function calendarHtml() {
+  return `    <section class="chub-sec" id="calendrier">
+      <h2>Calendrier du concours CRMEF</h2>
+      <p><strong>Session ${NEXT.year} : pas encore annoncée.</strong> ${esc(NEXT.pattern)}</p>
+      <h3>Session de novembre 2026</h3>
+      <p>${fmtN(S.places)} places, âge maximum ${S.ageMax} ans. ${esc(S.placesDetail)}.</p>
+      <table>
+        <thead><tr><th scope="col">Étape</th><th scope="col">Date</th></tr></thead>
+        <tbody>
+${S.steps.map(x => `          <tr><td>${esc(x.label)}</td><td>${esc(range(x))}</td></tr>`).join('\n')}
+        </tbody>
+      </table>
+      <p>Portail officiel : <a href="${esc(S.portal)}" target="_blank" rel="noopener">wolouj.men.gov.ma</a>. Sources : ${S.sources.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>`).join(', ')}.</p>
+    </section>`;
+}
+
+function contentHtml(ebook, pack) {
+  return `<!-- HUB_CONCOURS_HERO -->
+${CSS}
+<main class="chub">
+  <header class="chub-hero">
+    <div class="chub-wrap">
+      <h1>Concours Taalim et CRMEF : sujets corrigés par type d’examen</h1>
+      <p class="lead">${ANNALES.length} sujets des concours et examens du ministère de l’Éducation nationale, retapés en PDF et corrigés, avec les textes officiels à connaître et le calendrier.</p>
+      <div class="chub-search">
+        <label for="chub-q">Chercher un sujet</label>
+        <input type="search" id="chub-q" placeholder="Matière, année ou épreuve" autocomplete="off">
       </div>
-    </section>
-` : '';
-  }).join('');
-  const pro = ANNALES.filter(a => a.serie === 'examen-pro').sort(byDate).map(card).join('\n');
-  return `<!-- HUB_CONCOURS_TOP -->
-    <section id="sujets-corriges" class="chub chub-card" aria-label="Sujets des concours corrigés">
-      <h2 class="chub-h2">📝 Sujets des sessions passées, corrigés par ProfEPS</h2>
-      <p class="chub-sub">Les sujets réels des concours, retapés proprement en PDF gratuit, avec notre corrigé expliqué question par question. Nouveaux sujets ajoutés régulièrement : CRMEF par spécialité, examen professionnel, inspection.</p>
-      <div class="chub-an">
-${annales}
-      </div>
-    </section>
-${pro ? `
-    <section id="examen-professionnel" class="chub chub-card" aria-label="Sujets corrigés de l’examen professionnel EPS">
-      <h2 class="chub-h2">🎓 Examen professionnel EPS : sujets corrigés</h2>
-      <p class="chub-sub">Les sujets de l’examen d’aptitude professionnelle (accès au 1er grade, collège et lycée qualifiant), avec les éléments de réponse officiels quand ils existent, un plan corrigé et des exemples de rédaction.</p>
-      <p class="chub-sub" lang="ar" dir="rtl">مواضيع امتحان الكفاءة المهنية لأساتذة التربية البدنية والرياضية مصححة</p>
-      <div class="chub-an">
-${pro}
-      </div>
-    </section>
-` : ''}${seriesHtml}
-    <section id="calendrier" class="chub chub-card" aria-label="Calendrier officiel du concours Taalim">
-      <span id="calendrier-taalim-2026" aria-hidden="true"></span>
-      <h2 class="chub-h2">📅 Calendrier officiel du concours</h2>
-      <div class="chub-next"><b>Prochaine session (${NEXT.year}) : annonce attendue</b><p>${esc(NEXT.pattern)}</p></div>
-      <h3 class="chub-h3">Dernière session : novembre 2026</h3>
-      <p class="chub-sub" lang="ar" dir="rtl">${esc(S.labelAr)}</p>
-      <div class="chub-figs">
-        <div class="chub-fig"><b>${fmtN(S.places)}</b><span>places ouvertes</span></div>
-        <div class="chub-fig"><b>40 ans</b><span>âge maximum (au lieu de 35)</span></div>
-        <div class="chub-fig"><b>28 nov.</b><span>épreuves écrites</span></div>
-        <div class="chub-fig"><b>29 déc.</b><span>résultats définitifs (à partir de)</span></div>
-      </div>
-      <ol class="chub-tl">
-${steps}
-      </ol>
-      <p class="chub-note">Répartition des places : ${esc(S.placesDetail)}. Les listes (présélection, convoqués à l'oral, admis) sont publiées par chaque académie régionale (AREF) et sur <a href="${esc(S.portal)}" target="_blank" rel="noopener">wolouj.men.gov.ma</a>.<br>Sources : ${src}.</p>
-      <script>(function(){var t=new Date(),p=function(n){return n<10?'0'+n:n},d=t.getFullYear()+'-'+p(t.getMonth()+1)+'-'+p(t.getDate()),L={done:'Terminé',now:'En cours',next:'À venir'};document.querySelectorAll('#calendrier li[data-start]').forEach(function(li){var s=li.dataset.end<d?'done':li.dataset.start<=d?'now':'next';li.dataset.st=s;li.querySelector('.s').textContent=L[s];});})();</script>
+      <p class="chub-status" id="chub-status" role="status"></p>
+      <nav id="preparer-par-metier" aria-label="Types d’examen">
+        <ul class="chub-index">
+${TYPES.map(t => `          <li><a href="#${t.id}"><b>${esc(t.nav)}</b><span>${esc(t.who)}</span><span>${plural(t.list.length, 'sujet')}</span></a></li>`).join('\n')}
+        </ul>
+        <ul class="chub-links"><li><a href="#calendrier">Calendrier</a></li><li><a href="#specialites-section">QCM par spécialité</a></li><li><a href="#tronc-commun">Documents communs</a></li><li><a href="#questions">Questions fréquentes</a></li></ul>
+      </nav>
+    </div>
+  </header>
+  <div class="chub-wrap">
+${TYPES.map(typeHtml).join('\n\n')}
+
+    <section class="chub-sec" id="tronc-commun">
+      <h2>Documents communs à tous les concours</h2>
+      <p>Les sciences de l’éducation, la législation scolaire et les textes de la réforme reviennent d’un concours à l’autre. Commencez par ces documents, puis passez aux sujets.</p>
+        ${docs(COMMON)}
+      <ul class="chub-links"><li><a href="${page('qcm-sciences-education-crmef.html')}">QCM de sciences de l’éducation</a></li><li><a href="${page('bibliotheque-sciences-education-crmef-pdf-maroc.html')}">Bibliothèque PDF des sciences de l’éducation</a></li><li><a href="${page('textes-officiels-eps-sport-scolaire-maroc.html')}">Tous les textes officiels en PDF</a></li></ul>
     </section>
 
-    <section id="preparer-par-metier" class="chub chub-card" aria-label="Préparer les concours du ministère par métier">
-      <h2 class="chub-h2">🧭 Préparer par métier : tous les concours du ministère de l'Éducation</h2>
-      <p class="chub-sub">Chaque métier a son guide : format des épreuves, axes officiels (التوصيف), conseils et entraînement. Les sujets des sessions passées, avec nos corrigés, arrivent métier par métier.</p>
-      <div class="chub-grid">
-${cards}
-      </div>
+    <section class="chub-sec" id="specialites-section">
+      <h2>QCM par spécialité</h2>
+      <p>Des questions d’entraînement écrites par ProfEPS, avec une explication pour chaque réponse. Elles ne viennent pas des sessions passées.</p>
+      <table>
+        <thead><tr><th scope="col">Spécialité</th><th scope="col">Didactique</th><th scope="col">Matière</th></tr></thead>
+        <tbody>
+${QCM.map(([s, l, k]) => `          <tr data-k="${k}"><th scope="row">${l}</th><td><a href="${page(`qcm-didactique-${s}-maroc.html`)}" aria-label="QCM de didactique : ${l}">QCM</a></td><td><a href="${page(`qcm-specialite-${s}-maroc.html`)}" aria-label="QCM de spécialité : ${l}">QCM</a></td></tr>`).join('\n')}
+        </tbody>
+      </table>
+      <ul class="chub-links"><li><a href="${page('qcm-150-questions-crmef-eps.html')}">150 QCM pour le concours EPS</a></li><li><a href="${page('qcm-concours-crmef.html')}">Simulateur QCM général</a></li></ul>
+${ebook}
     </section>
-<!-- /HUB_CONCOURS_TOP -->`;
+
+${calendarHtml()}
+
+    <section class="chub-sec" id="questions">
+      <h2>Questions fréquentes</h2>
+${FAQ.map(([q, r, ar]) => `      <div class="chub-faq"${ar ? ' lang="ar" dir="rtl"' : ''}><h3>${esc(q)}</h3><p>${esc(r)}</p></div>`).join('\n')}
+    </section>
+
+${pack}
+  </div>
+</main>
+<script>
+(function(){
+  var q=document.getElementById('chub-q'),st=document.getElementById('chub-status');
+  var norm=function(s){return s.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f\\u064b-\\u0655]/g,'').replace(/[\\u0622\\u0623\\u0625]/g,'\\u0627')};
+  var rows=[].map.call(document.querySelectorAll('.chub [data-k]'),function(el){var g=el.closest('details');return {el:el,t:norm(el.dataset.k+' '+el.textContent+' '+(g?g.querySelector('summary').textContent.replace(/\\d.*$/,''):'')+' '+el.closest('section').querySelector('h2').textContent)}});
+  var groups=[].slice.call(document.querySelectorAll('.chub-group')),was=groups.map(function(g){return g.open});
+  var secs=[].slice.call(document.querySelectorAll('.chub-sec')),active=false;
+  q.addEventListener('input',function(){
+    var w=norm(q.value).split(/\\s+/).filter(Boolean),n=0;
+    if(w.length&&!active)was=groups.map(function(g){return g.open});
+    rows.forEach(function(r){var ok=w.every(function(x){return r.t.indexOf(x)>-1});r.el.hidden=!ok;if(ok)n++});
+    groups.forEach(function(g,i){var any=!!g.querySelector('li:not([hidden])');g.hidden=!any;g.open=w.length?any:was[i]});
+    secs.forEach(function(s){s.hidden=!!w.length&&!s.querySelector('[data-k]:not([hidden])')});
+    active=!!w.length;
+    st.textContent=!active?'':n?n+(n>1?' r\\u00e9sultats, affich\\u00e9s plus bas':' r\\u00e9sultat, affich\\u00e9 plus bas'):'Aucun r\\u00e9sultat. Essayez une mati\\u00e8re ou une ann\\u00e9e.';
+  });
+})();
+</script>
+<!-- /HUB_CONCOURS_HERO -->
+
+`;
 }
 
 let h = fs.readFileSync(FILE, 'utf8').replace(/\r\n/g, '\n');
+const block = name => { const m = h.match(new RegExp(`<!-- ${name}_START -->[\\s\\S]*?<!-- ${name}_END -->`)); if (!m) throw new Error(`Bloc absent : ${name}`); return m[0]; };
 
-// 1. hero
-if (h.includes('<!-- HUB_CONCOURS_HERO -->')) {
-  h = h.replace(/<!-- HUB_CONCOURS_HERO -->[\s\S]*?<!-- \/HUB_CONCOURS_HERO -->/, () => heroHtml());
-} else {
-  const a = h.indexOf('<section class="peps-hero-gradient');
-  const b = h.indexOf('</section>', a);
-  if (a < 0 || b < 0) throw new Error('hero not found');
-  h = h.slice(0, a) + heroHtml() + h.slice(b + '</section>'.length);
-}
+// 1. content: everything from the hero marker to the end ad (or the footer)
+const from = h.indexOf('<!-- HUB_CONCOURS_HERO -->');
+const to = [h.indexOf('<!-- PEPS_AD:end -->', from), h.indexOf('<footer class="footer"', from)].find(i => i > 0);
+if (from < 0 || !to) throw new Error('hub region not found');
+h = h.slice(0, from) + contentHtml(block('PROFEPS_EBOOK_STRIP'), block('PROFEPS_PACK_2026_PROMO')) + h.slice(to);
 
-// 2. calendar + careers
-if (h.includes('<!-- HUB_CONCOURS_TOP -->')) {
-  h = h.replace(/<!-- HUB_CONCOURS_TOP -->[\s\S]*?<!-- \/HUB_CONCOURS_TOP -->/, () => topHtml());
-} else {
-  const a = h.indexOf('<section id="calendrier-taalim-2026"');
-  const b = h.indexOf('</section>', a);
-  if (a < 0 || b < 0) throw new Error('calendar not found');
-  h = h.slice(0, a) + topHtml() + h.slice(b + '</section>'.length);
-}
-
-// 3. head
+// 2. head
 h = h.replace(/<title>[^<]*<\/title>/, `<title>${esc(TITLE)}</title>`);
 for (const k of ['og:title', 'twitter:title']) h = h.replace(new RegExp(`(<meta (?:property|name)="${k}" content=")[^"]*"`), `$1${esc(TITLE)}"`);
 for (const k of ['description', 'og:description', 'twitter:description']) h = h.replace(new RegExp(`(<meta (?:property|name)="${k}" content=")[^"]*"`), `$1${esc(DESC)}"`);
 
-// 4. FAQ structured data: real dates and the current portal
-h = h.replace(/(<script type="application\/ld\+json">)(\{"@context":"https:\/\/schema.org","@type":"FAQPage"[\s\S]*?)(<\/script>)/, (m, a, json, c) => {
-  const j = JSON.parse(json);
-  const step = id => S.steps.find(x => x.id === id);
-  for (const q of j.mainEntity) {
-    q.name = q.name.replace(/\s*20\d\d(?:\s*\/\s*20\d\d)?/g, ''); // evergreen FAQ names
-    if (/s'inscrire/.test(q.name)) q.acceptedAnswer.text = `L'inscription se fait uniquement en ligne sur wolouj.men.gov.ma. Pour la session de novembre 2026 (${fmtN(S.places)} places, âge maximum 40 ans), elle était ouverte du ${fd(step('inscription').start)} au ${fd(step('inscription').end)} ; l'écrit a eu lieu le ${fd(step('ecrit').start)}, les épreuves pratiques d'EPS du ${fd(step('pratique-eps').start)} au ${fd(step('pratique-eps').end)} et les oraux du ${fd(step('oral').start)} au ${fd(step('oral').end)}.`;
-    if (/résultats/.test(q.name)) q.acceptedAnswer.text = `Chaque académie régionale (AREF) publie ses listes, aussi relayées sur wolouj.men.gov.ma. Session novembre 2026 : résultats de l'écrit le ${fd(step('resultats-ecrit').start)}, résultats définitifs à partir du ${fd(step('resultats').start)}, inscription au CRMEF du ${fd(step('inscription-crmef').start)} au ${fd(step('inscription-crmef').end)} et début de la formation le ${fd(step('formation').start)}.`;
-  }
-  return a + JSON.stringify(j) + c;
-});
+// 3. structured data: same questions as the visible FAQ; the page is a collection, not a course
+const ld = o => `<script type="application/ld+json">${JSON.stringify(o)}</script>`;
+h = h.replace(/<script type="application\/ld\+json">\{"@context":"https:\/\/schema.org","@type":"FAQPage"[\s\S]*?<\/script>/, () => ld({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })) }));
+h = h.replace(/<script type="application\/ld\+json">\{"@context": "https:\/\/schema.org", "@type": "Course"[\s\S]*?<\/script>/, () => ld({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: TITLE, description: DESC, url: 'https://profeps.ma/concours-crmef-hub.html', author: { '@type': 'Person', name: 'Abdelkhalek ELBOUDANI', '@id': 'https://profeps.ma/a-propos.html#author', url: 'https://profeps.ma/a-propos.html' } }));
 
-// 5. old portal
-h = h.replace(/https:\/\/tawdif\.men\.gov\.ma/g, S.portal).replace(/tawdif\.men\.gov\.ma/g, 'wolouj.men.gov.ma');
+// 4. old specialty filter, replaced by the search above
+h = h.replace(/\s*<!-- =+ LOGIQUE JS INTERACTIVE[\s\S]*?<\/script>/, '');
 
 fs.writeFileSync(FILE, h);
-console.log('hub rebuilt:', FILE);
+console.log('hub rebuilt:', TYPES.map(t => `${t.id} ${t.list.length}`).join(', '));
