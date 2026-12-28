@@ -882,6 +882,33 @@
       color: #FFFFFF;
     }
 
+    /* ═══ BARÈME DE PERFORMANCE (OFFICIEL OP / PERSONNALISÉ) ═══ */
+    .perf-scale-panel { background: #FFFFFF; border: 1px solid var(--stone); border-radius: 12px; padding: 0 1rem; margin-bottom: 0.95rem; color: var(--ink); }
+    .perf-scale-panel summary { cursor: pointer; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.3rem 1rem; padding: 0.8rem 0; font-size: 0.88rem; font-weight: 700; }
+    .perf-scale-cta { font-size: 0.8rem; color: var(--primary-dark); text-decoration: underline; }
+    #perfScaleBody { padding-bottom: 1rem; font-size: 0.82rem; }
+    #perfScaleBody p { margin: 0.5rem 0; line-height: 1.5; }
+    .perf-scale-modes { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; border: 0; padding: 0; margin: 0 0 0.4rem; }
+    .perf-scale-modes label { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 40px; font-weight: 700; cursor: pointer; }
+    .perf-scale-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 0.6rem; margin: 0.6rem 0; }
+    .perf-scale-fields label { display: block; font-size: 0.76rem; font-weight: 700; margin-bottom: 0.25rem; }
+    .perf-scale-fields .cfg-input { width: 100%; box-sizing: border-box; }
+    .perf-scale-table { max-width: 520px; table-layout: fixed; }
+    .perf-scale-table input { width: 100%; max-width: 110px; box-sizing: border-box; padding: 0.35rem; text-align: center; font: inherit; border: 1px solid #94A3B8; border-radius: 6px; background: #FFFFFF; color: #0F172A; }
+    #perfScaleBody > .q-chip { margin-top: 0.75rem; }
+    .calc-workspace > * { min-width: 0; }
+    @media (max-width: 640px) {
+      #perfInputContainer > div { grid-template-columns: minmax(0, 1fr) !important; }
+      .calc-workspace .panel-head { flex-wrap: wrap; }
+    }
+    .perf-scale-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 0.3rem; }
+    .perf-scale-steps li { border: 1px solid #CBD5E1; border-radius: 6px; padding: 0.25rem; text-align: center; font-size: 0.78rem; font-variant-numeric: tabular-nums; }
+    .perf-scale-steps b { display: block; }
+    .perf-scale-steps li.is-current { background: #FEF3C7; border-color: #92400E; color: #92400E; }
+    html[data-theme="dark"] .perf-scale-panel { background: #0F172A; border-color: #263558; color: #E8ECFA; }
+    html[data-theme="dark"] .perf-scale-cta { color: #93C5FD; }
+    html[data-theme="dark"] .perf-scale-steps li:not(.is-current) { border-color: #263558; color: #E8ECFA; }
+
     /* ═══ BARÈME REFERENCE TABLE ═══ */
     .bareme-ref-table {
       width: 100%;
@@ -1993,7 +2020,7 @@
       .peps-navbar, .note-hero, .mode-switcher, .workspace-top-grid, .dash-panel,
       .class-export-card, .footer, .seo-guide-card, .dynamic-guide-card,
       .excel-modal-backdrop, .peps-toast, .no-print-col,
-      .crit-atelier-panel, .custom-bareme-drawer, .table-quick-bar,
+      .crit-atelier-panel, .custom-bareme-drawer, .perf-scale-panel, .table-quick-bar,
       .table-footer-add-bar, .hdr-crit-actions, .hdr-add-crit-btn, #classSummaryStatsBar {
         display: none !important;
       }
@@ -2665,10 +2692,11 @@
               <optgroup label="🏃 Athlétisme (Barèmes Chiffrés OP)">
                 <option value="Course de durée" selected>⏱️ Course de durée (1000m G / 600m F)</option>
                 <option value="Course de vitesse">🏃 Course de vitesse (80m G / 60m F)</option>
-                <option value="Lancer de poids">💪 Lancer de poids (3kg / 4kg / 5kg)</option>
+                <option value="Lancer de poids">💪 Lancer de poids (4kg G / 3kg F)</option>
                 <option value="Saut en longueur">🦘 Saut en longueur</option>
+                <option value="Triple saut">🦘 Triple saut</option>
                 <option value="Saut en hauteur">⬆️ Saut en hauteur</option>
-                <option value="Course de haies">🚧 Course de haies</option>
+                <option value="Course de haies">🚧 Course de haies (Vitesse OP + technique)</option>
                 <option value="Course de relais">🏃‍♂️ Course de relais (2×30m · Vitesse OP)</option>
               </optgroup>
               <optgroup label="🤸 Gymnastique (Contrats A, B, C, D, E)">
@@ -2729,6 +2757,10 @@
     </section>
 
     <!-- TIROIRS DÉPLIABLES PLEINE LARGEUR (AJUSTEMENT BARÈME & CRITÈRES) -->
+    <details id="perfScalePanel" class="perf-scale-panel" hidden>
+      <summary><span>📏 Barème de performance : <strong id="perfScaleState">officiel OP</strong></span><span class="perf-scale-cta">Voir / personnaliser</span></summary>
+      <div id="perfScaleBody"></div>
+    </details>
     <div id="customBaremeDrawer" class="custom-bareme-drawer" style="display:none;margin-top:0;margin-bottom:0.95rem;"></div>
     <div id="critAtelierPanel" class="crit-atelier-panel" style="display:none;margin-bottom:0.95rem;"></div>
 
@@ -3039,7 +3071,7 @@
           <a href="/aps-course-duree-demi-fond-eps-maroc.html" style="padding:0.65rem 0.9rem;background:#F8FAFC;border:1px solid #CBD5E1;border-radius:10px;font-size:0.83rem;font-weight:700;color:var(--ink);text-decoration:none;">⏱️ Silo Course en Durée (1000m / 600m) →</a>
           <a href="/aps-course-vitesse-relais-eps-maroc.html" style="padding:0.65rem 0.9rem;background:#F8FAFC;border:1px solid #CBD5E1;border-radius:10px;font-size:0.83rem;font-weight:700;color:var(--ink);text-decoration:none;">🏃 Silo Course de Vitesse &amp; Relais →</a>
           <a href="/aps-course-haies-eps-maroc.html" style="padding:0.65rem 0.9rem;background:#F8FAFC;border:1px solid #CBD5E1;border-radius:10px;font-size:0.83rem;font-weight:700;color:var(--ink);text-decoration:none;">🚧 Silo Course de Haies EPS →</a>
-          <a href="/aps-lancer-poids-eps-maroc.html" style="padding:0.65rem 0.9rem;background:#F8FAFC;border:1px solid #CBD5E1;border-radius:10px;font-size:0.83rem;font-weight:700;color:var(--ink);text-decoration:none;">💪 Silo Lancer de Poids (3kg / 4kg / 5kg) →</a>
+          <a href="/aps-lancer-poids-eps-maroc.html" style="padding:0.65rem 0.9rem;background:#F8FAFC;border:1px solid #CBD5E1;border-radius:10px;font-size:0.83rem;font-weight:700;color:var(--ink);text-decoration:none;">💪 Silo Lancer de Poids →</a>
           <a href="/aps-saut-longueur-triple-saut-eps-maroc.html" style="padding:0.65rem 0.9rem;background:#F8FAFC;border:1px solid #CBD5E1;border-radius:10px;font-size:0.83rem;font-weight:700;color:var(--ink);text-decoration:none;">🦘 Silo Saut en Longueur &amp; Triple Saut →</a>
           <a href="/aps-saut-hauteur-fosbury-eps-maroc.html" style="padding:0.65rem 0.9rem;background:#F8FAFC;border:1px solid #CBD5E1;border-radius:10px;font-size:0.83rem;font-weight:700;color:var(--ink);text-decoration:none;">⬆️ Silo Saut en Hauteur (Fosbury) →</a>
           <a href="/aps-gymnastique-sol-eps-maroc.html" style="padding:0.65rem 0.9rem;background:#F8FAFC;border:1px solid #CBD5E1;border-radius:10px;font-size:0.83rem;font-weight:700;color:var(--ink);text-decoration:none;">🤸 Silo Gymnastique au Sol (A, B, C, D, E) →</a>
@@ -3393,10 +3425,11 @@
     const PERF_UNIT_META = {
       'Course de durée': { unit: "min'sec\"", placeholder: "3'15\"", stepHint: "Ex: 3'15\" ou 3:15", type: 'time_minsec', guide: "Saisissez le temps au format minutes'secondes\" (ex. 3'18\" ou 3:18) ou en secondes totales (ex. 198). L'outil applique le barème 1000m pour les Garçons (G) et 600m pour les Filles (F)." },
       'Course de vitesse': { unit: 's', placeholder: '10.6', stepHint: 'Ex: 10.6 s', type: 'sec', guide: "Saisissez le chrono en secondes avec dixième (ex. 10.6 s). Barème officiel calculé sur 80m Garçons ou 60m Filles." },
-      'Course de haies': { unit: 's', placeholder: '12.4', stepHint: 'Ex: 12.4 s', type: 'sec', guide: "Saisissez le temps chronométré en secondes sur le parcours réglementaire (80m Haies G / 60m Haies F)." },
-      'Course de relais': { unit: 's', placeholder: '10.6', stepHint: 'Ex: 10.6 s', type: 'sec', guide: "Test bilan en 2 sessions : saisissez le chrono individuel de la session Vitesse OP (80m Garçons / 60m Filles, ex. 10.6 s) pour calculer la Performance ; la technique est évaluée sur le relais 2×30 m." },
+      'Course de haies': { unit: 's', placeholder: '10.6', stepHint: 'Ex: 10.6 s', type: 'sec', guide: "Performance : saisissez le chrono de vitesse (80m Garçons / 60m Filles, ex. 10.6 s), noté avec le barème de vitesse des OP. Processus : cochez les techniques propres à la course de haies. Performance indicative, hors OP : les OP ne donnent pas de barème pour les haies." },
+      'Course de relais': { unit: 's', placeholder: '10.6', stepHint: 'Ex: 10.6 s', type: 'sec', guide: "Test bilan en 2 sessions : saisissez le chrono individuel de la session Vitesse OP (80m Garçons / 60m Filles, ex. 10.6 s) pour calculer la Performance ; la technique est évaluée sur le relais 2×30 m. Performance indicative, hors OP : les OP ne donnent pas de barème pour le relais." },
       'Lancer de poids': { unit: 'm', placeholder: '8.45', stepHint: 'Ex: 8.45 m', type: 'meters', guide: "Saisissez la distance du meilleur jet en mètres (ex. 8.45 m). Le calculateur applique l'engin et le barème G/F correspondant au niveau." },
       'Saut en longueur': { unit: 'm', placeholder: '4.65', stepHint: 'Ex: 4.65 m', type: 'meters', guide: "Saisissez la distance mesurée en mètres (ex. 4.65 m ou 7.90 m) depuis la planche jusqu'à la trace la plus proche." },
+      'Triple saut': { unit: 'm', placeholder: '8.60', stepHint: 'Ex: 8.60 m', type: 'meters', guide: "Saisissez la distance du meilleur triple saut en mètres (ex. 8.60 m), de la planche jusqu'à la trace la plus proche." },
       'Saut en hauteur': { unit: 'm', placeholder: '1.35', stepHint: 'Ex: 1.35 m', type: 'meters', guide: "Saisissez la plus grande hauteur franchie en mètres (ex. 1.35 m)." },
       'Gymnastique': { unit: 'élém.', placeholder: '6', stepHint: 'Ex: 6 élém.', type: 'elements', guide: "Saisissez le nombre d'éléments validés du contrat officiel (de 0 au total du contrat du niveau : 5, 6, 7 ou 8 élém.)." }
     };
@@ -3439,6 +3472,12 @@
         { nom: 'Impulsion', sous: ['Planche / zone', 'Mordu / loin'], descPos: 'Appel explosif posé sur la planche ou la zone d\'appel (1 m au collège).', descNeg: 'Essai mordu ou impulsion loin de la planche.', tip: 'Un essai mordu = 0 m en 1A ; le critère 2 évalue le placement.' },
         { nom: 'Envol', sous: ['Équilibré, genou', 'Déséquilibré'], descPos: 'Suspension haute équilibrée, genou libre monté vers l\'avant-haut.', descNeg: 'Déséquilibre avant/arrière en suspension.', tip: 'Maintenir le regard loin devant et le genou haut à la sortie.' },
         { nom: 'Réception', sous: ['Pieds en avant', 'Chute en arrière'], descPos: 'Pieds projetés en avant avec flexion amortie vers l\'avant.', descNeg: 'Chute en arrière pénalisant la mesure.', tip: 'Mesurer systématiquement à l\'empreinte arrière la plus proche.' }
+      ],
+      'Triple saut': [
+        { nom: "Course d'élan", sous: ['Accélérée, régul.', 'Ralentie / piétinée'], descPos: 'Course d\'élan accélérée et régulière jusqu\'à la planche, sans piétiner.', descNeg: 'Course ralentie ou piétinée sur les derniers appuis.', tip: 'Utiliser une marque de départ fiable.' },
+        { nom: 'Cloche-pied', sous: ['Même pied, rasant', 'Pied changé / haut'], descPos: 'Premier bond rasant, retombée sur le pied d\'appel (même pied).', descNeg: 'Retombée sur l\'autre pied ou premier bond trop haut.', tip: 'Repère : même pied → autre pied → deux pieds.' },
+        { nom: 'Foulée bondissante', sous: ['Ample, autre pied', 'Écourtée'], descPos: 'Deuxième bond ample sur l\'autre pied, vitesse conservée.', descNeg: 'Deuxième bond écourté ou écrasé, perte de vitesse.', tip: 'Comparer la longueur des trois bonds : ils doivent rester proches.' },
+        { nom: 'Saut & réception', sous: ['2 pieds, en avant', 'Chute en arrière'], descPos: 'Dernier saut équilibré, réception sur deux pieds projetés en avant.', descNeg: 'Saut déséquilibré ou chute en arrière pénalisant la mesure.', tip: 'Mesurer à l\'empreinte la plus proche de la planche.' }
       ],
       'Saut en hauteur': [
         { nom: "Course d'élan", sous: ['Courbe, accélérée', 'Droite'], descPos: 'Élan en J courbe et accéléré créant l\'inclinaison interne.', descNeg: 'Course droite face à la barre sans prise d\'inclinaison.', tip: 'Matérialiser la courbe d\'élan au sol par des plots.' },
@@ -3607,6 +3646,7 @@
       'Course de relais': '/aps-course-vitesse-relais-eps-maroc.html',
       'Lancer de poids': '/aps-lancer-poids-eps-maroc.html',
       'Saut en longueur': '/aps-saut-longueur-triple-saut-eps-maroc.html',
+      'Triple saut': '/aps-saut-longueur-triple-saut-eps-maroc.html',
       'Saut en hauteur': '/aps-saut-hauteur-fosbury-eps-maroc.html',
       'Gymnastique': '/aps-gymnastique-sol-eps-maroc.html',
       'Handball': '/aps-handball-eps-maroc.html',
@@ -3629,62 +3669,127 @@
       '2AB': { contrat: '2C + 3D + 2E', totalElements: 7, detail: '2 élém. C + 3 élém. D + 2 élém. E (2×0,5 + 3×1 + 2×1,5 = 7 pts)', diffMax: 7, compMax: 3, execMax: 5, procTotal: 14, procWeights: [1.6, 0.4, 2.5, 2.5] }
     };
 
-    // Barèmes Performance par APS, Niveau et Sexe (seuils pour la note Max de Performance /6 ou /7)
-    // En Course de durée : Situation de référence officielle = 1000m Garçons (en secondes) / 600m Filles (en secondes)
+    // Barèmes de performance des OP 2009 (p. 23-25, collège) et OP 2007 (p. 26-28, lycée), recopiés tels quels :
+    // 20 performances, de la note maximale à la plus basse (6.00, 5.70 … 0.30 sur 6 ; 7.00, 6.65 … 0.35 sur 7).
+    // Coquilles d'impression corrigées avec l'accord de l'enseignant (2026-12-27) : vitesse 1AC G 10.06 → 10.6 ;
+    // poids 1Bac G 115 → 1154 ; vitesse filles 1AC sur 60m ; colonnes 1000m/600m 2AC et 3AC imprimées à l'envers.
+    const opSuite = (best, ecart) => Array.from({ length: 20 }, (_, i) => Math.round((best + i * ecart) * 100) / 100);
+    const opListe = txt => txt.split(' ').map(Number);
+    const opCm = txt => txt.split(' ').map(v => Math.round(Number(v) * 10) / 1000);
+
+    const OP_VITESSE = {
+      G: {
+        '1AC': opListe('10.6 11 11.4 11.8 12.2 12.7 13.1 13.5 13.9 14.3 14.8 15.2 15.6 16 16.4 16.8 17.3 17.7 18.1 18.5'),
+        '2AC': opListe('10.6 11 11.4 11.8 12.2 12.7 13.1 13.5 13.9 14.3 14.8 15.2 15.6 16 16.4 16.8 17.3 17.7 18.1 18.5'),
+        '3AC': opListe('10.1 10.6 11 11.4 11.8 12.2 12.6 13 13.4 13.8 14.2 14.6 15 15.4 15.9 16.3 16.7 17.1 17.5 17.9'),
+        'TC': opListe('10.2 10.5 10.9 11.2 11.6 12 12.3 12.7 13 13.4 13.7 14.1 14.4 14.8 15.1 15.5 15.9 16.2 16.6 16.9'),
+        '1AB': opListe('9.66 9.97 10.3 10.6 10.9 11.2 11.5 11.8 12.1 12.4 12.7 13 13.3 13.6 14 14.3 14.6 14.9 15.2 15.5'),
+        '2AB': opListe('9.53 9.84 10.1 10.5 10.8 11.1 11.4 11.7 12 12.3 12.6 12.9 13.2 13.5 13.8 14.1 14.4 14.7 15 15.4')
+      },
+      F: { '1AC': opSuite(8.9, 0.3), '2AC': opSuite(8.8, 0.3), '3AC': opSuite(8.8, 0.3), 'TC': opSuite(9.4, 0.3), '1AB': opSuite(9.2, 0.3), '2AB': opSuite(9.1, 0.3) }
+    };
+
+    const MENTION_HORS_OP = "Performance indicative, hors OP : les OP ne donnent pas de barème propre à cette APS. Le barème de vitesse des OP (80m G / 60m F) est appliqué.";
+
     const PERF_SCALES = {
       'Course de durée': {
         unit: 'sec_duree',
         srTitle: 'Situation de Référence (SR) : Courir 1000m (Garçons) / 600m (Filles)',
         srDesc: 'Courir 1000m (Garçons) ou 600m (Filles) en maintenant une allure régulière adaptée à sa VMA, avec un écart minimal entre les passages aux tours.',
-        // [temps_pour_note_max_sec, temps_pour_note_min_1pt_sec] (plus le temps est bas, meilleure est la note)
-        G: { '1AC': [245, 340], '2AC': [230, 325], '3AC': [215, 310], 'TC': [200, 295], '1AB': [188, 285], '2AB': [175, 275] }, // 1000m Garçons (2Bac : 2'55"=175s -> 7/7)
-        F: { '1AC': [165, 240], '2AC': [154, 230], '3AC': [144, 220], 'TC': [134, 212], '1AB': [125, 205], '2AB': [116, 198] }  // 600m Filles (2Bac : 1'56"=116s -> 7/7)
+        // Secondes : 1000m G / 600m F, 8 s entre deux lignes
+        G: { '1AC': opSuite(220, 8), '2AC': opSuite(218, 8), '3AC': opSuite(203, 8), 'TC': opSuite(177, 8), '1AB': opSuite(169, 8), '2AB': opSuite(165, 8) },
+        F: { '1AC': opSuite(137, 8), '2AC': opSuite(135, 8), '3AC': opSuite(134, 8), 'TC': opSuite(124, 8), '1AB': opSuite(121, 8), '2AB': opSuite(119, 8) }
       },
       'Course de vitesse': {
         unit: 'sec_sprint',
         srTitle: 'Situation de Référence (SR) : Courir 80m (Garçons) / 60m (Filles) au signal',
         srDesc: 'Réaliser la meilleure performance chronométrique sur 80m (Garçons) ou 60m (Filles) à partir d\'un départ commandé (À vos marques, Prêt, Partez).',
-        G: { '1AC': [11.8, 15.0], '2AC': [11.4, 14.6], '3AC': [10.9, 14.2], 'TC': [10.5, 13.8], '1AB': [10.1, 13.4], '2AB': [9.8, 13.1] }, // 80m Garçons (2Bac : <=9.8s -> 7/7)
-        F: { '1AC': [10.2, 13.2], '2AC': [9.9, 12.9],  '3AC': [9.6, 12.6],  'TC': [9.3, 12.2],  '1AB': [9.0, 11.9],  '2AB': [8.7, 11.6] }   // 60m Filles (2Bac : <=8.7s -> 7/7)
+        ...OP_VITESSE
       },
       'Course de haies': {
         unit: 'sec_sprint',
-        srTitle: 'Situation de Référence (SR) : 80m Haies (Garçons) / 60m Haies (Filles) — 4 à 6 haies',
-        srDesc: 'Franchir un parcours de haies basses/moyennes sans perte de vitesse avec un rythme inter-obstacles régulier (3 ou 4 appuis).',
-        G: { '1AC': [13.5, 17.5], '2AC': [13.0, 16.8], '3AC': [12.4, 16.2], 'TC': [12.0, 15.8], '1AB': [11.6, 15.2], '2AB': [11.2, 14.8] },
-        F: { '1AC': [11.8, 15.5], '2AC': [11.4, 15.0], '3AC': [11.0, 14.5], 'TC': [10.6, 14.0], '1AB': [10.3, 13.6], '2AB': [10.0, 13.2] }
+        mention: MENTION_HORS_OP,
+        srTitle: 'Situation de Référence (SR) : Parcours de haies + Vitesse OP (80m G / 60m F)',
+        srDesc: 'Performance : chrono de vitesse sur 80m (Garçons) ou 60m (Filles), noté avec le barème de vitesse des OP. Processus : techniques propres aux haies (rythme inter-haies, franchissement, attaque de la 1re haie, finish). ' + MENTION_HORS_OP,
+        ...OP_VITESSE
       },
       'Course de relais': {
         unit: 'sec_sprint',
+        mention: MENTION_HORS_OP,
         srTitle: 'Situation de Référence (SR) : Relais 2×30 m (Tous niveaux, G/F) + Vitesse OP (80m G / 60m F)',
-        srDesc: 'Test bilan en 2 sessions : 1) Session Vitesse OP (80m Garçons / 60m Filles) avec le barème officiel pour la Performance ; 2) Session Relais 2×30 m pour évaluer la technique (Processus : Départ, Accélération, Course de relayeur, Transmission, Finish).',
-        G: { '1AC': [11.8, 15.0], '2AC': [11.4, 14.6], '3AC': [10.9, 14.2], 'TC': [10.5, 13.8], '1AB': [10.1, 13.4], '2AB': [9.8, 13.1] },
-        F: { '1AC': [10.2, 13.2], '2AC': [9.9, 12.9],  '3AC': [9.6, 12.6],  'TC': [9.3, 12.2],  '1AB': [9.0, 11.9],  '2AB': [8.7, 11.6] }
+        srDesc: 'Test bilan en 2 sessions : 1) Session Vitesse (80m Garçons / 60m Filles) avec le barème de vitesse des OP pour la Performance ; 2) Session Relais 2×30 m pour évaluer la technique (Processus : Départ, Accélération, Course de relayeur, Transmission, Finish). ' + MENTION_HORS_OP,
+        ...OP_VITESSE
       },
       'Lancer de poids': {
         unit: 'metres',
-        srTitle: 'Situation de Référence (SR) : Lancer de poids réglementaire après élan (3kg / 4kg / 5kg)',
+        srTitle: 'Situation de Référence (SR) : Lancer de poids réglementaire après élan',
         srDesc: 'Réaliser le meilleur jet sur 3 essais mesurés depuis le butoir après déplacement en translation dans le cercle de 2,135m.',
-        poidsEngin: {
-          G: { '1AC': '3 kg', '2AC': '3 kg', '3AC': '4 kg', 'TC': '4 kg', '1AB': '5 kg', '2AB': '5 kg' },
-          F: { '1AC': '3 kg', '2AC': '3 kg', '3AC': '3 kg', 'TC': '3 kg', '1AB': '3 kg', '2AB': '3 kg' }
+        poidsEngin: { G: '4 kg', F: '3 kg' },
+        G: {
+          '1AC': opCm('809 764 719 674 629 584 539 494 454 414 374 354 334 314 294 274 254 234 214 194'),
+          '2AC': opCm('871 821 771 721 671 621 571 521 481 441 401 381 361 341 321 301 281 261 241 221'),
+          '3AC': opCm('958 908 858 808 758 708 658 608 568 528 488 468 448 428 408 388 368 348 328 308'),
+          'TC': opCm('1111 1056 1001 946 891 836 781 726 686 646 606 586 566 546 526 506 486 466 446 426'),
+          '1AB': opCm('1154 1099 1044 989 934 879 824 769 729 689 649 629 609 589 569 549 529 509 489 469'),
+          '2AB': opCm('1222 1167 1112 1057 1002 947 892 837 797 757 717 697 677 657 637 617 597 577 557 537')
         },
-        G: { '1AC': [7.50, 4.00], '2AC': [8.50, 4.50], '3AC': [9.20, 5.00], 'TC': [10.00, 5.50], '1AB': [10.60, 5.80], '2AB': [11.50, 6.20] },
-        F: { '1AC': [5.80, 3.00], '2AC': [6.40, 3.40], '3AC': [7.00, 3.80], 'TC': [7.50, 4.10],  '1AB': [8.00, 4.40],  '2AB': [8.50, 4.70] }
+        F: {
+          '1AC': opCm('724 684 644 604 564 524 484 444 409 374 339 314 289 264 239 214 189 164 139 114'),
+          '2AC': opCm('749 709 669 629 589 549 509 469 434 399 364 339 314 289 264 239 214 189 164 139'),
+          '3AC': opCm('755 720 685 650 615 580 545 510 475 440 405 380 355 330 305 280 255 230 205 180'),
+          'TC': opCm('787 752 717 682 647 612 577 542 507 472 437 412 387 362 337 312 287 262 237 212'),
+          '1AB': opCm('818 778 738 698 658 618 578 550 515 480 445 420 395 370 345 320 295 270 245 220'),
+          '2AB': opCm('887 842 797 752 707 662 617 572 537 502 467 442 417 392 367 342 317 292 267 242')
+        }
       },
       'Saut en longueur': {
         unit: 'metres',
         srTitle: 'Situation de Référence (SR) : Saut en longueur avec course d\'élan étalonnée (9 à 12 appuis)',
         srDesc: 'Réaliser la meilleure performance sur 3 essais avec course d\'élan progressive, impulsion dynamique sur la planche d\'appel et réception équilibrée dans la fosse.',
-        G: { '1AC': [3.80, 2.30], '2AC': [4.20, 2.60], '3AC': [4.60, 2.90], 'TC': [4.90, 3.15], '1AB': [5.15, 3.35], '2AB': [5.40, 3.55] },
-        F: { '1AC': [3.00, 1.80], '2AC': [3.30, 2.00], '3AC': [3.60, 2.20], 'TC': [3.80, 2.35], '1AB': [3.95, 2.48], '2AB': [4.10, 2.60] }
+        G: { '1AC': opSuite(3.90, -0.15), '2AC': opSuite(4.17, -0.15), '3AC': opSuite(4.34, -0.15), 'TC': opSuite(5.18, -0.15), '1AB': opSuite(5.27, -0.15), '2AB': opSuite(5.43, -0.15) },
+        F: { '1AC': opSuite(3.44, -0.14), '2AC': opSuite(3.34, -0.14), '3AC': opSuite(3.43, -0.14), 'TC': opSuite(3.75, -0.14), '1AB': opSuite(3.74, -0.14), '2AB': opSuite(3.76, -0.14) }
+      },
+      'Triple saut': {
+        unit: 'metres',
+        srTitle: 'Situation de Référence (SR) : Triple saut avec course d\'élan (cloche-pied, foulée bondissante, saut)',
+        srDesc: 'Réaliser la meilleure performance sur 3 essais en enchaînant cloche-pied, foulée bondissante et saut, avec réception équilibrée dans la fosse.',
+        G: {
+          '1AC': opCm('960 925 890 855 820 785 750 715 690 665 640 615 590 565 540 515 490 465 440 415'),
+          '2AC': opCm('965 930 895 860 825 790 755 720 695 670 645 620 595 570 545 520 495 470 445 420'),
+          '3AC': opCm('972 937 902 867 832 797 762 727 702 677 652 627 602 577 552 527 502 477 452 427'),
+          'TC': opCm('1052 1017 982 947 912 876 842 807 782 757 732 707 682 657 632 607 582 557 532 507'),
+          '1AB': opCm('1085 1050 1015 980 945 910 875 840 815 790 765 740 715 690 665 640 615 590 565 540'),
+          '2AB': opCm('1145 1110 1075 1040 1005 970 935 900 875 850 825 800 775 750 725 700 675 650 625 600')
+        },
+        F: {
+          '1AC': opCm('775 740 705 670 635 600 565 530 505 480 455 430 405 380 355 330 305 280 255 230'),
+          '2AC': opCm('786 751 716 681 646 611 576 541 516 491 466 441 416 391 366 341 316 291 266 241'),
+          '3AC': opCm('805 770 735 700 665 630 595 560 535 510 485 460 435 410 385 360 335 310 285 260'),
+          'TC': opCm('813 787 743 708 673 638 603 568 543 518 493 468 443 418 393 368 343 318 293 268'),
+          '1AB': opCm('855 820 785 750 715 680 645 610 585 560 535 510 485 460 435 410 385 360 335 310'),
+          '2AB': opCm('860 825 790 755 720 685 650 615 590 565 540 515 490 465 440 415 390 365 340 315')
+        }
       },
       'Saut en hauteur': {
         unit: 'metres',
         srTitle: 'Situation de Référence (SR) : Franchissement en Fosbury-Flop après course d\'élan courbe',
         srDesc: 'Franchir la barre la plus haute possible après une course d\'élan courbe étalonnée (7 à 9 appuis) et une impulsion du pied extérieur.',
-        G: { '1AC': [1.20, 0.85], '2AC': [1.30, 0.95], '3AC': [1.40, 1.05], 'TC': [1.48, 1.10], '1AB': [1.55, 1.15], '2AB': [1.60, 1.20] },
-        F: { '1AC': [1.05, 0.75], '2AC': [1.12, 0.80], '3AC': [1.20, 0.85], 'TC': [1.25, 0.90], '1AB': [1.30, 0.95], '2AB': [1.35, 1.00] }
+        G: {
+          '1AC': opCm('125 120 115 110 105 100 95 90 86.5 83 79.5 76 72.5 69 65.5 62 58.5 55 51.5 48'),
+          '2AC': opCm('130 125 120 115 110 105 100 95 91.5 88 84.5 81 77.5 74 70.5 67 63.5 60 56.5 53'),
+          '3AC': opCm('135 130 125 120 115 110 105 100 96.5 93 89.5 86 82.5 79 75.5 72 68.5 65 61.5 58'),
+          'TC': opCm('145 140 135 130 125 120 115 110 107 103 99.5 96 92.5 89 85.5 82 78.5 75 71.5 68'),
+          '1AB': opCm('150 145 140 135 130 125 120 115 112 108 105 101 97.9 94.4 90.9 87.4 83.9 80.4 76.9 73.4'),
+          '2AB': opCm('155 150 145 140 135 130 125 120 117 113 110 106 103 99 95.5 92 88.5 85 81.5 78')
+        },
+        F: {
+          '1AC': opCm('105 100 95 90 85 80 75 70 67 64 61 58 55 52 49 46 43 40 37 34'),
+          '2AC': opCm('110 105 100 95 90 85 80 75 72 69 66 63 60 57 54 51 48 45 42 39'),
+          '3AC': opCm('115 110 105 100 95 90 85 80 77 74 71 68 65 62 59 56 53 50 47 44'),
+          'TC': opCm('125 120 115 110 105 100 95 90 87 84 81 78 75 72 69 66 63 60 57 54'),
+          '1AB': opCm('128 123 118 113 108 103 98 93 90 87 84 81 78 75 72 69 66 63 60 57'),
+          '2AB': opCm('130 125 120 115 110 105 100 95 92 89 86 83 80 77 74 71 68 65 62 59')
+        }
       }
     };
 
@@ -3705,6 +3810,8 @@
 
     // Personnalisation barème & critères par niveau::aps
     let customBaremeConfig = {};
+    // Barèmes de performance personnalisés : { "2AC::Saut en longueur": { on, max, step, best: {G,F}, rows: {G,F} } }
+    let customPerfScale = {};
     let customCriteriaMap = {};
     let baremeDrawerOpen = false;
     let critAtelierOpen = false;
@@ -3815,7 +3922,7 @@
     // 2. STRUCTURE OFFICIELLE DES NOTES PAR NIVEAU & FAMILLE D'APS
     // =========================================================================
     function getBaremeConfig(niveau, aps) {
-      const isAthle = ['Course de durée', 'Course de vitesse', 'Course de haies', 'Course de relais', 'Lancer de poids', 'Saut en longueur', 'Saut en hauteur'].includes(aps);
+      const isAthle = ['Course de durée', 'Course de vitesse', 'Course de haies', 'Course de relais', 'Lancer de poids', 'Saut en longueur', 'Triple saut', 'Saut en hauteur'].includes(aps);
       const isGym = aps === 'Gymnastique';
       const isRenvoi = ['Badminton', 'Tennis de table'].includes(aps);
       const isSpCo = !isAthle && !isGym && !isRenvoi;
@@ -3937,50 +4044,193 @@
         };
       }
 
-      const sc = PERF_SCALES[aps];
-      if (!sc) return null;
-      const gKey = (sexe === 'F') ? 'F' : 'G';
-      const [bestVal, minVal] = sc[gKey][niveau];
-      let val = null;
-
-      if (aps === 'Course de durée') {
-        // Accepte 3'15", 3:15, 3m15, 3.15 (si 2 décimales < 60), ou secondes directes >= 20
-        const mSecMatch = cleaned.match(/^(\d+)\s*[':mM]\s*(\d{1,2})"?$/);
-        if (mSecMatch) {
-          val = parseInt(mSecMatch[1], 10) * 60 + Math.min(59, parseInt(mSecMatch[2], 10));
-        } else if (/^\d+\s*\.\s*\d{2}$/.test(cleaned)) {
-          const parts = cleaned.split('.');
-          const mins = parseInt(parts[0], 10);
-          const secs = parseInt(parts[1], 10);
-          if (mins <= 15 && secs < 60) val = mins * 60 + secs;
-        }
-        if (val === null) {
-          const num = parseFloat(cleaned);
-          if (!isNaN(num)) {
-            val = num < 20 ? Math.round(num * 60) : num;
-          }
-        }
-      } else {
-        const num = parseFloat(cleaned);
-        if (!isNaN(num)) val = num;
-      }
-
-      if (val === null || isNaN(val)) return null;
-
-      const score = computeAthleScoreFromVal(val, bestVal, minVal, sc.unit === 'metres', cfg.perfMax);
-      const formatted = aps === 'Course de durée'
-        ? formatSecToMinSec(val)
-        : (sc.unit === 'metres' ? val.toFixed(2) : val.toFixed(1));
-      return { score, formatted };
+      const val = parseMeasure(aps, rawStr);
+      if (val === null) return null;
+      return { score: scoreFromPerfRows(aps, sexe, niveau, val), formatted: formatMeasure(aps, val) };
     }
 
-    function computeAthleScoreFromVal(val, bestVal, minVal, isMeters, perfMax) {
-      const span = isMeters ? (bestVal - minVal) : (minVal - bestVal);
-      const ratio = span > 0
-        ? (isMeters ? (val - minVal) / span : (minVal - val) / span)
-        : 0;
-      const raw = Math.max(0, Math.min(perfMax, 1 + ratio * (perfMax - 1)));
-      return Math.round(raw * 4) / 4;
+    // Texte saisi -> secondes (courses) ou mètres (sauts, lancer) ; null si illisible
+    function parseMeasure(aps, rawStr) {
+      const sc = PERF_SCALES[aps];
+      const cleaned = String(rawStr ?? '').trim().replace(',', '.').replace(/[’′]/g, "'").replace(/[”″]/g, '"').replace(/\s*(m|s|sec)\s*$/i, '');
+      if (!sc || !cleaned) return null;
+      if (sc.unit === 'sec_duree') {
+        // Accepte 3'15", 3:15, 3m15, 3.15, ou les secondes directes >= 20
+        const m = cleaned.match(/^(\d+)\s*[':mM]\s*(\d{1,2})"?$/) || cleaned.match(/^(\d{1,2})\.(\d{2})$/);
+        if (m && Number(m[2]) < 60) return Number(m[1]) * 60 + Number(m[2]);
+        if (/[':]/.test(cleaned)) return null;
+      }
+      let num = parseFloat(cleaned);
+      if (isNaN(num) || num < 0) return null;
+      if (sc.unit === 'sec_duree' && num < 20) num = Math.round(num * 60);
+      // Aucun saut ni lancer scolaire ne dépasse 30 m : au-delà, la saisie est en centimètres
+      if (sc.unit === 'metres' && num > 30) num = num / 100;
+      return num;
+    }
+
+    function formatMeasure(aps, val) {
+      const unit = PERF_SCALES[aps].unit;
+      if (unit === 'sec_duree') return formatSecToMinSec(val);
+      const minDec = unit === 'metres' ? 2 : 1;
+      const dec = (String(Number(val.toFixed(3))).split('.')[1] || '').length;
+      return val.toFixed(Math.max(minDec, dec));
+    }
+
+    // Lignes { note, val } de la meilleure note à la plus basse : barème personnalisé s'il est actif, sinon OP
+    function getPerfRows(aps, sexe, niveau) {
+      const gKey = (sexe === 'F') ? 'F' : 'G';
+      const custom = customPerfScale[getCustomKey(niveau, aps)];
+      if (custom && custom.on) return custom.rows[gKey];
+      const max = getPerfMax(niveau);
+      return PERF_SCALES[aps][gKey][niveau].map((val, i) => ({ note: roundScore100(max * (20 - i) / 20), val }));
+    }
+
+    function getPerfMax(niveau) {
+      return (niveau === '1AB' || niveau === '2AB') ? 7 : 6;
+    }
+
+    // L'élève garde la note de la ligne atteinte (pas d'interpolation) ; sous la dernière ligne : 0
+    function scoreFromPerfRows(aps, sexe, niveau, val) {
+      if (!(val > 0)) return 0;
+      const metres = PERF_SCALES[aps].unit === 'metres';
+      const row = getPerfRows(aps, sexe, niveau).find(r => metres ? val >= r.val - 1e-6 : val <= r.val + 1e-6);
+      return row ? row.note : 0;
+    }
+
+    // Barème décalé : mêmes écarts que les OP à partir de la meilleure performance ; au-delà de 20 lignes, le dernier écart se répète
+    function buildCustomRows(aps, sexe, niveau, best, max, step) {
+      const op = PERF_SCALES[aps][sexe][niveau];
+      const sign = PERF_SCALES[aps].unit === 'metres' ? -1 : 1;
+      const rows = [];
+      for (let i = 0; ; i++) {
+        const note = roundScore100(max - i * step);
+        const ecart = i < 20 ? Math.abs(op[i] - op[0]) : Math.abs(op[19] - op[0]) + (i - 19) * Math.abs(op[19] - op[18]);
+        const val = Math.round((best + sign * ecart) * 1000) / 1000;
+        if (note <= 0 || val <= 0) break;
+        rows.push({ note, val });
+      }
+      return rows;
+    }
+
+    function setPerfScaleMode(isCustom) {
+      const key = getCustomKey();
+      if (isCustom && !customPerfScale[key]) resetCustomPerfScale();
+      if (customPerfScale[key]) customPerfScale[key].on = isCustom;
+      renderPerfScalePanel();
+      document.querySelector('input[name="perfScaleMode"]:checked')?.focus();
+      applyPerfScale();
+    }
+
+    function resetCustomPerfScale() {
+      const op = PERF_SCALES[currentAps];
+      const entry = { on: true, max: getPerfMax(currentNiveau), step: 0.25, best: { G: op.G[currentNiveau][0], F: op.F[currentNiveau][0] }, rows: {} };
+      ['G', 'F'].forEach(g => { entry.rows[g] = buildCustomRows(currentAps, g, currentNiveau, entry.best[g], entry.max, entry.step); });
+      customPerfScale[getCustomKey()] = entry;
+    }
+
+    // Changer la meilleure performance ne recalcule que la colonne concernée ; la note max ou l'écart de note, les deux
+    function onPerfScaleField(field, inputEl) {
+      const entry = customPerfScale[getCustomKey()];
+      if (!entry) return;
+      if (field === 'G' || field === 'F') {
+        const val = parseMeasure(currentAps, inputEl.value);
+        if (!(val > 0)) {
+          showToast('Performance non reconnue : la valeur précédente est gardée.');
+          inputEl.value = formatMeasure(currentAps, entry.best[field]);
+          return;
+        }
+        entry.best[field] = val;
+        inputEl.value = formatMeasure(currentAps, val);
+      } else {
+        const limits = field === 'max' ? [1, getPerfMax(currentNiveau)] : [0.1, 1];
+        const num = parseFloat(String(inputEl.value).replace(',', '.'));
+        entry[field] = isNaN(num) ? entry[field] : roundScore100(Math.max(limits[0], Math.min(limits[1], num)));
+        inputEl.value = entry[field];
+      }
+      (field === 'G' || field === 'F' ? [field] : ['G', 'F']).forEach(g => {
+        entry.rows[g] = buildCustomRows(currentAps, g, currentNiveau, entry.best[g], entry.max, entry.step);
+      });
+      renderPerfScaleTable();
+      applyPerfScale();
+    }
+
+    function onPerfScaleRow(sexe, idx, inputEl) {
+      const row = customPerfScale[getCustomKey()]?.rows[sexe][idx];
+      if (!row) return;
+      const val = parseMeasure(currentAps, inputEl.value);
+      if (val > 0) row.val = val;
+      else showToast('Performance non reconnue : la valeur précédente est gardée.');
+      inputEl.value = formatMeasure(currentAps, row.val);
+      applyPerfScale();
+    }
+
+    // Recalcule les notes de performance de la classe et de l'élève avec le barème actif
+    function applyPerfScale() {
+      const cfg = getBaremeConfig(currentNiveau, currentAps);
+      classStudents.forEach(st => {
+        const res = String(st.rawPerf || '').trim() ? parseRawPerfToScore(currentAps, st.rawPerf, st.sexe, currentNiveau, cfg) : null;
+        if (res) st.perfScore = res.score;
+      });
+      const custom = customPerfScale[getCustomKey()];
+      document.getElementById('perfScaleState').textContent = custom && custom.on ? 'personnalisé' : 'officiel OP';
+      computeAthlePerfScore();
+      renderClassGridTable();
+      saveStateToStorage();
+    }
+
+    function renderPerfScalePanel() {
+      const panel = document.getElementById('perfScalePanel');
+      const sc = PERF_SCALES[currentAps];
+      panel.hidden = !sc;
+      if (!sc) return;
+      const entry = customPerfScale[getCustomKey()];
+      const isCustom = Boolean(entry && entry.on);
+      const max = getPerfMax(currentNiveau);
+      const unitTxt = sc.unit === 'sec_duree' ? "min'sec" : (sc.unit === 'metres' ? 'm' : 's');
+      document.getElementById('perfScaleState').textContent = isCustom ? 'personnalisé' : 'officiel OP';
+      document.getElementById('perfScaleBody').innerHTML = `
+        <fieldset class="perf-scale-modes" aria-label="Choix du barème de performance">
+          <label><input type="radio" name="perfScaleMode" ${isCustom ? '' : 'checked'} onchange="setPerfScaleMode(false)"> Officiel OP</label>
+          <label><input type="radio" name="perfScaleMode" ${isCustom ? 'checked' : ''} onchange="setPerfScaleMode(true)"> Personnalisé</label>
+        </fieldset>
+        ${sc.mention ? `<p>${sc.mention}</p>` : ''}
+        ${isCustom ? `
+          <p>Indiquez la meilleure performance qui donne la note totale. Le tableau se remplit avec les mêmes écarts de performance que les OP. Vous pouvez ensuite corriger chaque ligne.</p>
+          <div class="perf-scale-fields">
+            <div><label for="psBestG">Meilleure perf. Garçons (${unitTxt})</label><input type="text" inputmode="${sc.unit === 'sec_duree' ? 'text' : 'decimal'}" id="psBestG" class="cfg-input" value="${escapeHtml(formatMeasure(currentAps, entry.best.G))}" onchange="onPerfScaleField('G', this)"></div>
+            <div><label for="psBestF">Meilleure perf. Filles (${unitTxt})</label><input type="text" inputmode="${sc.unit === 'sec_duree' ? 'text' : 'decimal'}" id="psBestF" class="cfg-input" value="${escapeHtml(formatMeasure(currentAps, entry.best.F))}" onchange="onPerfScaleField('F', this)"></div>
+            <div><label for="psMax">Première note (max ${max})</label><input type="number" id="psMax" class="cfg-input" min="1" max="${max}" step="0.25" value="${entry.max}" onchange="onPerfScaleField('max', this)"></div>
+            <div><label for="psStep">Écart entre deux notes</label><input type="number" id="psStep" class="cfg-input" min="0.1" max="1" step="0.05" value="${entry.step}" onchange="onPerfScaleField('step', this)"></div>
+          </div>` : `<p>${['1AC', '2AC', '3AC'].includes(currentNiveau) ? 'OP 2009' : 'OP 2007'} : l'élève garde la note de la dernière ligne atteinte. En dessous de la dernière ligne, la note est 0.</p>`}
+        <div id="perfScaleTable"></div>
+        ${isCustom ? '<button type="button" class="q-chip" onclick="resetCustomPerfScale(); renderPerfScalePanel(); applyPerfScale();">↺ Revenir aux performances des OP</button>' : ''}
+      `;
+      renderPerfScaleTable();
+    }
+
+    function renderPerfScaleTable() {
+      const entry = customPerfScale[getCustomKey()];
+      const isCustom = Boolean(entry && entry.on);
+      const sc = PERF_SCALES[currentAps];
+      const rows = { G: getPerfRows(currentAps, 'G', currentNiveau), F: getPerfRows(currentAps, 'F', currentNiveau) };
+      const head = { G: 'Garçons', F: 'Filles' };
+      const sub = g => sc.unit === 'sec_duree' ? (g === 'G' ? '1000m' : '600m')
+        : (sc.unit === 'sec_sprint' ? (g === 'G' ? '80m' : '60m') : (sc.poidsEngin ? sc.poidsEngin[g] : ''));
+      const unitTxt = { sec_duree: '', sec_sprint: ' s', metres: ' m' }[sc.unit];
+      const cell = (g, i) => {
+        const row = rows[g][i];
+        if (!row) return '<td>—</td>';
+        const txt = escapeHtml(formatMeasure(currentAps, row.val));
+        return isCustom
+          ? `<td><input type="text" value="${txt}" aria-label="${head[g]}, note ${row.note.toFixed(2)}" onchange="onPerfScaleRow('${g}', ${i}, this)"></td>`
+          : `<td>${txt}${unitTxt}</td>`;
+      };
+      const n = Math.max(rows.G.length, rows.F.length);
+      document.getElementById('perfScaleTable').innerHTML = `
+        <table class="bareme-ref-table perf-scale-table">
+          <thead><tr><th scope="col">Note</th><th scope="col">Garçons ${sub('G')}</th><th scope="col">Filles ${sub('F')}</th></tr></thead>
+          <tbody>${Array.from({ length: n }, (_, i) => `<tr><td><strong>${(rows.G[i] || rows.F[i]).note.toFixed(2)}</strong></td>${cell('G', i)}${cell('F', i)}</tr>`).join('')}</tbody>
+        </table>`;
     }
 
     // =========================================================================
@@ -4029,26 +4279,14 @@
       }
       const sc = PERF_SCALES[aps];
       if (!sc || !sc[gKey] || !sc[gKey][niveau]) return `Barème ${gKey}`;
-      const [bestVal] = sc[gKey][niveau];
-      if (aps === 'Course de durée') {
-        return `${gKey === 'G' ? '1000m G' : '600m F'} · ${cfg.perfMax}/${cfg.perfMax} ≤ ${formatSecToMinSec(bestVal)}`;
-      }
-      if (aps === 'Course de vitesse' || aps === 'Course de relais') {
-        const distLbl = gKey === 'G' ? '80m G' : '60m F';
-        return aps === 'Course de relais'
-          ? `Vitesse OP (${distLbl}) · ${cfg.perfMax}/${cfg.perfMax} ≤ ${bestVal.toFixed(1)}s`
-          : `${distLbl} · ${cfg.perfMax}/${cfg.perfMax} ≤ ${bestVal.toFixed(1)}s`;
-      }
-      if (aps === 'Course de haies') {
-        return `${gKey === 'G' ? '80mH G' : '60mH F'} · ≤ ${bestVal.toFixed(1)}s`;
-      }
+      const best = getPerfRows(aps, sexe, niveau)[0];
+      const seuil = `${best.note}/${cfg.perfMax} ${sc.unit === 'metres' ? '≥' : '≤'} ${formatMeasure(aps, best.val)}${sc.unit === 'metres' ? 'm' : (sc.unit === 'sec_sprint' ? 's' : '')}`;
+      if (aps === 'Course de durée') return `${gKey === 'G' ? '1000m G' : '600m F'} · ${seuil}`;
       if (sc.unit === 'sec_sprint') {
-        return `Barème ${gKey} · ≤ ${bestVal.toFixed(1)}s`;
+        const distLbl = gKey === 'G' ? '80m G' : '60m F';
+        return `${sc.mention ? `Vitesse OP (${distLbl})` : distLbl} · ${seuil}`;
       }
-      if (aps === 'Lancer de poids' && sc.poidsEngin) {
-        return `${gKey} (${sc.poidsEngin[gKey][niveau]}) · ≥ ${bestVal.toFixed(2)}m`;
-      }
-      return `Barème ${gKey} · ≥ ${bestVal.toFixed(2)}m`;
+      return `${gKey}${sc.poidsEngin ? ` (${sc.poidsEngin[gKey]})` : ''} · ${seuil}`;
     }
 
     function getGenderPlaceholder(aps, sexe, niveau) {
@@ -4056,11 +4294,7 @@
       if (aps === 'Gymnastique') return String(Math.max(1, (GYM_CONTRATS[niveau]?.totalElements || 5) - 1));
       const sc = PERF_SCALES[aps];
       if (!sc || !sc[gKey] || !sc[gKey][niveau]) return PERF_UNIT_META[aps]?.placeholder || '';
-      const [bestVal, minVal] = sc[gKey][niveau];
-      const mid = (bestVal + minVal) / 2;
-      if (aps === 'Course de durée') return formatSecToMinSec(mid);
-      if (sc.unit === 'sec_sprint') return mid.toFixed(1);
-      return mid.toFixed(2);
+      return formatMeasure(aps, sc[gKey][niveau][9]);
     }
 
     function toggleBaremeDrawer(forceState) {
@@ -4243,9 +4477,7 @@
         const sc = PERF_SCALES[currentAps];
         let extraPoids = '';
         if (currentAps === 'Lancer de poids' && sc.poidsEngin) {
-          const pG = sc.poidsEngin.G[currentNiveau];
-          const pF = sc.poidsEngin.F[currentNiveau];
-          extraPoids = pG === pF ? ` — Engin : ${pG}` : ` — Engin : ${pG} (G) / ${pF} (F)`;
+          extraPoids = ` — Engin : ${sc.poidsEngin.G} (G) / ${sc.poidsEngin.F} (F)`;
         }
         document.getElementById('srFamilleBadge').textContent = `Athlétisme · Produit (/${cfg.perfMax}) + Processus (/${cfg.procMax})${extraPoids}`;
         document.getElementById('srTitleText').textContent = sc.srTitle + extraPoids;
@@ -4297,6 +4529,7 @@
       lastConfiguredAps = currentAps;
 
       // 3. Mettre à jour Volets 1A, 1B, Concep/Comp, Tiroirs, Guide Dynamique, Liens, Totaux & Grille
+      renderPerfScalePanel();
       renderCustomBaremeDrawer(cfg);
       if (typeof renderCritAtelierPanel === 'function') renderCritAtelierPanel(cfg);
       renderVolet1APerformance(cfg);
@@ -4326,7 +4559,7 @@
         document.getElementById('volet1ATitle').textContent = `Note Procédurale — 1A. ${cfg.labelPerf}`;
         const sc = PERF_SCALES[currentAps];
         const unitMeta = PERF_UNIT_META[currentAps] || { unit: 'm' };
-        const [bestVal, minVal] = sc[currentSexe][currentNiveau];
+        const midVal = sc[currentSexe][currentNiveau][9];
         const indivSexeHtml = `
           <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.75rem;">
             <span style="font-size:0.78rem;font-weight:800;color:var(--ink-soft);">Barème de l'élève testé :</span>
@@ -4339,8 +4572,8 @@
 
         if (currentAps === 'Course de durée') {
           const distLabel = currentSexe === 'G' ? '1000 mètres (Garçons)' : '600 mètres (Filles)';
-          const defaultMin = currentSexe === 'G' ? 3 : 2;
-          const defaultSec = currentSexe === 'G' ? 20 : 15;
+          const defaultMin = Math.floor(midVal / 60);
+          const defaultSec = midVal % 60;
           document.getElementById('volet1ASub').textContent = `Épreuve officielle : ${distLabel} — Conversion automatique (${unitMeta.unit})`;
 
           container.innerHTML = indivSexeHtml + `
@@ -4356,7 +4589,7 @@
                   <span style="font-weight:800;">sec</span>
                 </div>
                 <div style="font-size:0.75rem;color:var(--ink-muted);margin-top:0.35rem;">
-                  Barème ${currentNiveau} (${currentSexe === 'G' ? '1000m G' : '600m F'}) : Note max (${cfg.perfMax}/${cfg.perfMax}) dès <strong>${formatSecToMinSec(bestVal)}</strong>.
+                  <span class="js-perf-seuils"></span>
                 </div>
               </div>
               <div>
@@ -4374,13 +4607,11 @@
             </div>
           `;
         } else if (sc.unit === 'sec_sprint') {
-          const defaultSprint = ((bestVal + minVal) / 2).toFixed(1);
+          const defaultSprint = formatMeasure(currentAps, midVal);
           const epLabel = currentAps === 'Course de vitesse'
             ? (currentSexe === 'G' ? '80m Garçons' : '60m Filles')
-            : (currentAps === 'Course de relais'
-              ? `Vitesse OP (${currentSexe === 'G' ? '80m Garçons' : '60m Filles'}) · Relais 2×30 m`
-              : `${currentAps} (${currentSexe === 'G' ? 'Garçons' : 'Filles'})`);
-          document.getElementById('volet1ASub').textContent = `Épreuve officielle : ${epLabel} — Temps en secondes (s)`;
+            : `Vitesse OP (${currentSexe === 'G' ? '80m Garçons' : '60m Filles'})`;
+          document.getElementById('volet1ASub').textContent = sc.mention || `Épreuve officielle : ${epLabel} — Temps en secondes (s)`;
           container.innerHTML = indivSexeHtml + `
             <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:1rem;align-items:center;background:var(--sky);border:1px solid var(--stone);border-radius:12px;padding:1rem;">
               <div>
@@ -4388,19 +4619,17 @@
                   ⏱️ Temps chronométré en <strong>${epLabel}</strong>
                 </label>
                 <div class="indiv-unit-box">
-                  <input type="number" id="inpAthleVal" class="cfg-input" step="0.1" min="6" max="45" value="${defaultSprint}" oninput="computeAthlePerfScore()">
+                  <input type="number" id="inpAthleVal" class="cfg-input" step="0.01" min="6" max="45" value="${defaultSprint}" oninput="computeAthlePerfScore()">
                   <span class="indiv-unit-suffix">s (secondes)</span>
                 </div>
               </div>
-              <div style="font-size:0.8rem;color:var(--ink-soft);">
-                🎯 <strong>Seuil Note Max (${cfg.perfMax}/${cfg.perfMax})</strong> en ${currentNiveau} : <strong>≤ ${bestVal.toFixed(1)} s</strong><br>
-                📉 Seuil minimal (1/${cfg.perfMax}) : <strong>${minVal.toFixed(1)} s</strong>
+              <div class="js-perf-seuils" style="font-size:0.8rem;color:var(--ink-soft);">
               </div>
             </div>
           `;
         } else {
-          const defaultMeters = ((bestVal + minVal) / 2).toFixed(2);
-          const enginTxt = (currentAps === 'Lancer de poids' && sc.poidsEngin) ? ` (${sc.poidsEngin[currentSexe][currentNiveau]})` : '';
+          const defaultMeters = formatMeasure(currentAps, midVal);
+          const enginTxt = (currentAps === 'Lancer de poids' && sc.poidsEngin) ? ` (${sc.poidsEngin[currentSexe]})` : '';
           document.getElementById('volet1ASub').textContent = `Épreuve officielle : ${currentAps}${enginTxt} — Distance mesurée en mètres (m)`;
           container.innerHTML = indivSexeHtml + `
             <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:1rem;align-items:center;background:var(--sky);border:1px solid var(--stone);border-radius:12px;padding:1rem;">
@@ -4409,13 +4638,11 @@
                   📏 Performance mesurée en <strong>${currentAps}${enginTxt}</strong>
                 </label>
                 <div class="indiv-unit-box">
-                  <input type="number" id="inpAthleVal" class="cfg-input" step="0.05" min="0.5" max="20" value="${defaultMeters}" oninput="computeAthlePerfScore()">
+                  <input type="number" id="inpAthleVal" class="cfg-input" step="0.01" min="0" max="2000" value="${defaultMeters}" oninput="computeAthlePerfScore()">
                   <span class="indiv-unit-suffix">m (mètres)</span>
                 </div>
               </div>
-              <div style="font-size:0.8rem;color:var(--ink-soft);">
-                🎯 <strong>Seuil Note Max (${cfg.perfMax}/${cfg.perfMax})</strong> en ${currentNiveau} : <strong>≥ ${bestVal.toFixed(2)} m</strong><br>
-                📉 Seuil minimal (1/${cfg.perfMax}) : <strong>${minVal.toFixed(2)} m</strong>
+              <div class="js-perf-seuils" style="font-size:0.8rem;color:var(--ink-soft);">
               </div>
             </div>
           `;
@@ -4572,60 +4799,42 @@
       const cfg = getBaremeConfig(currentNiveau, currentAps);
       const sc = PERF_SCALES[currentAps];
       if (!sc) return;
-      const [bestVal, minVal] = sc[currentSexe][currentNiveau];
-      let val = bestVal;
-
+      let val;
       if (currentAps === 'Course de durée') {
-        const m = parseFloat(document.getElementById('inpDureeMin')?.value || 0);
-        const s = parseFloat(document.getElementById('inpDureeSec')?.value || 0);
+        const m = parseFloat(document.getElementById('inpDureeMin')?.value) || 0;
+        const s = parseFloat(document.getElementById('inpDureeSec')?.value) || 0;
         val = m * 60 + s;
       } else {
-        val = parseFloat(document.getElementById('inpAthleVal')?.value || bestVal);
+        val = parseMeasure(currentAps, document.getElementById('inpAthleVal')?.value) || 0;
       }
 
-      currentPerfScore = computeAthleScoreFromVal(val, bestVal, minVal, sc.unit === 'metres', cfg.perfMax);
+      currentPerfScore = scoreFromPerfRows(currentAps, currentSexe, currentNiveau, val);
 
       updatePerfBadge(cfg);
-      renderAthleScaleTable(cfg, sc, bestVal, minVal);
+      renderAthleScaleSteps(cfg, sc, val);
       recalculateIndivTotal();
     }
 
-    function renderAthleScaleTable(cfg, sc, bestVal, minVal) {
+    function renderAthleScaleSteps(cfg, sc, val) {
+      const rows = getPerfRows(currentAps, currentSexe, currentNiveau);
+      const custom = customPerfScale[getCustomKey()];
+      const isCustom = Boolean(custom && custom.on);
+      const unitTxt = { sec_duree: '', sec_sprint: ' s', metres: ' m' }[sc.unit];
+      const sign = sc.unit === 'metres' ? '≥' : '≤';
+      const last = rows[rows.length - 1];
+      const fmt = r => escapeHtml(formatMeasure(currentAps, r.val)) + unitTxt;
+
+      const seuils = document.querySelector('.js-perf-seuils');
+      if (seuils) seuils.innerHTML = `Note la plus haute (${rows[0].note}/${cfg.perfMax}) : <strong>${sign} ${fmt(rows[0])}</strong><br>Dernière ligne (${last.note}/${cfg.perfMax}) : <strong>${fmt(last)}</strong>. Moins bien : 0.`;
+
       const scaleWrap = document.getElementById('perfScaleTableWrap');
       if (!scaleWrap) return;
-
-      const steps = [];
-      for (let note = cfg.perfMax; note >= 1; note -= 1) {
-        const r = (note - 1) / (cfg.perfMax - 1);
-        let perfThreshold = 0;
-        if (sc.unit === 'metres') {
-          perfThreshold = minVal + r * (bestVal - minVal);
-        } else {
-          perfThreshold = minVal - r * (minVal - bestVal);
-        }
-        steps.push({ note, perfThreshold });
-      }
-
-      const headers = steps.map(st => `<th>${st.note} / ${cfg.perfMax} pts</th>`).join('');
-      const cells = steps.map(st => {
-        const isCurrent = Math.abs(currentPerfScore - st.note) < 0.5;
-        let formatted = '';
-        if (sc.unit === 'sec_duree') formatted = formatSecToMinSec(st.perfThreshold);
-        else if (sc.unit === 'sec_sprint') formatted = st.perfThreshold.toFixed(1) + ' s';
-        else formatted = st.perfThreshold.toFixed(2) + ' m';
-        return `<td style="${isCurrent ? 'background:#FEF3C7;font-weight:800;color:#92400E;' : ''}">${formatted}</td>`;
-      }).join('');
-
+      const current = val > 0 ? rows.find(r => r.note === currentPerfScore) : null;
       scaleWrap.innerHTML = `
         <div style="font-size:0.75rem;font-weight:800;color:var(--ink-soft);margin-bottom:0.3rem;">
-          Barème de conversion Performance (${currentAps === 'Course de relais' ? `Course de relais — Barème Vitesse OP ${currentSexe === 'G' ? '80m G' : '60m F'}` : currentAps} · ${currentNiveau} · ${currentSexe === 'G' ? 'Garçons' : 'Filles'}) :
+          Barème ${isCustom ? 'personnalisé' : 'officiel OP'} (${currentAps}${sc.mention ? ', barème de vitesse' : ''} · ${currentNiveau} · ${currentSexe === 'G' ? 'Garçons' : 'Filles'}) :
         </div>
-        <div style="overflow-x:auto;">
-          <table class="bareme-ref-table" style="margin-top:0;">
-            <thead><tr><th>Note Perf</th>${headers}</tr></thead>
-            <tbody><tr><td><strong>Seuil OP</strong></td>${cells}</tr></tbody>
-          </table>
-        </div>
+        <ol class="perf-scale-steps">${rows.map(r => `<li${r === current ? ' class="is-current" aria-current="true"' : ''}><b>${r.note.toFixed(2)}</b>${fmt(r)}</li>`).join('')}</ol>
       `;
     }
 
@@ -5098,6 +5307,7 @@
           className: currentClassName,
           hasImportedExcelNames,
           customBaremeConfig,
+          customPerfScale,
           customCriteriaMap,
           indivCritIndivChoices,
           indivCritChoices,
@@ -5136,6 +5346,11 @@
             }
           });
         }
+        if (data.customPerfScale && typeof data.customPerfScale === 'object') {
+          const okRows = r => Array.isArray(r) && r.length > 0 && r.every(x => x && Number.isFinite(x.note) && Number.isFinite(x.val));
+          customPerfScale = Object.fromEntries(Object.entries(data.customPerfScale).filter(([, e]) =>
+            e && [e.max, e.step, e.best?.G, e.best?.F].every(Number.isFinite) && okRows(e.rows?.G) && okRows(e.rows?.F)));
+        }
         if (data.customCriteriaMap && typeof data.customCriteriaMap === 'object') {
           customCriteriaMap = data.customCriteriaMap;
         }
@@ -5148,6 +5363,8 @@
         if (data.aps && document.getElementById('selAps')) {
           document.getElementById('selAps').value = data.aps;
           currentAps = data.aps;
+          // Sans cela, onConfigChange croit à un changement d'APS et efface les performances sauvegardées
+          lastConfiguredAps = data.aps;
         }
         if (data.sexe === 'F' || data.sexe === 'G') {
           currentSexe = data.sexe;
@@ -6623,8 +6840,9 @@
 
       let aoaMain = [];
       let colWidths = [];
+      const scaleNote = customPerfScale[getCustomKey()]?.on ? ' (barème de performance personnalisé)' : '';
       if (kind === 'massar') {
-        aoaMain.push([`CLASSE : ${clsLabel}`, `APS : ${currentAps}`, `NIVEAU : ${nivLabel}`]);
+        aoaMain.push([`CLASSE : ${clsLabel}`, `APS : ${currentAps}${scaleNote}`, `NIVEAU : ${nivLabel}`]);
         aoaMain.push(['N°', 'Nom & Prénom', 'Sexe', `Procédural (/${cfg.procTotal})`, `Conceptuel (/${cfg.concepMax})`, `Comportemental (/${cfg.compMax})`, 'Note Finale /20']);
         colWidths = [{ wch: 4 }, { wch: 24 }, { wch: 6 }, { wch: 15 }, { wch: 15 }, { wch: 17 }, { wch: 14 }];
         classStudents.forEach((st, idx) => {
@@ -6693,7 +6911,7 @@
           ...critsProc.map(() => ({ wch: 14 })),
           { wch: 10 }, { wch: 10 }, { wch: 10 }, { wch: 10 }
         ];
-        aoaMain.push([`GRILLE EPS — ${clsLabel} — ${currentAps.toUpperCase()} (${nivLabel}) — PERFORMANCE & PROCESSUS`]);
+        aoaMain.push([`GRILLE EPS — ${clsLabel} — ${currentAps.toUpperCase()} (${nivLabel}) — PERFORMANCE & PROCESSUS${scaleNote}`]);
         aoaMain.push(hdr);
         classStudents.forEach((st, idx) => {
           const sc = getStudentScores(st, cfg);
@@ -7349,6 +7567,7 @@
             'relais': 'Course de relais',
             'lancer-poids': 'Lancer de poids',
             'saut-longueur': 'Saut en longueur',
+            'triple-saut': 'Triple saut',
             'saut-hauteur': 'Saut en hauteur',
             'gymnastique': 'Gymnastique',
             'gymnastique au sol': 'Gymnastique',
