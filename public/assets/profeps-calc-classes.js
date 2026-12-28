@@ -41,7 +41,7 @@
     var inp = document.getElementById('classNameInput');
     if (inp) inp.value = currentClassName;
     classStudents = students.slice(0, MAX_CLASS_STUDENTS).map(function (s) {
-      return normalizeStudentObj({ nom: s.nom, sexe: s.sexe === 'F' ? 'F' : 'G', status: 'OK', rawPerf: '', perfScore: 0, concep: 0, comp: 0, ref: s.ref || '' }, cfg);
+      return normalizeStudentObj({ nom: s.nom, sexe: s.sexe === 'F' || s.sexe === 'G' ? s.sexe : inferGenderFromName(s.nom), status: 'OK', rawPerf: '', perfScore: 0, concep: 0, comp: 0, ref: s.ref || '' }, cfg);
     });
     hasImportedExcelNames = true;
     saveStateToStorage();
@@ -116,11 +116,12 @@
     file.arrayBuffer().then(function (buf) {
       return M().parse(buf).then(function (info) {
         if (!info) return origHandle(event);
-        var studs = info.students.map(function (s) { return { nom: s.n, sexe: 'G', ref: s.m }; });
+        var studs = info.students.map(function (s) { return { nom: s.n, ref: s.m }; });
         var nb = fillGrid(info.meta.classe || file.name.replace(/\.xlsx$/i, ''), studs, info.meta.niveauCode);
         setLink({ fname: file.name, b64: M().toB64(new Uint8Array(buf)), sheetPath: info.sheetPath, devoirs: info.devoirs, session: info.meta.session || '',
           className: currentClassName, rows: info.students.map(function (s) { return { r: s.row, m: s.m, n: s.n }; }) });
-        showToast('Fichier Massar reconnu : ' + nb + ' élèves importés. Indiquez le sexe (G/F) de chaque élève, puis exportez vers Massar.');
+        var inconnus = studs.slice(0, nb).filter(function (s) { return !detectGenderFromName(s.nom); }).length;
+        showToast('Fichier Massar reconnu : ' + nb + ' élèves importés, sexe rempli selon le prénom.' + (inconnus ? ' ' + inconnus + ' prénom(s) non reconnu(s), mis en G : vérifiez-les.' : ''));
       });
     }).catch(function () { origHandle(event); });
   };

@@ -4089,11 +4089,17 @@
       return (niveau === '1AB' || niveau === '2AB') ? 7 : 6;
     }
 
-    // L'élève garde la note de la ligne atteinte (pas d'interpolation) ; sous la dernière ligne : 0
+    // Majoration : dès que la performance atteint la moitié de l'écart entre deux lignes, l'élève a la note de la meilleure ligne
+    // (ex. 3.00 m puis 2.86 m : dès 2.93 m, la note de 3.00 m). Sous la dernière ligne, le dernier écart sert de référence.
     function scoreFromPerfRows(aps, sexe, niveau, val) {
       if (!(val > 0)) return 0;
       const metres = PERF_SCALES[aps].unit === 'metres';
-      const row = getPerfRows(aps, sexe, niveau).find(r => metres ? val >= r.val - 1e-6 : val <= r.val + 1e-6);
+      const rows = getPerfRows(aps, sexe, niveau);
+      const row = rows.find((r, i) => {
+        const next = rows[i + 1] ? rows[i + 1].val : (i > 0 ? 2 * r.val - rows[i - 1].val : r.val);
+        const seuil = (r.val + next) / 2;
+        return metres ? val >= seuil - 1e-6 : val <= seuil + 1e-6;
+      });
       return row ? row.note : 0;
     }
 
@@ -4201,11 +4207,20 @@
             <div><label for="psBestF">Meilleure perf. Filles (${unitTxt})</label><input type="text" inputmode="${sc.unit === 'sec_duree' ? 'text' : 'decimal'}" id="psBestF" class="cfg-input" value="${escapeHtml(formatMeasure(currentAps, entry.best.F))}" onchange="onPerfScaleField('F', this)"></div>
             <div><label for="psMax">Première note (max ${max})</label><input type="number" id="psMax" class="cfg-input" min="1" max="${max}" step="0.25" value="${entry.max}" onchange="onPerfScaleField('max', this)"></div>
             <div><label for="psStep">Écart entre deux notes</label><input type="number" id="psStep" class="cfg-input" min="0.1" max="1" step="0.05" value="${entry.step}" onchange="onPerfScaleField('step', this)"></div>
-          </div>` : `<p>${['1AC', '2AC', '3AC'].includes(currentNiveau) ? 'OP 2009' : 'OP 2007'} : l'élève garde la note de la dernière ligne atteinte. En dessous de la dernière ligne, la note est 0.</p>`}
+          </div>` : `<p>${['1AC', '2AC', '3AC'].includes(currentNiveau) ? 'OP 2009' : 'OP 2007'} : 20 lignes officielles.</p>`}
+        <p>Majoration : dès que la performance atteint la moitié de l'écart entre deux lignes, l'élève reçoit la note supérieure.${exempleMajoration()}</p>
         <div id="perfScaleTable"></div>
         ${isCustom ? '<button type="button" class="q-chip" onclick="resetCustomPerfScale(); renderPerfScalePanel(); applyPerfScale();">↺ Revenir aux performances des OP</button>' : ''}
       `;
       renderPerfScaleTable();
+    }
+
+    function exempleMajoration() {
+      const [a, b] = getPerfRows(currentAps, 'G', currentNiveau);
+      if (!b) return '';
+      const metres = PERF_SCALES[currentAps].unit === 'metres';
+      const f = v => escapeHtml(formatMeasure(currentAps, v));
+      return ` Exemple (garçons) : entre ${f(a.val)} et ${f(b.val)}, la note est ${a.note.toFixed(2)} ${metres ? 'à partir de' : "jusqu'à"} ${f((a.val + b.val) / 2)}.`;
     }
 
     function renderPerfScaleTable() {
@@ -4280,7 +4295,7 @@
       const sc = PERF_SCALES[aps];
       if (!sc || !sc[gKey] || !sc[gKey][niveau]) return `Barème ${gKey}`;
       const best = getPerfRows(aps, sexe, niveau)[0];
-      const seuil = `${best.note}/${cfg.perfMax} ${sc.unit === 'metres' ? '≥' : '≤'} ${formatMeasure(aps, best.val)}${sc.unit === 'metres' ? 'm' : (sc.unit === 'sec_sprint' ? 's' : '')}`;
+      const seuil = `${best.note}/${cfg.perfMax} : ${formatMeasure(aps, best.val)}${sc.unit === 'metres' ? 'm' : (sc.unit === 'sec_sprint' ? 's' : '')}`;
       if (aps === 'Course de durée') return `${gKey === 'G' ? '1000m G' : '600m F'} · ${seuil}`;
       if (sc.unit === 'sec_sprint') {
         const distLbl = gKey === 'G' ? '80m G' : '60m F';
@@ -4820,12 +4835,11 @@
       const custom = customPerfScale[getCustomKey()];
       const isCustom = Boolean(custom && custom.on);
       const unitTxt = { sec_duree: '', sec_sprint: ' s', metres: ' m' }[sc.unit];
-      const sign = sc.unit === 'metres' ? '≥' : '≤';
       const last = rows[rows.length - 1];
       const fmt = r => escapeHtml(formatMeasure(currentAps, r.val)) + unitTxt;
 
       const seuils = document.querySelector('.js-perf-seuils');
-      if (seuils) seuils.innerHTML = `Note la plus haute (${rows[0].note}/${cfg.perfMax}) : <strong>${sign} ${fmt(rows[0])}</strong><br>Dernière ligne (${last.note}/${cfg.perfMax}) : <strong>${fmt(last)}</strong>. Moins bien : 0.`;
+      if (seuils) seuils.innerHTML = `Note la plus haute (${rows[0].note}/${cfg.perfMax}) : <strong>${fmt(rows[0])}</strong><br>Dernière ligne (${last.note}/${cfg.perfMax}) : <strong>${fmt(last)}</strong><br>Majoration à la note supérieure dès la moitié de l'écart.`;
 
       const scaleWrap = document.getElementById('perfScaleTableWrap');
       if (!scaleWrap) return;
@@ -5308,6 +5322,7 @@
           hasImportedExcelNames,
           customBaremeConfig,
           customPerfScale,
+          sexeAuto: 1,
           customCriteriaMap,
           indivCritIndivChoices,
           indivCritChoices,
@@ -5398,6 +5413,10 @@
         if (Array.isArray(data.classStudents) && data.classStudents.length > 0) {
           const cfg = getBaremeConfig(currentNiveau, currentAps);
           classStudents = data.classStudents.slice(0, MAX_CLASS_STUDENTS).map(s => normalizeStudentObj(s, cfg));
+          // Listes enregistrées avant la détection automatique : l'import Massar mettait tout le monde en « G »
+          if (!data.sexeAuto && classStudents.every(s => s.sexe === 'G')) {
+            classStudents.forEach(s => { s.sexe = inferGenderFromName(s.nom); });
+          }
         }
         return data.mode || 'classe';
       } catch (e) {
@@ -5888,7 +5907,14 @@
       if (!st) return;
       const cfg = getBaremeConfig(currentNiveau, currentAps);
       if (field === 'nom') {
+        const ancien = detectGenderFromName(st.nom);
         st.nom = String(val || '').trim() || `Élève ${rIdx + 1}`;
+        const detecte = detectGenderFromName(st.nom);
+        // Un sexe corrigé à la main (différent de l'ancien prénom reconnu) n'est pas remplacé
+        if (detecte && detecte !== st.sexe && (!ancien || ancien === st.sexe)) {
+          setClassStudentSexe(rIdx, detecte);
+          return;
+        }
         saveStateToStorage();
       } else {
         let num = parseFloat(val);
@@ -6389,7 +6415,9 @@
     }
 
     // Distinction automatique du genre (G / F) à partir des prénoms marocains (Arabe & Français)
-    const FEMALE_AR_NAMES = new Set([
+    const prenomSet = liste => new Set(liste.map(normalizeMatchStr));
+
+    const FEMALE_AR_NAMES = prenomSet([
       'هاجر','سلمى','فاطمه','مريم','خديجه','سكينه','كوثر','شيماء','زينب','ايه','صفاء','مروه',
       'يسرى','نهى','ايمان','هدى','ساره','حفصه','نوره','اميمه','رقيه','عائشه','اسماء','بشرى',
       'حنان','رجاء','حسناء','وفاء','سهام','سناء','ناديه','سميره','لطيفه','نوال','حياه','اكرام',
@@ -6405,10 +6433,18 @@
       'عواطف','شذى','نرجس','يثرب','هديل','خلود','غفران','رحيق','تغريد','سلاف','رغد','نورا',
       'منار','صفا','هاله','سلوى','فضيله','منى','ابتهال','راويه','نهيله','نور','سيرين','لينا',
       'الاء','مروى','يسرا','اسمهان','سناء','شريفه','عزيزه','بديعه','طاهره','حكيمه','فائزه','فتاحه',
-      'زوبيده','السعديه','العاليه','امال','سميحه','نعيمه','بدره','سجى','ميعاد','وفا','مؤمنه','اميمه'
+      'زوبيده','السعديه','العاليه','امال','سميحه','نعيمه','بدره','سجى','ميعاد','وفا','مؤمنه','اميمه',
+      'الهدى','الزهره','زهراء','سارا','سلما','ندا','ملك','مرام','رنيم','نغم','انغام','ريتاج','الين','ايلين',
+      'ميار','رهف','لمى','لميا','جنى','جنا','نجلاء','هيفاء','حوراء','نهال','ابرار','افنان','احسان','ايات',
+      'ازهار','بدور','جود','حور','خنساء','الخنساء','دلال','رؤى','رباب','رهام','ريهام','سحر','سجود','سلسبيل',
+      'سماح','سهى','سوسن','شهرزاد','شيرين','عبير','عهود','فرح','فريال','كاميليا','كوتر','لين','ماجدولين','مجدولين',
+      'مايا','مي','ميس','نادين','ناهد','نرمين','نورهان','هناء','هيام','وجدان','يمنى','سيلين','كلتوم','عيشه',
+      'تيزيري','تليلا','سيليا','ماريا','مونيا','سونيا','داليا','صونيا','اشواق','صابرينا','نهيله','دعاء','اسيا','جهان',
+      'شيماء','الشيماء','لبابه','اسيل','ميسون','بيسان','روميساء','غيتا','ليان','تالين','ياسمينا','زينه','ليلي',
+      'دنيازاد','شاديا'
     ]);
 
-    const MALE_AR_NAMES = new Set([
+    const MALE_AR_NAMES = prenomSet([
       'محمد','احمد','يوسف','امين','عمر','علي','حسن','الحسن','لحسن','حسين','الحسين','لحسين',
       'مصطفى','المصطفى','خالد','طارق','كريم','ابراهيم','اسماعيل','ياسين','ايوب','انس','سعد',
       'حمزه','اسامه','زكرياء','زكريا','بلال','رضوان','سفيان','وليد','هشام','عادل','رشيد','سمير',
@@ -6421,10 +6457,19 @@
       'نورالدين','صلاح الدين','بدرالدين','شرف','شرف الدين','سيف','سيف الدين','زين العابدين',
       'تقي الدين','نصر','نصرالدين','شكيب','ياسر','مبارك','امبارك','الشرقي','بوجمعه','بوزكري',
       'بوعزه','سليمان','داود','هارون','لقمان','هيثم','صهيب','منتصر','ياسر','عزالدين','محمود',
-      'حاتم','ماهر','سامي','رامي','تامر','باسم','باسل','رائد','هادي','شادي','فادي','عمران'
+      'حاتم','ماهر','سامي','رامي','تامر','باسم','باسل','رائد','هادي','شادي','فادي','عمران',
+      'امحمد','محند','محماد','احميد','حماد','مولاي','الطيب','العياشي','التهامي','اسلام','غالي','الغالي','نوح','يعقوب','اسحاق',
+      'صالح','مالك','زيد','زياد','زايد','جابر','جاد','رياض','امير','انيس','اياد','ايهاب','اياس','بسام',
+      'بشير','البشير','تميم','جبريل','جعفر','حيدر','خليل','الخليل','ربيع','رؤوف','رمزي','سالم','ساجد','شعيب',
+      'صابر','صفوان','طاهر','الطاهر','عامر','عاطف','عاصم','عباس','علال','عمار','غسان','فاروق','فيصل','قاسم',
+      'بلقاسم','قصي','لؤي','ليث','مؤمن','مسعود','معتز','معتصم','المعتصم','مهند','نادر','نضال','نعمان','نوفل',
+      'هاني','وسام','المعطي','بوبكر','ابوبكر','بكر','الحبيب','حبيب','الميلودي','ميلود','جلال','الوليد','زيان','امجد',
+      'نجيب','هاشم','غيث','فتحي','ايدر','يوبا','اناس','عبيد','عبيده','ميسره','عروه','عقبه','مصعب','اويس',
+      'بدرالدين','مهاب','ايثار','اوسامه','اسعد','اشرف','ياسن','سفين','رضى','هيتم','عتمان','لحبيب','حسن',
+      'محجوب','المحجوب','الصديق','صديق','عابد','مروان','جبران','ساهر','الامين','امين'
     ]);
 
-    const FEMALE_LATIN_NAMES = new Set([
+    const FEMALE_LATIN_NAMES = prenomSet([
       'hajar','salma','fatima','meriem','meryem','mariam','maryam','khadija','soukaina','kaoutar',
       'kawtar','kawtare','chaimae','chaima','chaymae','zineb','aya','safae','safa','marwa','maroua',
       'yousra','youssra','imane','iman','houda','hoda','sara','sarah','hafsa','noura','oumaima',
@@ -6440,10 +6485,23 @@
       'najwa','amira','samar','souhaila','souhayla','amani','habiba','rahma','zahra','fatimazahra',
       'zoubida','soumaya','saadia','ouiam','wiam','kholoud','douae','salwa','saloua','houriya',
       'fadila','souhir','mouna','merieme','ibtihal','raouia','nouhaila','nohaila','lina','sirine',
-      'cherifa','samiha','nora','badia','hakima','faiza'
+      'cherifa','samiha','nora','badia','hakima','faiza',
+      'fatimazahrae','fatima-zahra','fatima-ezzahra','fatimaezzahra','zahrae','ezzahra','ezzahrae','elzahra','meriam','mariem','myriam','miriam','maria','mariya',
+      'marya','khaoula','khawla','hind','hinde','hafssa','hafida','hassna','hasnaa','houda','houyam','hanae','hana','hala',
+      'ichrak','ihssane','ihsane','ikhlas','ilhame','imen','inass','inasse','israa','jannat','janna','jana','joumana','kaouthar',
+      'kaoutare','kaoutar','karima','khadidja','lamia','lamiaa','leina','leyla','lubna','maissae','maissa','mayssae','marwa',
+      'melissa','mina','mouna','nadine','nahla','najlae','najlaa','naoual','nesrine','nisrin','nora','nouha','noha','nohayla',
+      'nouhayla','nour-elhouda','elhouda','ouafa','ouafae','ouarda','oumnia','omnia','omaima','rabiaa','rahma','ranya','rihame','riham',
+      'rita','romaissae','roumaissa','roumaissae','romaissa','sabah','sabrina','saadia','safaa','salima','salwa','sanaa','selma','serine',
+      'shaima','siham','sihame','sihem','soukayna','sokaina','sukaina','souad','souade','soumiya','sirin','tasneem','touriya','wafa',
+      'wijdane','wijdan','wissale','yasmina','yassmine','yousra','yosra','yusra','zahira','zaynab','zainab','zeineb','zineb','ziyneb',
+      'zohour','aicha','aïcha','aida','amal','amale','aouatif','aouatef','asmaa','assma','aya','ayah','batoul',
+      'bouthaina','boutaina','chahd','chahrazad','cyrine','dina','dounya','duaa','douaa','fadoua','farah','farida','fatema','ferdaous',
+      'ghizlan','ghislane','hadil','hadile','hiba','hajare','ibtissame','yamina','rkiya','rokaya','roqaya','keltoum','kaltoum','nassima',
+      'nihale','nihad','rawane','ritaj','ritej','tilila','sihame','lilia','lilya','celia','maysae','malake'
     ]);
 
-    const MALE_LATIN_NAMES = new Set([
+    const MALE_LATIN_NAMES = prenomSet([
       'mohamed','mohammed','ahmed','youssef','amine','omar','ali','hassan','lahcen','houssam',
       'hicham','adil','rachid','samir','nabil','fouad','mourad','issam','mounir','taoufik',
       'youness','younes','othmane','othman','ilyas','ilyass','mehdi','adam','rayane','rayan',
@@ -6456,49 +6514,66 @@
       'khalid','reda','abdellah','abdessamad','abdelaziz','abderrahmane','abdelali','abdelilah',
       'abdelkader','abdelkrim','abdelhak','abdelmajid','abdennour','abdessalam','abderrazak',
       'abdelghani','abdelwahab','abdelouahad','noureddine','salaheddine','badreddine','yasser',
-      'mbarek','moussa','aissa','yahya','moncef','chakib','soulimane','haytham','souhaib','azzeddine'
+      'mbarek','moussa','aissa','yahya','moncef','chakib','soulimane','haytham','souhaib','azzeddine',
+      'mohammad','mohand','muhammad','mouhamed','mohamad','med','mhamed','m\'hamed','moustapha','mustafa','moustafa','mostafa','mostapha','yousef','yusuf',
+      'youssouf','yousseff','amin','lamine','omare','aly','houcine','hossein','hussein','houssine','houssein','lhoucine','lahoucine','elhoussine',
+      'elhassan','lhassan','hassane','houssame','hossam','hichame','adile','rachide','samire','morad','mourade','issame','monir','toufik',
+      'tawfik','younesse','yunes','youns','outhmane','otmane','osmane','ilias','iliass','elias','elyas','elmehdi','mahdi','elmahdi',
+      'mahdy','reyan','rayyan','imran','omrane','moad','mouade','moadh','mouaad','bader','badre','achref','ashraf','anouare',
+      'jamel','djamel','saïd','mokhtare','mouhcine','mohssine','mohsine','mohssin','ouail','wail','wael','yazide','souhaile','sohail',
+      'wassime','ouassim','ouassime','wissam','akrame','aimane','aymane','aiman','hatime','marouan','marwane','salman','souleymane',
+      'souleimane','slimane','soulaimane','soulayman','sulaiman','jaouade','zoheir','zouhir','zohair','karime','tarik','tariq','brahim','ismael',
+      'smail','ismaïl','yassin','yacine','yasin','yassir','yasser','yassire','ayyoub','ayoube','annas','saade','hamzah','hamsa',
+      'osama','usama','ousama','zakariae','zakariaa','zakariya','zakarya','zakariyae','billal','bilale','redouan','ridouane','sofiane','soufian',
+      'sofian','sufyan','oualid','walide','khaled','khalide','rida','ridha','abdou','abdellatif','abdelhamid','abdelmounim','abdelouahed','nourdine',
+      'nouredine','nordine','salahdine','salaheddin','badreddine','azeddine','azzedine','azdine','ezzeddine','charaf','charafeddine','seifeddine','saifeddine',
+      'saif','sayf','zineddine','zinedine','moulay','sidi','mousa','issa','yahia','mouncef','monsif','moncif','haitham','haitam',
+      'haytam','hayssam','souhaïb','sohaib','suhaib','nouh','noah','yaakoub','yacoub','ishaq','ishak','saleh','salih','salim',
+      'salem','malik','zaid','zayd','zied','ziad','ziyad','zyad','jad','riad','riyad','ryad','amir','anis',
+      'iyad','ihab','bachir','jaafar','khalil','rabie','rabii','tayeb','tayib','tahar','taher','amer','amar','ammar',
+      'allal','farouk','farouq','faycal','fayçal','faissal','faysal','kacem','qacem','belkacem','qossay','louay','laith','messaoud',
+      'moataz','mouatassim','nader','nidal','noaman','naoufal','nawfal','naoufel','hani','lamaati','boubker','aboubakr','boubaker','habib',
+      'miloud','jalal','ziane','amjad','najib','hachem','hachim','ghali','fathi','yanis','yaniss','islam','islame','mossab',
+      'mossaab','mousaab','oubaida','houdaifa','houdayfa','ider','hafid','hafide','mounim','mounaim','monaim','younous','chihab',
+      'sabir','taki','anwar','noam','nassim','nassime','nacer','naceur','mohcin','oussam'
     ]);
 
-    function inferGenderFromName(fullName) {
-      const cleaned = normalizeMatchStr(fullName);
-      if (!cleaned) return 'G';
-      const tokens = cleaned.split(/\s+/).filter(Boolean);
-      if (!tokens.length) return 'G';
+    // Sexe d'après le prénom : 'G', 'F', ou null si aucun prénom connu
+    function detectGenderFromName(fullName) {
+      const tokens = normalizeMatchStr(fullName).split(/\s+/).filter(Boolean);
+      if (!tokens.length) return null;
+      const last = tokens[tokens.length - 1];
+      const prev = tokens[tokens.length - 2] || '';
 
-      // Préfixes composés masculins ("عبد الصمد", "عبد الله", "abdessamad", "abdel...") et composés "... الدين"
-      for (let i = 0; i < tokens.length - 1; i++) {
-        if (tokens[i] === 'عبد' || tokens[i] === 'abdel' || tokens[i] === 'abd') return 'G';
-        if (tokens[i + 1] === 'الدين') return 'G';
-      }
-      if (/^عبد.{2,}$/.test(tokens[tokens.length - 1]) || /^abde?[llrs]/.test(tokens[tokens.length - 1])) return 'G';
-
-      // Vérifier composé féminin connu ("فاطمه الزهراء", "هبه الله", "امنه الله")
-      const fullJoined = tokens.join(' ');
-      if (/(فاطمه الزهراء|هبه الله|امنه الله|ايه الله|نور الهدى)/.test(fullJoined)) return 'F';
-      if (/(فتح|نصر|حمد|فضل|عطاء|جاد|رزق|سعد|ضياء|خير|امان|حبيب|خليل|روح)\s+الله/.test(fullJoined)) return 'G';
-
-      const checkToken = (tok) => {
-        if (!tok) return null;
-        // Normaliser ى <-> ي en variante de recherche secondaire
-        const tokAlefM = tok.replace(/ي$/g, 'ى');
-        if (FEMALE_AR_NAMES.has(tok) || FEMALE_AR_NAMES.has(tokAlefM) || FEMALE_LATIN_NAMES.has(tok)) return 'F';
-        if (MALE_AR_NAMES.has(tok) || MALE_AR_NAMES.has(tokAlefM) || MALE_LATIN_NAMES.has(tok)) return 'G';
-        // Morphologie arabe féminine (prénoms finissant en ة -> هـ après normalisation), hors "الله" et prénoms masculins déjà traités
-        if (tok !== 'الله' && /[\u0600-\u06FF]{2,}ه$/.test(tok)) return 'F';
+      const known = tok => {
+        const variante = tok.replace(/ي$/, 'ى');
+        if (FEMALE_AR_NAMES.has(tok) || FEMALE_AR_NAMES.has(variante) || FEMALE_LATIN_NAMES.has(tok)) return 'F';
+        if (MALE_AR_NAMES.has(tok) || MALE_AR_NAMES.has(variante) || MALE_LATIN_NAMES.has(tok)) return 'G';
+        if (/(aoui|awi|oui|وي)$/.test(tok)) return null; // nom de famille (Abdellaoui, العبدلاوي)
+        if (/^عبد.{2,}$/.test(tok) || /^abd[aeou]?[ldrsn]/.test(tok) || /.(الدين|eddine|eddin)$/.test(tok)) return 'G';
         return null;
       };
 
-      // En format Massar (NOM PRENOM), le prénom est en fin de chaîne
-      const lastRes = checkToken(tokens[tokens.length - 1]);
+      // Prénoms composés en fin de nom (format Massar : NOM PRÉNOM)
+      if (/^(عبد|abd|abdel|abdul)$/.test(prev) || /^(الدين|eddine|eddin|dine)$/.test(last)) return 'G';
+      if (last === 'الله' || last === 'allah') return /^(هبه|امنه|ايه|امه|hibat|hiba)$/.test(prev) ? 'F' : 'G';
+      if (/^(محمد|mohamed|mohammed)$/.test(prev) && /^(نور|nour|نورا)$/.test(last)) return 'G';
+
+      const lastRes = known(last);
       if (lastRes) return lastRes;
-
-      // Sinon vérifier le premier mot (format Prénom Nom) ou les mots intermédiaires
-      for (let i = 0; i < tokens.length - 1; i++) {
-        const r = checkToken(tokens[i]);
-        if (r) return r;
+      // Prénom arabe en ة non répertorié ; ال، بن، بو، ايت annoncent plutôt un nom de famille
+      if (/^[\u0600-\u06FF]{3,}ه$/.test(last) && !/^(ال|بن|بو|ايت)/.test(last)) return 'F';
+      // Format PRÉNOM NOM, ou prénom suivi d'un mot inconnu
+      if (tokens.length > 1 && /^(عبد|abd|abdel|abdul)$/.test(tokens[0])) return 'G';
+      for (const tok of tokens.slice(0, -1)) {
+        const res = known(tok);
+        if (res) return res;
       }
+      return null;
+    }
 
-      return 'G';
+    function inferGenderFromName(fullName) {
+      return detectGenderFromName(fullName) || 'G';
     }
 
     function openExcelMapModal(sheetsMap, fileName) {
@@ -7645,6 +7720,6 @@
   <script src="/assets/profeps-feedback.js?v=2026122504" defer></script>
   <!-- PROFEPS_FEEDBACK_SCRIPT_END -->
   <script src="/assets/profeps-account.js?v=2026122501" defer></script><!-- PEPS_ACCOUNT_JS -->
-  <!-- PEPS_CALC_CLASSES --><script src="/assets/profeps-massar.js?v=2026122502" defer></script><script src="/assets/profeps-calc-classes.js?v=2026122502" defer></script><!-- /PEPS_CALC_CLASSES -->
+  <!-- PEPS_CALC_CLASSES --><script src="/assets/profeps-massar.js?v=2026122502" defer></script><script src="/assets/profeps-calc-classes.js?v=2026122901" defer></script><!-- /PEPS_CALC_CLASSES -->
 </body>
 </html>
