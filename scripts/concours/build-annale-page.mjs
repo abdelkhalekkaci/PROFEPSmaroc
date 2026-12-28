@@ -60,18 +60,21 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const typo = (s) => esc(s).replace(/'/g, '’').replace(/ ([:;?!])/g, '\u00a0$1');
 
 const ORG = /CNEEO|orientation/i.test(A.organisme) ? 'CNEEO' : 'CNEE';
+const DUREE = A.duree.replace(/^Non/, 'durée non') + (A.coefficient ? `, coefficient ${A.coefficient}` : '');
 const FAQ = [
   [`Où télécharger ce sujet ${CAR ? "" : "EPS "}${/^[aeéiou]/i.test(SHORT) ? "de l’" : "du "}${SHORT} (${A.sessionLabel.toLowerCase()}) en PDF ?`,
-    `Sur cette page : le sujet est retapé dans un PDF gratuit, suivi du corrigé ProfEPS question par question. Le fichier est libre de diffusion mais ne peut pas être vendu.`.replace("question par question", ESSAY ? "(plan, barème et exemples)" : "question par question")],
+    `Sur cette page : le sujet est retapé dans un PDF gratuit, suivi du corrigé ProfEPS question par question. Le fichier est libre de diffusion mais ne peut pas être vendu.`.replace("question par question", ESSAY ? (AGR ? "partie par partie" : "(plan, barème et exemples)") : "question par question")],
   A.corrige.officiel && ESSAY ? ['Ce corrigé est-il officiel ?',
     `En partie : le barème (la répartition des points) et les grandes idées attendues viennent des éléments de réponse officiels publiés par le ${ORG}. Le plan détaillé, les exemples et les extraits de rédaction sont écrits par ProfEPS.`] : A.corrige.officiel ? ['Ce corrigé est-il officiel ?',
-    `Oui pour les réponses : elles reprennent les éléments de réponse officiels publiés par le ${ORG} pour cette session. Les explications de chaque réponse sont rédigées par ProfEPS.`] : ESSAY ? ['Ce corrigé est-il officiel ?',
+    `Oui pour les réponses : elles reprennent les éléments de réponse officiels publiés par le ${ORG} pour cette session. Les explications de chaque réponse sont rédigées par ProfEPS.`] : ESSAY && AGR ? ['Ce corrigé est-il officiel ?',
+    'Non. Nous n’avons trouvé aucun corrigé officiel de ce sujet. Celui-ci est rédigé par ProfEPS et peut contenir des erreurs. Une étiquette indique le niveau de certitude de chaque partie.'] : ESSAY ? ['Ce corrigé est-il officiel ?',
     'Non. Aucun élément de réponse officiel n’a été publié pour ce sujet. Le plan, la répartition des points (quand le sujet ne la donne pas) et les exemples de rédaction sont proposés par ProfEPS, à partir des orientations pédagogiques et de la didactique ' + (/eps/i.test(A.id) ? 'de l’EPS.' : 'de la discipline.')] : ['Ce corrigé est-il officiel ?',
     `Non. Le ministère et le ${ORG} n’ont pas publié de corrigé pour cette épreuve. Les réponses sont proposées par ProfEPS, avec un niveau de certitude pour chaque question : ${counts.sure} réponses sûres, ${counts.probable} probables et ${counts.discutee} discutées.`],
   ['Comment se déroule cette épreuve ?',
-    `${A.epreuve} : ${A.duree}, coefficient ${A.coefficient}. ${A.format}`],
+    `${A.epreuve} : ${DUREE}. ${A.format}`],
   ...(partial ? [['Pourquoi le sujet n’a-t-il que ' + NQ + ' questions ?', A.transcription.note.replace(/'/g, '’')]] : []),
-  ESSAY ? ['Comment s’entraîner avec ce sujet ?',
+  ESSAY && AGR ? ['Comment s’entraîner avec ce sujet ?',
+    'Traitez le sujet en temps limité, sans regarder le corrigé. Comparez ensuite votre copie au corrigé, partie par partie, et refaites les questions manquées une semaine plus tard.'] : ESSAY ? ['Comment s’entraîner avec ce sujet ?',
     `Traitez le sujet en conditions réelles (${A.duree}), sans regarder le corrigé. Comparez ensuite votre copie au barème : chaque partie a ses points, et une introduction sans définitions ni problématique coûte cher. Reprenez enfin les exemples de cette page pour enrichir vos propres arguments.`] : ['Comment s’entraîner avec ce sujet ?',
     'Faites le QCM en ligne de cette page en conditions réelles (2 minutes par question), notez votre score, puis lisez l’explication de chaque réponse. ' + (AGR ? 'Complétez avec les autres sujets corrigés de l’agrégation.' : CAR ? 'Complétez avec les QCM inspection, orientation et administration du site.' : 'Complétez avec les QCM de didactique de l’EPS du site, classés par thème.')],
 ];
@@ -101,12 +104,12 @@ const CONTENT = `
         <a href="${HUB}" class="back-link">← Hub préparation aux ${PRO ? 'concours et examens professionnels' : 'concours'}</a>
 
         <div class="article-content">
-            <p>Voici le <strong>${typo(EP_PHRASE)}</strong> en <strong>${typo(A.specialite)}</strong> ${/^[aeéiouÉ]/i.test(A.concours) ? "de l’" : "du "}<strong>${typo(A.concours.replace(/^./, (c) => /^[aeéiouÉ]/i.test(A.concours) ? c.toLowerCase() : c))}</strong> (${typo(A.sessionLabel.toLowerCase())}). ${ESSAY ? `C’est un <strong>sujet de rédaction</strong> : nous l’avons retapé et nous proposons un corrigé complet, avec le <strong>barème</strong>, un <strong>plan détaillé</strong> et des <strong>exemples de rédaction</strong>. Le tout est aussi disponible en <strong>PDF</strong>.` : `Nous l’avons retapé proprement et nous l’avons corrigé question par question. Vous pouvez le <strong>télécharger en PDF</strong> ou le faire <strong>en ligne</strong>, avec votre score et l’explication de chaque réponse.`}</p>
+            <p>Voici le <strong>${typo(EP_PHRASE)}</strong> en <strong>${typo(A.specialite)}</strong> ${/^[aeéiouÉ]/i.test(A.concours) ? "de l’" : "du "}<strong>${typo(A.concours.replace(/^./, (c) => /^[aeéiouÉ]/i.test(A.concours) ? c.toLowerCase() : c))}</strong> (${typo(A.sessionLabel.toLowerCase())}). ${ESSAY && AGR ? `Nous l’avons retapé et nous proposons un <strong>corrigé détaillé</strong>, partie par partie. Le tout est aussi disponible en <strong>PDF</strong>.` : ESSAY ? `C’est un <strong>sujet de rédaction</strong> : nous l’avons retapé et nous proposons un corrigé complet, avec le <strong>barème</strong>, un <strong>plan détaillé</strong> et des <strong>exemples de rédaction</strong>. Le tout est aussi disponible en <strong>PDF</strong>.` : `Nous l’avons retapé proprement et nous l’avons corrigé question par question. Vous pouvez le <strong>télécharger en PDF</strong> ou le faire <strong>en ligne</strong>, avec votre score et l’explication de chaque réponse.`}</p>
 
             <div class="an-dlbox" id="telecharger">
                 <div>
                     <p class="an-dl-k">📄 PDF gratuit · ${PDF_KB} Ko</p>
-                    <p class="an-dl-t">Sujet + corrigé ProfEPS (${ESSAY ? 'rédaction' : NQ + ' questions'})</p>
+                    <p class="an-dl-t">Sujet + corrigé ProfEPS (${ESSAY ? (AGR ? 'épreuve complète' : 'rédaction') : NQ + ' questions'})</p>
                     <p class="an-dl-s" lang="ar" dir="rtl">${esc(A.concoursAr)}</p>
                 </div>
                 <a class="an-dl" href="${PDF}" download>📥 Télécharger le PDF</a>
@@ -120,7 +123,7 @@ const CONTENT = `
                         <tr><th scope="row">Session</th><td>${typo(A.sessionLabel)}</td></tr>
                         <tr><th scope="row">Épreuve</th><td>${typo(A.epreuve)} <span lang="ar" dir="rtl">(${esc(A.epreuveAr)})</span></td></tr>
                         <tr><th scope="row">Spécialité</th><td>${typo(A.specialite)}</td></tr>
-                        <tr><th scope="row">Durée et coefficient</th><td>${typo(A.duree)}, coefficient ${A.coefficient}</td></tr>
+                        <tr><th scope="row">${A.coefficient ? 'Durée et coefficient' : 'Durée'}</th><td>${typo(DUREE)}</td></tr>
                         <tr><th scope="row">Format</th><td>${typo(A.format)}</td></tr>
                         <tr><th scope="row">Organisme</th><td>${typo(A.organisme)}</td></tr>
                     </tbody>
@@ -196,7 +199,7 @@ const HERO = `<section class="article-hero">
         <h1 class="article-title">${typo(A.h1)}</h1>
         <div class="article-meta">
             <span>📅 ${DATE_FR}</span>
-            <span>${ESSAY ? '✍️ Rédaction corrigée (plan + barème)' : `❓ ${NQ} questions corrigées`}</span>
+            <span>${ESSAY ? AGR ? '✍️ Sujet et corrigé détaillé' : '✍️ Rédaction corrigée (plan + barème)' : `❓ ${NQ} questions corrigées`}</span>
             <span>📥 PDF gratuit</span>
         </div>
     </section>`;
@@ -208,7 +211,7 @@ const CSS = `<style id="annale-css">
 .an-dl-k{font-size:.8rem;font-weight:800;color:#3347D6;text-transform:uppercase;letter-spacing:.03em}
 .an-dl-t{font-weight:800;font-size:1.05rem;color:#0f172a}
 .an-dl-s{font-size:.85rem;color:#475569;margin-top:.25rem!important}
-.an-dl{flex:0 0 auto;display:inline-block;background:linear-gradient(135deg,#3347D6,#065E77);color:#fff!important;font-weight:800;padding:.8rem 1.3rem;border-radius:12px;text-decoration:none!important}
+.an-dl{flex:0 1 auto;max-width:100%;box-sizing:border-box;text-align:center;display:inline-block;background:linear-gradient(135deg,#3347D6,#065E77);color:#fff!important;font-weight:800;padding:.8rem 1.3rem;border-radius:12px;text-decoration:none!important}
 .an-dl:hover{filter:brightness(1.08)}
 .an-score{position:sticky;top:70px;z-index:5;margin:1rem 0;padding:.6rem 1rem;border-radius:12px;background:#0f172a;color:#fff;font-weight:700;font-size:.95rem;text-align:center}
 .an-score b{color:#86efac}
