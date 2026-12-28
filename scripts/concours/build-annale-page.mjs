@@ -45,15 +45,15 @@ const PRO = A.serie === 'examen-pro'; // examen professionnel (promotion), not r
 const SHORT = A.concoursCourt || (PRO ? 'examen professionnel' : 'concours CRMEF');
 // Other Ministry careers (serie administration / inspection / orientation): own hub section, guide and links.
 const CAREERS = {
-  administration: { hub: 'concours-crmef-hub.html#administration-educative', badge: 'Administration éducative', crumb: 'Concours de l’administration éducative', guide: ['article-concours-administration-educative.html', 'Concours de l’administration éducative : épreuves et préparation'], what: 'du concours de l’administration éducative' },
-  inspection: { hub: 'concours-crmef-hub.html#inspection', badge: 'Inspection', crumb: 'Concours de l’inspection', guide: ['article-concours-inspection-primaire.html', 'Concours de l’inspection : épreuves et préparation'], what: 'du concours de l’inspection' },
-  sortie: { hub: 'concours-crmef-hub.html#sortie-administration', badge: 'Examen de sortie CRMEF', crumb: 'Examens de sortie du cycle de l’administration éducative', guide: ['article-concours-administration-educative.html', 'Concours de l’administration éducative : épreuves et préparation'], what: 'des examens de sortie du cycle de l’administration éducative' },
-  agregation: { hub: 'concours-crmef-hub.html#agregation', badge: 'Agrégation', crumb: 'Concours de l’agrégation', guide: ['concours-crmef-hub.html#agregation', 'Concours de l’agrégation : tous les sujets corrigés'], what: 'du concours de l’agrégation' },
-  orientation: { hub: 'concours-crmef-hub.html#orientation-planification', badge: 'Orientation et planification', crumb: 'Concours orientation et planification', guide: ['article-concours-orientation-planification.html', 'Concours orientation et planification : épreuves et préparation'], what: 'du concours orientation et planification' },
+  administration: { hub: 'sujets-corriges-concours-administration-educative.html', badge: 'Administration éducative', crumb: 'Concours de l’administration éducative', guide: ['article-concours-administration-educative.html', 'Concours de l’administration éducative : épreuves et préparation'], what: 'du concours de l’administration éducative' },
+  inspection: { hub: 'sujets-corriges-concours-inspection.html', badge: 'Inspection', crumb: 'Concours de l’inspection', guide: ['article-concours-inspection-primaire.html', 'Concours de l’inspection : épreuves et préparation'], what: 'du concours de l’inspection' },
+  sortie: { hub: 'sujets-corriges-examen-sortie-crmef.html', badge: 'Examen de sortie CRMEF', crumb: 'Examens de sortie du cycle de l’administration éducative', guide: ['article-concours-administration-educative.html', 'Concours de l’administration éducative : épreuves et préparation'], what: 'des examens de sortie du cycle de l’administration éducative' },
+  agregation: { hub: 'sujets-corriges-concours-agregation.html', badge: 'Agrégation', crumb: 'Concours de l’agrégation', guide: ['sujets-corriges-concours-agregation.html', 'Concours de l’agrégation : tous les sujets corrigés'], what: 'du concours de l’agrégation' },
+  orientation: { hub: 'sujets-corriges-concours-orientation-planification.html', badge: 'Orientation et planification', crumb: 'Concours orientation et planification', guide: ['article-concours-orientation-planification.html', 'Concours orientation et planification : épreuves et préparation'], what: 'du concours orientation et planification' },
 };
 const CAR = CAREERS[A.serie];
 const AGR = A.serie === 'agregation';
-const HUB = CAR ? CAR.hub : PRO ? 'concours-crmef-hub.html#examen-professionnel' : 'concours-crmef-hub.html';
+const HUB = CAR ? CAR.hub : PRO ? 'sujets-corriges-examen-professionnel-eps.html' : 'concours-crmef-hub.html';
 const partial = /pas disponibles/.test(A.transcription.note || '');
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -164,7 +164,7 @@ const CONTENT = `
 
             <div class="success-box">
                 <h4>✅ Continuer la préparation</h4>
-                ${AGR ? `<p>Traitez les <a href="${CAR.hub}">autres sujets corrigés ${CAR.what}</a> et parcourez <a href="concours-crmef-hub.html">tous les sujets corrigés des concours de l’éducation</a>.</p>` : CAR ? `<p>Traitez les <a href="${CAR.hub}">autres sujets corrigés ${CAR.what}</a>, entraînez-vous avec les <a href="concours-inspection-orientation-administration-maroc.html">QCM inspection, orientation et administration</a> et lisez notre <a href="${CAR.guide[0]}">guide du concours</a>.</p>` : PRO ? `<p>Traitez les <a href="concours-crmef-hub.html#examen-professionnel">autres sujets corrigés de l’examen professionnel</a>, révisez avec les <a href="qcm-didactique-eps-maroc.html">QCM de didactique de l’EPS</a>, lisez notre <a href="article-examen-pro.html">guide de l’examen professionnel EPS</a> et préparez la partie sciences de l’éducation avec la <a href="pack-examen-professionnel-2026.html">préparation complète à l’examen professionnel</a>.</p>` : `<p>Entraînez-vous avec les <a href="qcm-didactique-eps-maroc.html">QCM de didactique de l’EPS</a> et les <a href="qcm-specialite-eps-maroc.html">QCM de spécialité EPS</a>, consultez les <a href="concours-crmef-hub.html#sujets-corriges">documents officiels du concours</a> et préparez l’oral avec le <a href="ar-concours-crmef-eps-maroc.html">guide du concours CRMEF EPS</a>.</p>`}
+                ${AGR ? `<p>Traitez les <a href="${CAR.hub}">autres sujets corrigés ${CAR.what}</a> et parcourez <a href="concours-crmef-hub.html">tous les sujets corrigés des concours de l’éducation</a>.</p>` : CAR ? `<p>Traitez les <a href="${CAR.hub}">autres sujets corrigés ${CAR.what}</a>, entraînez-vous avec les <a href="concours-inspection-orientation-administration-maroc.html">QCM inspection, orientation et administration</a> et lisez notre <a href="${CAR.guide[0]}">guide du concours</a>.</p>` : PRO ? `<p>Traitez les <a href="sujets-corriges-examen-professionnel-eps.html">autres sujets corrigés de l’examen professionnel</a>, révisez avec les <a href="qcm-didactique-eps-maroc.html">QCM de didactique de l’EPS</a>, lisez notre <a href="article-examen-pro.html">guide de l’examen professionnel EPS</a> et préparez la partie sciences de l’éducation avec la <a href="pack-examen-professionnel-2026.html">préparation complète à l’examen professionnel</a>.</p>` : `<p>Entraînez-vous avec les <a href="qcm-didactique-eps-maroc.html">QCM de didactique de l’EPS</a> et les <a href="qcm-specialite-eps-maroc.html">QCM de spécialité EPS</a>, consultez les <a href="concours-crmef-hub.html#sujets-corriges">documents officiels du concours</a> et préparez l’oral avec le <a href="ar-concours-crmef-eps-maroc.html">guide du concours CRMEF EPS</a>.</p>`}
             </div>
 
             <h2 id="faq">Questions fréquentes</h2>
@@ -332,7 +332,7 @@ h = h.replace(/(<aside class="peps-related-mesh"[\s\S]*?<div style="display:grid
     ['concours-inspection-orientation-administration-maroc.html', 'QCM inspection, orientation, administration']]),
     ['concours-crmef-hub.html', 'Hub préparation aux concours'],
     ] : PRO ? [
-    ['concours-crmef-hub.html#examen-professionnel', 'Sujets corrigés de l’examen professionnel'],
+    ['sujets-corriges-examen-professionnel-eps.html', 'Sujets corrigés de l’examen professionnel'],
     ['article-examen-pro.html', 'Guide de l’examen professionnel EPS'],
     ['qcm-didactique-eps-maroc.html', 'QCM didactique de l’EPS'],
     ['pack-examen-professionnel-2026.html', 'Préparation complète à l’examen professionnel'],

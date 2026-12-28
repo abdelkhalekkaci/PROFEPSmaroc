@@ -65,8 +65,8 @@ const cyc = (a) => /qualifiant|التأهيلي/i.test(a.concours) ? "lycée qua
 const cycAr = (a) => /qualifiant|التأهيلي/i.test(a.concours) ? "الثانوي التأهيلي" : "الثانوي الإعدادي";
 const itemP = (a) => `<li><a href="/${a.slug}.html" style="color:#3347D6;font-weight:700;">${a.sessionLabel.replace(/^Session /, "")}</a> · ${cyc(a)}${a.questions.length ? ` (${a.questions.length} QCM)` : ""}</li>`;
 const itemPAr = (a) => `<li><a href="/${a.slug}.html" style="color:#3347D6;font-weight:700;">${arSession(a.sessionLabel)}</a> · ${cycAr(a)}</li>`;
-const frP = `<!-- EXAMPRO_BOX --><div style="${style}"><strong>📝 Sujets réels corrigés de l’examen professionnel :</strong> les sujets de didactique de l’EPS des sessions passées, retapés en PDF gratuit avec un plan corrigé et le barème. <a href="/concours-crmef-hub.html#examen-professionnel" style="color:#3347D6;font-weight:700;">Tous les sujets →</a><ul style="${ul}">${pro.map(itemP).join("")}</ul></div><!-- /EXAMPRO_BOX -->\n`;
-const arP = `<!-- EXAMPRO_BOX --><div dir="rtl" lang="ar" style="${style.replace("border-left", "border-right")}"><strong>📝 مواضيع امتحان الكفاءة المهنية مصححة :</strong> مواضيع ديداكتيك التربية البدنية للدورات السابقة مع تصميم مصحح وسلم التنقيط وملف PDF مجاني. <a href="/concours-crmef-hub.html#examen-professionnel" style="color:#3347D6;font-weight:700;">كل المواضيع ←</a><ul style="${ul}">${pro.map(itemPAr).join("")}</ul></div><!-- /EXAMPRO_BOX -->\n`;
+const frP = `<!-- EXAMPRO_BOX --><div style="${style}"><strong>📝 Sujets réels corrigés de l’examen professionnel :</strong> les sujets de didactique de l’EPS des sessions passées, retapés en PDF gratuit avec un plan corrigé et le barème. <a href="/sujets-corriges-examen-professionnel-eps.html" style="color:#3347D6;font-weight:700;">Tous les sujets →</a><ul style="${ul}">${pro.map(itemP).join("")}</ul></div><!-- /EXAMPRO_BOX -->\n`;
+const arP = `<!-- EXAMPRO_BOX --><div dir="rtl" lang="ar" style="${style.replace("border-left", "border-right")}"><strong>📝 مواضيع امتحان الكفاءة المهنية مصححة :</strong> مواضيع ديداكتيك التربية البدنية للدورات السابقة مع تصميم مصحح وسلم التنقيط وملف PDF مجاني. <a href="/sujets-corriges-examen-professionnel-eps.html" style="color:#3347D6;font-weight:700;">كل المواضيع ←</a><ul style="${ul}">${pro.map(itemPAr).join("")}</ul></div><!-- /EXAMPRO_BOX -->\n`;
 const placeP = (anchorRe, html) => (src) => {
   const s = src.replace(/<!-- EXAMPRO_BOX -->[\s\S]*?<!-- \/EXAMPRO_BOX -->\r?\n?/, "");
   return pro.length ? insertBefore(s, "\u0000", anchorRe, html) : s;
@@ -75,9 +75,9 @@ edit("public/article-examen-pro.html", placeP(/<h2>Quels sont les conseils strat
 edit("public/pack-examen-professionnel-2026.html", placeP(/<section class="pk-section" id="faq">/, arP));
 // Other careers (marker CAREER_BOX): one box per guide page, listing that career's annales (Arabic or French).
 const CAREER = {
-  administration: ['l’administration éducative', 'concours-crmef-hub.html#administration-educative', [['public/article-concours-administration-educative.html', /<h2>4\. Conseils pour réussir/]]],
-  inspection: ['l’inspection (CFIE)', 'concours-crmef-hub.html#inspection', [['public/article-concours-inspection-primaire.html', /<h2>4\. Conseils pour réussir/]]],
-  orientation: ['l’orientation et la planification (COPE)', 'concours-crmef-hub.html#orientation-planification', [['public/article-concours-orientation-planification.html', /<h2>4\. Conseils pour réussir/]]],
+  administration: ['l’administration éducative', 'sujets-corriges-concours-administration-educative.html', [['public/article-concours-administration-educative.html', /<h2>4\. Conseils pour réussir/]]],
+  inspection: ['l’inspection (CFIE)', 'sujets-corriges-concours-inspection.html', [['public/article-concours-inspection-primaire.html', /<h2>4\. Conseils pour réussir/]]],
+  orientation: ['l’orientation et la planification (COPE)', 'sujets-corriges-concours-orientation-planification.html', [['public/article-concours-orientation-planification.html', /<h2>4\. Conseils pour réussir/]]],
 };
 const itemC = (a) => `<li><a href="/${a.slug}.html" style="color:#3347D6;font-weight:700;"${a.lang === 'ar' ? ' lang="ar" dir="rtl"' : ''}>${a.h1}</a>${a.questions.length ? ` (${a.questions.length} QCM)` : ' (rédaction)'}</li>`;
 const allCareer = annales.filter((a) => CAREER[a.serie]);
@@ -92,6 +92,6 @@ for (const [k, [label, hub, pages]] of Object.entries(CAREER)) {
 // The 300-QCM career page lists every career annale.
 edit('public/concours-inspection-orientation-administration-maroc.html', (src) => {
   const t = src.replace(/<!-- CAREER_BOX -->[\s\S]*?<!-- \/CAREER_BOX -->\r?\n?/, '');
-  return allCareer.length ? insertBefore(t, '\u0000', /<h2[^>]*>📚 Référentiel Juridique/, boxC(allCareer.sort((x, y) => key(y).localeCompare(key(x))), 'l’inspection, de l’orientation et de l’administration', 'concours-crmef-hub.html#inspection')) : t;
+  return allCareer.length ? insertBefore(t, '\u0000', /<h2[^>]*>📚 Référentiel Juridique/, boxC(allCareer.sort((x, y) => key(y).localeCompare(key(x))), 'l’inspection, de l’orientation et de l’administration', 'sujets-corriges-concours-inspection.html')) : t;
 });
 console.log(log.join('\n'));
