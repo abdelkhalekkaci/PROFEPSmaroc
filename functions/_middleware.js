@@ -127,6 +127,7 @@ const VALID_HTML_SLUGS = new Set([
   'comparatif-generateur-eps-gratuit-maroc',
   'concours',
   'concours-crmef-hub',
+  'sujets-agregation-eps',
   'sujets-corriges-concours-agregation',
   'sujets-corriges-concours-orientation-planification',
   'sujets-corriges-examen-sortie-crmef',

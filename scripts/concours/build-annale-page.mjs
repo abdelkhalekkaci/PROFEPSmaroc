@@ -177,7 +177,7 @@ const CONTENT = `
 
             <div class="read-also">
                 <h4>📌 À lire aussi</h4>
-                <p>👉 <a href="concours-crmef-hub.html">Concours Taalim et CRMEF : sujets corrigés et préparation</a></p>
+                <p>👉 <a href="concours-crmef-hub.html">Concours Taalim : sujets corrigés et préparation</a></p>
                 ${CAR ? `<p>👉 <a href="${CAR.guide[0]}">${CAR.guide[1]}</a></p>` : PRO ? '<p>👉 <a href="article-examen-pro.html">Examen professionnel EPS : sujets et préparation</a></p>' : '<p>👉 <a href="concours.html">Concours EPS au Maroc : épreuves et conseils</a></p>'}
                 ${AGR ? '<p>👉 <a href="concours-crmef-hub.html">Tous les sujets corrigés des concours de l’éducation</a></p>' : CAR ? '<p>👉 <a href="concours-inspection-orientation-administration-maroc.html">300 QCM corrigés : inspection, orientation et administration</a></p>' : '<p>👉 <a href="textes-officiels-eps-sport-scolaire-maroc.html">Textes officiels de l’EPS et du sport scolaire</a></p>'}
             </div>
@@ -289,7 +289,7 @@ const ldArticle = {
 const ldFaq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
 const ldCrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
   { '@type': 'ListItem', position: 1, name: 'Accueil ProfEPS Maroc', item: 'https://profeps.ma/' },
-  { '@type': 'ListItem', position: 2, name: CAR ? CAR.crumb : PRO ? 'Examens professionnels' : 'Concours Taalim et CRMEF', item: `https://profeps.ma/${HUB}` },
+  { '@type': 'ListItem', position: 2, name: CAR ? CAR.crumb : PRO ? 'Examens professionnels' : 'Concours Taalim', item: `https://profeps.ma/${HUB}` },
   { '@type': 'ListItem', position: 3, name: A.h1, item: URL },
 ] };
 const ld = (o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`;
@@ -330,14 +330,14 @@ h = h.replace(/(<aside class="peps-related-mesh"[\s\S]*?<div style="display:grid
     [CAR.hub, 'Sujets corrigés : ' + CAR.badge.toLowerCase()],
     ...(AGR ? [] : [[CAR.guide[0], CAR.guide[1].split(' : ')[0]],
     ['concours-inspection-orientation-administration-maroc.html', 'QCM inspection, orientation, administration']]),
-    ['concours-crmef-hub.html', 'Hub préparation aux concours'],
+    ['concours-crmef-hub.html', 'Concours Taalim'],
     ] : PRO ? [
     ['sujets-corriges-examen-professionnel-eps.html', 'Sujets corrigés de l’examen professionnel'],
     ['article-examen-pro.html', 'Guide de l’examen professionnel EPS'],
     ['qcm-didactique-eps-maroc.html', 'QCM didactique de l’EPS'],
     ['pack-examen-professionnel-2026.html', 'Préparation complète à l’examen professionnel'],
     ] : [
-    ['concours-crmef-hub.html', 'Hub concours Taalim et CRMEF'],
+    ['concours-crmef-hub.html', 'Concours Taalim'],
     ['qcm-didactique-eps-maroc.html', 'QCM didactique de l’EPS'],
     ['qcm-specialite-eps-maroc.html', 'QCM spécialité EPS'],
     ['ar-concours-crmef-eps-maroc.html', 'Guide du concours CRMEF EPS'],

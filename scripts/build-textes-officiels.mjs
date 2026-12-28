@@ -413,7 +413,7 @@ const RELATED = [
   ['article-sport-etudes-maroc.html', '🎓 Filières sport-études au Maroc'],
   ['certificat-medical-dispense-eps-maroc-procedure-evaluation.html', '🩺 Dispense d’EPS : procédure et évaluation'],
   ['accident-scolaire-eps-maroc-rapport-procedure.html', '🚑 Accident scolaire en EPS : procédure'],
-  ['concours-crmef-hub.html', '📝 Concours CRMEF : toutes les ressources'],
+  ['concours-crmef-hub.html', '📝 Concours Taalim : toutes les ressources'],
   ['tables-de-marque-eps.html', '🖥️ Tables de marque EPS'],
 ];
 for (const [href] of RELATED) if (!fs.existsSync(path.join(PUB, href))) throw new Error(`Lien associé absent : ${href}`);

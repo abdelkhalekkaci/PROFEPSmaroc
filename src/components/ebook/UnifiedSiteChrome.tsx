@@ -109,7 +109,7 @@ export const UnifiedProfepsNavbar: React.FC<UnifiedProfepsNavbarProps> = ({
             Ebooks
           </a>
           <a href="/concours-crmef-hub.html" className="peps-nav-link">
-            Prépa CRMEF &amp; Examens
+            Concours Taalim
           </a>
           <a href="/calculateur-note-eps-maroc.html" className="peps-nav-link">
             Notation EPS (/20)
@@ -348,7 +348,7 @@ export const UnifiedProfepsFooter: React.FC = () => {
               <li><a href="/hub-aps-sports-eps-maroc.html">Hub des 13 Sports &amp; APS</a></li>
               <li><a href="/cycles-eps-maroc.html">Projets de Cycles EPS</a></li>
               <li><a href="/generateur.html">Générateur Cycles, Fiches &amp; Grilles</a></li>
-              <li><a href="/concours-crmef-hub.html">Prépa CRMEF &amp; Examens</a></li>
+              <li><a href="/concours-crmef-hub.html">Concours Taalim</a></li>
               <li><a href="/hub-outils-sport-performance.html">Hub Calculateurs Sport</a></li>
               <li><a href="/tables-de-marque-eps.html">Tables de Marque (6 Sports)</a></li>
               <li><a href="/ebooks.html">Catalogue Ebooks ProfEPS (6)</a></li>

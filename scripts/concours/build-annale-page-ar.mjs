@@ -196,7 +196,7 @@ const CONTENT = `
 
             <div class="read-also">
                 <h4>📌 اقرأ أيضا</h4>
-                <p>👈 <a href="concours-crmef-hub.html">مركز التحضير للمباريات: مواضيع مصححة وتحضير</a></p>
+                <p>👈 <a href="concours-crmef-hub.html">مباراة التعليم: مواضيع مصححة وتحضير</a></p>
                 <p>👈 <a href="${M.read[0]}" lang="fr" dir="ltr">${M.read[1]}</a></p>
                 <p>👈 <a href="textes-officiels-eps-sport-scolaire-maroc.html">النصوص الرسمية للتربية البدنية والرياضة المدرسية</a></p>
             </div>
@@ -311,7 +311,7 @@ const ldArticle = {
 const ldFaq = { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: 'ar', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
 const ldCrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
   { '@type': 'ListItem', position: 1, name: 'الرئيسية ProfEPS', item: 'https://profeps.ma/' },
-  { '@type': 'ListItem', position: 2, name: META[A.serie] ? M.label : 'مركز التحضير للمباريات', item: `https://profeps.ma/${M.hub}` },
+  { '@type': 'ListItem', position: 2, name: META[A.serie] ? M.label : 'مباراة التعليم', item: `https://profeps.ma/${M.hub}` },
   { '@type': 'ListItem', position: 3, name: A.h1, item: URL },
 ] };
 const ld = (o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`;

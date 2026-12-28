@@ -61,7 +61,7 @@
   var HUB_SUGGESTIONS = [
     { label: 'APS & cycles', href: '/hub-aps-sports-eps-maroc.html' },
     { label: 'OP officielles', href: '/orientations-pedagogiques-toutes-matieres.html' },
-    { label: 'CRMEF & QCM', href: '/concours-crmef-hub.html' },
+    { label: 'Concours Taalim', href: '/concours-crmef-hub.html' },
     { label: 'Ebooks PDF', href: '/ebooks.html' },
     { label: 'Outils de calcul', href: '/hub-outils-sport-performance.html' }
   ];

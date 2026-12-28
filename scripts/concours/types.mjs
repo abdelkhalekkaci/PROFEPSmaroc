@@ -135,14 +135,15 @@ export const TYPES = [
     title: () => 'Concours agrégation Maroc (CRMEF) : sujets corrigés PDF',
     desc: () => 'Sujets corrigés du concours d’accès au cycle de préparation à l’agrégation en PDF : mathématiques, sciences physiques, économie et gestion. مباراة التبريز.',
     h1: 'Concours d’agrégation : sujets corrigés en PDF',
-    lead: 'Des épreuves du concours d’accès au cycle de préparation à l’agrégation, une par discipline.',
+    lead: 'Des épreuves du concours d’accès au cycle de préparation à l’agrégation, une par discipline. Pour l’EPS, une page réunit les sujets du concours français.',
     format: [['Mathématiques, algèbre et géométrie', '4 heures', '2'], ['Sciences physiques, physique I', '4 heures', '2'], ['Économie et gestion, étude de cas', '4 heures', '1']],
     formatNote: 'Durées et coefficients relevés sur les trois sujets.',
     body: [
+      ['Et pour l’EPS ?', `<p>L’EPS ne figurait pas parmi les disciplines ouvertes en septembre 2025. Pour vous entraîner, consultez les <a href="/sujets-agregation-eps.html">32 sujets d’écrit de l’agrégation d’EPS</a> du concours français.</p>`],
       ['Ce que demandent les sujets', `<ul><li><strong>Mathématiques, 2021 :</strong> un problème d’algèbre sur les opérateurs de translation et de différence, les surjections et les polynômes binomiaux.</li><li><strong>Sciences physiques, 2021 :</strong> 38 questions à choix multiples de mécanique, de thermodynamique et d’électronique.</li><li><strong>Économie et gestion, 2023 :</strong> une étude de cas comptable, juridique et fiscale, avec écritures, amortissement dégressif et résultat fiscal.</li></ul>`],
       ['Comment s’entraîner', `<ol><li>Traitez le sujet en 4 heures, sans le corrigé, pour situer votre niveau.</li><li>Rédigez toutes les étapes : en mathématiques comme en gestion, le raisonnement compte autant que le résultat.</li><li>Refaites les questions manquées une semaine plus tard.</li></ol>`]],
-    faq: [['Existe-t-il un sujet d’agrégation en EPS ?', 'Nous n’en avons pas encore trouvé. Cette page couvre les mathématiques, les sciences physiques et l’économie et gestion.'], OFFICIEL],
-    groups: [['Épreuves écrites', () => true]], docs: ['statut'], guides: [] },
+    faq: [['Existe-t-il un sujet d’agrégation en EPS ?', 'Nous n’avons trouvé aucun sujet marocain. La page « Agrégation EPS » réunit les sujets d’écrit du concours français, de 2019 à 2026.'], OFFICIEL],
+    groups: [['Épreuves écrites', () => true]], docs: ['statut'], guides: [['sujets-agregation-eps.html', 'Agrégation EPS : 32 sujets']] },
 ];
 
 export const QCM = [ // [slug, label, search words]

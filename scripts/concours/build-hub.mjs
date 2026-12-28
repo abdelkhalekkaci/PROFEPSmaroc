@@ -12,6 +12,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { TYPES, DOCS, COMMON, QCM } from './types.mjs';
+import { EPS, epsHtml } from './agregation-eps.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const PUB = path.join(ROOT, 'public');
@@ -29,7 +30,8 @@ const MONTHS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'aoû
 const when = a => { const [y, m] = date(a).split('-'); return m ? `${MONTHS[m - 1]} ${y}` : y; };
 const plural = (n, w) => `${n} ${w}${n > 1 ? 's' : ''}`;
 const span = list => { const y = list.map(a => date(a).slice(0, 4)).sort(); return y[0] === y.at(-1) ? y[0] : `${y[0]} à ${y.at(-1)}`; };
-const NEW = new Set(TYPES.filter(t => t.page).map(t => `${t.page}.html`));
+const PAGES = [...TYPES.filter(t => t.page).map(t => t.page), EPS.file.replace('.html', '')];
+const NEW = new Set(PAGES.map(p => `${p}.html`));
 const page = f => { if (!NEW.has(f) && !fs.existsSync(path.join(PUB, f))) throw new Error(`Page absente : ${f}`); return `/${f}`; };
 const ver = f => crypto.createHash('md5').update(fs.readFileSync(path.join(PUB, f), 'utf8').replace(/\r\n/g, '\n')).digest('hex').slice(0, 8);
 const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg>';
@@ -195,7 +197,7 @@ let hub = fs.readFileSync(path.join(PUB, HUB), 'utf8').replace(/\r\n/g, '\n');
 const block = name => { const m = hub.match(new RegExp(`<!-- ${name}_START -->[\\s\\S]*?<!-- ${name}_END -->`)); if (!m) throw new Error(`Bloc absent : ${name}`); return m[0]; };
 const EBOOK = block('PROFEPS_EBOOK_STRIP'), PACK = block('PROFEPS_PACK_2026_PROMO');
 
-const INDEX = JSON.stringify(TYPES.flatMap(t => t.list.map(a => ({ t: a.h1, u: page(`${a.slug}.html`), s: `${t.nav}, ${when(a)}`, k: keys(a), ...(a.lang === 'ar' ? { ar: 1 } : {}) }))));
+const INDEX = JSON.stringify(TYPES.flatMap(t => t.list.map(a => ({ t: a.h1, u: page(`${a.slug}.html`), s: `${t.nav}, ${when(a)}`, k: keys(a), ...(a.lang === 'ar' ? { ar: 1 } : {}) }))).concat({ t: `Agrégation d’EPS : ${EPS.n} sujets d’écrit (concours français)`, u: page(EPS.file), s: 'Agrégation EPS', k: 'agregation eps externe interne ecrit' }));
 fs.writeFileSync(path.join(PUB, 'assets/concours-index.json'), INDEX);
 const INDEX_V = ver('assets/concours-index.json');
 
@@ -220,18 +222,21 @@ function fill(shell, { file, title, desc, crumbs, faqs, html }) {
   return h;
 }
 
-const HOME = ['Accueil ProfEPS Maroc', ''], TOP = ['Concours Taalim et CRMEF', HUB];
+const HOME = ['Accueil ProfEPS Maroc', ''], TOP = ['Concours Taalim', HUB];
 hub = fill(hub, { file: HUB, title: HUB_TITLE, desc: HUB_DESC, crumbs: [HOME, TOP], faqs: HUB_FAQ, html: hubHtml(EBOOK, PACK, INDEX_V) });
 for (const t of TYPES.filter(x => x.page)) {
   const n = t.list.length;
   fill(hub, { file: `${t.page}.html`, title: t.title(n), desc: t.desc(n), crumbs: [HOME, TOP, [t.nav, `${t.page}.html`]], faqs: t.faq, html: pageHtml(t, PACK) });
 }
 
+const AGREG = TYPES.find(t => t.id === 'agregation');
+fill(hub, { file: EPS.file, title: EPS.title, desc: EPS.desc, crumbs: [HOME, TOP, [AGREG.nav, `${AGREG.page}.html`], [EPS.nav, EPS.file]], faqs: EPS.faq, html: epsHtml({ hub: `/${HUB}`, agreg: typeUrl(AGREG), faq: faq(EPS.faq) }) });
+
 // ---- middleware + sitemap
 const edit = (f, fn) => { const p = path.join(ROOT, f), s = fs.readFileSync(p, 'utf8'), o = fn(s); if (o !== s) fs.writeFileSync(p, o); };
 const today = new Date().toISOString().slice(0, 10);
-for (const t of TYPES.filter(x => x.page)) {
-  edit('functions/_middleware.js', s => s.includes(`'${t.page}'`) ? s : s.replace(/^(\s*)'concours-crmef-hub',\r?\n/m, (m, i) => `${m}${i}'${t.page}',\n`));
-  edit('public/sitemap.xml', s => s.includes(`/${t.page}.html<`) ? s : s.replace(/<url>\s*<loc>https:\/\/profeps\.ma\/concours-crmef-hub\.html<\/loc>[\s\S]*?<\/url>/, m => `${m}\n  <url>\n    <loc>https://profeps.ma/${t.page}.html</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.9</priority>\n  </url>`));
+for (const p of PAGES) {
+  edit('functions/_middleware.js', s => s.includes(`'${p}'`) ? s : s.replace(/^(\s*)'concours-crmef-hub',\r?\n/m, (m, i) => `${m}${i}'${p}',\n`));
+  edit('public/sitemap.xml', s => s.includes(`/${p}.html<`) ? s : s.replace(/<url>\s*<loc>https:\/\/profeps\.ma\/concours-crmef-hub\.html<\/loc>[\s\S]*?<\/url>/, m => `${m}\n  <url>\n    <loc>https://profeps.ma/${p}.html</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.9</priority>\n  </url>`));
 }
 console.log('hub + pages:', TYPES.map(t => `${t.page || HUB} ${t.list.length}`).join(', '));
