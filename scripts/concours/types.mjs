@@ -143,7 +143,7 @@ export const TYPES = [
       ['Ce que demandent les sujets', `<ul><li><strong>Mathématiques, 2021 :</strong> un problème d’algèbre sur les opérateurs de translation et de différence, les surjections et les polynômes binomiaux.</li><li><strong>Sciences physiques, 2021 :</strong> 38 questions à choix multiples de mécanique, de thermodynamique et d’électronique.</li><li><strong>Économie et gestion, 2023 :</strong> une étude de cas comptable, juridique et fiscale, avec écritures, amortissement dégressif et résultat fiscal.</li></ul>`],
       ['Comment s’entraîner', `<ol><li>Traitez le sujet en 4 heures, sans le corrigé, pour situer votre niveau.</li><li>Rédigez toutes les étapes : en mathématiques comme en gestion, le raisonnement compte autant que le résultat.</li><li>Refaites les questions manquées une semaine plus tard.</li></ol>`]],
     faq: [['Existe-t-il un sujet d’agrégation en EPS ?', 'Nous n’avons trouvé aucun sujet marocain. La page « Agrégation EPS » réunit les sujets d’écrit du concours français, de 2019 à 2026.'], OFFICIEL],
-    groups: [['Épreuves écrites', () => true]], docs: ['statut'], guides: [['sujets-agregation-eps.html', 'Agrégation EPS : 32 sujets']] },
+    groups: [['Mathématiques', has('-maths-')], ['Sciences physiques', a => /physique/.test(a.id)], ['Économie et gestion', has('-economie-gestion-')]], docs: ['statut'], guides: [['sujets-agregation-eps.html', 'Agrégation EPS : 32 sujets']] },
 ];
 
 export const QCM = [ // [slug, label, search words]
