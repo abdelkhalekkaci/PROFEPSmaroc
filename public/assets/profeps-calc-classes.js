@@ -1,6 +1,7 @@
 /* ProfEPS — note calculator: saved classes + official Massar export (2026-12-25).
  * Loaded after the calculator's main script on calculateur-note-eps-maroc.html.
- *  - "👥 Mes classes enregistrées" (signed-in users): pick a class saved in Mon espace -> all its pupils fill the class grid.
+ *  - "Classe" menu: the class shown, the other classes graded in this browser (kept with their notes) and, for signed-in
+ *    users, the classes saved in Mon espace. Changing class never loses the notes of the one shown.
  *  - Importing a Massar "export notes CC" file keeps the original file (local) so the export can rewrite it.
  *  - "Export Massar": asks which devoir (Devoir 1, 2, 3…) and returns the SAME Massar file with only that note column filled.
  * Uses the calculator's globals: classStudents, currentClassName, currentNiveau, currentAps, hasImportedExcelNames,
@@ -31,17 +32,61 @@
     return o;
   };
 
+  /* ---------- other classes of this browser, kept with their notes ---------- */
+  var OTHERS = 'profeps_calc_classes', saved = [], savedState = '';
+  function getOthers() { try { var a = JSON.parse(localStorage.getItem(OTHERS) || '[]'); return Array.isArray(a) ? a.filter(function (c) { return c && c.name && Array.isArray(c.students); }) : []; } catch (e) { return []; } }
+  function same(a, b) { return String(a).trim().toLowerCase() === String(b).trim().toLowerCase(); }
+  function isBlank() {
+    var s = classStudents[0];
+    return !classStudents.length || (classStudents.length === 1 && !hasImportedExcelNames && currentClassName === 'Classe 1' && s.nom === 'Élève' && !s.rawPerf && !s.perfScore);
+  }
+  /** Keeps the class shown in the list; `without` = index of the class about to be shown. False if the browser storage is full. */
+  function keepCurrent(without) {
+    var list = getOthers();
+    if (without != null) list.splice(without, 1);
+    if (!isBlank()) list.push({ name: currentClassName, niveau: currentNiveau, aps: currentAps, imported: hasImportedExcelNames, students: classStudents, link: getLink() });
+    try { localStorage.setItem(OTHERS, JSON.stringify(list)); return true; }
+    catch (e) { showToast('Mémoire du navigateur pleine : la classe affichée n’a pas été remplacée. Exportez-la, puis réinitialisez-la.'); return false; }
+  }
+  function freeName(name) {
+    var base = String(name || 'Classe 1').trim().slice(0, 54) || 'Classe 1', out = base, n = 2, list = getOthers();
+    while (list.some(function (c) { return same(c.name, out); })) out = base + ' (' + n++ + ')';
+    return out;
+  }
+  /** Before another list replaces the grid: returns the name to use, or null if nothing may be replaced. */
+  function prepareReplace(name) {
+    if (same(name, currentClassName)) return currentClassName;
+    if (!keepCurrent()) return null;
+    setLink(null);
+    return freeName(name);
+  }
+  function showOther(i) {
+    var c = getOthers()[i];
+    if (!c || !keepCurrent(i)) return;
+    classStudents = [];
+    document.getElementById('selNiveau').value = c.niveau;
+    document.getElementById('selAps').value = c.aps;
+    onConfigChange();
+    var cfg = getBaremeConfig(currentNiveau, currentAps);
+    currentClassName = c.name;
+    hasImportedExcelNames = !!c.imported;
+    classStudents = c.students.map(function (s) { return normalizeStudentObj(s, cfg); });
+    setLink(c.link || null);
+    onConfigChange();
+    showToast('Classe « ' + c.name + ' » affichée.');
+  }
+
   function fillGrid(name, students, niveau) {
+    var title = prepareReplace(name || 'Classe 1');
+    if (title === null) return null;
     if (niveau && NIV_CALC[niveau]) {
       var sel = document.getElementById('selNiveau');
-      if (sel && sel.value !== NIV_CALC[niveau]) { sel.value = NIV_CALC[niveau]; try { onConfigChange(true); } catch (e) { /* keep going */ } }
+      if (sel && sel.value !== NIV_CALC[niveau]) { sel.value = NIV_CALC[niveau]; try { onConfigChange(); } catch (e) { /* keep going */ } }
     }
     var cfg = getBaremeConfig(currentNiveau, currentAps);
-    currentClassName = String(name || 'Classe 1').slice(0, 60);
-    var inp = document.getElementById('classNameInput');
-    if (inp) inp.value = currentClassName;
+    currentClassName = title;
     classStudents = students.slice(0, MAX_CLASS_STUDENTS).map(function (s) {
-      return normalizeStudentObj({ nom: s.nom, sexe: s.sexe === 'F' || s.sexe === 'G' ? s.sexe : inferGenderFromName(s.nom), status: 'OK', rawPerf: '', perfScore: 0, concep: 0, comp: 0, ref: s.ref || '' }, cfg);
+      return normalizeStudentObj({ nom: s.nom, sexe: s.sexe === 'F' || s.sexe === 'G' ? s.sexe : inferGenderFromName(s.nom), status: 'OK', rawPerf: '', perfScore: 0, ref: s.ref || '' }, cfg);
     });
     hasImportedExcelNames = true;
     saveStateToStorage();
@@ -63,49 +108,83 @@
       m.addEventListener('click', function (e) { if (e.target === m || e.target.closest('[data-cc-close]')) m.classList.remove('open'); });
     }
     m.innerHTML = '<div class="excel-modal-dialog" style="max-width:560px;"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:.75rem;">' +
-      '<div><h3 style="margin:0;font-size:1.05rem;font-weight:800;color:#1E3A8A;">' + title + '</h3>' + (sub ? '<p style="margin:.2rem 0 0;font-size:.8rem;color:var(--ink-muted);">' + sub + '</p>' : '') + '</div>' +
-      '<button type="button" class="c-btn subtle" data-cc-close>✕ Fermer</button></div><div class="pcc-body" style="margin-top:.9rem;">' + bodyHtml + '</div></div>';
+      '<div><h3 style="margin:0;font-size:1.05rem;font-weight:800;color:#1E3A8A;">' + esc(title) + '</h3>' + (sub ? '<p style="margin:.2rem 0 0;font-size:.8rem;color:var(--ink-muted);">' + sub + '</p>' : '') + '</div>' +
+      '<button type="button" class="c-btn subtle" data-cc-close>Fermer</button></div><div class="pcc-body" style="margin-top:.9rem;">' + bodyHtml + '</div></div>';
     m.classList.add('open');
     return m;
   }
 
-  /* ---------- 1. saved classes ---------- */
-  function openSavedClasses() {
-    if (!signedIn()) {
-      modal('pccClasses', '👥 Mes classes enregistrées', '', '<p style="font-size:.9rem">Connectez-vous pour retrouver les classes enregistrées dans votre espace.</p><p style="display:flex;gap:.5rem;flex-wrap:wrap"><a class="c-btn primary" href="/connexion.html?mode=connexion&amp;next=%2Fcalculateur-note-eps-maroc.html">Connexion</a><a class="c-btn" href="/connexion.html?mode=inscription&amp;next=%2Fcalculateur-note-eps-maroc.html">Créer un compte</a></p>');
-      return;
-    }
-    var m = modal('pccClasses', '👥 Mes classes enregistrées', 'Choisissez une classe : tous ses élèves s’affichent dans la grille.', '<p style="color:var(--ink-muted)">Chargement de vos classes…</p>');
+  /* ---------- 1. "Classe" menu ---------- */
+  function openLogin() {
+    modal('pccClasses', 'Mes classes enregistrées', '', '<p style="font-size:.9rem">Connectez-vous pour retrouver les classes enregistrées dans votre espace.</p><p style="display:flex;gap:.5rem;flex-wrap:wrap"><a class="c-btn primary" href="/connexion.html?mode=connexion&amp;next=%2Fcalculateur-note-eps-maroc.html">Connexion</a><a class="c-btn" href="/connexion.html?mode=inscription&amp;next=%2Fcalculateur-note-eps-maroc.html">Créer un compte</a></p>');
+  }
+  function loadSaved() {
+    if (!signedIn() || !window.PEPSAccount) return;
+    savedState = 'load'; refresh();
     window.PEPSAccount.loadAuth().then(function (api) {
-      return api.ready().then(function (u) { if (!u) throw Object.assign(new Error('x'), { code: 'auth/not-signed-in' }); return api.listClasses(); });
-    }).then(function (list) {
-      var body = m.querySelector('.pcc-body');
-      if (!list.length) {
-        body.innerHTML = '<p style="font-size:.9rem">Aucune classe enregistrée.</p><a class="c-btn primary" href="/mon-espace.html#classes">Créer ou importer mes classes</a>';
-        return;
-      }
-      body.innerHTML = '<div style="display:grid;gap:.5rem">' + list.map(function (c, i) {
-        var n = (c.students || []).length;
-        return '<button type="button" class="c-btn" data-cc-pick="' + i + '" style="display:flex;justify-content:space-between;align-items:center;gap:.6rem;text-align:left;width:100%;padding:.7rem .85rem;">' +
-          '<span><strong>' + esc(c.name) + '</strong><br><small style="color:var(--ink-muted)">' + esc([c.niveau, c.annee, c.etablissement].filter(Boolean).join(' · ')) + '</small></span>' +
-          '<span style="white-space:nowrap;font-size:.8rem">' + n + ' élève' + (n > 1 ? 's' : '') + (c.massar ? ' · <b style="color:#0D7A5F">Massar</b>' : '') + '</span></button>';
-      }).join('') + '</div><p style="margin:.8rem 0 0;font-size:.78rem;color:var(--ink-muted)">Gérez vos listes dans <a href="/mon-espace.html#classes">Mon espace</a>.</p>';
-      body.querySelectorAll('[data-cc-pick]').forEach(function (b) {
-        b.addEventListener('click', function () {
-          var c = list[+b.getAttribute('data-cc-pick')];
-          var studs = (c.students || []).map(function (s) { return { nom: [s.n, s.p].filter(Boolean).join(' ').trim() || 'Élève', sexe: s.s, ref: s.m }; });
-          var nb = fillGrid(c.name, studs, c.niveau);
-          if (c.massar && c.massar.file) {
-            setLink({ fname: c.massar.fname, b64: c.massar.file, sheetPath: c.massar.sheetPath, devoirs: c.massar.devoirs, session: c.massar.session,
-              className: c.name, classId: c.id, rows: (c.students || []).map(function (s) { return { r: s.r, m: s.m, n: [s.n, s.p].filter(Boolean).join(' ') }; }) });
-          } else setLink(null);
-          m.classList.remove('open');
-          showToast(nb + ' élève(s) de « ' + c.name + ' » chargés' + ((c.students || []).length > nb ? ' (limité à ' + MAX_CLASS_STUDENTS + ')' : '') + '.');
-        });
-      });
-    }).catch(function () {
-      m.querySelector('.pcc-body').innerHTML = '<p style="font-size:.9rem">Session expirée.</p><a class="c-btn primary" href="/connexion.html?mode=connexion&amp;next=%2Fcalculateur-note-eps-maroc.html">Se reconnecter</a>';
+      return api.ready().then(function (u) { if (!u) throw new Error('signed out'); return api.listClasses(); });
+    }).then(function (list) { saved = list; savedState = 'ok'; refresh(); })
+      .catch(function () { savedState = 'err'; refresh(); });
+  }
+  function pickSaved(c) {
+    var studs = (c.students || []).map(function (s) { return { nom: [s.n, s.p].filter(Boolean).join(' ').trim() || 'Élève', sexe: s.s, ref: s.m }; });
+    if (!studs.length) { showToast('La classe « ' + c.name + ' » n’a pas encore d’élèves. Ajoutez-les dans Mon espace.'); return; }
+    var nb = fillGrid(c.name, studs, c.niveau);
+    if (nb === null) return;
+    if (c.massar && c.massar.file) {
+      setLink({ fname: c.massar.fname, b64: c.massar.file, sheetPath: c.massar.sheetPath, devoirs: c.massar.devoirs, session: c.massar.session,
+        className: c.name, classId: c.id, rows: (c.students || []).map(function (s) { return { r: s.r, m: s.m, n: [s.n, s.p].filter(Boolean).join(' ') }; }) });
+    } else setLink(null);
+    showToast(nb + ' élève(s) de « ' + c.name + ' » chargés' + (studs.length > nb ? ' (limité à ' + MAX_CLASS_STUDENTS + ')' : '') + '.');
+  }
+  function askName(title, value, onOk) {
+    var m = modal('pccNom', title, '', '<form class="cfg-group"><label for="pccNomInp">Nom de la classe</label><input id="pccNomInp" class="cfg-input" maxlength="54" required placeholder="Ex : TCLSHF-1" value="' + esc(value) + '"><button type="submit" class="c-btn primary" style="margin-top:.8rem">Enregistrer</button></form>');
+    var inp = m.querySelector('input');
+    m.querySelector('form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var v = inp.value.trim();
+      if (!v) return;
+      if (getOthers().some(function (c) { return same(c.name, v); })) { showToast('Une autre classe porte déjà ce nom.'); return; }
+      m.classList.remove('open');
+      onOk(v);
     });
+    inp.focus(); inp.select();
+  }
+  function newClass(name) {
+    if (same(name, currentClassName)) { showToast('Cette classe est déjà affichée.'); return; }
+    if (prepareReplace(name) === null) return;
+    currentClassName = name;
+    hasImportedExcelNames = false;
+    classStudents = [normalizeStudentObj({ nom: 'Élève', sexe: 'G', status: 'OK', rawPerf: '', perfScore: 0 }, getBaremeConfig(currentNiveau, currentAps))];
+    saveStateToStorage();
+    renderClassGridTable();
+  }
+  function nb(n) { return n + ' élève' + (n > 1 ? 's' : ''); }
+  function group(label, html) { return html ? '<optgroup label="' + label + '">' + html + '</optgroup>' : ''; }
+  var lastHtml = '';
+  function refresh() {
+    var sel = document.getElementById('selClasse');
+    if (!sel) return;
+    var others = getOthers();
+    var known = function (c) { return same(c.name, currentClassName) || others.some(function (o) { return same(o.name, c.name); }); };
+    var html = '<option value="cur">' + esc(currentClassName) + ' (' + nb(classStudents.length) + ')</option>' +
+      group('Déjà ouvertes, avec leurs notes', others.map(function (c, i) { return '<option value="o' + i + '">' + esc(c.name) + ' (' + nb(c.students.length) + ')</option>'; }).join('')) +
+      group('Mon espace', savedState === 'load' ? '<option disabled>Chargement…</option>' : saved.map(function (c, i) {
+        return known(c) ? '' : '<option value="s' + i + '">' + esc(c.name) + ' (' + nb((c.students || []).length) + ')</option>';
+      }).join('')) +
+      group('Autres choix', '<option value="new">Nouvelle classe</option>' +
+        (signedIn() && savedState !== 'err' ? '<option value="manage">Gérer mes classes dans Mon espace</option>' : '<option value="login">Se connecter pour voir mes classes</option>'));
+    if (html !== lastHtml) { sel.innerHTML = html; lastHtml = html; }
+    sel.value = 'cur';
+  }
+  function onPick() {
+    var v = this.value, i = +v.slice(1);
+    this.value = 'cur';
+    if (v === 'new') askName('Nouvelle classe', '', newClass);
+    else if (v === 'login') openLogin();
+    else if (v === 'manage') location.href = '/mon-espace.html#classes';
+    else if (v[0] === 'o') showOther(i);
+    else if (v[0] === 's') pickSaved(saved[i]);
   }
 
   /* ---------- 2. Massar file at import ---------- */
@@ -118,6 +197,8 @@
         if (!info) return origHandle(event);
         var studs = info.students.map(function (s) { return { nom: s.n, ref: s.m }; });
         var nb = fillGrid(info.meta.classe || file.name.replace(/\.xlsx$/i, ''), studs, info.meta.niveauCode);
+        event.target.value = '';
+        if (nb === null) return;
         setLink({ fname: file.name, b64: M().toB64(new Uint8Array(buf)), sheetPath: info.sheetPath, devoirs: info.devoirs, session: info.meta.session || '',
           className: currentClassName, rows: info.students.map(function (s) { return { r: s.row, m: s.m, n: s.n }; }) });
         var inconnus = studs.slice(0, nb).filter(function (s) { return !detectGenderFromName(s.nom); }).length;
@@ -145,7 +226,7 @@
         return '<label style="display:flex;gap:.6rem;align-items:center;padding:.6rem .75rem;border:1.5px solid #CBD5E1;border-radius:10px;cursor:pointer"><input type="radio" name="pccDevoir" value="' + esc(d.col) + '"> <span><b>Devoir ' + d.n + '</b> <span lang="ar" dir="rtl">' + esc(d.label) + '</span></span></label>';
       }).join('') + '</div>'
       : '';
-    var m = modal('pccMassar', '📑 Export Massar (.xlsx)', 'Le fichier Massar d’origine est rempli avec les notes /20 de la grille, dans la colonne du devoir choisi.',
+    var m = modal('pccMassar', 'Export Massar (.xlsx)', 'Le fichier Massar d’origine est rempli avec les notes /20 de la grille, dans la colonne du devoir choisi.',
       fileBlock + devBlock +
       '<p style="margin:.8rem 0 0;font-size:.78rem;color:var(--ink-muted)">Chaque élève est retrouvé par son code Massar, sinon par son nom. Les autres colonnes et les autres devoirs ne sont pas modifiés.</p>' +
       '<div style="display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem"><button type="button" class="c-btn primary" data-cc-go' + (devoirs.length ? '' : ' disabled') + '>⬇ Télécharger le fichier Massar rempli</button>' +
@@ -204,23 +285,18 @@
     });
   }
 
-  /* ---------- UI: button next to "Importer Excel (Massar)" + export label ---------- */
+  /* ---------- UI ---------- */
   function mountUi() {
-    var imp = document.getElementById('btnTriggerExcelImport');
-    if (imp && !document.getElementById('btnSavedClasses')) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'c-btn';
-      b.id = 'btnSavedClasses';
-      b.textContent = '👥 Mes classes enregistrées';
-      b.addEventListener('click', openSavedClasses);
-      imp.insertAdjacentElement('afterend', b);
-      var row = imp.parentElement;
-      if (row) { row.style.display = 'flex'; row.style.flexWrap = 'wrap'; row.style.gap = '.5rem'; }
+    var sel = document.getElementById('selClasse');
+    if (sel) {
+      sel.addEventListener('change', onPick);
+      document.getElementById('btnRenameClasse').addEventListener('click', function () { askName('Renommer la classe', currentClassName, onClassNameChange); });
+      refresh();
+      loadSaved();
     }
     var mb = document.querySelector('#exportCompletedModal [onclick="runCompletedExport(\'massar\')"] small');
     if (mb) mb.textContent = 'Votre fichier Massar d’origine, rempli dans la colonne du devoir choisi';
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountUi); else mountUi();
-  window.PEPSCalcClasses = { openSavedClasses: openSavedClasses, openMassarExport: function () { openMassarExport(getLink()); } };
+  window.PEPSCalcClasses = { refresh: refresh, prepareReplace: prepareReplace, openMassarExport: function () { openMassarExport(getLink()); } };
 })();

@@ -262,7 +262,7 @@
     if (!mz) { box.hidden = true; box.innerHTML = ''; return; }
     box.hidden = false;
     box.innerHTML = '<div><strong>📑 Fichier Massar lié</strong> : ' + esc(mz.fname || 'export Massar') + (mz.session ? ' · <span lang="ar" dir="rtl">' + esc(mz.session) + '</span>' : '') +
-      ' · ' + ((mz.devoirs || []).length) + ' devoir(s)<br><span class="esp-muted">Pour remplir les notes : <a href="/calculateur-note-eps-maroc.html">calculateur de note</a> › « Mes classes enregistrées » › Grille complétée › Export Massar.</span></div>' +
+      ' · ' + ((mz.devoirs || []).length) + ' devoir(s)<br><span class="esp-muted">Pour remplir les notes : <a href="/calculateur-note-eps-maroc.html">calculateur de note</a> › menu « Classe » › Grille complétée › Export Massar.</span></div>' +
       '<button type="button" class="esp-btn esp-btn--ghost" data-massar-dl>⬇ Fichier Massar d’origine</button>';
   }
   /** Massar notes export -> class body (students + kept original file). */

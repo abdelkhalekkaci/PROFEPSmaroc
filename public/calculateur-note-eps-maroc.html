@@ -128,62 +128,28 @@
 
     /* ═══ HERO ═══ */
     .note-hero {
-      background: radial-gradient(circle at 15% 20%, rgba(51, 71, 214, 0.09) 0%, transparent 48%),
-                  radial-gradient(circle at 85% 80%, rgba(11, 122, 153, 0.08) 0%, transparent 48%),
-                  linear-gradient(180deg, #FFFFFF 0%, var(--paper) 100%);
+      background: var(--surface);
       border-bottom: 1px solid var(--stone);
-      padding: 2.4rem 1.25rem 2rem;
+      padding: 1.5rem 1.25rem 1.35rem;
       text-align: center;
-    }
-    .note-hero-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      background: var(--sky);
-      color: var(--primary-dark);
-      border: 1px solid rgba(51, 71, 214, 0.24);
-      padding: 0.35rem 1rem;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 0.85rem;
     }
     .note-hero h1 {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: clamp(1.6rem, 3.2vw, 2.35rem);
+      font-size: clamp(1.4rem, 2.6vw, 1.95rem);
       font-weight: 800;
       color: var(--ink);
-      max-width: 920px;
-      margin: 0 auto 0.65rem;
+      margin: 0 auto 0.45rem;
       line-height: 1.22;
       letter-spacing: -0.02em;
-    }
-    .note-hero h1 span {
-      background: linear-gradient(135deg, #3347D6 0%, #0B7A99 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      text-wrap: balance;
     }
     .note-hero p {
-      font-size: 0.96rem;
+      font-size: 0.94rem;
+      line-height: 1.5;
       color: var(--ink-soft);
-      max-width: 820px;
-      margin: 0 auto 1.25rem;
-    }
-    .note-hero-meta {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: center;
-      gap: 0.45rem 0.75rem;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--ink-soft);
-    }
-    .note-hero-meta-sep {
-      color: var(--ink-muted);
-      opacity: 0.6;
+      max-width: 760px;
+      margin: 0 auto;
+      text-wrap: pretty;
     }
 
     /* ═══ MAIN WRAPPER (PLEINE LARGEUR) ═══ */
@@ -221,14 +187,13 @@
       color: var(--primary);
     }
     .mode-btn.active {
-      background: linear-gradient(135deg, #3347D6 0%, #2434A8 100%);
+      background: #2434A8;
       color: #FFFFFF;
       border-color: #2434A8;
-      box-shadow: 0 6px 18px rgba(51, 71, 214, 0.25);
     }
     .mode-btn .badge-count {
-      background: rgba(255, 179, 0, 0.22);
-      color: #FFB300;
+      background: rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
       padding: 0.12rem 0.5rem;
       border-radius: 999px;
       font-size: 0.72rem;
@@ -239,13 +204,13 @@
       color: var(--primary);
     }
 
-    /* ═══ WORKSPACE TOP : 2 COLONNES (GAUCHE COMPACTE INFOS/STATS | DROITE CONFIG/PERSONNALISATION ÉLARGIE) ═══ */
+    /* ═══ WORKSPACE TOP : PERSONNALISER (LARGE) | INFOS (ÉTROIT) ═══ */
     .workspace-top-grid {
       display: grid;
-      grid-template-columns: minmax(310px, 0.76fr) minmax(0, 1.24fr);
+      grid-template-columns: minmax(0, 1fr) 260px;
       gap: 0.95rem;
       margin-bottom: 1rem;
-      align-items: stretch;
+      align-items: start;
     }
     @media (max-width: 1100px) {
       .workspace-top-grid { grid-template-columns: 1fr; }
@@ -291,76 +256,112 @@
       font-weight: 700;
       color: var(--primary-dark);
     }
-    .stats-class-name-bar {
+    .stats-summary-grid { display: grid; margin: 0; }
+    .stats-summary-grid > div {
       display: flex;
-      align-items: center;
+      justify-content: space-between;
+      align-items: baseline;
       gap: 0.5rem;
-      background: #F8FAFC;
-      border: 1px solid #CBD5E1;
-      border-radius: 9px;
-      padding: 0.28rem 0.55rem;
+      padding: 0.36rem 0;
     }
-    .stats-class-name-bar label {
-      font-size: 0.69rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      color: var(--ink-soft);
-      white-space: nowrap;
+    .stats-summary-grid dt { font-size: 0.78rem; color: var(--ink-soft); }
+    .stats-summary-grid dd {
       margin: 0;
-    }
-    .stats-class-name-bar .cfg-input {
-      min-height: 30px;
-      padding: 0.22rem 0.55rem;
-      font-size: 0.82rem;
-      font-weight: 700;
-      border-radius: 7px;
-    }
-    .stats-summary-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 0.38rem;
-    }
-    .stat-mini-card {
-      background: #F8FAFC;
-      border: 1px solid #CBD5E1;
-      border-radius: 9px;
-      padding: 0.34rem 0.46rem;
-      min-width: 0;
-    }
-    .stat-mini-lbl {
-      font-size: 0.61rem;
-      font-weight: 700;
-      color: var(--ink-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.02em;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .stat-mini-val {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 800;
       color: var(--ink);
       font-variant-numeric: tabular-nums;
-      line-height: 1.24;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
-    .dash-config-fields {
+    .sr-tag-op { font-size: 0.76rem; color: var(--ink-soft); }
+    .sr-details { font-size: 0.78rem; line-height: 1.45; color: var(--ink-soft); }
+    .sr-details summary { cursor: pointer; font-weight: 700; color: var(--ink); padding: 0.45rem 0; }
+    .sr-details p { margin: 0 0 0.4rem; }
+    .sr-details .sr-title { font-weight: 700; color: var(--ink); }
+    @media (min-width: 641px) and (max-width: 1100px) {
+      .stats-summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; }
+    }
+    .dash-config-fields, .cfg-open-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
       gap: 0.75rem;
       align-items: end;
     }
-    @media (max-width: 600px) {
-      .dash-config-fields { grid-template-columns: 1fr; }
+    .dash-config-fields .cfg-group, .cfg-open { min-width: 0; }
+    .cfg-label-row { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; }
+    .cfg-link {
+      border: 0;
+      background: none;
+      padding: 0 0.1rem;
+      font: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      cursor: pointer;
     }
-    .cfg-group-crit-btn .c-btn {
+    .cfg-bareme { border-top: 1px solid var(--stone); padding-top: 0.75rem; }
+    .cfg-bareme-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.2rem 1rem; font-size: 0.8rem; color: var(--ink-soft); }
+    .cfg-bareme-head h3, .io-part h3 { margin: 0; font-size: 0.86rem; font-weight: 800; color: var(--ink); }
+    .cfg-split { display: flex; flex-wrap: wrap; gap: 0.2rem 1.5rem; margin: 0.35rem 0 0.7rem; font-size: 0.8rem; }
+    .cfg-split > div { display: flex; gap: 0.35rem; }
+    .cfg-split dt { color: var(--ink-soft); }
+    .cfg-split dd { margin: 0; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .cfg-open {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
       width: 100%;
-      min-height: 41px;
-      justify-content: center;
+      min-height: 54px;
+      padding: 0.5rem 0.8rem;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 10px;
+      background: #FFFFFF;
+      color: var(--ink);
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+    .cfg-open[hidden] { display: none; }
+    .cfg-open:hover { border-color: var(--primary); background: #F8FAFC; }
+    .cfg-open strong { display: block; font-size: 0.86rem; font-weight: 700; }
+    .cfg-open small { display: block; font-size: 0.78rem; color: var(--ink-soft); }
+    .cfg-open-chev { flex: none; color: var(--ink-soft); }
+    .cfg-open:focus-visible, .cfg-link:focus-visible, .io-btn:focus-visible { outline: 3px solid #3B82F6; outline-offset: 2px; }
+    .io-box { display: flex; flex-wrap: wrap; border: 1.5px solid #CBD5E1; border-radius: 12px; overflow: hidden; }
+    .io-part { flex: 1 1 210px; padding: 0.7rem 0.85rem 0.85rem; }
+    .io-export { flex: 2 1 330px; }
+    .io-import { background: #EEF2FF; }
+    .io-export { background: #ECFDF5; }
+    .io-import h3 { color: #2434A8; }
+    .io-export h3 { color: #065F46; }
+    .io-btns { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+    .io-btn {
+      flex: 1 1 180px;
+      min-height: 42px;
+      padding: 0.45rem 0.8rem;
+      border: 0;
+      border-radius: 8px;
+      font: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      cursor: pointer;
+      transition: background-color 0.15s;
+    }
+    .io-import .io-btn { background: #2434A8; }
+    .io-import .io-btn:hover { background: #1B2880; }
+    .io-export .io-btn { background: #0B6B4F; }
+    .io-export .io-btn:hover { background: #07513B; }
+    .dash-hint { margin: 0; font-size: 0.78rem; color: var(--ink-soft); }
+    .cfg-modal-head { position: sticky; top: -1.35rem; z-index: 1; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; margin: -0.5rem 0 0.4rem; padding: 0.5rem 0; background: inherit; }
+    .cfg-modal-head h2 { margin: 0; font-size: 1.05rem; font-weight: 800; color: var(--ink); }
+    @media (pointer: coarse) {
+      .cfg-link { min-height: 40px; padding: 0 0.5rem; }
+      .sr-details summary { padding: 0.75rem 0; }
     }
     .note-main.is-indiv-mode .classe-only-el {
       display: none !important;
@@ -404,10 +405,8 @@
     }
     .cfg-group label {
       display: block;
-      font-size: 0.74rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+      font-size: 0.8rem;
+      font-weight: 700;
       color: var(--ink-soft);
       margin-bottom: 0.35rem;
     }
@@ -452,117 +451,6 @@
       color: var(--primary-dark);
       box-shadow: 0 1px 4px rgba(0,0,0,0.08);
     }
-    @media (max-width: 640px) {
-      #classSummaryStatsBar { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
-    }
-
-    /* ═══ SITUATION DE RÉFÉRENCE & BARÈME OFFICIEL BANNER (COMPACT) ═══ */
-    .sr-banner {
-      margin-top: 0;
-      padding: 0.58rem 0.72rem;
-      background: #F8FAFC;
-      border: 1px solid #CBD5E1;
-      border-radius: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 0.42rem;
-    }
-    .sr-badge-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.35rem;
-      margin-bottom: 0.18rem;
-    }
-    .sr-tag-op {
-      background: #F1F5F9;
-      color: #334155;
-      border: 1px solid #CBD5E1;
-      font-size: 0.67rem;
-      font-weight: 800;
-      padding: 0.16rem 0.48rem;
-      border-radius: 6px;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
-    .sr-tag-aps {
-      background: #FFFFFF;
-      color: #334155;
-      border: 1px solid #CBD5E1;
-      font-size: 0.68rem;
-      font-weight: 700;
-      padding: 0.14rem 0.46rem;
-      border-radius: 6px;
-    }
-    .sr-title {
-      font-size: 0.8rem;
-      font-weight: 800;
-      color: var(--ink);
-      margin-bottom: 0.12rem;
-      line-height: 1.3;
-    }
-    .sr-desc {
-      font-size: 0.72rem;
-      color: var(--ink-soft);
-      line-height: 1.34;
-    }
-    .bareme-split-box {
-      background: #FFFFFF;
-      border: 1px solid #CBD5E1;
-      border-radius: 9px;
-      padding: 0.42rem 0.55rem;
-    }
-    .bareme-split-head {
-      font-size: 0.66rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      color: var(--ink-soft);
-      margin-bottom: 0.28rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.3rem;
-    }
-    .bareme-pills-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.3rem;
-    }
-    @media (max-width: 520px) {
-      .bareme-pills-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    .b-pill {
-      background: #F8FAFC;
-      border: 1px solid #E2E8F0;
-      border-radius: 7px;
-      padding: 0.25rem 0.3rem;
-      text-align: center;
-    }
-    .b-pill.proc {
-      background: #F1F5F9;
-      border-color: #CBD5E1;
-    }
-    .b-pill-lbl {
-      font-size: 0.62rem;
-      font-weight: 700;
-      color: var(--ink-muted);
-      display: block;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .b-pill-val {
-      font-size: 0.82rem;
-      font-weight: 800;
-      color: var(--ink);
-      font-variant-numeric: tabular-nums;
-    }
-    .b-pill.proc .b-pill-val {
-      color: var(--ink);
-    }
-
     /* ═══ CALCULATOR 2-COLUMN LAYOUT ═══ */
     .calc-workspace {
       display: grid;
@@ -883,10 +771,7 @@
     }
 
     /* ═══ BARÈME DE PERFORMANCE (OFFICIEL OP / PERSONNALISÉ) ═══ */
-    .perf-scale-panel { background: #FFFFFF; border: 1px solid var(--stone); border-radius: 12px; padding: 0 1rem; margin-bottom: 0.95rem; color: var(--ink); }
-    .perf-scale-panel summary { cursor: pointer; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.3rem 1rem; padding: 0.8rem 0; font-size: 0.88rem; font-weight: 700; }
-    .perf-scale-cta { font-size: 0.8rem; color: var(--primary-dark); text-decoration: underline; }
-    #perfScaleBody { padding-bottom: 1rem; font-size: 0.82rem; }
+    #perfScaleBody { font-size: 0.82rem; }
     #perfScaleBody p { margin: 0.5rem 0; line-height: 1.5; }
     .perf-scale-modes { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; border: 0; padding: 0; margin: 0 0 0.4rem; }
     .perf-scale-modes label { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 40px; font-weight: 700; cursor: pointer; }
@@ -905,8 +790,6 @@
     .perf-scale-steps li { border: 1px solid #CBD5E1; border-radius: 6px; padding: 0.25rem; text-align: center; font-size: 0.78rem; font-variant-numeric: tabular-nums; }
     .perf-scale-steps b { display: block; }
     .perf-scale-steps li.is-current { background: #FEF3C7; border-color: #92400E; color: #92400E; }
-    html[data-theme="dark"] .perf-scale-panel { background: #0F172A; border-color: #263558; color: #E8ECFA; }
-    html[data-theme="dark"] .perf-scale-cta { color: #93C5FD; }
     html[data-theme="dark"] .perf-scale-steps li:not(.is-current) { border-color: #263558; color: #E8ECFA; }
 
     /* ═══ BARÈME REFERENCE TABLE ═══ */
@@ -1057,31 +940,6 @@
       font-weight: 700;
       color: #1D4ED8;
       white-space: nowrap;
-    }
-
-    /* Section Exports compacte placée sous Importer Excel (colonne droite) */
-    .class-export-card {
-      margin: 0.15rem 0 0 0;
-      padding: 0.72rem 0.9rem;
-      background: linear-gradient(135deg, #EFF6FF 0%, #F8FAFC 100%);
-      border: 1.5px solid #93C5FD;
-      border-radius: 12px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.65rem;
-    }
-    .class-export-info h3 {
-      margin: 0;
-      font-size: 0.85rem;
-      font-weight: 800;
-      color: #1E3A8A;
-    }
-    .class-export-info p {
-      margin: 0.1rem 0 0;
-      font-size: 0.73rem;
-      color: #334155;
     }
 
     .class-table-container {
@@ -1409,13 +1267,6 @@
     }
     .hdr-add-crit-btn:hover { background: rgba(255,255,255,0.3); }
 
-    .custom-bareme-drawer {
-      margin-top: 0.85rem;
-      padding: 0.9rem 1rem;
-      background: #EFF6FF;
-      border: 1.5px solid #93C5FD;
-      border-radius: 12px;
-    }
     .custom-bareme-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -1449,14 +1300,6 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .crit-atelier-panel {
-      margin: 0 0 0.9rem 0;
-      padding: 1rem 1.15rem;
-      background: #FFFFFF;
-      border: 1.5px solid #93C5FD;
-      border-radius: 14px;
-      box-shadow: 0 4px 14px rgba(36, 52, 168, 0.06);
-    }
     .crit-atelier-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(230px,100%), 1fr));
@@ -1802,35 +1645,10 @@
       --ink-muted: #94A3B8;
     }
     html[data-theme="dark"] .note-hero {
-      background: linear-gradient(180deg, #131E3A 0%, #0B1224 100%);
+      background: #131E3A;
       border-bottom-color: #263558;
     }
-    html[data-theme="dark"] .note-hero-kicker,
-    html[data-theme="dark"] .sr-banner {
-      background: #172546;
-      border-color: #334155;
-      color: #E8ECFA;
-    }
-    html[data-theme="dark"] .sr-tag-op {
-      background: #1E293B;
-      color: #CBD5E1;
-      border-color: #334155;
-    }
-    html[data-theme="dark"] .stats-class-name-bar,
-    html[data-theme="dark"] .stat-mini-card {
-      background: #0F172A;
-      border-color: #263558;
-    }
-    html[data-theme="dark"] .stats-class-name-bar label,
-    html[data-theme="dark"] .stat-mini-lbl {
-      color: #94A3B8;
-    }
-    html[data-theme="dark"] .stat-mini-val {
-      color: #E8ECFA;
-    }
-    html[data-theme="dark"] .sr-tag-aps,
-    html[data-theme="dark"] .bareme-split-box,
-    html[data-theme="dark"] .b-pill,
+    html[data-theme="dark"] .cfg-open,
     html[data-theme="dark"] .cfg-select,
     html[data-theme="dark"] .cfg-input,
     html[data-theme="dark"] .class-search-input,
@@ -1850,13 +1668,14 @@
       border-color: #3347D6;
       color: #FFFFFF;
     }
-    html[data-theme="dark"] .b-pill.proc {
-      background: #1E293B;
-      border-color: #334155;
-    }
-    html[data-theme="dark"] .b-pill.proc .b-pill-val {
-      color: #E8ECFA;
-    }
+    html[data-theme="dark"] .cfg-open:hover { background: #1E293B; }
+    html[data-theme="dark"] .save-status-note, html[data-theme="dark"] #tableRowCountLabel, html[data-theme="dark"] .table-footer-add-bar span, html[data-theme="dark"] .crit-atelier-card span { color: #CBD5E1 !important; }
+    html[data-theme="dark"] .cfg-link { color: #93A8FF; }
+    html[data-theme="dark"] .io-box { border-color: #334155; }
+    html[data-theme="dark"] .io-import { background: #172046; }
+    html[data-theme="dark"] .io-export { background: #0B2B26; }
+    html[data-theme="dark"] .io-import h3 { color: #A5B4FC; }
+    html[data-theme="dark"] .io-export h3 { color: #6EE7B7; }
     html[data-theme="dark"] .sexe-toggle {
       background: #0F172A;
     }
@@ -1875,12 +1694,6 @@
       border-color: #334155;
       color: #E8ECFA;
     }
-    html[data-theme="dark"] .class-export-card {
-      background: linear-gradient(135deg, #172546 0%, #0F172A 100%);
-      border-color: #3B82F6;
-    }
-    html[data-theme="dark"] .class-export-info h3 { color: #93C5FD; }
-    html[data-theme="dark"] .class-export-info p { color: #CBD5E1; }
     html[data-theme="dark"] table.sheet-35-table td,
     html[data-theme="dark"] table.proc-grid-table td,
     html[data-theme="dark"] table.bareme-ref-table td,
@@ -1964,8 +1777,6 @@
       color: #FDA4AF;
       border-color: #FB7185;
     }
-    html[data-theme="dark"] .custom-bareme-drawer,
-    html[data-theme="dark"] .crit-atelier-panel,
     html[data-theme="dark"] .table-quick-bar,
     html[data-theme="dark"] .table-footer-add-bar,
     html[data-theme="dark"] .dash-panel {
@@ -2018,9 +1829,9 @@
     @media print {
       @page { size: A4 landscape; margin: 5mm; }
       .peps-navbar, .note-hero, .mode-switcher, .workspace-top-grid, .dash-panel,
-      .class-export-card, .footer, .seo-guide-card, .dynamic-guide-card,
+      .footer, .seo-guide-card, .dynamic-guide-card,
       .excel-modal-backdrop, .peps-toast, .no-print-col,
-      .crit-atelier-panel, .custom-bareme-drawer, .perf-scale-panel, .table-quick-bar,
+      .table-quick-bar,
       .table-footer-add-bar, .hdr-crit-actions, .hdr-add-crit-btn, #classSummaryStatsBar {
         display: none !important;
       }
@@ -2556,213 +2367,150 @@
 
   <!-- ═══ HERO SECTION ═══ -->
   <header class="note-hero">
-    <div class="note-hero-kicker">Barèmes Officiels OP 2009 (Collège) &amp; OP 2007 (Lycée)</div>
-    <h1>Calculateur de <span>Note EPS (/20) &amp; Grille de Classe</span> — Maroc</h1>
-    <p>Sélectionnez votre <strong>Niveau (1AC à 2Bac)</strong> et votre <strong>APS</strong> : convertissez la performance brute avec son unité, évaluez les sports collectifs sur la double grille <strong>Capacité Individuelle + Capacité Collective</strong> et gérez jusqu'à <strong>50 élèves</strong> via import/export Excel Massar.</p>
-    <div class="note-hero-meta">
-      <span>Procédural 12 / 13 / 14 pts</span>
-      <span class="note-hero-meta-sep" aria-hidden="true">·</span>
-      <span>Saisie brute avec unité (m, s, min'sec", élém.)</span>
-      <span class="note-hero-meta-sep" aria-hidden="true">·</span>
-      <span>Double Grille Sports Co &amp; Renvoi</span>
-      <span class="note-hero-meta-sep" aria-hidden="true">·</span>
-      <span>Import / Export Massar (50 élèves max)</span>
-    </div>
+    <h1>Calculateur de Note EPS (/20) &amp; Grille de Classe — Maroc</h1>
+    <p>Barèmes des OP 2009 (collège) et OP 2007 (lycée). Choisissez la <strong>classe</strong>, le <strong>niveau</strong> et l'<strong>APS</strong>, saisissez les performances : la note se calcule seule, pour 50 élèves au maximum, avec import et export Massar.</p>
   </header>
 
   <main class="note-main">
     <!-- ═══ SWITCHER DE MODE : CLASSE (PRINCIPAL) & ÉLÈVE (SECONDAIRE) ═══ -->
     <div class="mode-switcher" role="tablist" aria-label="Mode du calculateur de notes EPS">
       <button type="button" class="mode-btn active" id="btnModeClasse" onclick="switchCalcMode('classe')">
-        <span>📋 Classe</span>
+        <span>Classe</span>
         <span class="badge-count" id="classCountBadge">1 / 50 élèves</span>
       </button>
       <button type="button" class="mode-btn" id="btnModeIndiv" onclick="switchCalcMode('indiv')">
-        <span>👤 Élève</span>
+        <span>Élève</span>
         <span class="badge-count">Détail OP</span>
       </button>
     </div>
 
-    <!-- ═══════════════════════════════════════════════════════════════════════
-         TABLEAU DE BORD UNIFIÉ EN 2 COLONNES :
-         GAUCHE : INFOS, STATS, SITUATION DE RÉFÉRENCE, BARÈME /20 & EXPORTS
-         DROITE : PERSONNALISATION (NIVEAU, APS, BARÈME, CRITÈRES, EXCEL & CLASSE)
-         ═══════════════════════════════════════════════════════════════════════ -->
-    <section class="workspace-top-grid" aria-label="Tableau de bord, statistiques et personnalisation de la grille">
-      <!-- COLONNE GAUCHE (COMPACTE) : INFOS, NOM CLASSE, STATS, SITUATION DE RÉFÉRENCE & BARÈME /20 -->
-      <div class="dash-panel dash-info-col">
-        <div class="dash-panel-head">
-          <h2 class="dash-panel-title">📊 Infos &amp; Statistiques</h2>
-          <span class="sr-tag-op" id="srOpBadge">OP 2007 — 2ème Année Bac (2Bac)</span>
-        </div>
-
-        <!-- NOM DE LA CLASSE DANS LA SECTION STATS (MODE CLASSE) -->
-        <div class="stats-class-name-bar classe-only-el">
-          <label for="classNameInput">🏷️ Nom de la Classe</label>
-          <input type="text" id="classNameInput" class="cfg-input" value="Classe 1" placeholder="Ex: TCLSHF-1" onchange="onClassNameChange(this.value)">
-        </div>
-
-        <!-- STATISTIQUES DE LA CLASSE (MODE CLASSE) -->
-        <div class="classe-only-el stats-summary-grid" id="classSummaryStatsBar">
-          <div class="stat-mini-card">
-            <div class="stat-mini-lbl">Moyenne Classe</div>
-            <div class="stat-mini-val" id="clsStatAvg">0.00 / 20</div>
-          </div>
-          <div class="stat-mini-card">
-            <div class="stat-mini-lbl">Min / Max</div>
-            <div class="stat-mini-val" id="clsStatMinMax">—</div>
-          </div>
-          <div class="stat-mini-card">
-            <div class="stat-mini-lbl">Réussite (≥ 10)</div>
-            <div class="stat-mini-val" id="clsStatPassRate">0% (0/1)</div>
-          </div>
-          <div class="stat-mini-card">
-            <div class="stat-mini-lbl">Effectif (G / F)</div>
-            <div class="stat-mini-val" id="clsStatStatusCounts">1 (1 G · 0 F)</div>
-          </div>
-        </div>
-
-        <!-- SITUATION DE RÉFÉRENCE & BARÈME OFFICIEL /20 -->
-        <div class="sr-banner" id="srBanner">
-          <div>
-            <div class="sr-badge-row">
-              <span class="sr-tag-aps" id="srFamilleBadge">Athlétisme · Produit &amp; Processus</span>
-            </div>
-            <div class="sr-title" id="srTitleText">Situation de Référence (SR) : Courir 1000m (Garçons) / 600m (Filles)</div>
-            <div class="sr-desc" id="srDescText">Réaliser la meilleure performance possible sur une distance de 1000m (Garçons) ou 600m (Filles) en maintenant une allure régulière adaptée à sa VMA.</div>
-          </div>
-
-          <div class="bareme-split-box">
-            <div class="bareme-split-head">
-              <span>Barème Officiel /20</span>
-              <strong id="procTotalLabel">Procédural : 14 pts (7 + 7)</strong>
-            </div>
-            <div class="bareme-pills-grid">
-              <div class="b-pill proc">
-                <span class="b-pill-lbl" id="pillPerfLabel">1A. Performance</span>
-                <span class="b-pill-val" id="pillPerfMax">/ 7 pts</span>
-              </div>
-              <div class="b-pill proc">
-                <span class="b-pill-lbl" id="pillProcLabel">1B. Processus</span>
-                <span class="b-pill-val" id="pillProcMax">/ 7 pts</span>
-              </div>
-              <div class="b-pill">
-                <span class="b-pill-lbl">2. Conceptuel</span>
-                <span class="b-pill-val" id="pillConcepMax">/ 3 pts</span>
-              </div>
-              <div class="b-pill">
-                <span class="b-pill-lbl">3. Comportement</span>
-                <span class="b-pill-val" id="pillCompMax">/ 3 pts</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- COLONNE DROITE (ÉLARGIE) : PERSONNALISATION DE LA GRILLE (NIVEAU, APS, BARÈME, CRITÈRES, EXCEL & EXPORTS) -->
+    <!-- ═══ EN-TÊTE : PERSONNALISER LA GRILLE (LARGE) + INFOS ET STATISTIQUES (ÉTROIT) ═══ -->
+    <section class="workspace-top-grid" aria-label="Personnalisation de la grille et statistiques">
       <div class="dash-panel dash-config-col">
         <div class="dash-panel-head">
           <div>
-            <h2 class="dash-panel-title">⚙️ Personnaliser la Grille</h2>
+            <h2 class="dash-panel-title">Personnaliser la grille</h2>
             <div class="dash-panel-sub"><span id="classTitleApsNiveau">Course de durée (2Bac)</span></div>
           </div>
           <span class="save-status-note classe-only-el" id="saveStatusNote">Sauvegarde auto active</span>
         </div>
 
         <div class="dash-config-fields">
+          <div class="cfg-group classe-only-el">
+            <div class="cfg-label-row">
+              <label for="selClasse">Classe</label>
+              <button type="button" class="cfg-link" id="btnRenameClasse">Renommer</button>
+            </div>
+            <select id="selClasse" class="cfg-select"><option value="cur">Classe 1</option></select>
+          </div>
           <div class="cfg-group">
-            <label for="selNiveau">🎓 Niveau Scolaire (OP 2009 / 2007)</label>
+            <label for="selNiveau">Niveau scolaire</label>
             <select id="selNiveau" class="cfg-select" onchange="onConfigChange()">
-              <optgroup label="🏫 Cycle Collégial (OP 2009)">
+              <optgroup label="Cycle Collégial (OP 2009)">
                 <option value="1AC">1ère Année Collège (1AC)</option>
                 <option value="2AC">2ème Année Collège (2AC)</option>
                 <option value="3AC">3ème Année Collège (3AC)</option>
               </optgroup>
-              <optgroup label="🎓 Cycle Secondaire Qualifiant (OP 2007)">
+              <optgroup label="Cycle Secondaire Qualifiant (OP 2007)">
                 <option value="TC">Tronc Commun (TC)</option>
                 <option value="1AB">1ère Année Bac (1Bac)</option>
                 <option value="2AB" selected>2ème Année Bac (2Bac)</option>
               </optgroup>
             </select>
           </div>
-
           <div class="cfg-group">
-            <label for="selAps">⚽ Activité Physique (APS)</label>
+            <label for="selAps">Activité physique (APS)</label>
             <select id="selAps" class="cfg-select" onchange="onConfigChange()">
-              <optgroup label="🏃 Athlétisme (Barèmes Chiffrés OP)">
-                <option value="Course de durée" selected>⏱️ Course de durée (1000m G / 600m F)</option>
-                <option value="Course de vitesse">🏃 Course de vitesse (80m G / 60m F)</option>
-                <option value="Lancer de poids">💪 Lancer de poids (4kg G / 3kg F)</option>
-                <option value="Saut en longueur">🦘 Saut en longueur</option>
-                <option value="Triple saut">🦘 Triple saut</option>
-                <option value="Saut en hauteur">⬆️ Saut en hauteur</option>
-                <option value="Course de haies">🚧 Course de haies (Vitesse OP + technique)</option>
-                <option value="Course de relais">🏃‍♂️ Course de relais (2×30m · Vitesse OP)</option>
+              <optgroup label="Athlétisme (barèmes chiffrés OP)">
+                <option value="Course de durée" selected>Course de durée (1000m G / 600m F)</option>
+                <option value="Course de vitesse">Course de vitesse (80m G / 60m F)</option>
+                <option value="Lancer de poids">Lancer de poids (4kg G / 3kg F)</option>
+                <option value="Saut en longueur">Saut en longueur</option>
+                <option value="Triple saut">Triple saut</option>
+                <option value="Saut en hauteur">Saut en hauteur</option>
+                <option value="Course de haies">Course de haies (Vitesse OP + technique)</option>
+                <option value="Course de relais">Course de relais (2×30m · Vitesse OP)</option>
               </optgroup>
-              <optgroup label="🤸 Gymnastique (Contrats A, B, C, D, E)">
-                <option value="Gymnastique">🤸 Gymnastique au sol</option>
+              <optgroup label="Gymnastique (Contrats A, B, C, D, E)">
+                <option value="Gymnastique">Gymnastique au sol</option>
               </optgroup>
-              <optgroup label="🏆 Sports Collectifs (Individuel + Collectif)">
-                <option value="Handball">🤾 Handball</option>
-                <option value="Basketball">🏀 Basketball</option>
-                <option value="Football">⚽ Football</option>
-                <option value="Volleyball">🏐 Volleyball</option>
-                <option value="Rugby">🏉 Rugby</option>
-                <option value="Basketball 3x3">🏀 Basketball 3x3</option>
+              <optgroup label="Sports Collectifs (Individuel + Collectif)">
+                <option value="Handball">Handball</option>
+                <option value="Basketball">Basketball</option>
+                <option value="Football">Football</option>
+                <option value="Volleyball">Volleyball</option>
+                <option value="Rugby">Rugby</option>
+                <option value="Basketball 3x3">Basketball 3x3</option>
               </optgroup>
-              <optgroup label="🏸 Sports de Renvoi">
-                <option value="Badminton">🏸 Badminton</option>
-                <option value="Tennis de table">🏓 Tennis de table</option>
+              <optgroup label="Sports de Renvoi">
+                <option value="Badminton">Badminton</option>
+                <option value="Tennis de table">Tennis de table</option>
               </optgroup>
             </select>
           </div>
+        </div>
 
-          <div class="cfg-group cfg-group-bareme">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;margin-bottom:0.35rem;">
-              <label for="selCritMode" style="margin:0;">⚖️ Barème Critères</label>
-              <button type="button" class="q-chip" id="btnToggleBaremeDrawer" onclick="toggleBaremeDrawer()" title="Ajuster les points de chaque critère" style="padding:0.15rem 0.5rem;font-size:0.7rem;">⚙️ Ajuster pts</button>
+        <div class="cfg-bareme" role="group" aria-labelledby="cfgBaremeTitle">
+          <div class="cfg-bareme-head">
+            <h3 id="cfgBaremeTitle">Barème /20</h3>
+            <span id="procTotalLabel">Procédural : 14 pts (7 + 7)</span>
+          </div>
+          <dl class="cfg-split">
+            <div><dt id="pillPerfLabel">1A. Performance</dt><dd id="pillPerfMax">/ 7 pts</dd></div>
+            <div><dt id="pillProcLabel">1B. Processus</dt><dd id="pillProcMax">/ 7 pts</dd></div>
+            <div><dt>2. Conceptuel</dt><dd id="pillConcepMax">/ 3 pts</dd></div>
+            <div><dt>3. Comportement</dt><dd id="pillCompMax">/ 3 pts</dd></div>
+          </dl>
+          <div class="cfg-open-row">
+            <button type="button" class="cfg-open" id="btnPerfScale" aria-haspopup="dialog" onclick="openCfgModal('perfScaleModal')">
+              <span><strong>Barème de performance</strong><small id="perfScaleState">Officiel OP</small></span><svg class="cfg-open-chev" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button type="button" class="cfg-open" id="btnToggleBaremeDrawer" aria-haspopup="dialog" onclick="toggleBaremeDrawer(true)">
+              <span><strong>Barème des critères</strong><small id="critModeState">Case 2 = 0 pt</small></span><svg class="cfg-open-chev" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button type="button" class="cfg-open" id="btnToggleCritAtelier" aria-haspopup="dialog" onclick="toggleCritAtelierPanel(true)">
+              <span><strong>Critères d'observation</strong><small id="critCountState">4 critères</small></span><svg class="cfg-open-chev" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- IMPORT (BLEU) ET EXPORT (VERT) DANS LA MÊME CASE -->
+        <div class="io-box classe-only-el" id="classExportSection">
+          <div class="io-part io-import" role="group" aria-labelledby="ioImportTitle">
+            <h3 id="ioImportTitle">Importer</h3>
+            <input type="file" id="excelImportInput" accept=".xlsx,.xls,.csv,.txt" style="display:none;" onchange="handleExcelFileSelect(event)">
+            <div class="io-btns"><button type="button" class="io-btn" id="btnTriggerExcelImport" onclick="triggerExcelImport()">Liste Excel ou Massar</button></div>
+          </div>
+          <div class="io-part io-export" role="group" aria-labelledby="ioExportTitle">
+            <h3 id="ioExportTitle">Exporter</h3>
+            <div class="io-btns">
+              <button type="button" class="io-btn" onclick="openCompletedExportModal()">Grille complétée (notes /20)</button>
+              <button type="button" class="io-btn" onclick="openBruteExportModal()">Grille papier à cocher</button>
             </div>
-            <select id="selCritMode" class="cfg-select" onchange="onConfigChange()">
-              <option value="strict" selected>Case 1 = Points max | Case 2 = 0 pt</option>
-              <option value="nuance">Case 1 = Points max | Case 2 = 0,5 pt</option>
-              <option value="custom">⚙️ Personnaliser (ajuster les points)...</option>
-            </select>
-          </div>
-
-          <div class="cfg-group cfg-group-crit-btn">
-            <label for="btnToggleCritAtelier">✎ Critères d'observation</label>
-            <button type="button" class="c-btn" id="btnToggleCritAtelier" onclick="toggleCritAtelierPanel()">✎ Critères &amp; Poids</button>
           </div>
         </div>
+        <p id="classSubtitleHint" class="classe-only-el dash-hint">Importez votre liste Excel Massar ou saisissez vos élèves directement dans le tableau ci-dessous.</p>
+      </div>
 
-        <!-- IMPORT EXCEL MASSAR -->
-        <div class="dash-action-row classe-only-el">
-          <input type="file" id="excelImportInput" accept=".xlsx,.xls,.csv,.txt" style="display:none;" onchange="handleExcelFileSelect(event)">
-          <button type="button" class="c-btn primary" id="btnTriggerExcelImport" onclick="triggerExcelImport()">📥 Importer Excel (Massar)</button>
+      <div class="dash-panel dash-info-col">
+        <div class="dash-panel-head">
+          <h2 class="dash-panel-title">Infos et statistiques</h2>
+          <span class="sr-tag-op" id="srOpBadge">OP 2007 — 2ème Année Bac (2Bac)</span>
         </div>
-
-        <!-- SECTION EXPORTER SOUS IMPORT EXCEL (MODE CLASSE) -->
-        <div class="class-export-card classe-only-el" id="classExportSection" aria-label="Télécharger la grille">
-          <div class="class-export-info">
-            <h3>Exporter / Télécharger la Grille (A4 Paysage)</h3>
-            <p>Grille format papier vierge à cocher face à la classe ou grille complétée avec notes /20.</p>
-          </div>
-          <div class="class-btn-group">
-            <button type="button" class="c-btn primary" onclick="openBruteExportModal()">📋 Grille Papier Terrain (À cocher)</button>
-            <button type="button" class="c-btn" onclick="openCompletedExportModal()">📥 Grille Complétée (Notes /20)</button>
-          </div>
-        </div>
-        <p id="classSubtitleHint" class="classe-only-el" style="font-size:0.75rem;color:var(--ink-muted);margin:0;">Importez votre liste Excel Massar ou saisissez vos élèves directement dans le tableau ci-dessous.</p>
+        <dl class="classe-only-el stats-summary-grid" id="classSummaryStatsBar">
+          <div><dt>Moyenne</dt><dd id="clsStatAvg">0.00 / 20</dd></div>
+          <div><dt>Min / max</dt><dd id="clsStatMinMax">—</dd></div>
+          <div><dt>Réussite (≥ 10)</dt><dd id="clsStatPassRate">0% (0/1)</dd></div>
+          <div><dt>Effectif</dt><dd id="clsStatStatusCounts">1 (1 G · 0 F)</dd></div>
+        </dl>
+        <details class="sr-details" id="srBanner">
+          <summary>Situation de référence</summary>
+          <p class="sr-title" id="srTitleText">Situation de Référence (SR) : Courir 1000m (Garçons) / 600m (Filles)</p>
+          <p id="srDescText">Réaliser la meilleure performance possible sur une distance de 1000m (Garçons) ou 600m (Filles) en maintenant une allure régulière adaptée à sa VMA.</p>
+          <p id="srFamilleBadge">Athlétisme · Produit &amp; Processus</p>
+        </details>
       </div>
     </section>
-
-    <!-- TIROIRS DÉPLIABLES PLEINE LARGEUR (AJUSTEMENT BARÈME & CRITÈRES) -->
-    <details id="perfScalePanel" class="perf-scale-panel" hidden>
-      <summary><span>📏 Barème de performance : <strong id="perfScaleState">officiel OP</strong></span><span class="perf-scale-cta">Voir / personnaliser</span></summary>
-      <div id="perfScaleBody"></div>
-    </details>
-    <div id="customBaremeDrawer" class="custom-bareme-drawer" style="display:none;margin-top:0;margin-bottom:0.95rem;"></div>
-    <div id="critAtelierPanel" class="crit-atelier-panel" style="display:none;margin-bottom:0.95rem;"></div>
 
     <!-- ═══════════════════════════════════════════════════════════════════════
          MODE SECONDAIRE : ÉLÈVE (CALCULATEUR DÉTAILLÉ + GRILLE PROCESSUS)
@@ -2847,7 +2595,7 @@
                   <span>🧠 2. Note Conceptuelle</span>
                   <span style="color:var(--primary-dark);">Max : 3,00 pts</span>
                 </label>
-                <input type="number" id="inpConceptuel" class="cfg-input" min="0" max="3" step="0.25" value="2.5" oninput="clampAndRecalc()">
+                <input type="number" id="inpConceptuel" class="cfg-input" min="0" max="3" step="0.25" value="3" oninput="clampAndRecalc()">
                 <p style="font-size:0.75rem;color:var(--ink-muted);margin-top:0.35rem;">Connaissances du règlement, principes d'action, échauffement et vocabulaire spécifique.</p>
                 <div class="quick-score-row" id="quickChipsConcep"></div>
               </div>
@@ -2858,7 +2606,7 @@
                   <span>🤝 3. Note Comportementale</span>
                   <span style="color:var(--primary-dark);" id="lblMaxComp">Max : 3,00 pts</span>
                 </label>
-                <input type="number" id="inpComportemental" class="cfg-input" min="0" max="5" step="0.25" value="3.0" oninput="clampAndRecalc()">
+                <input type="number" id="inpComportemental" class="cfg-input" min="0" max="5" step="0.25" value="3" oninput="clampAndRecalc()">
                 <p style="font-size:0.75rem;color:var(--ink-muted);margin-top:0.35rem;">Assiduité, tenue sportive, respect des règles de sécurité, entraide et rôles sociaux (arbitre, juge).</p>
                 <div class="quick-score-row" id="quickChipsComp"></div>
               </div>
@@ -3228,6 +2976,45 @@
       </div>
     </div>
   </footer>
+
+  <!-- ═══ POPUPS BARÈMES ET CRITÈRES (avant editSingleCritModal : celui-ci s'affiche par-dessus) ═══ -->
+  <div class="excel-modal-backdrop" id="perfScaleModal" role="dialog" aria-modal="true" aria-labelledby="perfScaleModalTitle">
+    <div class="excel-modal-dialog" style="max-width:680px;">
+      <div class="cfg-modal-head">
+        <h2 id="perfScaleModalTitle">Barème de performance</h2>
+        <button type="button" class="c-btn subtle" data-modal-close onclick="closeCfgModal('perfScaleModal')">Fermer</button>
+      </div>
+      <div id="perfScaleBody"></div>
+    </div>
+  </div>
+
+  <div class="excel-modal-backdrop" id="customBaremeModal" role="dialog" aria-modal="true" aria-labelledby="customBaremeModalTitle">
+    <div class="excel-modal-dialog" style="max-width:820px;">
+      <div class="cfg-modal-head">
+        <h2 id="customBaremeModalTitle">Barème des critères</h2>
+        <button type="button" class="c-btn subtle" data-modal-close onclick="toggleBaremeDrawer(false)">Fermer</button>
+      </div>
+      <div class="cfg-group" style="margin-bottom:0.9rem;">
+        <label for="selCritMode">Points donnés par case</label>
+        <select id="selCritMode" class="cfg-select" onchange="onConfigChange()">
+          <option value="strict" selected>Case 1 = Points max | Case 2 = 0 pt</option>
+          <option value="nuance">Case 1 = Points max | Case 2 = 0,5 pt</option>
+          <option value="custom">Points personnalisés</option>
+        </select>
+      </div>
+      <div id="customBaremeDrawer"></div>
+    </div>
+  </div>
+
+  <div class="excel-modal-backdrop" id="critAtelierModal" role="dialog" aria-modal="true" aria-labelledby="critAtelierModalTitle">
+    <div class="excel-modal-dialog" style="max-width:900px;">
+      <div class="cfg-modal-head">
+        <h2 id="critAtelierModalTitle">Critères d'observation</h2>
+        <button type="button" class="c-btn subtle" data-modal-close onclick="toggleCritAtelierPanel(false)">Fermer</button>
+      </div>
+      <div id="critAtelierPanel"></div>
+    </div>
+  </div>
 
   <!-- ═══ MODALE SIMPLIFIÉE IMPORT EXCEL / MASSAR ═══ -->
   <div class="excel-modal-backdrop" id="excelMapModal" role="dialog" aria-modal="true" aria-labelledby="excelModalTitle">
@@ -3801,6 +3588,7 @@
     let currentNiveau = '2AB';
     let currentAps = 'Course de durée';
     let lastConfiguredAps = 'Course de durée';
+    let lastCompMax = 3;
     let currentSexe = 'G';
     let currentCritMode = 'strict';
     let currentClassName = 'Classe 1';
@@ -3827,7 +3615,7 @@
 
     // Liste des élèves en mode Grille de Classe (1 seule ligne par défaut)
     let classStudents = [
-      { nom: 'Élève', sexe: 'G', status: 'OK', rawPerf: '', perfScore: 0, critsIndiv: [0, 0, 0, 0], crits: [0, 0, 0, 0], concep: 0, comp: 0 }
+      { nom: 'Élève', sexe: 'G', status: 'OK', rawPerf: '', perfScore: 0, critsIndiv: [0, 0, 0, 0], crits: [0, 0, 0, 0], concep: 3, comp: 3 }
     ];
 
     function showToast(msg) {
@@ -4178,22 +3966,21 @@
         if (res) st.perfScore = res.score;
       });
       const custom = customPerfScale[getCustomKey()];
-      document.getElementById('perfScaleState').textContent = custom && custom.on ? 'personnalisé' : 'officiel OP';
+      document.getElementById('perfScaleState').textContent = custom && custom.on ? 'Personnalisé' : 'Officiel OP';
       computeAthlePerfScore();
       renderClassGridTable();
       saveStateToStorage();
     }
 
     function renderPerfScalePanel() {
-      const panel = document.getElementById('perfScalePanel');
       const sc = PERF_SCALES[currentAps];
-      panel.hidden = !sc;
+      document.getElementById('btnPerfScale').hidden = !sc;
       if (!sc) return;
       const entry = customPerfScale[getCustomKey()];
       const isCustom = Boolean(entry && entry.on);
       const max = getPerfMax(currentNiveau);
       const unitTxt = sc.unit === 'sec_duree' ? "min'sec" : (sc.unit === 'metres' ? 'm' : 's');
-      document.getElementById('perfScaleState').textContent = isCustom ? 'personnalisé' : 'officiel OP';
+      document.getElementById('perfScaleState').textContent = isCustom ? 'Personnalisé' : 'Officiel OP';
       document.getElementById('perfScaleBody').innerHTML = `
         <fieldset class="perf-scale-modes" aria-label="Choix du barème de performance">
           <label><input type="radio" name="perfScaleMode" ${isCustom ? '' : 'checked'} onchange="setPerfScaleMode(false)"> Officiel OP</label>
@@ -4312,15 +4099,25 @@
       return formatMeasure(aps, sc[gKey][niveau][9]);
     }
 
-    function toggleBaremeDrawer(forceState) {
-      baremeDrawerOpen = typeof forceState === 'boolean' ? forceState : !baremeDrawerOpen;
-      const drawer = document.getElementById('customBaremeDrawer');
-      const btn = document.getElementById('btnToggleBaremeDrawer');
-      if (drawer) drawer.style.display = baremeDrawerOpen ? 'block' : 'none';
-      if (btn) btn.textContent = baremeDrawerOpen ? '✕ Fermer pts' : '⚙️ Ajuster pts';
-      if (baremeDrawerOpen) {
-        renderCustomBaremeDrawer(getBaremeConfig(currentNiveau, currentAps));
-      }
+    // Popups « barème » et « critères » : le focus revient au bouton d'origine à la fermeture
+    let cfgModalOpener = null;
+    function openCfgModal(id) {
+      cfgModalOpener = document.activeElement;
+      const m = document.getElementById(id);
+      m.classList.add('open');
+      m.querySelector('[data-modal-close]').focus();
+    }
+    function closeCfgModal(id) {
+      document.getElementById(id).classList.remove('open');
+      if (cfgModalOpener) cfgModalOpener.focus();
+      cfgModalOpener = null;
+    }
+
+    function toggleBaremeDrawer(open) {
+      baremeDrawerOpen = open;
+      if (!open) { closeCfgModal('customBaremeModal'); return; }
+      renderCustomBaremeDrawer(getBaremeConfig(currentNiveau, currentAps));
+      openCfgModal('customBaremeModal');
     }
 
     function ensureCustomBaremeEntry(niveau, aps) {
@@ -4439,13 +4236,12 @@
       drawer.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
           <div>
-            <strong style="font-size:0.86rem;color:#1E3A8A;">⚙️ Ajuster les points du Barème — ${escapeHtml(currentAps)} (${escapeHtml(currentNiveau === '1AB' ? '1Bac' : (currentNiveau === '2AB' ? '2Bac' : currentNiveau))})</strong>
+            <strong style="font-size:0.86rem;color:#1E3A8A;">${escapeHtml(currentAps)} (${escapeHtml(currentNiveau === '1AB' ? '1Bac' : (currentNiveau === '2AB' ? '2Bac' : currentNiveau))})</strong>
             <div style="font-size:0.75rem;color:#475569;">Modifiez les points par critère (pas de 0,05 / 0,25 pt). Le total Procédural (${cfg.procTotal} pts) se met à jour en direct.</div>
           </div>
           <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
-            <button type="button" class="q-chip" onclick="autoBalanceCustomBareme()">⚖️ Équilibrer OP</button>
-            <button type="button" class="q-chip" onclick="resetOfficialBareme()">↺ Barème officiel</button>
-            <button type="button" class="q-chip" onclick="toggleBaremeDrawer(false)">✕ Fermer</button>
+            <button type="button" class="q-chip" onclick="autoBalanceCustomBareme()">Équilibrer selon les OP</button>
+            <button type="button" class="q-chip" onclick="resetOfficialBareme()">Barème officiel</button>
           </div>
         </div>
         ${indivItemsHtml}
@@ -4463,19 +4259,10 @@
       `;
     }
 
-    function onConfigChange(keepDrawerState) {
-      const prevMode = currentCritMode;
+    function onConfigChange() {
       currentNiveau = document.getElementById('selNiveau').value;
       currentAps = document.getElementById('selAps').value;
       currentCritMode = document.getElementById('selCritMode').value;
-
-      if (!keepDrawerState && currentCritMode === 'custom' && prevMode !== 'custom') {
-        baremeDrawerOpen = true;
-        const drawer = document.getElementById('customBaremeDrawer');
-        const btn = document.getElementById('btnToggleBaremeDrawer');
-        if (drawer) drawer.style.display = 'block';
-        if (btn) btn.textContent = '✕ Fermer pts';
-      }
 
       const cfg = getBaremeConfig(currentNiveau, currentAps);
       const critsIndiv = cfg.isDual ? getCritsForAps(currentAps, 'indiv') : [];
@@ -4518,6 +4305,8 @@
       document.getElementById('pillCompMax').textContent = `/ ${cfg.compMax} pts`;
 
       // 2. Sauvegarder/restaurer la Perf Brute par APS et aligner critsIndiv/crits sur le nb réel de critères
+      const compInput = document.getElementById('inpComportemental');
+      if (parseFloat(compInput.value) === lastCompMax) compInput.value = cfg.compMax;
       const apsChanged = lastConfiguredAps && lastConfiguredAps !== currentAps;
       classStudents.forEach(st => {
         if (!st.perfByAps || typeof st.perfByAps !== 'object') st.perfByAps = {};
@@ -4534,6 +4323,8 @@
         }
         st.critsIndiv = Array.from({ length: Math.max(1, critsIndiv.length || 4) }, (_, i) => (Array.isArray(st.critsIndiv) && st.critsIndiv[i] === 1 ? 1 : 0));
         st.crits = Array.from({ length: Math.max(1, critsProc.length) }, (_, i) => (Array.isArray(st.crits) && st.crits[i] === 1 ? 1 : 0));
+        // Une note comportementale totale reste totale quand le maximum change avec le niveau
+        if (st.comp === lastCompMax || st.comp > cfg.compMax) st.comp = cfg.compMax;
         if (!cfg.isDual && st.rawPerf && String(st.rawPerf).trim() !== '') {
           const parsed = parseRawPerfToScore(currentAps, st.rawPerf, st.sexe, currentNiveau, cfg);
           if (parsed && parsed.score !== null) {
@@ -4542,6 +4333,7 @@
         }
       });
       lastConfiguredAps = currentAps;
+      lastCompMax = cfg.compMax;
 
       // 3. Mettre à jour Volets 1A, 1B, Concep/Comp, Tiroirs, Guide Dynamique, Liens, Totaux & Grille
       renderPerfScalePanel();
@@ -5231,9 +5023,9 @@
         perfScore = rawPerf.trim() ? Math.max(0, safeCfg.perfMax - 1.0) : 0;
       }
       let concep = parseFloat(st.concep);
-      if (isNaN(concep) || concep < 0 || concep > safeCfg.concepMax) concep = 0;
+      if (isNaN(concep) || concep < 0 || concep > safeCfg.concepMax) concep = safeCfg.concepMax;
       let comp = parseFloat(st.comp);
-      if (isNaN(comp) || comp < 0 || comp > safeCfg.compMax) comp = 0;
+      if (isNaN(comp) || comp < 0 || comp > safeCfg.compMax) comp = safeCfg.compMax;
       const perfByAps = (st.perfByAps && typeof st.perfByAps === 'object') ? { ...st.perfByAps } : {};
       return {
         nom: String(st.nom || '').trim() || 'Élève',
@@ -5303,9 +5095,8 @@
 
     function onClassNameChange(val) {
       currentClassName = String(val || '').trim() || 'Classe 1';
-      const inp = document.getElementById('classNameInput');
-      if (inp && inp.value !== currentClassName) inp.value = currentClassName;
       updateFullscreenContextBadge();
+      window.PEPSCalcClasses?.refresh();
       saveStateToStorage();
     }
 
@@ -5323,11 +5114,12 @@
           customBaremeConfig,
           customPerfScale,
           sexeAuto: 1,
+          notesPleines: 1,
           customCriteriaMap,
           indivCritIndivChoices,
           indivCritChoices,
-          concepVal: document.getElementById('inpConceptuel')?.value || 2.5,
-          compVal: document.getElementById('inpComportemental')?.value || 3.5,
+          concepVal: document.getElementById('inpConceptuel')?.value || 3,
+          compVal: document.getElementById('inpComportemental')?.value || lastCompMax,
           classStudents: classStudents.slice(0, MAX_CLASS_STUDENTS)
         };
         localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
@@ -5381,6 +5173,7 @@
           // Sans cela, onConfigChange croit à un changement d'APS et efface les performances sauvegardées
           lastConfiguredAps = data.aps;
         }
+        lastCompMax = getBaremeConfig(currentNiveau, currentAps).compMax;
         if (data.sexe === 'F' || data.sexe === 'G') {
           currentSexe = data.sexe;
           document.getElementById('btnSexeG')?.classList.toggle('active', currentSexe === 'G');
@@ -5394,9 +5187,6 @@
         }
         if (data.className) {
           currentClassName = String(data.className).trim() || 'Classe 1';
-          if (document.getElementById('classNameInput')) {
-            document.getElementById('classNameInput').value = currentClassName;
-          }
         }
         if (Array.isArray(data.indivCritIndivChoices) && data.indivCritIndivChoices.length >= 1) {
           indivCritIndivChoices = data.indivCritIndivChoices.map(v => (v === 1 ? 1 : 0));
@@ -5416,6 +5206,10 @@
           // Listes enregistrées avant la détection automatique : l'import Massar mettait tout le monde en « G »
           if (!data.sexeAuto && classStudents.every(s => s.sexe === 'G')) {
             classStudents.forEach(s => { s.sexe = inferGenderFromName(s.nom); });
+          }
+          // Listes enregistrées quand ces deux notes valaient 0 par défaut et n'ont jamais été saisies
+          if (!data.notesPleines && classStudents.every(s => s.concep === 0 && s.comp === 0)) {
+            classStudents.forEach(s => { s.concep = cfg.concepMax; s.comp = cfg.compMax; });
           }
         }
         return data.mode || 'classe';
@@ -5452,18 +5246,13 @@
       const cfg = getBaremeConfig(currentNiveau, currentAps);
       currentClassName = 'Classe 1';
       hasImportedExcelNames = false;
-      if (document.getElementById('classNameInput')) {
-        document.getElementById('classNameInput').value = currentClassName;
-      }
       classStudents = [
         normalizeStudentObj({
           nom: 'Élève',
           sexe: 'G',
           status: 'OK',
           rawPerf: '',
-          perfScore: 0,
-          concep: 0,
-          comp: 0
+          perfScore: 0
         }, cfg)
       ];
       saveStateToStorage();
@@ -5474,15 +5263,11 @@
     // =========================================================================
     // 8B. ATELIER PERSONNALISATION DES CRITÈRES (AJOUTER / MODIFIER / SUPPRIMER)
     // =========================================================================
-    function toggleCritAtelierPanel(forceState) {
-      critAtelierOpen = typeof forceState === 'boolean' ? forceState : !critAtelierOpen;
-      const panel = document.getElementById('critAtelierPanel');
-      const btn = document.getElementById('btnToggleCritAtelier');
-      if (panel) panel.style.display = critAtelierOpen ? 'block' : 'none';
-      if (btn) btn.textContent = critAtelierOpen ? '✕ Fermer Critères' : '✎ Critères & Poids';
-      if (critAtelierOpen) {
-        renderCritAtelierPanel(getBaremeConfig(currentNiveau, currentAps));
-      }
+    function toggleCritAtelierPanel(open) {
+      critAtelierOpen = open;
+      if (!open) { closeCfgModal('critAtelierModal'); return; }
+      renderCritAtelierPanel(getBaremeConfig(currentNiveau, currentAps));
+      openCfgModal('critAtelierModal');
     }
 
     function ensureCustomCriteriaEntry(niveau, aps) {
@@ -5508,7 +5293,7 @@
         <div style="margin-top:0.75rem;">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.4rem;">
             <strong style="font-size:0.8rem;color:${accent};">${title} (${crits.length} critère${crits.length > 1 ? 's' : ''} · ${kind === 'indiv' ? cfg.perfMax : cfg.procMax} pts)</strong>
-            <button type="button" class="q-chip" onclick="openAddCritModal('${kind}')">➕ Ajouter un critère</button>
+            <button type="button" class="q-chip" onclick="openAddCritModal('${kind}')">Ajouter un critère</button>
           </div>
           <div class="crit-atelier-grid">
             ${crits.map((c, idx) => `
@@ -5531,12 +5316,11 @@
       panel.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
           <div>
-            <strong style="font-size:0.9rem;color:#1E3A8A;">✎ Personnaliser les Critères — ${escapeHtml(currentAps)}</strong>
+            <strong style="font-size:0.9rem;color:#1E3A8A;">${escapeHtml(currentAps)}</strong>
             <div style="font-size:0.76rem;color:#475569;">Ajoutez, renommez ou supprimez des critères. Tous les tableaux et exports s'adaptent instantanément.</div>
           </div>
           <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
-            <button type="button" class="q-chip" onclick="resetOfficialCriteria()">↺ Critères officiels</button>
-            <button type="button" class="q-chip" onclick="toggleCritAtelierPanel(false)">✕ Fermer</button>
+            <button type="button" class="q-chip" onclick="resetOfficialCriteria()">Critères officiels</button>
           </div>
         </div>
         ${cfg.isDual ? renderBlock('indiv', `1A. ${escapeHtml(cfg.labelPerf)}`, critsIndiv, cfg.critWeightsIndiv, '#1E40AF') : ''}
@@ -5738,9 +5522,7 @@
         sexe: 'G',
         status: 'OK',
         rawPerf: '',
-        perfScore: 0,
-        concep: 0,
-        comp: 0
+        perfScore: 0
       }, cfg));
       saveStateToStorage();
       renderClassGridTable();
@@ -5938,8 +5720,11 @@
       if (countBadge) countBadge.textContent = `${classStudents.length} / ${MAX_CLASS_STUDENTS} élèves`;
       const rowCountLbl = document.getElementById('tableRowCountLabel');
       if (rowCountLbl) rowCountLbl.textContent = `${classStudents.length} / ${MAX_CLASS_STUDENTS} élève${classStudents.length > 1 ? 's' : ''}`;
-      const clsInp = document.getElementById('classNameInput');
-      if (clsInp && document.activeElement !== clsInp) clsInp.value = currentClassName || 'Classe 1';
+      window.PEPSCalcClasses?.refresh();
+      document.getElementById('critModeState').textContent = currentCritMode === 'custom' ? 'Points personnalisés' : (currentCritMode === 'nuance' ? 'Case 2 = 0,5 pt' : 'Case 2 = 0 pt');
+      document.getElementById('critCountState').textContent = cfg.isDual
+        ? `${cfg.critWeightsIndiv.length} individuels + ${cfg.critWeights.length} collectifs`
+        : `${cfg.critWeights.length} critères`;
       updateFullscreenContextBadge();
       const btnAdd = document.getElementById('btnAddRowClass');
       if (btnAdd) btnAdd.disabled = classStudents.length >= MAX_CLASS_STUDENTS;
@@ -6118,7 +5903,7 @@
             `;
           }
 
-          const totalCellHtml = `<td id="rowTotalCell_${rIdx}" class="tabular-nums" style="font-weight:800;font-size:0.88rem;color:#166534;background:#DCFCE7;">${scores.total.toFixed(2)} / 20</td>`;
+          const totalCellHtml = `<td id="rowTotalCell_${rIdx}" class="tabular-nums" style="white-space:nowrap;font-weight:800;font-size:0.88rem;color:#166534;background:#DCFCE7;">${scores.total.toFixed(2)} / 20</td>`;
 
           return `
             <tr>
@@ -6781,7 +6566,12 @@
       }
       const mode = document.getElementById('mapImportMode')?.value || 'replace';
       const cfg = getBaremeConfig(currentNiveau, currentAps);
-      const modalClassName = String(document.getElementById('mapClassName')?.value || '').trim();
+      let modalClassName = String(document.getElementById('mapClassName')?.value || '').trim();
+      if (mode !== 'append' && window.PEPSCalcClasses) {
+        // La classe affichée est gardée dans le menu « Classe » avant d'être remplacée
+        modalClassName = PEPSCalcClasses.prepareReplace(modalClassName || currentClassName);
+        if (!modalClassName) return;
+      }
       if (modalClassName) {
         currentClassName = modalClassName;
       }
@@ -6796,9 +6586,7 @@
           sexe: item.sexe,
           status: 'OK',
           rawPerf: '',
-          perfScore: 0,
-          concep: 0,
-          comp: 0
+          perfScore: 0
         }, cfg));
       });
 
@@ -7681,28 +7469,31 @@
         const targetMode = (pMode === 'classe' || pMode === 'indiv') ? pMode : (savedMode || 'classe');
         switchCalcMode(targetMode);
 
+        const modalClosers = {
+          editSingleCritModal: closeEditSingleCritModal,
+          excelMapModal: closeExcelMapModal,
+          exportCompletedModal: closeCompletedExportModal,
+          exportBruteModal: closeBruteExportModal,
+          perfScaleModal: () => closeCfgModal('perfScaleModal'),
+          customBaremeModal: () => toggleBaremeDrawer(false),
+          critAtelierModal: () => toggleCritAtelierPanel(false)
+        };
         document.addEventListener('keydown', function(ev) {
           if (ev.key === 'Escape') {
-            const hasOpenModal = ['excelMapModal', 'exportCompletedModal', 'exportBruteModal', 'editSingleCritModal']
-              .some(id => document.getElementById(id)?.classList.contains('open'));
-            if (hasOpenModal) {
-              closeExcelMapModal();
-              closeCompletedExportModal();
-              closeBruteExportModal();
-              closeEditSingleCritModal();
+            // Ferme seulement la fenêtre du dessus
+            const top = Object.keys(modalClosers).find(id => document.getElementById(id)?.classList.contains('open'));
+            const dyn = document.querySelector('[id^="pcc"].excel-modal-backdrop.open');
+            if (dyn) {
+              dyn.classList.remove('open');
+            } else if (top) {
+              modalClosers[top]();
             } else if (gridFullscreenOpen) {
               toggleGridFullscreen(false);
             }
           }
         });
-        ['excelMapModal', 'exportCompletedModal', 'exportBruteModal', 'editSingleCritModal'].forEach(id => {
-          document.getElementById(id)?.addEventListener('click', function(ev) {
-            if (ev.target !== this) return;
-            if (id === 'excelMapModal') closeExcelMapModal();
-            if (id === 'exportCompletedModal') closeCompletedExportModal();
-            if (id === 'exportBruteModal') closeBruteExportModal();
-            if (id === 'editSingleCritModal') closeEditSingleCritModal();
-          });
+        Object.entries(modalClosers).forEach(([id, close]) => {
+          document.getElementById(id)?.addEventListener('click', function(ev) { if (ev.target === this) close(); });
         });
         document.getElementById('inpEditCritNom')?.addEventListener('keydown', function(ev) {
           if (ev.key === 'Enter') {
@@ -7720,6 +7511,6 @@
   <script src="/assets/profeps-feedback.js?v=2026122504" defer></script>
   <!-- PROFEPS_FEEDBACK_SCRIPT_END -->
   <script src="/assets/profeps-account.js?v=2026122501" defer></script><!-- PEPS_ACCOUNT_JS -->
-  <!-- PEPS_CALC_CLASSES --><script src="/assets/profeps-massar.js?v=2026122502" defer></script><script src="/assets/profeps-calc-classes.js?v=2026122901" defer></script><!-- /PEPS_CALC_CLASSES -->
+  <!-- PEPS_CALC_CLASSES --><script src="/assets/profeps-massar.js?v=2026122502" defer></script><script src="/assets/profeps-calc-classes.js?v=2026122902" defer></script><!-- /PEPS_CALC_CLASSES -->
 </body>
 </html>
