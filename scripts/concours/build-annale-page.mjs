@@ -58,7 +58,8 @@ const HUB = CAR ? CAR.hub : PRO ? 'sujets-corriges-examen-professionnel-eps.html
 const LIENS = A.liens;
 const SPE = A.specialite.replace(/^[A-ZÉ](?=[a-zé])/, (c) => c.toLowerCase());
 const DE_SPE = /^Toutes/.test(A.specialite) ? 'de sciences de l’éducation ' : `${/^[aeiouéh]/.test(SPE) ? 'd’' : 'de '}${SPE} `;
-const MIN = LIENS ? parseInt(A.duree) * 60 / NQ : 2; // minutes per question
+const MIN = A.min || (LIENS ? parseInt(A.duree) * 60 / NQ : 2); // minutes per question (A.min when the paper also has written parts)
+const NOFF = Q.filter((q) => q.confidence !== 'officielle').length; // questions missing from a partial official key
 const partial = /pas disponibles/.test(A.transcription.note || '');
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -71,7 +72,7 @@ const FAQ = [
     `Sur cette page : le sujet est retapé dans un PDF gratuit, suivi du corrigé ProfEPS question par question. Le fichier est libre de diffusion mais ne peut pas être vendu.`.replace("question par question", ESSAY ? (AGR ? "partie par partie" : "(plan, barème et exemples)") : "question par question")],
   A.corrige.officiel && ESSAY ? ['Ce corrigé est-il officiel ?',
     `En partie : le barème (la répartition des points) et les grandes idées attendues viennent des éléments de réponse officiels publiés par le ${ORG}. Le plan détaillé, les exemples et les extraits de rédaction sont écrits par ProfEPS.`] : A.corrige.officiel ? ['Ce corrigé est-il officiel ?',
-    `Oui pour les réponses : elles reprennent les éléments de réponse officiels publiés par le ${ORG} pour cette session. Les explications de chaque réponse sont rédigées par ProfEPS.`] : ESSAY && AGR ? ['Ce corrigé est-il officiel ?',
+    `Oui pour les réponses : elles reprennent les éléments de réponse officiels publiés par le ${ORG} pour cette session. Les explications de chaque réponse sont rédigées par ProfEPS.${counts.officielle && NOFF ? ` Exception : la copie du corrigé officiel qui circule est incomplète, et ProfEPS propose sa propre réponse pour ${NOFF} questions, signalées une par une.` : ''}`] : ESSAY && AGR ? ['Ce corrigé est-il officiel ?',
     'Non. Nous n’avons trouvé aucun corrigé officiel de ce sujet. Celui-ci est rédigé par ProfEPS et peut contenir des erreurs. Une étiquette indique le niveau de certitude de chaque partie.'] : ESSAY ? ['Ce corrigé est-il officiel ?',
     'Non. Aucun élément de réponse officiel n’a été publié pour ce sujet. Le plan, la répartition des points (quand le sujet ne la donne pas) et les exemples de rédaction sont proposés par ProfEPS, à partir des orientations pédagogiques et de la didactique ' + (/eps/i.test(A.id) ? 'de l’EPS.' : 'de la discipline.')] : ['Ce corrigé est-il officiel ?',
     `Non. Le ministère et le ${ORG} n’ont pas publié de corrigé pour cette épreuve. Les réponses sont proposées par ProfEPS, avec un niveau de certitude pour chaque question : ${counts.sure} réponses sûres, ${counts.probable} probables et ${counts.discutee} discutées.`],
@@ -112,7 +113,7 @@ const CONTENT = `
         <a href="${HUB}" class="back-link">← Concours Taalim${PRO ? ' et examens professionnels' : ''}</a>
 
         <div class="article-content">
-            <p>Voici le <strong>${typo(EP_PHRASE)}</strong> ${LIENS && /^Toutes/.test(A.specialite) ? 'pour' : 'en'} <strong>${typo(LIENS ? SPE : A.specialite)}</strong> ${/^[aeéiouÉ]/i.test(A.concours) ? "de l’" : "du "}<strong>${typo(A.concours.replace(/^./, (c) => /^[aeéiouÉ]/i.test(A.concours) ? c.toLowerCase() : c))}</strong> (${typo(A.sessionLabel.toLowerCase())}). ${ESSAY && AGR ? `Nous l’avons retapé et nous proposons un <strong>corrigé détaillé</strong>, partie par partie. Le tout est aussi disponible en <strong>PDF</strong>.` : ESSAY ? `C’est un <strong>sujet de rédaction</strong> : nous l’avons retapé et nous proposons un corrigé complet, avec le <strong>barème</strong>, un <strong>plan détaillé</strong> et des <strong>exemples de rédaction</strong>. Le tout est aussi disponible en <strong>PDF</strong>.` : `Nous l’avons retapé proprement et nous l’avons corrigé question par question. Vous pouvez le <strong>télécharger en PDF</strong> ou le faire <strong>en ligne</strong>, avec votre score et l’explication de chaque réponse.`}</p>
+            <p>Voici le <strong>${typo(EP_PHRASE)}</strong> ${LIENS && /^Toutes/.test(A.specialite) ? 'pour' : 'en'} <strong>${typo(LIENS ? SPE : A.specialite)}</strong> ${/^[aeéiouÉ]/i.test(A.concours) ? "de l’" : "du "}<strong>${typo(A.concours.replace(/^./, (c) => /^[aeéiouÉ]/i.test(A.concours) ? c.toLowerCase() : c))}</strong> (${typo(A.sessionLabel.toLowerCase())}). ${ESSAY && AGR ? `Nous l’avons retapé et nous proposons un <strong>corrigé détaillé</strong>, partie par partie. Le tout est aussi disponible en <strong>PDF</strong>.` : ESSAY ? `C’est un <strong>sujet de rédaction</strong> : nous l’avons retapé et nous proposons un corrigé complet, avec le <strong>barème</strong>, un <strong>plan détaillé</strong> et des <strong>exemples de rédaction</strong>. Le tout est aussi disponible en <strong>PDF</strong>.` : `Nous l’avons retapé proprement et nous l’avons corrigé question par question. Vous pouvez le <strong>télécharger en PDF</strong> ou le faire <strong>en ligne</strong>, avec votre score et l’explication de chaque réponse.${LIENS && A.redaction ? ' La partie rédigée a aussi son <strong>barème</strong> et des <strong>exemples de réponse</strong>.' : ''}`}</p>
 
             <div class="an-dlbox" id="telecharger">
                 <div>
@@ -152,13 +153,13 @@ const CONTENT = `
             </div>
             <p><button type="button" class="an-reset" id="an-reset">↺ Recommencer le QCM</button></p>`}
 
-            ${A.redaction ? `<h2 id="redaction">${typo(A.redaction.titre)}</h2>
-            <div class="info-box"><h4>📝 Sujet</h4>${A.redaction.sujet.split(/\n+/).map((p, i) => i ? `<p>${typo(p)}</p>` : `<p><strong>${typo(p)}</strong></p>`).join('')}</div>
+            ${A.redaction ? `${A.redaction.lang === 'ar' ? '<div class="an-ar" lang="ar" dir="rtl">' : ''}<h2 id="redaction">${typo(A.redaction.titre)}</h2>
+            <div class="info-box"><h4>📝 ${A.redaction.lang === 'ar' ? 'الموضوع' : 'Sujet'}</h4>${A.redaction.sujet.split(/\n+/).map((p, i) => i ? `<p>${typo(p)}</p>` : `<p><strong>${typo(p)}</strong></p>`).join('')}</div>
             <p>${typo(A.redaction.note)}</p>
             <div class="an-plan">${A.redaction.plan.map(([t, p, items]) => `<div class="an-pl"><p class="an-pl-h"><strong>${typo(t)}</strong> <span class="an-conf an-c-sure">${typo(p)}</span></p><ul>${items.map((i) => `<li>${typo(i)}</li>`).join('')}</ul></div>`).join('')}</div>
             ${(A.redaction.extraits || []).map(([t, txt]) => `<h3>${typo(t)}</h3>
             <div class="an-ex">${txt.split(/\n+/).map((p) => `<p>${typo(p)}</p>`).join('')}</div>`).join('\n            ')}
-            ${A.redaction.conseils ? `<div class="success-box"><h4>💡 Conseils ProfEPS pour rédiger</h4><p>${typo(A.redaction.conseils)}</p></div>` : ''}` : ''}
+            ${A.redaction.conseils ? `<div class="success-box"><h4>💡 Conseils ProfEPS pour rédiger</h4><p>${typo(A.redaction.conseils)}</p></div>` : ''}${A.redaction.lang === 'ar' ? '</div>' : ''}` : ''}
 
             ${ESSAY ? '' : `<h2 id="grille">Grille des réponses</h2>
             <p>La grille complète, pour corriger une copie faite sur papier. Cliquez sur un numéro pour revoir la question.</p>
@@ -253,6 +254,10 @@ html[data-theme=dark] .article-content .an-ctx{background:#0f172a;border-color:#
 .article-content .an-pl ul{margin:0;padding-left:1.1rem}
 .article-content .an-pl li{font-size:.92rem;margin:.15rem 0}
 html[data-theme=dark] .an-pl{background:#0f172a;border-color:#1e293b}
+.an-ar{text-align:right}
+.article-content .an-ar .info-box{border-left:0;border-right:5px solid #3347D6}
+.an-ar .an-pl{border-left:1px solid #e2e8f0;border-right:4px solid #3347D6}
+.article-content .an-ar .an-pl ul{padding-left:0;padding-right:1.1rem}
 .an-ex{border:1px dashed #94a3b8;border-radius:12px;padding:.8rem 1rem;background:#f8fafc;margin:.6rem 0 1rem}
 .article-content .an-ex p{margin:.4rem 0;font-size:.95rem}
 html[data-theme=dark] .an-ex{background:#0f172a;border-color:#334155}

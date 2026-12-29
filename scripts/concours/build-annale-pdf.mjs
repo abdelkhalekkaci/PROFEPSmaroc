@@ -42,8 +42,10 @@ const cHtml = A.questions.map(q => {
   <div class="ct">${esc(q.text)} <em>${esc(q.options[q.answer])}</em></div><p>${esc(q.explanation)}</p></div>`;
 }).join('');
 const R = A.redaction;
-const rSujet = R ? `<h2>${esc(R.titre)}</h2><div class="rs">${R.sujet.split(/\n+/).map((p, i) => i ? `<p style="font-weight:400;margin:5px 0 0">${esc(p)}</p>` : esc(p)).join('')}</div>` : '';
-const rCorr = R ? `<h2>${esc(R.titre)}${T.corrEl}</h2><p class="note">${esc(R.note)}</p>${R.plan.map(([t, pts, items]) => `<div class="c"><div class="ch"><span class="ans">${esc(t)}</span><span class="cf" style="color:#065f46;background:#d1fae5">${esc(pts)}</span></div><ul>${items.map(i => `<li>${esc(i)}</li>`).join('')}</ul></div>`).join('')}${(R.extraits || []).map(([t, txt]) => `<div class="ex"><b>${esc(t)}</b>${txt.split(/\n+/).map(p => `<p>${esc(p)}</p>`).join('')}</div>`).join('')}${R.conseils ? `<p class="note"><b>${T.tips}</b> ${esc(R.conseils)}</p>` : ''}` : '';
+const RTL = R?.lang === 'ar' && !AR ? h => `<div class="rtl" lang="ar" dir="rtl">${h}</div>` : h => h; // Arabic written part inside a French paper
+if (R?.lang === 'ar') T.corrEl = ': عناصر التصحيح';
+const rSujet = R ? RTL(`<h2>${esc(R.titre)}</h2><div class="rs">${R.sujet.split(/\n+/).map((p, i) => i ? `<p style="font-weight:400;margin:5px 0 0">${esc(p)}</p>` : esc(p)).join('')}</div>`) : '';
+const rCorr = R ? RTL(`<h2>${esc(R.titre)}${T.corrEl}</h2><p class="note">${esc(R.note)}</p>${R.plan.map(([t, pts, items]) => `<div class="c"><div class="ch"><span class="ans">${esc(t)}</span><span class="cf" style="color:#065f46;background:#d1fae5">${esc(pts)}</span></div><ul>${items.map(i => `<li>${esc(i)}</li>`).join('')}</ul></div>`).join('')}${(R.extraits || []).map(([t, txt]) => `<div class="ex"><b>${esc(t)}</b>${txt.split(/\n+/).map(p => `<p>${esc(p)}</p>`).join('')}</div>`).join('')}${R.conseils ? `<p class="note"><b>${T.tips}</b> ${esc(R.conseils)}</p>` : ''}`) : '';
 
 const html = `<!DOCTYPE html><html lang="${AR ? 'ar' : 'fr'}" dir="${AR ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><style>
 @page{size:A4;margin:22mm 14mm 18mm}
@@ -63,6 +65,7 @@ h2{font-size:12.5pt;color:#3347D6;border-bottom:2px solid #3347D6;padding-bottom
 .brk{page-break-before:always}
 .ctx{border:1px solid #c7d2fe;border-radius:6px;background:#f5f8ff;padding:6px 10px;margin:0 0 7px;font-size:9.8pt}.ctx p{margin:3px 0}.fig{display:block;max-width:100%;max-height:95mm;margin:0 auto 7px;page-break-inside:avoid}pre{direction:ltr;text-align:left;margin:0;padding:6px 10px;background:#f1f5f9;font:9pt/1.4 Consolas,monospace;white-space:pre-wrap}
 .rs{border:1px solid #cbd5e1;border-left:4px solid #3347D6;border-radius:6px;padding:8px 10px;font-weight:700;background:#f8fafc}.c ul{margin:3px 0 0;padding-left:18px;font-size:9.6pt}
+.rtl{line-height:1.7}.rtl .c{border-left:0;border-right:3px solid #3347D6;padding:4px 9px 4px 0}.rtl .rs{border-left:1px solid #cbd5e1;border-right:4px solid #3347D6}.rtl .c ul{padding-left:0;padding-right:18px}
 ${AR ? `html[dir=rtl] .c{border-left:0;border-right:3px solid #3347D6;padding:4px 9px 4px 0}html[dir=rtl] .rs{border-left:1px solid #cbd5e1;border-right:4px solid #3347D6}html[dir=rtl] .c ul{padding-left:0;padding-right:18px}body{font-size:11pt;line-height:1.7}.cover .ar{direction:ltr;text-align:left;font-weight:600}` : ''}</style></head><body>
 <div class="cover"><h1>${esc(A.concours)}</h1>
 <div class="ar">${esc(AR ? (A.concoursFr || '') : A.concoursAr)}</div>
