@@ -75,7 +75,13 @@ const META = {
     mesh: [['sujets-corriges-concours-orientation-planification.html', 'مواضيع التوجيه والتخطيط المصححة'], ['article-concours-orientation-planification.html', 'دليل مباراة التوجيه والتخطيط'], ['concours-inspection-orientation-administration-maroc.html', 'أسئلة التفتيش والتوجيه والإدارة'], ['ar-manhajiyat-wadia-mihaniya-oloum-tarbiya-2026.html', 'منهجية معالجة الوضعية المهنية']],
   },
 };
-const M = META[A.serie] || META['examen-pro'];
+const LIENS = A.liens; // CRMEF paper of another subject than EPS: its own links
+const M = META[A.serie] || (LIENS ? {
+  hub: 'concours-crmef-hub.html', label: 'مباراة ولوج المراكز الجهوية',
+  cont: LIENS.map(([u, t]) => `<a href="${u}">${t}</a>`).join('، '),
+  read: ['bibliotheque-sciences-education-crmef-pdf-maroc.html', 'Bibliothèque PDF des sciences de l’éducation', 'fr'],
+  mesh: [['concours-crmef-hub.html', 'مباراة التعليم'], ...LIENS],
+} : META['examen-pro']);
 const SER = A.serieLabel || M.label;
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -99,9 +105,12 @@ const FAQ = [
 
 const qHtml = Q.map((q) => {
   const [cl, cc] = CONF[q.confidence] || CONF.probable;
-  return `
+  return `${(q.passage || []).length ? `
+                <div class="an-ctx">${q.passage.map((p) => `<p>${typo(p)}</p>`).join('')}</div>` : ''}${(q.images || []).map((i) => `
+                <figure class="an-fig"><img src="${i.src}" alt="${esc(i.alt)}" width="${i.w}" height="${i.h}" loading="lazy"></figure>`).join('')}
                 <div class="an-q" id="q${q.n}" data-answer="${q.answer}">
-                    <p class="an-q-t"><span class="an-q-n">${q.n}</span> ${typo(q.text)}</p>
+                    <p class="an-q-t"><span class="an-q-n">${q.n}</span> ${typo(q.text)}</p>${q.code ? `
+                    <pre class="an-code"><code>${esc(q.code)}</code></pre>` : ''}
                     <ol class="an-opts">${Object.entries(q.options).map(([k, v]) => `
                         <li><button type="button" class="an-opt" data-k="${k}"><b>${k}</b> ${typo(v)}</button></li>`).join('')}
                     </ol>
@@ -198,8 +207,7 @@ const CONTENT = `
                 <h4>📌 اقرأ أيضا</h4>
                 <p>👈 <a href="concours-crmef-hub.html">مباراة التعليم: مواضيع مصححة وتحضير</a></p>
                 <p>👈 <a href="${M.read[0]}" lang="fr" dir="ltr">${M.read[1]}</a></p>
-                <p>👈 <a href="textes-officiels-eps-sport-scolaire-maroc.html">النصوص الرسمية للتربية البدنية والرياضة المدرسية</a></p>
-            </div>
+${LIENS ? '' : '                <p>👈 <a href="textes-officiels-eps-sport-scolaire-maroc.html">النصوص الرسمية للتربية البدنية والرياضة المدرسية</a></p>\n'}            </div>
         </div>
         <div class="share-section">
             <p><strong>شارك هذا الموضوع المصحح</strong></p>
@@ -232,7 +240,7 @@ html[dir=rtl] .info-box,html[dir=rtl] .success-box,html[dir=rtl] .read-also{bord
 .an-dl-k{font-size:.85rem;font-weight:800;color:#3347D6}
 .an-dl-t{font-weight:800;font-size:1.05rem;color:#0f172a}
 .an-dl-s{font-size:.82rem;color:#475569;margin-top:.25rem!important;text-align:left}
-.an-dl{flex:0 0 auto;display:inline-block;background:linear-gradient(135deg,#3347D6,#065E77);color:#fff!important;font-weight:800;padding:.8rem 1.3rem;border-radius:12px;text-decoration:none!important}
+.an-dl{flex:0 1 auto;max-width:100%;box-sizing:border-box;text-align:center;display:inline-block;background:linear-gradient(135deg,#3347D6,#065E77);color:#fff!important;font-weight:800;padding:.8rem 1.3rem;border-radius:12px;text-decoration:none!important}
 .an-score{position:sticky;top:70px;z-index:5;margin:1rem 0;padding:.6rem 1rem;border-radius:12px;background:#0f172a;color:#fff;font-weight:700;font-size:.95rem;text-align:center}
 .an-score b{color:#86efac}
 .an-quiz{display:flex;flex-direction:column;gap:1rem}
@@ -247,6 +255,13 @@ html[dir=rtl] .info-box,html[dir=rtl] .success-box,html[dir=rtl] .read-also{bord
 .an-opt[disabled]{cursor:default}
 .an-opt.ok{background:#dcfce7;border-color:#16a34a;color:#14532d}
 .an-opt.ko{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+.article-content .an-ctx{border:1px solid #c7d2fe;border-radius:12px;padding:.8rem 1rem;background:#f5f8ff;color:#1e293b}
+.article-content .an-ctx p{margin:.35rem 0;font-size:.95rem}
+.an-opt,.an-q-t,.an-sol,.an-ctx{overflow-wrap:anywhere}
+.an-fig{margin:0;text-align:center}
+.an-fig img{max-width:100%;height:auto;background:#fff;border:1px solid #e2e8f0;border-radius:10px}
+.an-code{direction:ltr;text-align:left;overflow-x:auto;margin:0 0 .7rem;padding:.7rem .9rem;border-radius:10px;background:#0f172a;color:#e2e8f0;font:.85rem/1.5 Consolas,Menlo,monospace;white-space:pre}
+html[data-theme=dark] .article-content .an-ctx{background:#0f172a;border-color:#334155;color:#e2e8f0}
 .an-sol{margin-top:.6rem}
 .an-sol summary{cursor:pointer;font-weight:700;color:#065E77;font-size:.92rem}
 .article-content .an-sol p{margin:.45rem 0 0;font-size:.94rem}

@@ -30,8 +30,9 @@ const T = AR ? { sure: 'إجابة مؤكدة', probable: 'إجابة مرجحة
   head: A.serie === 'examen-pro' ? "· Annales des examens professionnels de l'éducation, corrigées" : "· Annales des concours de l'éducation, corrigées", foot: 'Retranscription et corrigé :', free: '· Gratuit, ne peut pas être vendu', page: 'Page' };
 const CONF = { sure: [T.sure, '#065f46', '#d1fae5'], probable: [T.probable, '#1e3a8a', '#dbeafe'], discutee: [T.discutee, '#92400e', '#fef3c7'], officielle: [T.officielle, '#065f46', '#d1fae5'] };
 
-const qHtml = A.questions.map(q => `
-  <div class="q"><div class="qh"><span class="qn">Q${q.n}</span><span class="qt">${esc(q.text)}</span></div>
+const img = i => `<img class="fig" alt="" src="data:image/webp;base64,${fs.readFileSync(path.join(ROOT, 'public', i.src)).toString('base64')}">`;
+const qHtml = A.questions.map(q => `${(q.passage || []).length ? `<div class="ctx">${q.passage.map(p => `<p>${esc(p)}</p>`).join('')}</div>` : ''}${(q.images || []).map(img).join('')}
+  <div class="q"><div class="qh"><span class="qn">Q${q.n}</span><span class="qt">${esc(q.text)}</span></div>${q.code ? `<pre>${esc(q.code)}</pre>` : ''}
   ${Object.entries(q.options).map(([k, v]) => `<div class="o"><span class="ok">${k}</span><span>${esc(v)}</span></div>`).join('')}</div>`).join('');
 
 const keyGrid = A.questions.map(q => `<div class="kc"><b>Q${q.n}</b><span>${q.answer}</span></div>`).join('');
@@ -60,6 +61,7 @@ h2{font-size:12.5pt;color:#3347D6;border-bottom:2px solid #3347D6;padding-bottom
 .cf{white-space:nowrap;flex:none;font-size:7.8pt;font-weight:700;border-radius:20px;padding:1px 7px}.ct{font-size:9.5pt;color:#334155;margin:3px 0}.ct em{font-style:normal;font-weight:700;color:#0f172a}.c p{margin:2px 0 0;font-size:9.6pt}
 .ex{border:1px dashed #94a3b8;border-radius:6px;padding:6px 10px;margin:0 0 8px;background:#f8fafc;page-break-inside:avoid}.ex b{color:#065E77}.ex p{margin:3px 0 0;font-size:9.6pt}
 .brk{page-break-before:always}
+.ctx{border:1px solid #c7d2fe;border-radius:6px;background:#f5f8ff;padding:6px 10px;margin:0 0 7px;font-size:9.8pt}.ctx p{margin:3px 0}.fig{display:block;max-width:100%;max-height:95mm;margin:0 auto 7px;page-break-inside:avoid}pre{direction:ltr;text-align:left;margin:0;padding:6px 10px;background:#f1f5f9;font:9pt/1.4 Consolas,monospace;white-space:pre-wrap}
 .rs{border:1px solid #cbd5e1;border-left:4px solid #3347D6;border-radius:6px;padding:8px 10px;font-weight:700;background:#f8fafc}.c ul{margin:3px 0 0;padding-left:18px;font-size:9.6pt}
 ${AR ? `html[dir=rtl] .c{border-left:0;border-right:3px solid #3347D6;padding:4px 9px 4px 0}html[dir=rtl] .rs{border-left:1px solid #cbd5e1;border-right:4px solid #3347D6}html[dir=rtl] .c ul{padding-left:0;padding-right:18px}body{font-size:11pt;line-height:1.7}.cover .ar{direction:ltr;text-align:left;font-weight:600}` : ''}</style></head><body>
 <div class="cover"><h1>${esc(A.concours)}</h1>

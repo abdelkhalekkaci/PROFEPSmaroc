@@ -37,7 +37,8 @@ const OFFICIEL = ['Les corrigés sont-ils officiels ?', 'Non, sauf mention contr
 
 export const TYPES = [
   { id: 'sujets-corriges', serie: undefined, tone: 'blue', nav: 'Concours CRMEF', ar: 'مباراة ولوج المراكز الجهوية', who: 'Devenir enseignant après la licence',
-    groups: [['Épreuve de spécialité EPS', has('specialite')], ['Épreuve de didactique EPS', has('didactique')]],
+    groups: [['EPS, épreuve de spécialité', a => /-eps-.*specialite/.test(a.id)], ['EPS, épreuve de didactique', has('-eps-didactique')], ['Sciences de l’éducation, toutes matières', has('-sciences-education-')],
+      ...DISCIPLINES.map(([k, l]) => [l, has(`-${k === 'sciences-sociales' ? 'histoire-geographie' : k}-`)])],
     docs: ['specialite', 'didactique', 'sciencesEdu', 'oral', 'candidat', 'raiz', 'programmes'],
     guides: [['concours.html', 'Préparer le concours EPS'], ['ar-concours-crmef-eps-maroc.html', 'دليل مباراة التربية البدنية', 1], ['article-orientation-prof-eps.html', 'Devenir professeur d’EPS']] },
 

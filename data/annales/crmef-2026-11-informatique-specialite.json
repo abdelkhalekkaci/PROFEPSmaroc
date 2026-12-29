@@ -1,0 +1,1227 @@
+{
+ "id": "crmef-2026-11-informatique-specialite",
+ "session": "crmef-2026-11",
+ "module": "specialite",
+ "metier": "enseignement",
+ "concours": "Concours d'accès aux CRMEF, secondaire collégial et qualifiant",
+ "concoursAr": "مباراة ولوج سلك تأهيل أطر التدريس بالمراكز الجهوية لمهن التربية والتكوين، مسلك تأهيل أساتذة التعليم الثانوي الإعدادي والتأهيلي",
+ "subject": "informatique",
+ "sessionLabel": "Session novembre 2026",
+ "epreuve": "Spécialité",
+ "epreuveAr": "اختبار في مادة التخصص",
+ "specialite": "Informatique",
+ "duree": "4 heures",
+ "coefficient": 20,
+ "organisme": "Centre national des examens scolaires et de l'évaluation des apprentissages (CNEE)",
+ "format": "80 questions à choix multiples (A à E), une seule réponse juste, 1 point par bonne réponse, 0 sans réponse, points négatifs pour une réponse fausse ou annulée. Téléphone et correcteur interdits.",
+ "transcription": {
+  "questions": "Q1 à Q80",
+  "note": "La copie du sujet qui circule n'a pas la page de garde ni la page 24 : les 80 questions sont présentes, mais la durée et le coefficient viennent des autres sujets de la même session. Le texte a été retapé tel quel, seules les fautes de frappe qui gênaient la lecture ont été corrigées.",
+  "sourceCopy": "Copie diffusée en ligne après l'épreuve"
+ },
+ "corrige": {
+  "auteur": "ProfEPS",
+  "officiel": false,
+  "note": "Aucun corrigé officiel n’a été trouvé pour cette épreuve. Les réponses et les explications sont proposées par ProfEPS et peuvent contenir des erreurs. Réponse sûre : notion établie ou calcul vérifié. Réponse probable : réponse la mieux argumentée. Réponse discutée : plusieurs lectures possibles, à vérifier dans les textes officiels ou les ouvrages cités."
+ },
+ "questions": [
+  {
+   "n": 1,
+   "text": "On considère la structure sélective suivante. Quelle condition est nécessaire et suffisante pour qu'Instruction_2 soit exécutée ?",
+   "options": {
+    "A": "A ∧ B ∧ C",
+    "B": "¬A ∧ C",
+    "C": "¬B ∧ C",
+    "D": "(¬A ∨ B) ∧ C",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "B",
+   "confidence": "sure",
+   "explanation": "Instruction_2 demande C vrai. Si A est vrai avec C vrai, la première condition est déjà vraie. Il faut donc A faux et C vrai, et cela suffit. D oublie que le premier test passe avant.",
+   "code": "Si A ET (B OU C) Alors\n  Instruction_1\nSinon Si (NON A OU B) ET C Alors\n  Instruction_2\nSinon\n  Instruction_3\nFinSi",
+   "passage": [
+    "Partie 1 : Développement. Questions Q1 à Q40."
+   ]
+  },
+  {
+   "n": 2,
+   "text": "On considère l'algorithme suivant, où A, B et C sont des variables booléennes. Quelle suite d'instructions est exécutée, dans l'ordre, pour chacune des affectations 1 à 4 ?",
+   "options": {
+    "A": "Instruction1, Instruction3, Instruction4, Instruction3",
+    "B": "Instruction1, Instruction2, Instruction3, Instruction4",
+    "C": "Instruction2, Instruction3, Instruction3, Instruction4",
+    "D": "Instruction1, Instruction3, Instruction4, Instruction4",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "E",
+   "confidence": "sure",
+   "explanation": "Cas 1 : Instruction1. Cas 2 : A XOR C est faux et B ≠ C, donc Instruction4. Cas 3 : B = C, donc Instruction3. Cas 4 : A XOR C est vrai, donc Instruction2. La suite 1, 4, 3, 2 n'est pas proposée.",
+   "code": "Si (A OU B) ET NON C Alors\n  Instruction1\nSinon Si A XOR C Alors\n  Instruction2\nSinon Si B = C Alors\n  Instruction3\nSinon\n  Instruction4\nFinSi\n\n1. A ← Faux ; B ← Vrai ; C ← Faux\n2. A ← Vrai ; B ← Faux ; C ← Vrai\n3. A ← Faux ; B ← Faux ; C ← Faux\n4. A ← Faux ; B ← Vrai ; C ← Vrai"
+  },
+  {
+   "n": 3,
+   "text": "On considère la structure répétitive suivante. Laquelle des propositions exprime exactement la condition d'arrêt de cette boucle ?",
+   "options": {
+    "A": "k = a OU k ≠ b",
+    "B": "k ≠ a OU k = b",
+    "C": "k = a ET k ≠ b",
+    "D": "k ≠ a ET k = b",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "A",
+   "confidence": "sure",
+   "explanation": "Loi de De Morgan : la négation d'un ET est le OU des négations.",
+   "code": "Répéter\n  Traitement\nJusqu'à NON ((k ≠ a) ET (k = b))"
+  },
+  {
+   "n": 4,
+   "text": "On considère la structure conditionnelle suivante. Cond1, Cond2 et Cond3 ne sont pas modifiées pendant l'exécution. Quelle condition permet de remplacer toute cette structure par une seule instruction conditionnelle strictement équivalente ?",
+   "options": {
+    "A": "Si (Cond1 ET Cond2) OU (Cond1 ET Cond3) OU (Cond2 ET Cond3) Alors Instruction1 FinSi",
+    "B": "Si (Cond1 ET Cond2) OU (NON Cond1 ET Cond3) OU (Cond2 ET NON Cond3) Alors Instruction1 FinSi",
+    "C": "Si Cond1 ET (Cond2 OU Cond3) ET NON (Cond2 ET Cond3) Alors Instruction1 FinSi",
+    "D": "Si (Cond1 OU Cond2) ET (Cond1 OU Cond3) Alors Instruction1 FinSi",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "A",
+   "confidence": "sure",
+   "explanation": "L'instruction s'exécute dès que deux conditions au moins sont vraies. D serait déjà vraie avec Cond1 seule.",
+   "code": "Si Cond1 Alors\n    Si Cond2 Alors\n        Instruction1\n    Sinon\n        Si Cond3 Alors\n            Instruction1\n        FinSi\n    FinSi\nSinon\n    Si Cond2 ET Cond3 Alors\n        Instruction1\n    FinSi\nFinSi"
+  },
+  {
+   "n": 5,
+   "text": "On considère l'algorithme suivant. Quelles sont les valeurs de A, B, C et S à la fin de l'exécution ?",
+   "options": {
+    "A": "A = Vrai ; B = Vrai ; C = Faux ; S = 6",
+    "B": "A = Vrai ; B = Faux ; C = Faux ; S = 6",
+    "C": "A = Faux ; B = Vrai ; C = Faux ; S = 8",
+    "D": "A = Vrai ; B = Vrai ; C = Vrai ; S = 7",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "E",
+   "confidence": "sure",
+   "explanation": "Tour 1 : A Faux, S = 1. Tour 2 : C Faux, S = 3. Tour 3 : B Vrai, S = 6. Tour 4 : A Vrai, S = 7. On obtient A Vrai, B Vrai, C Faux, S = 7, qui n'est pas proposé.",
+   "code": "A ← Vrai\nB ← Faux\nC ← Vrai\nS ← 0\n\nPour i ← 1 à 4 Faire\n    Si A XOR B Alors\n        A ← NON A\n        S ← S + 1\n    Sinon Si B OU C Alors\n        C ← NON C\n        S ← S + 2\n    Sinon\n        B ← NON B\n        S ← S + 3\n    FinSi\nFinPour"
+  },
+  {
+   "n": 6,
+   "text": "On considère l'algorithme suivant. « Sortir » interrompt immédiatement la boucle concernée ; « Continuer » ignore les instructions restantes de l'itération courante et passe à la suivante ; après une sortie anticipée, la variable de contrôle conserve la valeur qu'elle avait au moment de la sortie. Quelles valeurs de i, j et S seront affichées ?",
+   "options": {
+    "A": "i = 3, j = 2, S = 13",
+    "B": "i = 3, j = 2, S = 11",
+    "C": "i = 4, j = 1, S = 14",
+    "D": "i = 2, j = 3, S = 13",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "A",
+   "confidence": "sure",
+   "explanation": "i = 1 : on ajoute 1×2, sortie à j = 4, S = 6. i = 2 : on ajoute 2×1, sortie à j = 3, S = 11. i = 3 : sortie à j = 2, S = 13, qui dépasse 12.",
+   "code": "Algorithme ControleBoucles\nVariables\n    i, j, S : Entiers\nDébut\n    S ← 0\n    Pour i ← 1 à 4 Faire\n        Pour j ← 1 à 4 Faire\n            Si i + j = 5 Alors\n                Sortir de la boucle j\n            FinSi\n            Si (i + j) MOD 2 = 0 Alors\n                Continuer la boucle j\n            FinSi\n            S ← S + i × j\n        FinPour\n        S ← S + j\n        Si S > 12 Alors\n            Sortir de la boucle i\n        FinSi\n    FinPour\n    Afficher(i, j, S)\nFin"
+  },
+  {
+   "n": 7,
+   "text": "Soit l'algorithme suivant, avec T1 = [7, 2, 3, 5, 3, 0] et T2 = [7, 2, 5, 4, 6, 3, 5, 0]. Quel résultat sera affiché ?",
+   "options": {
+    "A": "7 2 5 3 5 0",
+    "B": "4 6",
+    "C": "4 6 5",
+    "D": "3 4 6 5",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "C",
+   "confidence": "sure",
+   "explanation": "Chaque valeur de T1 ne sert qu'une fois. 4 et 6 n'y sont pas. Le second 5 de T2 ne trouve plus de 5 libre, il est donc affiché aussi.",
+   "code": "Algorithme NumsManquants\nVariables\n    T1 : Tableau[1..6] d'Entiers\n    T2 : Tableau[1..8] d'Entiers\n    Utilise : Tableau[1..6] de Booléens\n    i, j : Entier\n    trouve : Booléen\nDébut\n    Pour i ← 1 à 6 Faire\n        Lire(T1[i])\n        utilise[i] ← Faux\n    FinPour\n    Pour i ← 1 à 8 Faire\n        Lire(T2[i])\n    FinPour\n    Pour i ← 1 à 8 Faire\n        trouve ← Faux\n        j ← 1\n        TantQue (j ≤ 6) ET (trouve = Faux) Faire\n            Si (T2[i] = T1[j]) ET (utilise[j] = Faux) Alors\n                trouve ← Vrai\n                utilise[j] ← Vrai\n            Sinon\n                j ← j + 1\n            FinSi\n        FinTantQue\n        Si trouve = Faux Alors\n            Ecrire(T2[i], \" \")\n        FinSi\n    FinPour\nFin"
+  },
+  {
+   "n": 8,
+   "text": "On considère l'algorithme suivant, avec T1 = [4, 7] et T2 = [3, 5, 2, 6]. DIV et MOD représentent la division entière et son reste. Quelle valeur sera affichée ?",
+   "options": {
+    "A": "25",
+    "B": "28",
+    "C": "29",
+    "D": "27",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "D",
+   "confidence": "sure",
+   "explanation": "i = 1 : 12 MOD 2 = 0, 20 MOD 3 = 2, 8 DIV 4 = 2, 24 DIV 5 = 4, soit 8. i = 2 : 21 DIV 3 = 7, 35 DIV 4 = 8, 14 MOD 5 = 4, 42 MOD 6 = 0, soit 19. Total : 27.",
+   "code": "Algorithme CalculTableaux\nVariables\n    T1 : Tableau[1..2] d'Entiers\n    T2 : Tableau[1..4] d'Entiers\n    i, j, Nbr : Entiers\nDébut\n    Pour i ← 1 à 2 Faire\n        Lire(T1[i])\n    FinPour\n    Pour j ← 1 à 4 Faire\n        Lire(T2[j])\n    FinPour\n    Nbr ← 0\n    Pour i ← 1 à 2 Faire\n        Pour j ← 1 à 4 Faire\n            Si (T1[i] + T2[j]) MOD 2 = 0 Alors\n                Nbr ← Nbr + (T1[i] × T2[j]) DIV (i + j)\n            Sinon\n                Nbr ← Nbr + (T1[i] × T2[j]) MOD (i + j)\n            FinSi\n        FinPour\n    FinPour\n    Ecrire(Nbr)\nFin"
+  },
+  {
+   "n": 9,
+   "text": "Parmi les affirmations suivantes concernant la décidabilité et la complexité algorithmique, laquelle est correcte ?",
+   "options": {
+    "A": "Tout problème de décision pour lequel aucun algorithme polynomial n'est actuellement connu doit être considéré comme indécidable.",
+    "B": "Deux algorithmes de complexités respectives O(n log n) et O(n²) vérifient nécessairement que le premier est plus rapide pour toute valeur positive de n.",
+    "C": "Un problème de décision est décidable s'il existe un algorithme qui termine pour toute instance et fournit toujours la réponse correcte, même si sa complexité est exponentielle",
+    "D": "Tout problème de décision dont la résolution nécessite un temps exponentiel est nécessairement indécidable.",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "C",
+   "confidence": "sure",
+   "explanation": "Décidable signifie qu'un algorithme répond toujours en un temps fini, même très long. Lent ne veut pas dire indécidable."
+  },
+  {
+   "n": 10,
+   "text": "Soient deux algorithmes A et B dont les complexités temporelles sont respectivement T_A(n) ∈ Θ(n log n) et T_B(n) ∈ Θ(n²). Quelle affirmation est correcte ?",
+   "options": {
+    "A": "L'algorithme A est nécessairement plus rapide que B pour toute valeur positive de n",
+    "B": "L'algorithme B est asymptotiquement plus performant que A.",
+    "C": "L'algorithme A présente une meilleure croissance asymptotique, mais il n'est pas nécessairement plus rapide pour toutes les valeurs de n.",
+    "D": "Les deux algorithmes possèdent nécessairement le même temps d'exécution lorsque n est faible.",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "C",
+   "confidence": "sure",
+   "explanation": "Θ cache les constantes. Pour un petit n, B peut aller plus vite. Pour n assez grand, A gagne toujours."
+  },
+  {
+   "n": 11,
+   "text": "On considère la séquence suivante, où chaque élément est représenté par le triplet (clé1, clé2, identifiant) : [(2,1,A),(1,2,B),(2,1,C),(1,1,D),(2,2,E),(1,2,F)]. On effectue un tri croissant et stable selon clé2, puis un tri croissant et stable selon clé1. Quelle séquence obtient-on ?",
+   "options": {
+    "A": "[(1,1,D),(1,2,F),(1,2,B),(2,1,A),(2,1,C),(2,2,E)]",
+    "B": "[(1,1,D),(1,2,B),(1,2,F),(2,1,C),(2,1,A),(2,2,E)]",
+    "C": "[(1,1,D),(1,2,B),(1,2,F),(2,1,A),(2,1,C),(2,2,E)]",
+    "D": "[(1,2,B),(1,2,F),(1,1,D),(2,1,A),(2,1,C),(2,2,E)]",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "C",
+   "confidence": "sure",
+   "explanation": "Le résultat est trié par clé1, puis par clé2. Un tri stable garde l'ordre de départ des ex æquo : B avant F, A avant C."
+  },
+  {
+   "n": 12,
+   "text": "On considère un tableau T de n éléments. Chaque élément possède une clé numérique clé et un identifiant. On lui applique l'algorithme de tri par sélection suivant. Quel tableau constitue un contre-exemple montrant que cet algorithme n'est pas stable ?",
+   "options": {
+    "A": "[(1,A), (1,B), (2,C)]",
+    "B": "[(2,A), (1,B), (2,C)]",
+    "C": "[(2,A), (2,B), (1,C)]",
+    "D": "[(2,A), (1,B), (1,C)]",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "C",
+   "confidence": "sure",
+   "explanation": "Avec C, on permute (2,A) et (1,C) : on obtient C, B, A. Les deux clés 2 ont changé d'ordre.",
+   "code": "Pour i allant de 0 à n-2 Faire\n    min ← i\n    Pour j allant de i+1 à n-1 Faire\n        Si T[j].clé < T[min].clé Alors\n            min ← j\n        FinSi\n    FinPour\n    Permuter T[i] et T[min]\nFinPour"
+  },
+  {
+   "n": 13,
+   "text": "Lors d'une recherche dichotomique dans un tableau trié de 1002 éléments, la zone de recherche est divisée approximativement par deux après chaque comparaison. Dans le pire cas, combien de comparaisons sont nécessaires au maximum ?",
+   "options": {
+    "A": "9",
+    "B": "500",
+    "C": "501",
+    "D": "11",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "E",
+   "confidence": "sure",
+   "explanation": "2⁹ = 512 et 2¹⁰ = 1024, donc il faut ⌊log₂ 1002⌋ + 1 = 10 comparaisons. 10 n'est pas proposé."
+  },
+  {
+   "n": 14,
+   "text": "Soit l'algorithme suivant, avec M1 = [8 5 6 ; 7 4 9] (2 lignes, 3 colonnes). Quelle matrice M2 obtient-on ? (Les lignes sont séparées par « ; ».)",
+   "options": {
+    "A": "M2 = [9 4 ; 2 8 ; 9 4]",
+    "B": "M2 = [9 4 ; 2 6 ; 9 3]",
+    "C": "M2 = [9 4 ; 2 8 ; 9 3]",
+    "D": "M2 = [9 3 ; 2 8 ; 9 3]",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "C",
+   "confidence": "sure",
+   "explanation": "Ligne 1 de M1, de bas en haut dans la colonne 1 : 8 + 1 = 9, 5 DIV 2 = 2, 6 + 3 = 9. Ligne 2, dans la colonne 2 : 7 DIV 2 = 3, 4 + 4 = 8, 9 DIV 2 = 4.",
+   "code": "Algorithme Matrice\nVariables\n    M1 : Tableau[1..2][1..3] d'Entiers\n    M2 : Tableau[1..3][1..2] d'Entiers\n    i, j : Entier\nDébut\n    Pour i ← 1 à 2 Faire\n        Pour j ← 1 à 3 Faire\n            Lire(M1[i][j])\n            Si (i + j) MOD 2 = 0 Alors\n                M2[4-j][i] ← M1[i][j] + i × j\n            Sinon\n                M2[4-j][i] ← M1[i][j] DIV 2\n            FinSi\n        FinPour\n    FinPour\nFin"
+  },
+  {
+   "n": 15,
+   "text": "Soit l'algorithme suivant, avec le tableau initial T = [6, 8, 5, 12, 7, 10]. Quel tableau sera affiché après l'exécution ?",
+   "options": {
+    "A": "[6, 10, -5, 1, 6, 11]",
+    "B": "[6, 10, -3, 11, -5, 12]",
+    "C": "[6, 4, 1, 6, 1, 5]",
+    "D": "[6, 10, 15, 21, 28, 38]",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "A",
+   "confidence": "sure",
+   "explanation": "8/2 + 6 = 10 ; 5 − 10 = −5 ; 12/2 − 5 = 1 ; 7 − 1 = 6 ; 10/2 + 6 = 11. Il faut utiliser la valeur déjà modifiée de T[i-1].",
+   "code": "Algorithme TransformationTableau\nVariables\n    T : Tableau[1..6] d'Entiers\n    i : Entier\nDébut\n    Pour i ← 1 à 6 Faire\n        Lire(T[i])\n    FinPour\n    Pour i ← 2 à 6 Faire\n        Si T[i] MOD 2 = 0 Alors\n            T[i] ← T[i] DIV 2 + T[i-1]\n        Sinon\n            T[i] ← T[i] - T[i-1]\n        FinSi\n    FinPour\n    Pour i ← 1 à 6 Faire\n        Ecrire(T[i], \" \")\n    FinPour\nFin"
+  },
+  {
+   "n": 16,
+   "text": "On considère l'arbre binaire suivant. On souhaite libérer (supprimer) tous les nœuds de cet arbre. Chaque nœud ne doit être supprimé qu'après le traitement complet de ses deux sous-arbres, afin de ne perdre l'accès à aucun nœud non encore supprimé. Quel parcours faut-il utiliser ?",
+   "options": {
+    "A": "Parcours en profondeur préfixe",
+    "B": "Parcours en profondeur infixe",
+    "C": "Parcours en profondeur postfixe",
+    "D": "Parcours en largeur",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "C",
+   "confidence": "sure",
+   "explanation": "Postfixe : sous-arbre gauche, sous-arbre droit, puis le nœud. Ordre de suppression : D, E, B, C, A.",
+   "code": "      A\n     / \\\n    B   C\n   / \\\n  D   E"
+  },
+  {
+   "n": 17,
+   "text": "On considère le graphe orienté représenté par les listes d'adjacence suivantes. On supprime uniquement l'arc V6 → V5. Quelle est alors la décomposition correcte du graphe en composantes fortement connexes ?",
+   "options": {
+    "A": "{V1,V2,V3}, {V4,V5,V6}, {V7,V8}",
+    "B": "{V1,V2,V3}, {V4,V5}, {V6}, {V7,V8}",
+    "C": "{V1,V2,V3,V4,V5}, {V6}, {V7,V8}",
+    "D": "{V1,V2,V3}, {V4}, {V5,V6}, {V7,V8}",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "B",
+   "confidence": "sure",
+   "explanation": "Cycles restants : V1→V2→V3→V1, V4↔V5 et V7↔V8. Sans l'arc V6→V5, V6 ne peut plus revenir et reste seul.",
+   "code": "Adj(V1) = {V2}\nAdj(V2) = {V3, V4}\nAdj(V3) = {V1, V5}\nAdj(V4) = {V5}\nAdj(V5) = {V4, V6}\nAdj(V6) = {V5, V7}\nAdj(V7) = {V8}\nAdj(V8) = {V7}"
+  },
+  {
+   "n": 18,
+   "text": "On considère l'arbre suivant. Conformément aux règles d'un arbre binaire de recherche, on insère successivement les clés 13 puis 11, puis on supprime la clé 15 en la remplaçant par son successeur dans le parcours infixe. Quel est le parcours préfixe de l'arbre obtenu ?",
+   "options": {
+    "A": "10, 5, 20, 12, 11, 13",
+    "B": "10, 5, 20, 12, 13, 11",
+    "C": "10, 5, 12, 11, 13, 20",
+    "D": "5, 10, 11, 12, 13, 20",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "A",
+   "confidence": "sure",
+   "explanation": "13 se place à droite de 12 et 11 à sa gauche. Le successeur de 15 est 20, qui prend sa place. Préfixe : racine, gauche, droite.",
+   "code": "    10\n   /  \\\n  5    15\n      /  \\\n    12    20"
+  },
+  {
+   "n": 19,
+   "text": "On considère le programme C++ suivant. Quelle séquence est affichée à l'écran lors de l'exécution ?",
+   "options": {
+    "A": "013425",
+    "B": "031245",
+    "C": "013245",
+    "D": "031425",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "A",
+   "confidence": "sure",
+   "explanation": "Construction : la classe mère (1), puis la fille (3). Destruction dans l'ordre inverse : 4, puis 2.",
+   "code": "#include <iostream>\nusing namespace std;\n\nclass A {\npublic:\n    A() { cout << \"1\"; }\n    ~A() { cout << \"2\"; }\n};\n\nclass B : public A {\npublic:\n    B() { cout << \"3\"; }\n    ~B() { cout << \"4\"; }\n};\n\nvoid f() {\n    B x;\n}\n\nint main() {\n    cout << \"0\";\n    f();\n    cout << \"5\";\n    return 0;\n}"
+  },
+  {
+   "n": 20,
+   "text": "On considère le programme suivant. Que va afficher ce programme ?",
+   "options": {
+    "A": "Résultat : amiebonjour",
+    "B": "Résultat : amiemonbonjour",
+    "C": "Résultat : monamiebonjour",
+    "D": "Résultat : bonjourmonamie",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "B",
+   "confidence": "sure",
+   "explanation": "Chaque mot gardé est placé devant le résultat. « ami » est exclu, « mon » (3 lettres) est gardé : bonjour, puis monbonjour, puis amiemonbonjour.",
+   "code": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char texte[100] = \"bonjour mon ami amie\";\n    strcat(texte, \" \");\n\n    char mot[100] = \"\";\n    char resultat[200] = \"\";\n    char c[2];\n    int i;\n\n    for (i = 0; i < strlen(texte); i++) {\n        c[0] = texte[i];\n        c[1] = '\\0';\n\n        if (c[0] != ' ') {\n            strcat(mot, c);\n        } else {\n            if (strlen(mot) > 2 && strcmp(mot, \"ami\") != 0) {\n                char temp[200];\n                strcpy(temp, mot);\n                strcat(temp, resultat);\n                strcpy(resultat, temp);\n            }\n            strcpy(mot, \"\");\n        }\n    }\n    printf(\"Résultat : %s\\n\", resultat);\n    return 0;\n}"
+  },
+  {
+   "n": 21,
+   "text": "On considère les classes Java suivantes. On suppose que D conserve seul la référence vers l'objet C qu'il crée, tandis qu'un même objet A, créé indépendamment, peut être transmis à plusieurs objets C. Quelles relations décrivent le plus précisément les liens entre B–A, D–C et C–A ?",
+   "options": {
+    "A": "Héritage, composition, agrégation",
+    "B": "Héritage, agrégation, composition",
+    "C": "Composition, héritage, association",
+    "D": "Héritage, composition, héritage",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "A",
+   "confidence": "sure",
+   "explanation": "« extends » : héritage. D crée C et le garde pour lui : composition. A existe à part et peut être partagé : agrégation.",
+   "code": "class A { }\n\nclass B extends A { }\n\nclass C {\n    private final A a;\n\n    public C(A a) {\n        this.a = a;\n    }\n}\n\nclass D {\n    private final C c;\n\n    public D(A a) {\n        this.c = new C(a);\n    }\n}"
+  },
+  {
+   "n": 22,
+   "text": "On considère la classe Java suivante et les instructions exécutées dans la méthode main d'une classe de test. Qu'affichent-elles ?",
+   "options": {
+    "A": "4 et 3 et 5",
+    "B": "4 et 1 et 5",
+    "C": "3 et 3 et 5",
+    "D": "4 et 3 et 3",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "A",
+   "confidence": "sure",
+   "explanation": "z et x désignent le même objet. x.j = 1 + 2 = 3, puis y.j = 2 + 3 = 5. i est partagé : 2 créations et 2 ajouts, donc 4.",
+   "code": "class C {\n    public static int i = 0;\n    public int j;\n\n    public C() {\n        i++;\n        j = i;\n    }\n\n    public void ajouter(C autre) {\n        j += autre.j;\n        i++;\n    }\n}\n\n// Dans main :\nC x = new C();\nC y = new C();\nC z = x;\n\nz.ajouter(y);\ny.ajouter(z);\n\nSystem.out.println(z.i + \" et \" + x.j + \" et \" + y.j);"
+  },
+  {
+   "n": 23,
+   "text": "On considère le programme Java suivant. Qu'affiche le programme ?",
+   "options": {
+    "A": "1 3",
+    "B": "5 7",
+    "C": "1 7",
+    "D": "5 3",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "C",
+   "confidence": "sure",
+   "explanation": "Un attribut suit le type déclaré (A, donc 1). Une méthode suit le type réel (B, donc 5 + 2 = 7).",
+   "code": "class A {\n    int x = 1;\n\n    int calculer() {\n        return x + 1;\n    }\n}\n\nclass B extends A {\n    int x = 5;\n\n    @Override\n    int calculer() {\n        return x + 2;\n    }\n}\n\npublic class Test {\n    public static void main(String[] args) {\n        A obj = new B();\n        System.out.println(obj.x + \" \" + obj.calculer());\n    }\n}"
+  },
+  {
+   "n": 24,
+   "text": "On considère le code JavaScript suivant. Qu'affiche ce programme ?",
+   "options": {
+    "A": "[\"aucun\",\"\",\"\"]",
+    "B": "[\"aucun\",\"aucun\",0]",
+    "C": "[0,\"\",\"aucun\"]",
+    "D": "[\"aucun\",\"\",\"aucun\"]",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "A",
+   "confidence": "sure",
+   "explanation": "|| écarte toutes les valeurs fausses (0, \"\"), ?? n'écarte que null et undefined. Une chaîne vide traverse donc ??.",
+   "code": "const x = null;\nconst y = 0;\nconst z = \"\";\n\nconsole.log(\n    JSON.stringify([\n        (x ?? y) || z || \"aucun\",\n        x ?? (y || z) ?? \"aucun\",\n        (x || z) ?? y ?? \"aucun\"\n    ])\n);"
+  },
+  {
+   "n": 25,
+   "text": "Dans une page HTML, on souhaite créer un lien vers param.php. Après un clic sur ce lien, le script doit recevoir deux paramètres distincts : $_GET['var1'] vaut \"1\" et $_GET['var2'] vaut \"2\". Quelle écriture convient ?",
+   "options": {
+    "A": "<a href=\"param.php&var1=1&var2=2\">Lien</a>",
+    "B": "<a href=\"param.php?var1=1?var2=2\">Lien</a>",
+    "C": "<a href=\"param.php?var1=1%26var2=2\">Lien</a>",
+    "D": "<a href=\"param.php?var1=1&amp;var2=2\">Lien</a>",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "D",
+   "confidence": "sure",
+   "explanation": "« ? » ouvre les paramètres et « & » les sépare, écrit &amp; dans du HTML valide. %26 est un « & » qui ferait partie de la valeur de var1."
+  },
+  {
+   "n": 26,
+   "text": "Quelle affirmation décrit correctement le comportement de l'instruction PHP suivante ?",
+   "options": {
+    "A": "Le fichier est chargé et exécuté lorsque l'exécution atteint cette instruction.",
+    "B": "Le fichier est chargé et exécuté dès le démarrage du script, même si cette instruction n'est jamais atteinte.",
+    "C": "Le fichier est chargé uniquement s'il ne l'a pas déjà été.",
+    "D": "Si le fichier est absent, le script poursuit normalement son exécution.",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "A",
+   "confidence": "sure",
+   "explanation": "C décrit require_once. D décrit include : avec require, un fichier absent arrête le script.",
+   "code": "require \"config.php\";"
+  },
+  {
+   "n": 27,
+   "text": "On considère le code PHP suivant. On suppose que le fichier donnees.txt n'existe pas, que l'affichage des erreurs est activé et qu'aucun gestionnaire d'erreurs personnalisé n'est installé. Quelle proposition décrit correctement les valeurs de $a et $b, ainsi que les avertissements affichés ?",
+   "options": {
+    "A": "$a et $b valent false ; seul le premier appel affiche un avertissement.",
+    "B": "$a et $b valent false ; seul le second appel affiche un avertissement.",
+    "C": "$a et $b valent false ; aucun avertissement n'est affiché.",
+    "D": "$a et $b valent false ; les deux appels affichent un avertissement.",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "B",
+   "confidence": "sure",
+   "explanation": "L'opérateur @ masque l'avertissement de l'appel qu'il précède. Il ne change pas la valeur renvoyée.",
+   "code": "$a = @file_get_contents(\"donnees.txt\");\n$b = file_get_contents(\"donnees.txt\");"
+  },
+  {
+   "n": 28,
+   "text": "On considère le formulaire HTML suivant. Quel bouton permet d'envoyer correctement le contenu du fichier sélectionné ?",
+   "options": {
+    "A": "Les deux boutons",
+    "B": "Uniquement Envoyer A.",
+    "C": "Uniquement Envoyer B.",
+    "D": "Aucun des deux boutons.",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "C",
+   "confidence": "sure",
+   "explanation": "Un fichier exige multipart/form-data. L'attribut formenctype du bouton B remplace l'enctype du formulaire. Le bouton A n'envoie que le nom du fichier.",
+   "code": "<form action=\"upload.php\" method=\"POST\"\n      enctype=\"application/x-www-form-urlencoded\">\n\n    <input type=\"file\" name=\"document\">\n\n    <button type=\"submit\">\n        Envoyer A\n    </button>\n\n    <button type=\"submit\"\n            formenctype=\"multipart/form-data\">\n        Envoyer B\n    </button>\n</form>"
+  },
+  {
+   "n": 29,
+   "text": "Qu'est-ce qu'une clé primaire dans une base de données relationnelle ?",
+   "options": {
+    "A": "Un attribut qui peut être dupliqué",
+    "B": "Un identifiant unique de chaque enregistrement d'une table",
+    "C": "Une clé utilisée uniquement pour le chiffrement",
+    "D": "Un index secondaire",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "B",
+   "confidence": "sure",
+   "explanation": "Elle est unique et jamais NULL."
+  },
+  {
+   "n": 30,
+   "text": "Le langage SQL utilisé pour gérer les autorisations d'accès (GRANT, REVOKE) appartient à la catégorie",
+   "options": {
+    "A": "DDL",
+    "B": "DML",
+    "C": "DQL",
+    "D": "TCL",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "E",
+   "confidence": "sure",
+   "explanation": "C'est le DCL (Data Control Language), absent de la liste. TCL concerne les transactions (COMMIT, ROLLBACK)."
+  },
+  {
+   "n": 31,
+   "text": "Dans une base de données relationnelle, la normalisation a pour objectif principal de",
+   "options": {
+    "A": "Augmenter la redondance des données",
+    "B": "Réduire la redondance et améliorer l'intégrité des données",
+    "C": "Supprimer toutes les clés étrangères",
+    "D": "Ralentir les requêtes",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "B",
+   "confidence": "sure",
+   "explanation": "Une information écrite une seule fois ne peut pas se contredire (formes normales 1NF, 2NF, 3NF)."
+  },
+  {
+   "n": 32,
+   "text": "Dans un diagramme de classes UML, une relation d'héritage (généralisation) est représentée par",
+   "options": {
+    "A": "Une flèche avec un triangle vide pointant vers la classe mère",
+    "B": "Un losange plein",
+    "C": "Une ligne pointillée avec une flèche ouverte",
+    "D": "Un cercle",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "A",
+   "confidence": "sure",
+   "explanation": "Losange plein : composition. Pointillés avec flèche ouverte : dépendance."
+  },
+  {
+   "n": 33,
+   "text": "Dans un diagramme de cas d'utilisation UML, l'ellipse représente",
+   "options": {
+    "A": "Un acteur",
+    "B": "Un cas d'utilisation (une fonctionnalité du système)",
+    "C": "Une relation",
+    "D": "Une classe",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "B",
+   "confidence": "sure",
+   "explanation": "L'acteur est dessiné par un bonhomme, la classe par un rectangle."
+  },
+  {
+   "n": 34,
+   "text": "La relation « composition » dans un diagramme de classes UML se caractérise par",
+   "options": {
+    "A": "Une dépendance faible entre les classes",
+    "B": "Une relation d'héritage",
+    "C": "Une relation où la partie ne peut pas exister sans le tout",
+    "D": "Une simple association",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "C",
+   "confidence": "sure",
+   "explanation": "Si le tout est détruit, ses parties le sont aussi. Dans l'agrégation, elles survivent."
+  },
+  {
+   "n": 35,
+   "text": "Dans la gestion de projet, le chemin critique correspond à",
+   "options": {
+    "A": "La liste de toutes les tâches du projet",
+    "B": "La séquence de tâches dont la durée totale détermine la durée minimale du projet",
+    "C": "Les tâches les moins importantes",
+    "D": "Le budget alloué au projet",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "B",
+   "confidence": "sure",
+   "explanation": "C'est le chemin le plus long du réseau. Un retard sur une de ses tâches retarde tout le projet."
+  },
+  {
+   "n": 36,
+   "text": "Dans un diagramme de Gantt, la marge libre d'une tâche représente",
+   "options": {
+    "A": "Le retard maximal possible sans retarder le projet global",
+    "B": "Le retard maximal possible sans retarder la tâche suivante",
+    "C": "La durée totale de la tâche",
+    "D": "Le coût de la tâche",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "B",
+   "confidence": "sure",
+   "explanation": "A est la définition de la marge totale."
+  },
+  {
+   "n": 37,
+   "text": "La commande SQL qui permet de supprimer toutes les lignes d'une table tout en conservant sa structure, sans possibilité de retour en arrière dans la plupart des SGBD, est",
+   "options": {
+    "A": "INSERT",
+    "B": "DROP",
+    "C": "TRUNCATE",
+    "D": "REMOVE",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "C",
+   "confidence": "sure",
+   "explanation": "DROP supprime aussi la structure. REMOVE n'est pas une commande SQL de ce type."
+  },
+  {
+   "n": 38,
+   "text": "Une clé étrangère (foreign key) sert à",
+   "options": {
+    "A": "Identifier de manière unique un enregistrement dans sa propre table",
+    "B": "Établir un lien entre deux tables en référençant la clé primaire d'une autre table",
+    "C": "Chiffrer les données sensibles",
+    "D": "Trier automatiquement les enregistrements",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "B",
+   "confidence": "sure",
+   "explanation": "A est le rôle de la clé primaire."
+  },
+  {
+   "n": 39,
+   "text": "Dans le langage SQL, la clause utilisée pour filtrer les résultats d'une requête est",
+   "options": {
+    "A": "ORDER BY",
+    "B": "GROUP BY",
+    "C": "WHERE",
+    "D": "HAVING",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "C",
+   "confidence": "sure",
+   "explanation": "WHERE filtre les lignes. HAVING filtre les groupes, après GROUP BY."
+  },
+  {
+   "n": 40,
+   "text": "Dans un diagramme de séquence UML, une ligne de vie représente",
+   "options": {
+    "A": "Le temps d'exécution total du système",
+    "B": "L'existence d'un objet au cours du temps pendant l'interaction",
+    "C": "Un message asynchrone",
+    "D": "Une boucle",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "B",
+   "confidence": "sure",
+   "explanation": "C'est la ligne verticale pointillée sous chaque participant."
+  },
+  {
+   "n": 41,
+   "text": "Dans un système d'exploitation, l'état « bloqué » (ou « en attente ») signifie que le processus",
+   "options": {
+    "A": "Est en cours d'exécution sur le processeur",
+    "B": "Attend un événement externe (E/S, ressource) pour continuer",
+    "C": "A terminé son exécution",
+    "D": "Est prêt à être exécuté",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "B",
+   "confidence": "sure",
+   "explanation": "Un processus prêt (D) n'attend que le processeur. Un processus bloqué attend un événement.",
+   "passage": [
+    "Partie 2 : Systèmes et réseaux informatiques. Questions Q41 à Q64."
+   ]
+  },
+  {
+   "n": 42,
+   "text": "Le rôle principal d'un système d'exploitation multitâche est de",
+   "options": {
+    "A": "Exécuter un seul programme à la fois",
+    "B": "Permettre l'exécution apparente ou réelle de plusieurs processus simultanément",
+    "C": "Empêcher toute communication entre processus",
+    "D": "Gérer uniquement la mémoire vive",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "B",
+   "confidence": "sure",
+   "explanation": "Apparente sur un cœur (partage du temps), réelle sur plusieurs cœurs."
+  },
+  {
+   "n": 43,
+   "text": "Sous Linux, la commande qui permet de lister le contenu d'un répertoire est",
+   "options": {
+    "A": "pwd",
+    "B": "first",
+    "C": "cd",
+    "D": "mkdir",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "E",
+   "confidence": "sure",
+   "explanation": "C'est ls. pwd affiche le répertoire courant, cd en change, mkdir en crée un."
+  },
+  {
+   "n": 44,
+   "text": "Sous Linux, la commande qui permet de changer les droits d'accès à un fichier est",
+   "options": {
+    "A": "dup",
+    "B": "chown",
+    "C": "chgrp",
+    "D": "chdir",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "E",
+   "confidence": "sure",
+   "explanation": "C'est chmod. chown change le propriétaire et chgrp le groupe."
+  },
+  {
+   "n": 45,
+   "text": "L'algorithme d'ordonnancement Shortest Job First (SJF) privilégie",
+   "options": {
+    "A": "Le processus le plus ancien dans la file",
+    "B": "Le processus dont le temps d'exécution estimé est le plus court",
+    "C": "Le processus de plus haute priorité fixe",
+    "D": "Le processus arrivé en dernier",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "B",
+   "confidence": "sure",
+   "explanation": "A décrit FIFO (FCFS)."
+  },
+  {
+   "n": 46,
+   "text": "La pagination en gestion de la mémoire permet de",
+   "options": {
+    "A": "Fragmenter la mémoire en segments de tailles variables",
+    "B": "Diviser la mémoire physique et logique en blocs de taille fixe",
+    "C": "Supprimer le besoin de mémoire virtuelle",
+    "D": "Fusionner tous les processus en un seul espace mémoire",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "B",
+   "confidence": "sure",
+   "explanation": "Des pages (logiques) sont placées dans des cadres (physiques) de même taille. A décrit la segmentation."
+  },
+  {
+   "n": 47,
+   "text": "Le rôle principal d'un pare-feu (firewall) dans un réseau est de",
+   "options": {
+    "A": "Accélérer la vitesse de connexion Internet",
+    "B": "Filtrer le trafic réseau selon des règles de sécurité définies",
+    "C": "Attribuer des adresses IP automatiquement",
+    "D": "Convertir les noms de domaine en adresses IP",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "B",
+   "confidence": "sure",
+   "explanation": "C est le rôle de DHCP, D celui de DNS."
+  },
+  {
+   "n": 48,
+   "text": "Le protocole utilisé pour la résolution des noms de domaine en adresses IP est",
+   "options": {
+    "A": "HCP",
+    "B": "DNS",
+    "C": "FTP",
+    "D": "SMTP",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "B",
+   "confidence": "sure",
+   "explanation": "DNS : Domain Name System."
+  },
+  {
+   "n": 49,
+   "text": "Dans le sous-réseau 192.168.1.0/28, le nombre d'adresses IP utilisables est de",
+   "options": {
+    "A": "16",
+    "B": "26",
+    "C": "12",
+    "D": "30",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "E",
+   "confidence": "sure",
+   "explanation": "Il reste 32 − 28 = 4 bits, soit 16 adresses. On retire l'adresse du réseau et celle de diffusion : 14, absent de la liste."
+  },
+  {
+   "n": 50,
+   "text": "Le protocole de la couche transport qui garantit une transmission fiable et ordonnée des données est",
+   "options": {
+    "A": "UDP",
+    "B": "IP",
+    "C": "TCP",
+    "D": "ICMP",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "C",
+   "confidence": "sure",
+   "explanation": "TCP numérote, acquitte et renvoie. UDP est au même niveau, sans garantie."
+  },
+  {
+   "n": 51,
+   "text": "Le port par défaut utilisé par le protocole HTTPS est",
+   "options": {
+    "A": "21",
+    "B": "80",
+    "C": "443",
+    "D": "25",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "C",
+   "confidence": "sure",
+   "explanation": "21 : FTP. 80 : HTTP. 25 : SMTP."
+  },
+  {
+   "n": 52,
+   "text": "Dans le modèle OSI, la couche qui s'occupe du chiffrement, de la compression et du formatage des données est",
+   "options": {
+    "A": "La couche session",
+    "B": "La couche présentation",
+    "C": "La couche transport",
+    "D": "La couche application",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "B",
+   "confidence": "sure",
+   "explanation": "C'est la couche 6."
+  },
+  {
+   "n": 53,
+   "text": "L'adresse MAC d'une carte réseau est",
+   "options": {
+    "A": "Une adresse logique attribuée dynamiquement",
+    "B": "Une adresse physique unique attribuée par le fabricant",
+    "C": "Identique à l'adresse IP",
+    "D": "Modifiable automatiquement à chaque redémarrage",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "B",
+   "confidence": "sure",
+   "explanation": "Elle compte 48 bits. L'adresse logique est l'adresse IP."
+  },
+  {
+   "n": 54,
+   "text": "Le protocole ARP permet de",
+   "options": {
+    "A": "Traduire une adresse IP en adresse MAC",
+    "B": "Traduire un nom de domaine en adresse IP",
+    "C": "Attribuer dynamiquement des adresses IP",
+    "D": "Chiffrer les communications",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "A",
+   "confidence": "sure",
+   "explanation": "Il sert dans le réseau local. B est le rôle de DNS, C celui de DHCP."
+  },
+  {
+   "n": 55,
+   "text": "Le composant matériel qui exécute les instructions et effectue les calculs dans un ordinateur est",
+   "options": {
+    "A": "La mémoire vive (RAM)",
+    "B": "Le processeur (CPU)",
+    "C": "Le disque dur",
+    "D": "La carte graphique uniquement",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "B",
+   "confidence": "sure",
+   "explanation": "La RAM garde les données en cours, le disque les conserve."
+  },
+  {
+   "n": 56,
+   "text": "La mémoire cache d'un processeur a pour rôle de",
+   "options": {
+    "A": "Stocker définitivement les données du disque dur",
+    "B": "Réduire le temps d'accès aux données fréquemment utilisées",
+    "C": "Remplacer la mémoire vive",
+    "D": "Gérer les périphériques externes",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "B",
+   "confidence": "sure",
+   "explanation": "Elle est petite, très rapide et placée tout près des cœurs."
+  },
+  {
+   "n": 57,
+   "text": "La technologie qui permet à un processeur de traiter plusieurs instructions en parallèle en exploitant plusieurs cœurs est appelée",
+   "options": {
+    "A": "Le pipelining",
+    "B": "Le multicœur (multi-core)",
+    "C": "Le swapping",
+    "D": "La virtualisation",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "B",
+   "confidence": "sure",
+   "explanation": "Le pipelining recouvre les étapes de plusieurs instructions dans un même cœur."
+  },
+  {
+   "n": 58,
+   "text": "Le BIOS (ou UEFI) a pour fonction principale de",
+   "options": {
+    "A": "Gérer l'interface graphique du système d'exploitation",
+    "B": "Initialiser le matériel et démarrer le système d'exploitation",
+    "C": "Compiler les programmes",
+    "D": "Gérer la connexion réseau",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "B",
+   "confidence": "sure",
+   "explanation": "Il teste le matériel, puis lance le chargeur du système."
+  },
+  {
+   "n": 59,
+   "text": "La virtualisation permet de",
+   "options": {
+    "A": "Exécuter plusieurs systèmes d'exploitation sur une même machine physique",
+    "B": "Augmenter physiquement la mémoire RAM",
+    "C": "Remplacer le processeur par un logiciel",
+    "D": "Supprimer le besoin d'un système d'exploitation",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "A",
+   "confidence": "sure",
+   "explanation": "Un hyperviseur partage le matériel entre plusieurs machines virtuelles."
+  },
+  {
+   "n": 60,
+   "text": "Un réseau de type LAN (Local Area Network) se caractérise par",
+   "options": {
+    "A": "Une couverture à l'échelle mondiale",
+    "B": "Une couverture géographique limitée (bâtiment, campus)",
+    "C": "L'absence de câblage",
+    "D": "Un débit toujours inférieur à celui d'un WAN",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "B",
+   "confidence": "sure",
+   "explanation": "Un réseau étendu est un WAN. Le débit d'un LAN est en général plus élevé."
+  },
+  {
+   "n": 61,
+   "text": "Le masque de sous-réseau 255.255.255.0 correspond à un préfixe CIDR de",
+   "options": {
+    "A": "/8",
+    "B": "/16",
+    "C": "/24",
+    "D": "/32",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "C",
+   "confidence": "sure",
+   "explanation": "Trois octets à 255, soit 3 × 8 = 24 bits à 1."
+  },
+  {
+   "n": 62,
+   "text": "Le rôle principal d'un routeur dans un réseau est de",
+   "options": {
+    "A": "Amplifier le signal électrique",
+    "B": "Acheminer les paquets de données entre différents réseaux",
+    "C": "Filtrer les adresses MAC uniquement",
+    "D": "Attribuer des adresses IP statiques",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "B",
+   "confidence": "sure",
+   "explanation": "Il travaille en couche 3. Le répéteur amplifie le signal, le commutateur utilise les adresses MAC."
+  },
+  {
+   "n": 63,
+   "text": "Le protocole SMTP est utilisé pour",
+   "options": {
+    "A": "Le transfert de fichiers",
+    "B": "L'envoi de courriers électroniques",
+    "C": "La résolution de noms de domaine",
+    "D": "La navigation web sécurisée",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "B",
+   "confidence": "sure",
+   "explanation": "Pour recevoir le courrier, on utilise POP3 ou IMAP."
+  },
+  {
+   "n": 64,
+   "text": "Le « deadlock » (interblocage) en système d'exploitation désigne",
+   "options": {
+    "A": "Une situation où deux ou plusieurs processus s'attendent mutuellement, bloquant leur progression",
+    "B": "Un processus qui s'exécute indéfiniment sans erreur",
+    "C": "Une panne matérielle du processeur",
+    "D": "Une erreur de compilation",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "A",
+   "confidence": "sure",
+   "explanation": "Chacun garde une ressource que l'autre attend."
+  },
+  {
+   "n": 65,
+   "text": "Dans un traitement de texte, l'unité pt utilisée pour exprimer la taille des caractères correspond à :",
+   "options": {
+    "A": "Une unité typographique correspondant à 1mm",
+    "B": "Une unité typographique correspondant à 1/72 de pouce",
+    "C": "Une unité relative calculée à partir de la hauteur de ligne du paragraphe",
+    "D": "Une unité équivalente à 1/96 de cm",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "B",
+   "confidence": "sure",
+   "explanation": "Un point vaut 1/72 de pouce, soit environ 0,35 mm.",
+   "passage": [
+    "Partie 3 : Logiciels. Questions Q65 à Q80."
+   ]
+  },
+  {
+   "n": 66,
+   "text": "Lors d'un publipostage Word, quelle association décrit correctement les éléments utilisés ?",
+   "options": {
+    "A": "Le document principal contient les données variables, tandis que la source de données contient la mise en page",
+    "B": "La source de données est obligatoirement un classeur Excel et contient les champs de fusion",
+    "C": "Le document principal contient le contenu commun et les champs de fusion sont alimentés par une source de données",
+    "D": "Chaque destinataire nécessite la création préalable d'un document principal distinct",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "C",
+   "confidence": "sure",
+   "explanation": "Une lettre commune, une liste de destinataires. La liste peut venir d'Excel, d'Access, de Word ou d'Outlook."
+  },
+  {
+   "n": 67,
+   "text": "Concernant les taquets de tabulation dans Microsoft Word, quelle proposition est correcte ?",
+   "options": {
+    "A": "Word propose quatre types : gauche, centré, droite et décimal",
+    "B": "Word propose cinq types principaux : gauche, centré, droite, décimal et barre",
+    "C": "Word propose six types, car le retrait de première ligne est également une tabulation",
+    "D": "Le type de tabulation dépend uniquement de l'alignement défini pour le paragraphe",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "B",
+   "confidence": "sure",
+   "explanation": "Le retrait de première ligne apparaît au même endroit de la règle, mais ce n'est pas un taquet."
+  },
+  {
+   "n": 68,
+   "text": "Un document Word de 20 pages est entièrement en orientation Portrait. On souhaite mettre uniquement la page 8 en Paysage, sans modifier l'orientation des autres pages. Quelle solution est la plus appropriée ?",
+   "options": {
+    "A": "Insérer un saut de page avant la page 8 puis appliquer l'orientation Paysage à la page courante",
+    "B": "Insérer un saut de section avant la page 8 uniquement, puis modifier son orientation",
+    "C": "Encadrer la page 8 par deux sauts de section, puis appliquer l'orientation Paysage à cette section",
+    "D": "Insérer deux sauts de page autour de la page 8 puis appliquer l'orientation Paysage à la sélection",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "C",
+   "confidence": "sure",
+   "explanation": "L'orientation est une propriété de section. Avec un seul saut (B), les pages 8 à 20 passeraient toutes en paysage."
+  },
+  {
+   "n": 69,
+   "text": "Dans Microsoft Word, quelle fonctionnalité permet de remplacer automatiquement « Med » par « Mohammed » lors de la saisie ?",
+   "options": {
+    "A": "Rechercher et remplacer",
+    "B": "Correction automatique",
+    "C": "Insertion automatique",
+    "D": "Vérification orthographique",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "B",
+   "confidence": "sure",
+   "explanation": "Elle agit pendant la frappe. Rechercher et remplacer agit sur un texte déjà écrit."
+  },
+  {
+   "n": 70,
+   "text": "La cellule C3 contient la formule =$A$2+B3. Cette formule est copiée puis collée dans la cellule D4. Quelle formule obtient-on dans D4 ?",
+   "options": {
+    "A": "=$A$2+C4",
+    "B": "=$A$2+B4",
+    "C": "=$A$2+C3",
+    "D": "=$B$3+C4",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "A",
+   "confidence": "sure",
+   "explanation": "$A$2 est absolue et ne bouge pas. B3 avance d'une colonne et d'une ligne : C4."
+  },
+  {
+   "n": 71,
+   "text": "Le tableau des notes occupe la plage A2:F30. On souhaite que toute la ligne d'un élève se colore automatiquement en rouge lorsque sa note, située en colonne B, est inférieure à 10, et que la couleur se mette à jour si la note est modifiée. Quelle fonctionnalité d'Excel faut-il utiliser ?",
+   "options": {
+    "A": "Validation des données",
+    "B": "Mise en forme conditionnelle avec une règle basée sur une formule",
+    "C": "Format de nombre personnalisé",
+    "D": "Filtre automatique",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "B",
+   "confidence": "sure",
+   "explanation": "La règle est =$B2<10, appliquée à A2:F30. Le $ devant B permet de colorer toute la ligne."
+  },
+  {
+   "n": 72,
+   "text": "On dispose du tableau Excel suivant dans A2:B4. La cellule D2 contient 210. On saisit dans la cellule E2 la formule =RECHERCHEV(D2;A2:B4;1;FAUX). Quel résultat Excel renvoie-t-il ?",
+   "options": {
+    "A": "Sara",
+    "B": "210",
+    "C": "#N/A",
+    "D": "#REF!",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "C",
+   "confidence": "sure",
+   "explanation": "RECHERCHEV cherche toujours dans la première colonne de la plage, ici les noms. 210 n'y est pas.",
+   "code": "      A       B\n1     Nom     ID\n2     Ali     105\n3     Sara    210\n4     Nadia   315"
+  },
+  {
+   "n": 73,
+   "text": "Dans PowerPoint, quel énoncé décrit correctement un déclencheur d'animation ?",
+   "options": {
+    "A": "Il impose le lancement d'une animation dès l'ouverture de la diapositive",
+    "B": "Il permet d'associer le démarrage d'un effet à une action effectuée sur un objet déterminé",
+    "C": "Il synchronise automatiquement toutes les animations possédant la même durée",
+    "D": "Il transforme une animation « Au clic » en transition de diapositive",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "B",
+   "confidence": "sure",
+   "explanation": "Exemple : cliquer sur une image fait apparaître sa légende."
+  },
+  {
+   "n": 74,
+   "text": "Une présentation comporte 80 diapositives. On souhaite modifier le logo et la police des titres sur toutes les diapositives utilisant une même disposition, sans les modifier individuellement. Quelle fonctionnalité est la plus appropriée ?",
+   "options": {
+    "A": "Le mode Trieuse de diapositives",
+    "B": "Le masque des diapositives et ses dispositions associées",
+    "C": "Le volet disposition diapositives",
+    "D": "Menu conception puis mise en forme des diapositives",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "B",
+   "confidence": "sure",
+   "explanation": "Une modification dans le masque se répercute sur toutes les diapositives liées."
+  },
+  {
+   "n": 75,
+   "text": "Une animation possède un délai de 2 secondes et une durée de 3 secondes. Si son événement de démarrage se produit à t = 5 s, dans le cas où aucun autre effet ne bloque son lancement, à quel instant l'animation se termine-t-elle ?",
+   "options": {
+    "A": "8s",
+    "B": "10s",
+    "C": "7s",
+    "D": "6s",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "B",
+   "confidence": "sure",
+   "explanation": "5 + 2 + 3 = 10 s."
+  },
+  {
+   "n": 76,
+   "text": "Deux versions d'une même vidéo ont la même durée, la même résolution, la même fréquence d'images et utilisent le même codec. La version A est encodée avec un débit vidéo de 8 Mbit/s et la version B avec un débit vidéo de 4 Mbit/s. Quelle affirmation est correcte ?",
+   "options": {
+    "A": "La taille totale de la version B est nécessairement exactement égale à la moitié de celle de la version A.",
+    "B": "La version B occupe généralement moins d'espace de stockage que la version A.",
+    "C": "La version B présente nécessairement une qualité visuelle deux fois plus faible que la version A.",
+    "D": "La version B utilise nécessairement un algorithme de compression plus efficace que la version A.",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "B",
+   "confidence": "sure",
+   "explanation": "Le fichier contient aussi le son et les données du conteneur : la moitié exacte (A) n'est pas garantie."
+  },
+  {
+   "n": 77,
+   "text": "Le montage vidéo « linéaire » (par opposition au montage non linéaire) se caractérise par",
+   "options": {
+    "A": "La possibilité de modifier l'ordre des séquences à tout moment sans perte de qualité",
+    "B": "Un montage séquentiel sur bande, où toute modification nécessite souvent de refaire le montage",
+    "C": "L'utilisation exclusive de fichiers numériques compressés",
+    "D": "L'absence totale de prise de son",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "B",
+   "confidence": "sure",
+   "explanation": "A décrit le montage non linéaire, sur ordinateur."
+  },
+  {
+   "n": 78,
+   "text": "On capture une image en résolution 1024 × 768 pixels avec une profondeur de couleur de 24 bits (3 octets par pixel). La taille approximative de cette image non compressée est",
+   "options": {
+    "A": "2,25 Mo",
+    "B": "22,5 Mo",
+    "C": "225 Mo",
+    "D": "0,75 Mo",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "A",
+   "confidence": "sure",
+   "explanation": "1024 × 768 × 3 = 2 359 296 octets. Divisé par 1024 × 1024, cela donne 2,25 Mo."
+  },
+  {
+   "n": 79,
+   "text": "Une vidéo est encodée avec un débit de 2 Mbps. Le temps d'enregistrement possible sur une carte mémoire de 8 Go est d'environ",
+   "options": {
+    "A": "4 000 s",
+    "B": "8 000 s",
+    "C": "32 000 s",
+    "D": "16 000 s",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "C",
+   "confidence": "sure",
+   "explanation": "8 Go = 64 000 Mbit. 64 000 ÷ 2 = 32 000 s, soit près de 9 heures. Il ne faut pas confondre bit et octet."
+  },
+  {
+   "n": 80,
+   "text": "Dans le domaine des logiciels multimédias, un format de fichier « avec perte » (lossy) signifie que",
+   "options": {
+    "A": "Le fichier ne peut plus être ouvert après compression",
+    "B": "Une partie de l'information est supprimée définitivement lors de la compression pour réduire la taille",
+    "C": "Le fichier double de taille après compression",
+    "D": "Aucune donnée n'est modifiée lors de la compression",
+    "E": "Aucune de ces réponses n'est juste"
+   },
+   "answer": "B",
+   "confidence": "sure",
+   "explanation": "Exemples : JPEG, MP3. PNG et FLAC sont sans perte."
+  }
+ ],
+ "slug": "annale-crmef-informatique-specialite-novembre-2026",
+ "pageTitle": "Concours CRMEF Informatique 2026 : spécialité, sujet corrigé",
+ "h1": "Concours CRMEF Informatique novembre 2026 : sujet de spécialité corrigé",
+ "description": "Sujet d’informatique, spécialité, du concours CRMEF de novembre 2026 : 80 questions corrigées et expliquées (algorithmique et structures de données), PDF gratuit.",
+ "datePublished": "2026-12-29",
+ "bilan": [
+  [
+   "Algorithmique et structures de données",
+   "Q1 à Q18 : conditions, boucles, complexité, recherche dichotomique, arbres et graphes."
+  ],
+  [
+   "Programmation",
+   "Q19 à Q28 : C++, Java, JavaScript, PHP et HTML."
+  ],
+  [
+   "Bases de données et conception",
+   "Q29 à Q40 : SQL, clés, normalisation, UML, chemin critique."
+  ],
+  [
+   "Systèmes et réseaux",
+   "Q41 à Q64 : ordonnancement, Linux, adressage IP, protocoles, matériel."
+  ],
+  [
+   "Logiciels",
+   "Q65 à Q80 : Word, Excel, PowerPoint, image et vidéo."
+  ]
+ ],
+ "liens": [
+  [
+   "annale-crmef-informatique-didactique-novembre-2026.html",
+   "Sujet de didactique Informatique, novembre 2026"
+  ],
+  [
+   "qcm-didactique-informatique-maroc.html",
+   "QCM de didactique, Informatique"
+  ],
+  [
+   "qcm-specialite-informatique-maroc.html",
+   "QCM de spécialité, Informatique"
+  ],
+  [
+   "annale-crmef-sciences-education-francais-novembre-2026.html",
+   "Sujet de sciences de l’éducation, novembre 2026"
+  ]
+ ]
+}
