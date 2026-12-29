@@ -132,7 +132,7 @@
     ['qcm-specialite-eps-maroc', 'QCM spécialité EPS', 'Spécialité'],
     ['qcm-150-questions-crmef-eps', 'Examen blanc 150 questions EPS', 'Spécialité'],
     ['qcm-sciences-education-crmef', 'QCM sciences de l’éducation', 'Sciences de l’éducation'],
-    ['qcm-concours-crmef', 'QCM concours CRMEF', 'Concours'],
+    ['qcm-concours-crmef', 'QCM législation scolaire', 'Concours'],
   ];
   var state = { data: null, classes: [], cur: null, user: null };
 
