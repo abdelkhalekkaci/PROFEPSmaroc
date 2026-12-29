@@ -107,7 +107,7 @@ ${TYPES.map(t => `<li data-tone="${t.tone}"${t.page ? ` id="${t.id}"` : ''}><a c
 <li style="--w:12" data-tone="teal"><b>12</b><span>Didactique, 2 heures</span></li>
 <li style="--w:8" data-tone="amber"><b>8</b><span>Sciences de l’éducation, 2 heures</span></li>
 </ul>
-<p>Ouvrez votre matière pour trouver ses sujets corrigés. L’épreuve de sciences de l’éducation est la même pour toutes les matières. Pour vous entraîner davantage, utilisez les <a href="#specialites-section">QCM par spécialité</a>.</p>
+<p>Ouvrez votre matière pour trouver ses sujets corrigés. L’épreuve de sciences de l’éducation est la même pour toutes les matières du secondaire. Le primaire a ses propres épreuves. Pour vous entraîner davantage, utilisez les <a href="#specialites-section">QCM par spécialité</a>.</p>
 <h3>Sujets corrigés</h3>
 ${groups(CRMEF, () => false)}
 <h3>Descriptif officiel et documents</h3>
