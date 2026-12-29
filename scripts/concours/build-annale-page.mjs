@@ -26,6 +26,7 @@ const URL = `https://profeps.ma/${SLUG}.html`;
 const PDF = `/pdf/annales/${ID}.pdf`;
 if (!fs.existsSync(path.join(PUB, PDF))) throw new Error(`PDF missing: run build-annale-pdf.mjs ${ID} first`);
 const PDF_KB = Math.round(fs.statSync(path.join(PUB, PDF)).size / 1024);
+const PDF_URL = PDF + (A.pdfV ? `?v=${A.pdfV}` : ""); // pdfV : nouvelle adresse si Cloudflare garde un 404 en cache
 const Q = A.questions;
 const NQ = Q.length;
 const BLANK = A.sansCorrige === true; // subject published without an answer key
@@ -129,7 +130,7 @@ const CONTENT = `
                     <p class="an-dl-t">${BLANK ? 'Sujet sans corrigé' : 'Sujet + corrigé ProfEPS'} (${ESSAY ? (AGR ? 'épreuve complète' : 'rédaction') : NQ + ' questions'})</p>
                     <p class="an-dl-s" lang="ar" dir="rtl">${esc(A.concoursAr)}</p>
                 </div>
-                <a class="an-dl" href="${PDF}" download>📥 Télécharger le PDF</a>
+                <a class="an-dl" href="${PDF_URL}" download>📥 Télécharger le PDF</a>
             </div>
 
             <h2 id="fiche">Fiche de l’épreuve</h2>
@@ -317,7 +318,7 @@ const ldArticle = {
   author: { '@type': 'Person', name: 'Abdelkhalek ELBOUDANI', url: 'https://profeps.ma/a-propos.html' },
   publisher: { '@type': 'Organization', name: 'ProfEPS Maroc', logo: { '@type': 'ImageObject', url: 'https://profeps.ma/images/prof_eps.png' } },
   about: { '@type': 'Thing', name: `${A.concours} : ${A.epreuve} (${A.specialite})` },
-  hasPart: [{ '@type': 'DigitalDocument', name: `${A.h1} (PDF)`, encodingFormat: 'application/pdf', inLanguage: 'fr', url: `https://profeps.ma${PDF}`, isAccessibleForFree: true }],
+  hasPart: [{ '@type': 'DigitalDocument', name: `${A.h1} (PDF)`, encodingFormat: 'application/pdf', inLanguage: 'fr', url: `https://profeps.ma${PDF_URL}`, isAccessibleForFree: true }],
 };
 const ldFaq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
 const ldCrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
