@@ -56,7 +56,7 @@ const CRMEF = TYPES[0];
 // ---- shared pieces
 const row = a => {
   const ar = a.lang === 'ar', n = a.questions.length, url = page(`${a.slug}.html`);
-  return `<li data-k="${esc(keys(a))}"><span class="when">${when(a)}</span><a class="what" href="${url}"${ar ? ' lang="ar" dir="rtl"' : ''}>${esc(a.h1)}</a><span class="info">${n ? `${plural(n, 'question')}, à faire en ligne` : 'Sujet rédigé, avec plan corrigé'}${ar ? ', en arabe' : ''}</span><a class="pdf" href="${url}#telecharger" aria-label="${esc(`PDF : ${a.h1}`)}">PDF</a></li>`;
+  return `<li data-k="${esc(keys(a))}"><span class="when">${when(a)}</span><a class="what" href="${url}"${ar ? ' lang="ar" dir="rtl"' : ''}>${esc(a.h1)}</a><span class="info">${a.sansCorrige ? `${plural(n, 'question')}, sans corrigé` : n ? `${plural(n, 'question')}, à faire en ligne` : 'Sujet rédigé, avec plan corrigé'}${ar ? ', en arabe' : ''}</span><a class="pdf" href="${url}#telecharger" aria-label="${esc(`PDF : ${a.h1}`)}">PDF</a></li>`;
 };
 const groups = (t, open) => t.sets.map((g, i) => `<details class="cx-group" id="${t.page ? '' : 'crmef-'}${g.id}"${open(i) ? ' open' : ''}><summary>${esc(g.label)} <span>${plural(g.list.length, 'sujet')}, ${span(g.list)}</span></summary>
 <ul class="cx-list">
@@ -72,8 +72,9 @@ ${list.map(([q, r, ar]) => `<details${ar ? ' lang="ar" dir="rtl"' : ''}><summary
 const typeUrl = t => t.page ? page(`${t.page}.html`) : `#${t.id}`;
 
 // ---- hub content
+const CORR = ANNALES.filter(a => !a.sansCorrige).length, SANS = ANNALES.length - CORR; // papers with / without an answer key
 const HUB_TITLE = `Concours Taalim ${NEXT.year} (CRMEF) : sujets corrigés en PDF`; // the only place with the next session year
-const HUB_DESC = `Préparez le concours Taalim (CRMEF) : ${ANNALES.length} sujets corrigés en PDF, descriptif officiel des épreuves et QCM. Inspection, administration, examen pro.`;
+const HUB_DESC = `Préparez le concours Taalim (CRMEF) : ${CORR} sujets corrigés en PDF, descriptif officiel des épreuves et QCM. Inspection, administration, examen pro.`;
 const HUB_FAQ = [
   ['Comment s’inscrire au concours Taalim (CRMEF) ?', `L’inscription se fait uniquement en ligne, sur le portail officiel wolouj.men.gov.ma, pendant la période fixée par l’annonce du ministère. Vérifiez les conditions dans cette annonce : à la dernière session, l’âge maximum était de ${AGE} ans.`],
   ['Où trouver le descriptif (tawsif, التوصيف) du concours Taalim en PDF ?', 'Le tawsif, ou cadre de référence, fixe les domaines de chaque épreuve et leur poids. Les cadres de l’EPS et des sciences de l’éducation sont dans la section « Concours CRMEF » de cette page, avec une explication et le PDF officiel. Ceux des autres matières sont publiés sur men.gov.ma.'],
@@ -84,8 +85,8 @@ const HUB_FAQ = [
 
 const hubHtml = (ebook, pack, v) => `<main class="cx">
 <header class="cx-hero cx-hero--hub"><div class="cx-wrap">
-<h1>Concours Taalim (CRMEF)&nbsp;: <mark>${ANNALES.length} sujets corrigés</mark> en PDF</h1>
-<p>Tous les concours et examens du ministère de l’Éducation nationale au Maroc, avec le descriptif officiel des épreuves (<span lang="ar">التوصيف</span>) et des QCM par matière.</p>
+<h1>Concours Taalim (CRMEF)&nbsp;: <mark>${CORR} sujets corrigés</mark> en PDF</h1>
+<p>Tous les concours et examens du ministère de l’Éducation nationale au Maroc, ${SANS ? `${SANS} sujets de plus sans corrigé, ` : ''}avec le descriptif officiel des épreuves (<span lang="ar">التوصيف</span>) et des QCM par matière.</p>
 <div class="cx-search">
 <label for="cx-q">Chercher un sujet</label>
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
@@ -107,8 +108,8 @@ ${TYPES.map(t => `<li data-tone="${t.tone}"${t.page ? ` id="${t.id}"` : ''}><a c
 <li style="--w:12" data-tone="teal"><b>12</b><span>Didactique, 2 heures</span></li>
 <li style="--w:8" data-tone="amber"><b>8</b><span>Sciences de l’éducation, 2 heures</span></li>
 </ul>
-<p>Ouvrez votre matière pour trouver ses sujets corrigés. L’épreuve de sciences de l’éducation est la même pour toutes les matières du secondaire. Le primaire a ses propres épreuves. Pour vous entraîner davantage, utilisez les <a href="#specialites-section">QCM par spécialité</a>.</p>
-<h3>Sujets corrigés</h3>
+<p>Ouvrez votre matière pour trouver ses sujets. Quand un sujet n’a pas encore de corrigé, la liste l’indique. L’épreuve de sciences de l’éducation est la même pour toutes les matières du secondaire. Le primaire a ses propres épreuves. Pour vous entraîner davantage, utilisez les <a href="#specialites-section">QCM par spécialité</a>.</p>
+<h3>Sujets par matière</h3>
 ${groups(CRMEF, () => false)}
 <h3>Descriptif officiel et documents</h3>
 ${docs(CRMEF.docs)}
@@ -143,7 +144,7 @@ ${pack}
 
 // ---- exam page content
 const pageHtml = (t, pack) => {
-  const online = t.list.filter(a => a.questions.length).length, coef = t.format.some(f => f[2]);
+  const online = t.list.filter(a => a.questions.length && !a.sansCorrige).length, coef = t.format.some(f => f[2]);
   return `<main class="cx">
 <header class="cx-hero cx-hero--page" data-tone="${t.tone}"><div class="cx-wrap">
 <nav class="cx-crumb" aria-label="Fil d’Ariane"><a href="/">Accueil</a><span aria-hidden="true">/</span><a href="/${HUB}">Concours Taalim</a><span aria-hidden="true">/</span><span aria-current="page">${esc(t.nav)}</span></nav>

@@ -28,6 +28,7 @@ if (!fs.existsSync(path.join(PUB, PDF))) throw new Error(`PDF missing: run build
 const PDF_KB = Math.round(fs.statSync(path.join(PUB, PDF)).size / 1024);
 const Q = A.questions;
 const NQ = Q.length;
+const BLANK = A.sansCorrige === true; // subject published without an answer key
 const ESSAY = NQ === 0; // sujet de rédaction seul (pas de QCM)
 const MONTHS = ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'];
 const [yy, mm, dd] = A.datePublished.split('-').map(Number);
@@ -67,7 +68,14 @@ const typo = (s) => A.subject === 'informatique' ? esc(s) : esc(s).replace(/'/g,
 
 const ORG = /CNEEO|orientation/i.test(A.organisme) ? 'CNEEO' : 'CNEE';
 const DUREE = A.duree.replace(/^Non/, 'durée non') + (A.coefficient ? `, coefficient ${A.coefficient}` : '');
-const FAQ = [
+const FAQ = BLANK ? [
+  [`Où télécharger ce sujet ${LIENS ? DE_SPE : "EPS "}du ${SHORT} (${A.sessionLabel.toLowerCase()}) en PDF ?`,
+    'Sur cette page : le sujet est retapé dans un PDF gratuit, prêt à imprimer. Le fichier est libre de diffusion mais ne peut pas être vendu.'],
+  ['Ce sujet a-t-il un corrigé ?', A.corrige.note],
+  ['Comment se déroule cette épreuve ?', `${A.epreuve} : ${DUREE}. ${A.format}`],
+  ['Comment s’entraîner avec ce sujet ?',
+    `Imprimez le PDF et répondez en temps limité (${A.duree}). Vérifiez ensuite vos réponses avec vos cours et les sujets corrigés de la même matière, proposés plus bas.`],
+] : [
   [`Où télécharger ce sujet ${CAR ? "" : LIENS ? DE_SPE : "EPS "}${/^[aeéiou]/i.test(SHORT) ? "de l’" : "du "}${SHORT} (${A.sessionLabel.toLowerCase()}) en PDF ?`,
     `Sur cette page : le sujet est retapé dans un PDF gratuit, suivi du corrigé ProfEPS question par question. Le fichier est libre de diffusion mais ne peut pas être vendu.`.replace("question par question", ESSAY ? (AGR ? "partie par partie" : "(plan, barème et exemples)") : "question par question")],
   A.corrige.officiel && ESSAY ? ['Ce corrigé est-il officiel ?',
@@ -91,17 +99,17 @@ const qHtml = Q.map((q) => {
   return `${(q.passage || []).length ? `
                 <div class="an-ctx">${q.passage.map((p) => `<p>${typo(p)}</p>`).join('')}</div>` : ''}${(q.images || []).map((i) => `
                 <figure class="an-fig"><img src="${i.src}" alt="${esc(i.alt)}" width="${i.w}" height="${i.h}" loading="lazy"></figure>`).join('')}
-                <div class="an-q" id="q${q.n}" data-answer="${q.answer}">
+                <div class="an-q" id="q${q.n}"${BLANK ? '' : ` data-answer="${q.answer}"`}>
                     <p class="an-q-t"><span class="an-q-n">${q.n}</span> ${typo(q.text)}</p>${q.code ? `
                     <pre class="an-code"><code>${esc(q.code)}</code></pre>` : ''}
                     <ol class="an-opts">${Object.entries(q.options).map(([k, v]) => `
-                        <li><button type="button" class="an-opt" data-k="${k}"><b>${k}</b> ${typo(v)}</button></li>`).join('')}
-                    </ol>
+                        <li>${BLANK ? `<div class="an-opt an-ro"><b>${k}</b> ${typo(v)}</div>` : `<button type="button" class="an-opt" data-k="${k}"><b>${k}</b> ${typo(v)}</button>`}</li>`).join('')}
+                    </ol>${BLANK ? '' : `
                     <details class="an-sol">
                         <summary>Voir la réponse et l’explication</summary>
                         <p><strong>Réponse ${q.answer}</strong> <span class="an-conf ${cc}">${cl}</span></p>
                         <p>${typo(q.explanation)}</p>
-                    </details>
+                    </details>`}
                 </div>`;
 }).join('');
 
@@ -113,12 +121,12 @@ const CONTENT = `
         <a href="${HUB}" class="back-link">← Concours Taalim${PRO ? ' et examens professionnels' : ''}</a>
 
         <div class="article-content">
-            <p>Voici le <strong>${typo(EP_PHRASE)}</strong> ${LIENS && /^Toutes/.test(A.specialite) ? 'pour' : 'en'} <strong>${typo(LIENS ? SPE : A.specialite)}</strong> ${/^[aeéiouÉ]/i.test(A.concours) ? "de l’" : "du "}<strong>${typo(A.concours.replace(/^./, (c) => /^[aeéiouÉ]/i.test(A.concours) ? c.toLowerCase() : c))}</strong> (${typo(A.sessionLabel.toLowerCase())}). ${ESSAY && AGR ? `Nous l’avons retapé et nous proposons un <strong>corrigé détaillé</strong>, partie par partie. Le tout est aussi disponible en <strong>PDF</strong>.` : ESSAY ? `C’est un <strong>sujet de rédaction</strong> : nous l’avons retapé et nous proposons un corrigé complet, avec le <strong>barème</strong>, un <strong>plan détaillé</strong> et des <strong>exemples de rédaction</strong>. Le tout est aussi disponible en <strong>PDF</strong>.` : `Nous l’avons retapé proprement et nous l’avons corrigé question par question. Vous pouvez le <strong>télécharger en PDF</strong> ou le faire <strong>en ligne</strong>, avec votre score et l’explication de chaque réponse.${LIENS && A.redaction ? ' La partie rédigée a aussi son <strong>barème</strong> et des <strong>exemples de réponse</strong>.' : ''}`}</p>
+            <p>Voici le <strong>${typo(EP_PHRASE)}</strong> ${LIENS && /^Toutes/.test(A.specialite) ? 'pour' : 'en'} <strong>${typo(LIENS ? SPE : A.specialite)}</strong> ${/^[aeéiouÉ]/i.test(A.concours) ? "de l’" : "du "}<strong>${typo(A.concours.replace(/^./, (c) => /^[aeéiouÉ]/i.test(A.concours) ? c.toLowerCase() : c))}</strong> (${typo(A.sessionLabel.toLowerCase())}). ${BLANK ? 'Nous l’avons retapé proprement : vous pouvez le lire sur cette page ou le <strong>télécharger en PDF</strong>. C’est un <strong>sujet sans corrigé</strong>.' : ESSAY && AGR ? `Nous l’avons retapé et nous proposons un <strong>corrigé détaillé</strong>, partie par partie. Le tout est aussi disponible en <strong>PDF</strong>.` : ESSAY ? `C’est un <strong>sujet de rédaction</strong> : nous l’avons retapé et nous proposons un corrigé complet, avec le <strong>barème</strong>, un <strong>plan détaillé</strong> et des <strong>exemples de rédaction</strong>. Le tout est aussi disponible en <strong>PDF</strong>.` : `Nous l’avons retapé proprement et nous l’avons corrigé question par question. Vous pouvez le <strong>télécharger en PDF</strong> ou le faire <strong>en ligne</strong>, avec votre score et l’explication de chaque réponse.${LIENS && A.redaction ? ' La partie rédigée a aussi son <strong>barème</strong> et des <strong>exemples de réponse</strong>.' : ''}`}</p>
 
             <div class="an-dlbox" id="telecharger">
                 <div>
                     <p class="an-dl-k">📄 PDF gratuit · ${PDF_KB} Ko</p>
-                    <p class="an-dl-t">Sujet + corrigé ProfEPS (${ESSAY ? (AGR ? 'épreuve complète' : 'rédaction') : NQ + ' questions'})</p>
+                    <p class="an-dl-t">${BLANK ? 'Sujet sans corrigé' : 'Sujet + corrigé ProfEPS'} (${ESSAY ? (AGR ? 'épreuve complète' : 'rédaction') : NQ + ' questions'})</p>
                     <p class="an-dl-s" lang="ar" dir="rtl">${esc(A.concoursAr)}</p>
                 </div>
                 <a class="an-dl" href="${PDF}" download>📥 Télécharger le PDF</a>
@@ -145,7 +153,9 @@ const CONTENT = `
                 <p>${typo(A.corrige.note)}</p>
             </div>
 
-            ${ESSAY ? '' : `<h2 id="qcm" data-peps-dl-target="Faire le QCM">Faire le sujet en ligne (${NQ} questions)</h2>
+            ${BLANK ? `<h2 id="sujet" data-peps-dl-target="Lire le sujet">Le sujet (${NQ} questions)</h2>
+            <div class="an-quiz"${A.qlang ? ` lang="${A.qlang}"` : ''}>${qHtml}
+            </div>` : ESSAY ? '' : `<h2 id="qcm" data-peps-dl-target="Faire le QCM">Faire le sujet en ligne (${NQ} questions)</h2>
             <p>Cliquez sur une proposition : la bonne réponse s’affiche en vert. Ouvrez ensuite « Voir la réponse » pour lire l’explication. Comptez <strong>${MIN} minutes par question</strong>, comme le jour de l’épreuve.</p>
             ${A.support ? `<div class="info-box"><h4>📄 Texte d’appui</h4>${A.support.split(/\n+/).map((p, i) => i ? `<p>${typo(p)}</p>` : `<p><strong>${typo(p)}</strong></p>`).join("")}</div>` : ""}
             <div class="an-score" id="an-score" aria-live="polite">Score : <b>0</b> / <span>0</span> question répondue sur ${NQ}</div>
@@ -161,7 +171,7 @@ const CONTENT = `
             <div class="an-ex">${txt.split(/\n+/).map((p) => `<p>${typo(p)}</p>`).join('')}</div>`).join('\n            ')}
             ${A.redaction.conseils ? `<div class="success-box"><h4>💡 Conseils ProfEPS pour rédiger</h4><p>${typo(A.redaction.conseils)}</p></div>` : ''}${A.redaction.lang === 'ar' ? '</div>' : ''}` : ''}
 
-            ${ESSAY ? '' : `<h2 id="grille">Grille des réponses</h2>
+            ${ESSAY || BLANK ? '' : `<h2 id="grille">Grille des réponses</h2>
             <p>La grille complète, pour corriger une copie faite sur papier. Cliquez sur un numéro pour revoir la question.</p>
             <div class="an-key">${keyGrid}</div>`}
 
@@ -195,7 +205,7 @@ const CONTENT = `
             </div>
         </div>
         <div class="share-section">
-            <p><strong>Partagez ce sujet corrigé</strong></p>
+            <p><strong>Partagez ce sujet${BLANK ? '' : ' corrigé'}</strong></p>
             <div class="share-buttons">
                 <a href="#" class="share-btn facebook">📘 Facebook</a>
                 <a href="#" class="share-btn whatsapp">💬 WhatsApp</a>
@@ -204,11 +214,11 @@ const CONTENT = `
     </article>`;
 
 const HERO = `<section class="article-hero">
-        <span class="section-badge">📝 Sujet corrigé · ${CAR ? CAR.badge : PRO ? 'Examen professionnel' : /crmef/i.test(SHORT) ? 'Concours CRMEF' : 'Concours de l’enseignement'}</span>
+        <span class="section-badge">📝 Sujet ${BLANK ? 'sans corrigé' : 'corrigé'} · ${CAR ? CAR.badge : PRO ? 'Examen professionnel' : /crmef/i.test(SHORT) ? 'Concours CRMEF' : 'Concours de l’enseignement'}</span>
         <h1 class="article-title">${typo(A.h1)}</h1>
         <div class="article-meta">
             <span>📅 ${DATE_FR}</span>
-            <span>${ESSAY ? AGR ? '✍️ Sujet et corrigé détaillé' : '✍️ Rédaction corrigée (plan + barème)' : `❓ ${NQ} questions corrigées`}</span>
+            <span>${ESSAY ? AGR ? '✍️ Sujet et corrigé détaillé' : '✍️ Rédaction corrigée (plan + barème)' : `❓ ${NQ} questions${BLANK ? '' : ' corrigées'}`}</span>
             <span>📥 PDF gratuit</span>
         </div>
     </section>`;
@@ -230,10 +240,10 @@ const CSS = `<style id="annale-css">
 .an-q-n{display:inline-flex;align-items:center;justify-content:center;min-width:1.9rem;height:1.9rem;margin-right:.35rem;border-radius:999px;background:#3347D6;color:#fff;font-size:.85rem}
 .article-content ol.an-opts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.4rem}
 .article-content ol.an-opts li{margin:0}
-.an-opt{width:100%;text-align:left;font:inherit;font-size:.93rem;line-height:1.45;color:#1e293b;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:.55rem .75rem;cursor:pointer}
+.an-opt{box-sizing:border-box;width:100%;text-align:left;font:inherit;font-size:.93rem;line-height:1.45;color:#1e293b;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:.55rem .75rem;cursor:pointer}
 .an-opt b{display:inline-block;min-width:1.3rem;color:#3347D6}
 .an-opt:hover:not([disabled]){border-color:#3347D6;background:#eef2ff}
-.an-opt[disabled]{cursor:default}
+.an-opt[disabled],.an-ro{cursor:default}
 .an-opt.ok{background:#dcfce7;border-color:#16a34a;color:#14532d}
 .an-opt.ko{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
 .article-content .an-ctx{border:1px solid #c7d2fe;border-radius:12px;padding:.8rem 1rem;background:#f5f8ff;color:#1e293b}
@@ -370,7 +380,7 @@ h = h.replace(/(<aside class="peps-related-mesh"[\s\S]*?<div style="display:grid
 });
 h = h.replace(/data-current-file="article-competition-scolaire\.html"/g, `data-current-file="${SLUG}.html"`);
 h = h.replace(/<\/head>/i, () => `${CSS}\n</head>`);
-if (!ESSAY) h = h.replace(/<\/body>/i, () => `${JS}\n</body>`);
+if (!ESSAY && !BLANK) h = h.replace(/<\/body>/i, () => `${JS}\n</body>`);
 
 fs.writeFileSync(path.join(PUB, `${SLUG}.html`), h);
 const text = h.slice(h.indexOf('<div class="article-content">'), h.indexOf('<div class="share-section">')).replace(/<[^>]+>/g, ' ');

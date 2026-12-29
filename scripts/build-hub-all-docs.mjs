@@ -112,7 +112,7 @@ const TERRAIN = [
 // Sujets de concours retapés et corrigés (data/annales/*.json, PDF de scripts/concours/build-annale-pdf.mjs)
 const ANNALES = fs.readdirSync(path.join(ROOT, 'data', 'annales')).filter((f) => f.endsWith('.json')).map((f) => {
   const a = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'annales', f), 'utf8'));
-  return [`/pdf/annales/${a.id}.pdf`, `${a.slug}.html`, a.h1, `Sujet retapé + corrigé ProfEPS expliqué · ${a.questions.length ? a.questions.length + " questions" : "rédaction"}`, a.sessionLabel.replace(/^Session /, ''), false];
+  return [`/pdf/annales/${a.id}.pdf`, `${a.slug}.html`, a.h1, `${a.sansCorrige ? 'Sujet retapé, sans corrigé' : 'Sujet retapé + corrigé ProfEPS expliqué'} · ${a.questions.length ? a.questions.length + " questions" : "rédaction"}`, a.sessionLabel.replace(/^Session /, ''), false];
 }).sort((x, y) => y[1].localeCompare(x[1]));
 
 // ---------------------------------------------------------------------------
@@ -139,7 +139,7 @@ ${docs.map(card).join('\n')}
     </section>`;
 
 const NEW_SECTIONS = [
-  ['sujets-concours', '📝 Sujets de concours corrigés', 'Sujets des concours de l’éducation (CRMEF, examen professionnel…) retapés par ProfEPS, avec un corrigé expliqué question par question. Tous les sujets, classés par type d’examen : <a href="concours-crmef-hub.html">page Concours Taalim</a>.', ANNALES],
+  ['sujets-concours', '📝 Sujets de concours', 'Sujets des concours de l’éducation (CRMEF, examen professionnel…) retapés par ProfEPS, avec un corrigé expliqué question par question (sauf mention « sans corrigé »). Tous les sujets, classés par type d’examen : <a href="concours-crmef-hub.html">page Concours Taalim</a>.', ANNALES],
   ['legislation', '🏛️ Législation scolaire et textes du ministère', 'Statuts, lois, notes ministérielles et guides de législation scolaire utiles à tout enseignant, chacun expliqué sur sa page.', LEGISLATION],
   ['op-toutes-matieres', '📘 Orientations pédagogiques de toutes les matières', 'Les orientations pédagogiques officielles du collège (2009), du lycée (2007) et du primaire, matière par matière. Voir aussi la page <a href="orientations-pedagogiques-toutes-matieres.html">Orientations pédagogiques, toutes matières</a>.', opDocs()],
   ['cahiers', '📒 Cahiers d’EPS', 'Les trois cahiers du professeur d’EPS, chacun en 8 éditions. Présentation d’ensemble : <a href="cahiers-eps-maroc-pdf.html">Cahiers d’EPS</a>.', CAHIERS],

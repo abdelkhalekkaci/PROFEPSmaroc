@@ -82,6 +82,7 @@ for (const file of fs.readdirSync(PUB).filter(f => /^qcm-.*\.html$/.test(f)).sor
 const ANN = path.join(ROOT, 'data/annales');
 for (const f of fs.readdirSync(ANN).filter(f => f.endsWith('.json')).sort()) {
   const a = JSON.parse(fs.readFileSync(path.join(ANN, f), 'utf8'));
+  if (a.sansCorrige) continue; // no answers to extract
   const subject = /physique et sportive/i.test(a.specialite) ? 'eps' : a.subject || a.serie || a.specialite;
   const module = a.module || (/didactique/i.test(a.epreuve) ? 'didactique' : /spécialité/i.test(a.epreuve) ? 'specialite' : 'tronc_commun');
   for (const x of a.questions) all.push({

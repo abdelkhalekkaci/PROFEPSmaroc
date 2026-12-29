@@ -22,12 +22,14 @@ const A = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/annales', `${id}.json
 const logo = 'data:image/svg+xml;base64,' + fs.readFileSync(path.join(ROOT, 'public/favicon.svg')).toString('base64');
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const AR = A.lang === 'ar'; // Arabic (RTL) annale: examen professionnel
+const BLANK = A.sansCorrige === true; // subject only: no key, no explanations
 const T = AR ? { sure: 'إجابة مؤكدة', probable: 'إجابة مرجحة', discutee: 'إجابة خلافية', officielle: 'إجابة رسمية', rep: 'الإجابة', corrEl: ': عناصر التصحيح', tips: 'نصائح ProfEPS:', duree: 'المدة', coef: 'المعامل', qr: 'الأسئلة', suj: 'الموضوع', org: 'الجهة', cons: 'التعليمات:', sujet: 'الموضوع',
   cOffQ: 'التصحيح: إجابات رسمية وشروح ProfEPS', cQ: 'تصحيح ProfEPS', cOffE: 'التصحيح: عناصر الإجابة الرسمية وتصميم ونماذج ProfEPS', cE: 'تصحيح ProfEPS: التصميم وسلم التنقيط والنماذج',
   head: '· مواضيع امتحانات التربية والتكوين مصححة', foot: 'رقن الموضوع وتصحيحه:', free: '· مجاني، لا يجوز بيعه', page: 'صفحة' }
   : { sure: 'Réponse sûre', probable: 'Réponse probable', discutee: 'Réponse discutée', officielle: 'Réponse officielle (CNEE)', rep: 'Réponse', corrEl: ' : éléments de correction', tips: 'Conseils ProfEPS :', duree: 'Durée', coef: 'Coefficient', qr: 'Questions retranscrites', suj: 'Sujet', org: 'Organisme', cons: 'Consignes :', sujet: 'Sujet',
   cOffQ: 'Corrigé : réponses officielles, explications ProfEPS', cQ: 'Corrigé ProfEPS', cOffE: 'Corrigé : éléments de réponse officiels, plan et exemples ProfEPS', cE: 'Corrigé ProfEPS',
   head: A.serie === 'examen-pro' ? "· Annales des examens professionnels de l'éducation, corrigées" : "· Annales des concours de l'éducation, corrigées", foot: 'Retranscription et corrigé :', free: '· Gratuit, ne peut pas être vendu', page: 'Page' };
+if (BLANK) Object.assign(T, AR ? { head: '· مواضيع امتحانات التربية والتكوين', foot: 'رقن الموضوع:' } : { head: "· Annales des concours de l'éducation, sujet sans corrigé", foot: 'Retranscription :' });
 const CONF = { sure: [T.sure, '#065f46', '#d1fae5'], probable: [T.probable, '#1e3a8a', '#dbeafe'], discutee: [T.discutee, '#92400e', '#fef3c7'], officielle: [T.officielle, '#065f46', '#d1fae5'] };
 
 const img = i => `<img class="fig" alt="" src="data:image/webp;base64,${fs.readFileSync(path.join(ROOT, 'public', i.src)).toString('base64')}">`;
@@ -36,7 +38,7 @@ const qHtml = A.questions.map(q => `${(q.passage || []).length ? `<div class="ct
   ${Object.entries(q.options).map(([k, v]) => `<div class="o"><span class="ok">${k}</span><span>${esc(v)}</span></div>`).join('')}</div>`).join('');
 
 const keyGrid = A.questions.map(q => `<div class="kc"><b>Q${q.n}</b><span>${q.answer}</span></div>`).join('');
-const cHtml = A.questions.map(q => {
+const cHtml = BLANK ? '' : A.questions.map(q => {
   const [lab, fg, bg] = CONF[q.confidence];
   return `<div class="c"><div class="ch"><span class="qn">Q${q.n}</span><span class="ans">${T.rep} ${q.answer}</span><span class="cf" style="color:${fg};background:${bg}">${lab}</span></div>
   <div class="ct">${esc(q.text)} <em>${esc(q.options[q.answer])}</em></div><p>${esc(q.explanation)}</p></div>`;
@@ -74,9 +76,9 @@ ${AR ? `html[dir=rtl] .c{border-left:0;border-right:3px solid #3347D6;padding:4p
 <p class="note"><b>${T.cons}</b> ${esc(A.format)}</p>
 <p class="note">${esc(A.transcription.note)}</p></div>
 ${A.questions.length ? `<h2>${T.sujet}</h2>${A.support ? `<div class="rs">${A.support.split(/\n+/).map((p, i) => i ? `<p style="font-weight:400;margin:5px 0 0">${esc(p)}</p>` : esc(p)).join('')}</div>` : ''}${qHtml}` : ''}${rSujet}
-<div class="brk"></div><h2>${A.questions.length ? (A.corrige.officiel ? T.cOffQ : T.cQ) : (A.corrige.officiel ? T.cOffE : T.cE)}</h2>
+${BLANK ? `<p class="note">${esc(A.corrige.note)}</p>` : `<div class="brk"></div><h2>${A.questions.length ? (A.corrige.officiel ? T.cOffQ : T.cQ) : (A.corrige.officiel ? T.cOffE : T.cE)}</h2>
 <p class="note">${esc(A.corrige.note)}</p>
-${A.questions.length ? `<div class="keys">${keyGrid}</div>` : ''}${cHtml}${rCorr}
+${A.questions.length ? `<div class="keys">${keyGrid}</div>` : ''}${cHtml}${rCorr}`}
 </body></html>`;
 
 const DIR = AR ? 'direction:rtl;' : '';

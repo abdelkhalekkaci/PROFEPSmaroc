@@ -24,6 +24,7 @@ if (!fs.existsSync(path.join(PUB, PDF))) throw new Error(`PDF missing: run build
 const PDF_KB = Math.round(fs.statSync(path.join(PUB, PDF)).size / 1024);
 const Q = A.questions;
 const NQ = Q.length;
+const BLANK = A.sansCorrige === true; // subject published without an answer key
 const ESSAY = NQ === 0;
 const MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'ماي', 'يونيو', 'يوليوز', 'غشت', 'شتنبر', 'أكتوبر', 'نونبر', 'دجنبر'];
 const [yy, mm, dd] = A.datePublished.split('-').map(Number);
@@ -87,7 +88,12 @@ const SER = A.serieLabel || M.label;
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const typo = esc;
 
-const FAQ = [
+const FAQ = BLANK ? [
+  [`أين أجد موضوع ${A.epreuve} (${A.sessionLabel}) بصيغة PDF؟`, 'في هذه الصفحة: أعدنا رقن الموضوع في ملف PDF مجاني جاهز للطباعة. الملف حر التداول ولا يجوز بيعه.'],
+  ['هل يتوفر تصحيح لهذا الموضوع؟', A.corrige.note],
+  ['كيف يجرى هذا الاختبار؟', `${A.epreuve}: ${A.duree}${A.coefficient ? `، المعامل ${A.coefficient}` : ''}. ${A.format}`],
+  ['كيف أتدرب بهذا الموضوع؟', `اطبع الملف وأجب في الوقت المحدد (${A.duree})، ثم راجع إجاباتك اعتمادا على دروسك وعلى المواضيع المصححة للمادة نفسها.`],
+] : [
   [`أين أجد موضوع ${A.epreuve} (${A.sessionLabel}) بصيغة PDF؟`,
     `في هذه الصفحة: أعدنا رقن الموضوع في ملف PDF مجاني متبوع بتصحيح ProfEPS ${ESSAY ? '(التصميم وسلم التنقيط والنماذج)' : 'سؤالا بسؤال'}. الملف حر التداول ولا يجوز بيعه.`],
   A.corrige.officiel && ESSAY ? ['هل هذا التصحيح رسمي؟',
@@ -108,17 +114,17 @@ const qHtml = Q.map((q) => {
   return `${(q.passage || []).length ? `
                 <div class="an-ctx">${q.passage.map((p) => `<p>${typo(p)}</p>`).join('')}</div>` : ''}${(q.images || []).map((i) => `
                 <figure class="an-fig"><img src="${i.src}" alt="${esc(i.alt)}" width="${i.w}" height="${i.h}" loading="lazy"></figure>`).join('')}
-                <div class="an-q" id="q${q.n}" data-answer="${q.answer}">
+                <div class="an-q" id="q${q.n}"${BLANK ? '' : ` data-answer="${q.answer}"`}>
                     <p class="an-q-t"><span class="an-q-n">${q.n}</span> ${typo(q.text)}</p>${q.code ? `
                     <pre class="an-code"><code>${esc(q.code)}</code></pre>` : ''}
                     <ol class="an-opts">${Object.entries(q.options).map(([k, v]) => `
-                        <li><button type="button" class="an-opt" data-k="${k}"><b>${k}</b> ${typo(v)}</button></li>`).join('')}
-                    </ol>
+                        <li>${BLANK ? `<div class="an-opt an-ro"><b>${k}</b> ${typo(v)}</div>` : `<button type="button" class="an-opt" data-k="${k}"><b>${k}</b> ${typo(v)}</button>`}</li>`).join('')}
+                    </ol>${BLANK ? '' : `
                     <details class="an-sol">
                         <summary>عرض الإجابة والشرح</summary>
                         <p><strong>الإجابة ${q.answer}</strong> <span class="an-conf ${cc}">${cl}</span></p>
                         <p>${typo(q.explanation)}</p>
-                    </details>
+                    </details>`}
                 </div>`;
 }).join('');
 const keyGrid = Q.map((q) => `<a href="#q${q.n}"><span>${q.n}</span><b>${q.answer}</b></a>`).join('');
@@ -126,15 +132,15 @@ const bilan = (A.bilan || []).map(([t, d]) => `<tr><td><strong>${typo(t)}</stron
 const R = A.redaction;
 
 const CONTENT = `
-        <a href="${M.hub}" class="back-link">→ مركز التحضير: مواضيع ${M.label} المصححة</a>
+        <a href="${M.hub}" class="back-link">→ مركز التحضير: مواضيع ${M.label}${BLANK ? '' : ' المصححة'}</a>
 
         <div class="article-content">
-            <p>إليكم <strong>موضوع ${typo(A.epreuve)}</strong> في <strong>${typo(A.specialite)}</strong> ضمن <strong>${typo(A.concours)}</strong> (${typo(A.sessionLabel)}). ${ESSAY ? 'أعدنا رقنه ونقترح له تصحيحا كاملا: <strong>سلم التنقيط</strong> و<strong>تصميما مفصلا</strong> و<strong>نماذج للتحرير</strong>، مع ملف <strong>PDF</strong> مجاني.' : 'أعدنا رقنه وصححناه سؤالا بسؤال: يمكنكم <strong>تحميله بصيغة PDF</strong> أو الإجابة عنه <strong>مباشرة</strong> مع النتيجة وشرح كل إجابة.'}</p>
+            <p>إليكم <strong>موضوع ${typo(A.epreuve)}</strong> في <strong>${typo(A.specialite)}</strong> ضمن <strong>${typo(A.concours)}</strong> (${typo(A.sessionLabel)}). ${BLANK ? 'أعدنا رقنه: يمكنكم قراءته في هذه الصفحة أو <strong>تحميله بصيغة PDF</strong>. هذا <strong>موضوع بدون تصحيح</strong>.' : ESSAY ? 'أعدنا رقنه ونقترح له تصحيحا كاملا: <strong>سلم التنقيط</strong> و<strong>تصميما مفصلا</strong> و<strong>نماذج للتحرير</strong>، مع ملف <strong>PDF</strong> مجاني.' : 'أعدنا رقنه وصححناه سؤالا بسؤال: يمكنكم <strong>تحميله بصيغة PDF</strong> أو الإجابة عنه <strong>مباشرة</strong> مع النتيجة وشرح كل إجابة.'}</p>
 
             <div class="an-dlbox" id="telecharger">
                 <div>
                     <p class="an-dl-k">📄 PDF مجاني · ${PDF_KB} ك.ب</p>
-                    <p class="an-dl-t">الموضوع + تصحيح ProfEPS (${ESSAY ? 'تحرير' : NQ + ' سؤالا'})</p>
+                    <p class="an-dl-t">${BLANK ? 'الموضوع بدون تصحيح' : 'الموضوع + تصحيح ProfEPS'} (${ESSAY ? 'تحرير' : NQ + ' سؤالا'})</p>
                     ${A.concoursFr ? `<p class="an-dl-s" lang="fr" dir="ltr">${esc(A.concoursFr)}</p>` : ''}
                 </div>
                 <a class="an-dl" href="${PDF}" download>📥 تحميل PDF</a>
@@ -161,7 +167,9 @@ const CONTENT = `
                 <p>${typo(A.corrige.note)}</p>
             </div>
 
-            ${ESSAY ? '' : `<h2 id="qcm">أجب عن الأسئلة مباشرة (${NQ} سؤالا)</h2>
+            ${BLANK ? `<h2 id="sujet">الموضوع (${NQ} سؤالا)</h2>
+            <div class="an-quiz">${qHtml}
+            </div>` : ESSAY ? '' : `<h2 id="qcm">أجب عن الأسئلة مباشرة (${NQ} سؤالا)</h2>
             <p>انقر على اقتراح: تظهر الإجابة الصحيحة باللون الأخضر، ثم افتح «عرض الإجابة» لقراءة الشرح.</p>
             ${A.support ? `<div class="info-box"><h4>📄 نص الانطلاق</h4>${A.support.split(/\n+/).map((p, i) => i ? `<p>${typo(p)}</p>` : `<p><strong>${typo(p)}</strong></p>`).join('')}</div>` : ''}
             <div class="an-score" id="an-score" aria-live="polite">النتيجة: <b>0</b> / 0 من ${NQ}</div>
@@ -177,7 +185,7 @@ const CONTENT = `
             <div class="an-ex">${txt.split(/\n+/).map((p) => `<p>${typo(p)}</p>`).join('')}</div>`).join('\n            ')}
             ${R.conseils ? `<div class="success-box"><h4>💡 نصائح ProfEPS للتحرير</h4><p>${typo(R.conseils)}</p></div>` : ''}` : ''}
 
-            ${ESSAY ? '' : `<h2 id="grille">شبكة الإجابات</h2>
+            ${ESSAY || BLANK ? '' : `<h2 id="grille">شبكة الإجابات</h2>
             <p>الشبكة الكاملة لتصحيح ورقة أنجزت على الورق. انقر على رقم للعودة إلى السؤال.</p>
             <div class="an-key">${keyGrid}</div>`}
 
@@ -210,7 +218,7 @@ const CONTENT = `
 ${LIENS ? '' : '                <p>👈 <a href="textes-officiels-eps-sport-scolaire-maroc.html">النصوص الرسمية للتربية البدنية والرياضة المدرسية</a></p>\n'}            </div>
         </div>
         <div class="share-section">
-            <p><strong>شارك هذا الموضوع المصحح</strong></p>
+            <p><strong>شارك هذا الموضوع${BLANK ? '' : ' المصحح'}</strong></p>
             <div class="share-buttons">
                 <a href="#" class="share-btn facebook">📘 Facebook</a>
                 <a href="#" class="share-btn whatsapp">💬 WhatsApp</a>
@@ -219,11 +227,11 @@ ${LIENS ? '' : '                <p>👈 <a href="textes-officiels-eps-sport-scol
     </article>`;
 
 const HERO = `<section class="article-hero">
-        <span class="section-badge">📝 موضوع مصحح · ${typo(SER)}</span>
+        <span class="section-badge">📝 موضوع ${BLANK ? 'بدون تصحيح' : 'مصحح'} · ${typo(SER)}</span>
         <h1 class="article-title">${typo(A.h1)}</h1>
         <div class="article-meta">
             <span>📅 ${DATE_AR}</span>
-            <span>${ESSAY ? '✍️ تحرير مصحح (تصميم + سلم تنقيط)' : `❓ ${NQ} سؤالا مصححا`}</span>
+            <span>${ESSAY ? '✍️ تحرير مصحح (تصميم + سلم تنقيط)' : `❓ ${NQ} سؤالا${BLANK ? '' : ' مصححا'}`}</span>
             <span>📥 PDF مجاني</span>
         </div>
     </section>`;
@@ -249,10 +257,10 @@ html[dir=rtl] .info-box,html[dir=rtl] .success-box,html[dir=rtl] .read-also{bord
 .an-q-n{display:inline-flex;align-items:center;justify-content:center;min-width:1.9rem;height:1.9rem;margin-inline-end:.35rem;border-radius:999px;background:#3347D6;color:#fff;font-size:.85rem}
 .article-content ol.an-opts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.4rem}
 .article-content ol.an-opts li{margin:0}
-.an-opt{width:100%;text-align:start;font:inherit;font-size:.95rem;line-height:1.6;color:#1e293b;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:.55rem .75rem;cursor:pointer}
+.an-opt{box-sizing:border-box;width:100%;text-align:start;font:inherit;font-size:.95rem;line-height:1.6;color:#1e293b;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:.55rem .75rem;cursor:pointer}
 .an-opt b{display:inline-block;min-width:1.3rem;color:#3347D6}
 .an-opt:hover:not([disabled]){border-color:#3347D6;background:#eef2ff}
-.an-opt[disabled]{cursor:default}
+.an-opt[disabled],.an-ro{cursor:default}
 .an-opt.ok{background:#dcfce7;border-color:#16a34a;color:#14532d}
 .an-opt.ko{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
 .article-content .an-ctx{border:1px solid #c7d2fe;border-radius:12px;padding:.8rem 1rem;background:#f5f8ff;color:#1e293b}
@@ -368,7 +376,7 @@ h = h.replace(/(<aside class="peps-related-mesh")([\s\S]*?)(<div style="display:
 });
 h = h.replace(/data-current-file="article-competition-scolaire\.html"/g, `data-current-file="${SLUG}.html"`);
 h = h.replace(/<\/head>/i, () => `${CSS}\n</head>`);
-if (!ESSAY) h = h.replace(/<\/body>/i, () => `${JS}\n</body>`);
+if (!ESSAY && !BLANK) h = h.replace(/<\/body>/i, () => `${JS}\n</body>`);
 
 fs.writeFileSync(path.join(PUB, `${SLUG}.html`), h);
 const text = h.slice(h.indexOf('<div class="article-content">'), h.indexOf('<div class="share-section">')).replace(/<[^>]+>/g, ' ');
