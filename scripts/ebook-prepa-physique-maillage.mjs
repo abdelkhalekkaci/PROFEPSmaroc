@@ -47,7 +47,7 @@ const card = (title, text) => `<section class="pp-ebook" aria-label="Ebook Prép
         <h2 class="pp-ebook__title">${title}</h2>
         <p class="pp-ebook__text">${text}</p>
         <ul class="pp-ebook__chips"><li>22 modules en 5 niveaux</li><li>34 situations schématisées</li><li>200 questions de quiz</li><li>Examen final corrigé</li></ul>
-        <div class="pp-ebook__cta"><a class="pp-ebook__btn" href="${HREF}">Découvrir le PDF →</a><span class="pp-ebook__price"><strong>75 DH</strong> · ou <a href="/ebooks.html#packs" style="color:inherit;font-weight:700;">Pack Football 170 DH</a></span></div>
+        <div class="pp-ebook__cta"><a class="pp-ebook__btn" href="${HREF}">Découvrir le PDF →</a><span class="pp-ebook__price"><strong>75 DH</strong> · ou <a href="/ebooks.html#packs" style="color:inherit;font-weight:700;">Pack Football 206 DH</a></span></div>
       </div>
     </section>`;
 

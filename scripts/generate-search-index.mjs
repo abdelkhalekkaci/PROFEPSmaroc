@@ -114,7 +114,7 @@ function buildKeywords(file, title, desc) {
   if (f.includes('generateur')) extra.push('générateur', 'cycle', 'séance', 'fiche', 'Word', 'PDF', 'grille', 'gratuit', 'projet de cycle', 'préparation');
   if (f.includes('orientations-pedagogiques') || f === 'article-op.html') extra.push('OP', 'OP 2007', 'OP 2009', 'orientations pédagogiques', 'التوجيهات التربوية', 'PDF', 'collège', 'lycée', 'programme');
   if (f.includes('crmef') || f.includes('concours') || f.includes('qcm')) extra.push('CRMEF', 'concours', 'QCM', 'oral', 'MSP', 'sciences de l\'éducation', 'didactique', 'corrigé', 'مباراة التعليم');
-  if (f.includes('pack-examen') || f.includes('examen-pro')) extra.push('examen professionnel', 'الكفاءة المهنية', '1360 QCM', 'الوضعية المهنية', '24 leçons', '93 DH', 'دليل');
+  if (f.includes('pack-examen') || f.includes('examen-pro')) extra.push('examen professionnel', 'الكفاءة المهنية', '1360 QCM', 'الوضعية المهنية', '24 leçons', '133 DH', 'دليل');
   if (f.includes('rpe') || f.includes('acwr') || f.includes('charge')) extra.push('RPE', 'Foster', 'ACWR', 'charge', 'monotonie', 'contrainte', 'blessure', 'fatigue');
   if (f.includes('karvonen')) extra.push('fréquence cardiaque', 'FC', 'zones cardiaques', 'réserve', 'Karvonen', 'cardio');
   if (f.includes('imc') || f.includes('deurenberg')) extra.push('IMC', 'masse grasse', 'Deurenberg', 'corpulence', 'santé');
