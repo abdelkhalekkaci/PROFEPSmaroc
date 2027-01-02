@@ -355,7 +355,7 @@ export const UnifiedProfepsFooter: React.FC = () => {
               <li><a href="/ebook.html">Le Grand Guide EPS (650 p.)</a></li>
               <li><a href="/ebook-athletisme-performance.html">Ebook Athlétisme Performance (238 p.)</a></li>
               <li><a href="/ebook-handball-performance.html">Ebook Handball Performance (218 p.)</a></li>
-              <li><a href="/ebook-basketball-performance.html">Ebook Basket-ball Performance (225 p.)</a></li>
+              <li><a href="/ebook-basketball-performance.html">Ebook Basket-ball Performance (254 p.)</a></li>
               <li><a href="/ebook-football-performance.html">Ebook Football Performance (222 p.)</a></li>
               <li><a href="/ebook-volleyball-performance.html">Ebook Volley-ball Performance (202 p.)</a></li>
               <li><a href="/blog.html">Blog &amp; Articles de terrain</a></li>

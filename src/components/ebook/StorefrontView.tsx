@@ -1101,8 +1101,8 @@ export const StorefrontView: React.FC<StorefrontViewProps> = ({
               className="w-28 shrink-0 rounded-xl overflow-hidden border border-[#E4E2DA] dark:border-[#24304F] shadow-md hover:opacity-95 transition-opacity"
             >
               <img
-                src="/assets/ebook-basketball-previews/cover-basketball-performance.webp"
-                alt="Couverture de l'ebook Basket-ball Performance (225 pages)"
+                src="/assets/ebook-basketball-previews/cover-basketball-performance-v2.webp"
+                alt="Couverture de l'ebook Basket-ball Performance (254 pages)"
                 className="w-full h-auto block"
                 loading="lazy"
               />
@@ -1112,10 +1112,10 @@ export const StorefrontView: React.FC<StorefrontViewProps> = ({
                 Nouveau · 225 Pages A4 · 79 DH
               </div>
               <h2 className="font-display text-lg font-extrabold text-[#0E1633] dark:text-white mt-1">
-                Basket-ball Performance : 113 Fiches &amp; Guide du Coach
+                Basket-ball Performance : 138 Fiches &amp; Guide du Coach
               </h2>
               <p className="text-xs sm:text-sm text-[#475569] dark:text-[#9AA6C4] mt-1.5 leading-relaxed">
-                113 situations (Pick &amp; Roll, Horns, zones), règles FIBA 2026, 29 fiches PPS 12 semaines, 29 remédiations et 12 séances types.
+                138 situations (Pick &amp; Roll, Horns, zones), règles FIBA 2026, 29 fiches PPS 12 semaines, 31 remédiations et 12 séances types.
               </p>
               <div className="mt-3">
                 <a
