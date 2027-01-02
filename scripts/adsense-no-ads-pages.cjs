@@ -21,4 +21,6 @@ module.exports = [
   'ebook-preparation-physique-prevention-blessures.html',
   'pack-examen-professionnel-2026.html',
   'espace-membre-ebook.html',
+  'ebook-echauffement.html',
+  'collection-tout-pour-enseigner-eps.html',
 ];
